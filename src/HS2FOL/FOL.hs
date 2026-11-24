@@ -1,0 +1,532 @@
+{-# LANGUAGE LambdaCase #-}
+-- | Generation of first-order equations (TPTP FOF) from match-compiled,
+-- monomorphised functions.
+--
+--   * every function becomes one equation per path through its
+--     decision tree; equations are pairwise non-overlapping
+--   * a case/if on something that is not a pattern variable becomes an
+--     auxiliary function @f_caseN@ that pattern matches on its last argument
+--   * higher-order functions are defunctionalised: application of an
+--     unknown function is @app(F, X)@; partial applications and lambdas
+--     become closure symbols (@map_pa1(F)@, @lamN(fvs)@) with @app@ rules
+--   * small wrapper functions (e.g. @===@, @>@) are inlined
+--   * no axioms for datatypes are generated
+module HS2FOL.FOL
+  ( translateProp
+  , FTerm(..)
+  , renderProblem
+  , Problem(..)
+  ) where
+
+import Control.Monad
+import Control.Monad.State.Strict
+import Data.Char (isAlphaNum, isUpper, toLower, toUpper, isDigit)
+import Data.List (intercalate, nub)
+import Data.Maybe (fromMaybe)
+import qualified Data.Map as M
+import qualified Data.Set as S
+
+import HS2FOL.Syntax
+import HS2FOL.Match
+import HS2FOL.Meta
+import HS2FOL.Specialise (mangleType)
+
+
+data Item = IEq String FTerm FTerm | IComment String
+
+data Problem = Problem
+  { pbItems :: [Item]
+  , pbConj  :: (String, [String], FTerm)   -- ^ name, variables, term that should equal false
+  , pbMeta  :: Meta
+  }
+
+data GS = GS
+  { gsItems   :: [Item]                 -- ^ reversed
+  , gsSym     :: M.Map String String    -- ^ key -> FOL symbol
+  , gsUsed    :: S.Set String
+  , gsInfo    :: M.Map String SymInfo
+  , gsQueue   :: [Name]
+  , gsNeeded  :: S.Set Name
+  , gsLinks   :: S.Set (String, Int)
+  , gsCount   :: M.Map String Int       -- ^ counters (aux functions, lambdas, equation names)
+  , gsBuilt   :: S.Set String
+  , gsTypes   :: M.Map String Type
+  , gsQueueT  :: [(Type, Int)]
+  }
+
+type G a = StateT GS (Either String) a
+
+isLocal :: Name -> Bool
+isLocal = elem '%'
+
+localFvs :: Expr -> [Name]
+localFvs = freeVars (not . isLocal)
+
+------------------------------------------------------------------------
+-- Naming
+
+opTable :: M.Map String String
+opTable = M.fromList
+  [ ("++", "opAppend"), (".", "opCompose"), ("!!", "opIndex"), ("&&", "opAnd")
+  , ("||", "opOr"), ("==>", "implies"), ("===", "opEqEqEq"), ("$", "opApply")
+  , ("<>", "opDiamond"), ("\\\\", "opDiff") ]
+
+charName :: Char -> String
+charName c = fromMaybe "Sym" (lookup c
+  [ ('+', "Plus"), ('-', "Minus"), ('*', "Star"), ('/', "Slash"), ('=', "Eq"), ('<', "Lt")
+  , ('>', "Gt"), ('!', "Bang"), ('.', "Dot"), (':', "Colon"), ('&', "Amp"), ('|', "Bar")
+  , ('^', "Caret"), ('$', "Dollar"), ('%', "Percent"), ('@', "At"), ('#', "Hash")
+  , ('~', "Tilde"), ('?', "Quest"), ('\\', "Backslash"), ('\'', "_prime") ])
+
+sanitizeFun :: Name -> String
+sanitizeFun n = case M.lookup n opTable of
+  Just s -> s
+  Nothing
+    | all ok n && not (null n) ->
+        let s = concatMap (\c -> if c == '\'' then "_prime" else [c]) n
+        in case s of
+             (c : cs) | isUpper c -> toLower c : cs
+                      | isDigit c || c == '_' -> 'f' : s
+             _ -> s
+    | otherwise ->
+        let (opPart, rest) = span (not . (== '_')) n
+            base = case M.lookup opPart opTable of
+              Just s -> s
+              Nothing -> "op" ++ concatMap (\c -> if isAlphaNum c then [c] else charName c) opPart
+        in base ++ rest
+  where ok c = isAlphaNum c || c == '_' || c == '\''
+
+conPref :: Name -> String
+conPref c = case c of
+  "[]" -> "nil"
+  ":" -> "cons"
+  "()" -> "unit"
+  "True" -> "true"
+  "False" -> "false"
+  _ | isTupleName c -> let n = length c - 1 in if n == 2 then "pair" else "tuple" ++ show n
+    | all (\x -> isUpper x || isDigit x) c -> map toLower c
+    | all (\x -> isAlphaNum x || x == '_' || x == '\'') c -> sanitizeFun c
+    | otherwise -> "op" ++ concatMap (\x -> if isAlphaNum x then [x] else charName x) c
+
+varPref :: Name -> String
+varPref x = case concatMap (\c -> if isAlphaNum c then [c] else if c == '\'' then "_p" else "_") (baseName x) of
+  (c : cs) | isDigit c -> 'X' : c : cs
+           | otherwise -> toUpper c : cs
+  [] -> "X"
+
+freshVars :: S.Set String -> [Name] -> ([String], S.Set String)
+freshVars used = foldl step ([], used)
+  where
+    step (acc, u) x =
+      let p = varPref x
+          v = head [ c | c <- p : [ p ++ show i | i <- [(1 :: Int) ..] ], not (c `S.member` u) ]
+      in (acc ++ [v], S.insert v u)
+
+allocSym :: String -> String -> SymInfo -> G String
+allocSym key pref info = do
+  m <- gets gsSym
+  case M.lookup key m of
+    Just s -> return s
+    Nothing -> do
+      used <- gets gsUsed
+      let s = head [ c | c <- pref : [ pref ++ "_" ++ show i | i <- [(1 :: Int) ..] ]
+                       , not (c `S.member` used) ]
+      modify $ \st -> st { gsSym = M.insert key s (gsSym st), gsUsed = S.insert s (gsUsed st)
+                         , gsInfo = M.insert s info (gsInfo st) }
+      return s
+
+counter :: String -> G Int
+counter k = do
+  m <- gets gsCount
+  let n = M.findWithDefault 0 k m + 1
+  modify $ \st -> st { gsCount = M.insert k n m }
+  return n
+
+emit :: String -> FTerm -> FTerm -> G ()
+emit base l r = do
+  n <- counter ("eq:" ++ base)
+  modify $ \st -> st { gsItems = IEq (base ++ "_" ++ show n) l r : gsItems st }
+
+comment :: String -> G ()
+comment c = modify $ \st -> st { gsItems = IComment c : gsItems st }
+
+appAll :: FTerm -> [FTerm] -> FTerm
+appAll = foldl (\f a -> FApp "app" [f, a])
+
+replaceVar :: String -> FTerm -> FTerm -> FTerm
+replaceVar v t = go
+  where
+    go (FVar w) | w == v = t
+    go (FApp f as) = FApp f (map go as)
+    go x = x
+
+------------------------------------------------------------------------
+-- Simplification of core expressions
+
+simp :: ConTable -> Expr -> Expr
+simp tbl = go
+  where
+    go e = case e of
+      EApp a b -> case go a of
+        ELam x body _ -> go (substE (M.singleton x b) body)
+        a' -> EApp a' (go b)
+      ELet x a b -> go (substE (M.singleton x a) b)
+      ELam x b i -> case go b of
+        EApp f (EVar y _) | y == x && x `notElem` localFvs f -> f
+        b' -> ELam x b' i
+      ECase s alts ->
+        let s' = go s in
+        case spine s' of
+          (ECon c, args)
+            | length args == conArity tbl c
+            , ((ys, r) : _) <- [ (ys, r) | Alt (PCon c' ys) (Plain r) <- alts, c' == c ] ->
+                go (substE (M.fromList (zip [ y | PVar y <- ys ] args)) r)
+          _ -> let alts' = [ Alt p (Plain (go r)) | Alt p (Plain r) <- alts ]
+               in if all (\(Alt _ (Plain r)) -> r == EFail) alts' then EFail else ECase s' alts'
+      _ -> e
+
+------------------------------------------------------------------------
+-- Translation of one property
+
+translateProp :: String -> FilePath -> ConTable -> [DataDecl] -> [MFun] -> Name -> Either String Problem
+translateProp modName srcFile tbl datas mfuns root = evalStateT run st0
+  where
+    st0 = GS { gsItems = [], gsSym = M.fromList [("app", "app")], gsUsed = S.fromList ["app"]
+             , gsInfo = M.fromList [("app", SIApp)], gsQueue = [], gsNeeded = S.empty
+             , gsLinks = S.empty, gsCount = M.empty, gsBuilt = S.empty, gsTypes = M.empty, gsQueueT = [] }
+    funs = M.fromList [ (mfName f, f) | f <- mfuns ]
+    rootF = funs M.! root
+    sm = simp tbl
+
+    -- wrappers: non-recursive functions whose body just calls another
+    -- function/constructor on (a subset of) the parameters
+    wrapperHead f = case spine (sm (mfBody f)) of
+      (EVar g _, args) | not (isLocal g), g /= mfName f, allParams f args -> Just (Left g)
+      (ECon c, args) | allParams f args -> Just (Right c)
+      _ -> Nothing
+    allParams f args = all (\case EVar x _ -> x `elem` mfParams f; _ -> False) args
+                       && length (nub args) == length args
+    wrappers = S.fromList [ mfName f | f <- mfuns, mfName f /= root, noCycle (mfName f) S.empty ]
+    noCycle n seen
+      | n `S.member` seen = False
+      | otherwise = case M.lookup n funs >>= wrapperHead of
+          Nothing -> not (S.null seen)
+          Just (Right _) -> True
+          Just (Left g) -> case M.lookup g funs >>= wrapperHead of
+            Nothing -> True
+            Just _ -> noCycle g (S.insert n seen)
+
+    funSym g = case M.lookup g funs of
+      Just f -> do
+        s <- allocSym ("f:" ++ g) (sanitizeFun g) (SIFun (mfHsName f) (length (mfParams f)))
+        modify $ \st -> st { gsTypes = M.insert s (mfType f) (gsTypes st) }
+        return s
+      Nothing -> lift (Left ("internal: unknown function " ++ g))
+    conSym c = allocSym ("c:" ++ c) (conPref c) (SICon c (conArity tbl c))
+
+    need g = do
+      nd <- gets gsNeeded
+      unless (g `S.member` nd) $
+        modify $ \st -> st { gsNeeded = S.insert g nd, gsQueue = gsQueue st ++ [g] }
+
+    run = do
+      _ <- conSym "False"
+      _ <- conSym "True"
+      _ <- funSym root
+      need root
+      loop
+      rs <- funSym root
+      let (vs, _) = freshVars S.empty (mfParams rootF)
+          (argTys, _) = funArgs (mfType rootF)
+      unless (null (concatMap funTys argTys)) $
+        comment "typed function codes (for function-valued counterexamples)"
+      conjArgs <- zipWithM (\v t -> wrapVal 0 t (FVar v)) vs argTys
+      builderLoop
+      items <- gets (reverse . gsItems)
+      info <- gets gsInfo
+      tys <- gets gsTypes
+      let meta = Meta { metaProp = root, metaModule = modName, metaSource = srcFile
+                      , metaParams = zip (map baseName (mfParams rootF)) argTys
+                      , metaVars = vs
+                      , metaSyms = M.toList info
+                      , metaTypes = M.toList tys
+                      , metaArgs = conjArgs
+                      , metaData = datas }
+      fs <- conSym "False"
+      return Problem { pbItems = items
+                     , pbConj = (rs, vs, FApp "=" [FApp rs conjArgs, FApp fs []])
+                     , pbMeta = meta }
+
+    loop = do
+      q <- gets gsQueue
+      case q of
+        [] -> return ()
+        (g : rest) -> do
+          modify $ \st -> st { gsQueue = rest }
+          genDef (funs M.! g)
+          loop
+
+    genDef f = do
+      h <- funSym (mfName f)
+      comment (mfHsName f ++ " :: " ++ showType (mfType f) ++
+               (if sanitizeFun (mfHsName f) /= h then "   (" ++ h ++ ")" else ""))
+      let (vs, used) = freshVars S.empty (mfParams f)
+      genEqs h h (map FVar vs) (M.fromList (zip (mfParams f) vs)) used (mfBody f)
+
+    -- equations  h(lhs) = ...  for a decision tree
+    genEqs :: String -> String -> [FTerm] -> M.Map Name String -> S.Set String -> Expr -> G ()
+    genEqs h pre lhs vmap used e0 = case sm e0 of
+      EFail -> return ()
+      ECase (EVar x _) alts | Just xv <- M.lookup x vmap ->
+        forM_ alts $ \(Alt p rhs) -> case (p, rhs) of
+          (PCon c ys0, Plain b) -> do
+            let ys = [ y | PVar y <- ys0 ]
+                (yvs, used') = freshVars (S.delete xv used) ys
+            cs <- conSym c
+            let ct = FApp cs (map FVar yvs)
+                lhs' = map (replaceVar xv ct) lhs
+                vmap' = M.union (M.fromList (zip ys yvs)) (M.delete x vmap)
+                b' = substE (M.singleton x (apps (ECon c) [ EVar y [] | y <- ys ])) b
+            genEqs h pre lhs' vmap' used' b'
+          _ -> lift (Left "internal: unexpected alternative after match compilation")
+      ECase s alts -> do
+        n <- counter ("scrut")
+        let u = "scrut%g" ++ show n
+            ce = ECase (EVar u []) alts
+            fvs = filter (/= u) (localFvs ce)
+        aux <- auxSym pre
+        let (avs, aused) = freshVars S.empty (fvs ++ [u])
+        genEqs aux pre (map FVar avs) (M.fromList (zip (fvs ++ [u]) avs)) aused ce
+        st <- term pre vmap s
+        fvTerms <- mapM (varTerm vmap) fvs
+        emit pre (FApp h lhs) (FApp aux (fvTerms ++ [st]))
+      e -> do
+        r <- term pre vmap e
+        emit pre (FApp h lhs) r
+
+    varTerm vmap x = case M.lookup x vmap of
+      Just v -> return (FVar v)
+      Nothing -> lift (Left ("internal: unbound variable " ++ baseName x))
+
+    auxSym pre = do
+      n <- counter ("aux:" ++ pre)
+      allocSym ("aux:" ++ pre ++ ":" ++ show n) (pre ++ "_case" ++ show n) SIAux
+
+    term :: String -> M.Map Name String -> Expr -> G FTerm
+    term pre vmap e = case spine e of
+      (EVar x _, args) | isLocal x -> do
+        v <- varTerm vmap x
+        appAll v <$> mapM (term pre vmap) args
+      (EVar g _, args) -> do
+        f <- maybe (lift (Left ("internal: unknown function " ++ g))) return (M.lookup g funs)
+        let n = length (mfParams f)
+        if g `S.member` wrappers && length args >= n
+          then term pre vmap (sm (apps (substE (M.fromList (zip (mfParams f) (take n args))) (mfBody f)) (drop n args)))
+          else do
+            need g
+            args' <- mapM (term pre vmap) args
+            s <- funSym g
+            if length args >= n
+              then return (appAll (FApp s (take n args')) (drop n args'))
+              else do
+                p <- closure (Left g) n (length args)
+                return (FApp p args')
+      (ECon c, args) -> do
+        let n = conArity tbl c
+        args' <- mapM (term pre vmap) args
+        s <- conSym c
+        if length args >= n
+          then return (appAll (FApp s (take n args')) (drop n args'))
+          else do
+            p <- closure (Right c) n (length args)
+            return (FApp p args')
+      (lam@(ELam x b (LamInfo txt)), args) -> do
+        let fvs = localFvs lam
+        k <- counter "lam"
+        ls <- allocSym ("lam:" ++ show k) ("lam" ++ show k) (SILam txt (map baseName fvs))
+        let (vs, used) = freshVars S.empty (fvs ++ [x])
+        genEqs "app" ls [FApp ls (map FVar (init vs)), FVar (last vs)]
+               (M.fromList (zip (fvs ++ [x]) vs)) used b
+        args' <- mapM (term pre vmap) args
+        fvTerms <- mapM (varTerm vmap) fvs
+        return (appAll (FApp ls fvTerms) args')
+      (EFail, args) -> do
+        k <- counter "undef"
+        s <- allocSym ("undef:" ++ show k) ("undef" ++ show k) SIUndef
+        appAll (FApp s []) <$> mapM (term pre vmap) args
+      (other, args) -> do
+        let fvs = localFvs other
+        aux <- auxSym pre
+        let (vs, used) = freshVars S.empty fvs
+        genEqs aux pre (map FVar vs) (M.fromList (zip fvs vs)) used other
+        args' <- mapM (term pre vmap) args
+        fvTerms <- mapM (varTerm vmap) fvs
+        return (appAll (FApp aux fvTerms) args')
+
+    -- closure symbol for a partial application with k of n arguments,
+    -- together with the app rules  app(f_pak(X1..Xk), Y) = ...
+    closure tgt n k = do
+      forM_ [k .. n - 1] (link tgt n)
+      paSym tgt k
+    paSym tgt k = case tgt of
+      Left g -> do
+        s <- funSym g
+        let f = funs M.! g
+        p <- allocSym ("pa:f:" ++ g ++ ":" ++ show k) (s ++ "_pa" ++ show k)
+                 (SIClosure (mfHsName f) (length (mfParams f)) k False)
+        modify $ \st -> st { gsTypes = M.insert p (mfType f) (gsTypes st) }
+        return p
+      Right c -> do
+        s <- conSym c
+        allocSym ("pa:c:" ++ c ++ ":" ++ show k) (s ++ "_pa" ++ show k)
+                 (SIClosure c (conArity tbl c) k True)
+    link tgt n i = do
+      pi' <- paSym tgt i
+      done <- gets gsLinks
+      unless ((pi', i) `S.member` done) $ do
+        modify $ \st -> st { gsLinks = S.insert (pi', i) (gsLinks st) }
+        let xs = [ FVar ("X" ++ show j) | j <- [1 .. i] ]
+            y = FVar "Y"
+        rhs <- if i + 1 == n
+          then do
+            base <- either funSym conSym tgt
+            return (FApp base (xs ++ [y]))
+          else do
+            nxt <- paSym tgt (i + 1)
+            return (FApp nxt (xs ++ [y]))
+        emit pi' (FApp "app" [FApp pi' xs, y]) rhs
+
+    -- Typed function codes for function-valued counterexamples.
+    --
+    -- A conjecture variable of function type T is not used directly (in
+    -- untyped FOL it could be instantiated with a closure of another type);
+    -- instead the property receives  fn_T(C)  where C is a *code* built
+    -- from typed builders, interpreted by  eval_T:
+    --   app(fn_T(C), X) = eval_T(C, X)
+    --   eval_T(fn_const_T(V), X) = V                    (const v)
+    --   eval_T(fn_id_T, X) = X                          (id, if T = a -> a)
+    --   eval_T(fn_case_T(B1..Bn), Ci(X1..Xk)) = ...     (case analysis)
+    --   eval_T(fn_K_T, X) = K(X)                        (unary constructor K)
+    -- Data containing functions (e.g. [Nat -> Nat]) goes through decode_D.
+    wrapVal :: Int -> Type -> FTerm -> G FTerm
+    wrapVal depth t v
+      | TFun _ _ <- t = do
+          s <- codeType depth t
+          return (FApp s [v])
+      | not (null (funTys t)) = do
+          d <- decodeType depth t
+          return (FApp d [v])
+      | otherwise = return v
+    codeName t = case t of
+      TFun a b -> mangleType a ++ "_" ++ mangleType b
+      _ -> mangleType t
+    codeType depth t = do
+      let m = codeName t
+      s <- allocSym ("fn:" ++ m) ("fn_" ++ m) (SIFunCode t)
+      done <- gets gsBuilt
+      unless (("q:" ++ m) `S.member` done) $ do
+        modify $ \st -> st { gsBuilt = S.insert ("q:" ++ m) (gsBuilt st), gsQueueT = gsQueueT st ++ [(t, depth)] }
+      return s
+    decodeType depth t = do
+      let m = mangleType t
+      s <- allocSym ("decode:" ++ m) ("decode_" ++ m) SIAux
+      once ("decode:" ++ m) $ case t of
+        TCon d args | Just dd <- lookupDataDecl d -> do
+          let sub = M.fromList (zip (dataParams dd) args)
+          forM_ (dataCons dd) $ \(c, fts) -> do
+            cs <- conSym c
+            let xs = [ FVar ("X" ++ show j) | j <- [1 .. length fts] ]
+            ys <- zipWithM (\ft x -> wrapVal depth (substTy sub ft) x) fts xs
+            emit s (FApp s [FApp cs xs]) (FApp cs ys)
+        _ -> return ()
+      return s
+    builderLoop = do
+      q <- gets gsQueueT
+      case q of
+        [] -> return ()
+        ((t, depth) : rest) -> do
+          modify $ \st -> st { gsQueueT = rest }
+          buildersFor t depth
+          builderLoop
+    buildersFor t depth = case t of
+      TFun a b -> do
+        let m = codeName t
+        fs <- allocSym ("fn:" ++ m) ("fn_" ++ m) (SIFunCode t)
+        ev <- allocSym ("eval:" ++ m) ("eval_" ++ m) SIAux
+        emit fs (FApp "app" [FApp fs [FVar "C"], FVar "X"]) (FApp ev [FVar "C", FVar "X"])
+        -- const
+        cst <- allocSym ("fn_const:" ++ m) ("fn_const_" ++ m) SICodeConst
+        v <- wrapVal (depth + 1) b (FVar "V")
+        emit cst (FApp ev [FApp cst [FVar "V"], FVar "X"]) v
+        -- id
+        when (a == b) $ do
+          i <- allocSym ("fn_id:" ++ m) ("fn_id_" ++ m) SICodeId
+          emit i (FApp ev [FApp i [], FVar "X"]) (FVar "X")
+        -- unary constructors of the result type taking the argument
+        case b of
+          TCon d args | Just dd <- lookupDataDecl d ->
+            forM_ [ c | (c, [ft]) <- dataCons dd, substTy (M.fromList (zip (dataParams dd) args)) ft == a ] $ \c -> do
+              k <- allocSym ("fn_con:" ++ c ++ ":" ++ m) ("fn_" ++ conPref c ++ "_" ++ m) (SICodeCon c)
+              cs <- conSym c
+              emit k (FApp ev [FApp k [], FVar "X"]) (FApp cs [FVar "X"])
+          _ -> return ()
+        -- case analysis on the argument (limited nesting)
+        case a of
+          TCon d args | depth < 2, Just dd <- lookupDataDecl d -> do
+            cse <- allocSym ("fn_case:" ++ m) ("fn_case_" ++ m) (SICodeCase d)
+            let sub = M.fromList (zip (dataParams dd) args)
+                bs = [ FVar ("B" ++ show i) | i <- [1 .. length (dataCons dd)] ]
+            forM_ (zip bs (dataCons dd)) $ \(bi, (c, fts)) -> do
+              cs <- conSym c
+              let xs = [ FVar ("X" ++ show j) | j <- [1 .. length fts] ]
+                  branchTy = foldr TFun b (map (substTy sub) fts)
+              rhs <- if null fts
+                then wrapVal (depth + 1) b bi
+                else do
+                  f <- wrapVal (depth + 1) branchTy bi
+                  return (appAll f xs)
+              emit cse (FApp ev [FApp cse bs, FApp cs xs]) rhs
+          _ -> return ()
+      _ -> return ()
+    once k act = do
+      b <- gets gsBuilt
+      unless (k `S.member` b) $ do
+        modify $ \st -> st { gsBuilt = S.insert k b }
+        act
+    lookupDataDecl d = case [ dd | dd <- datas, dataName dd == d ] of
+      (dd : _) -> Just dd
+      [] -> Nothing
+    funTys t = case t of
+      TFun a b -> t : funTys a ++ funTys b
+      TCon _ ts -> concatMap funTys ts
+      _ -> []
+
+------------------------------------------------------------------------
+-- Rendering
+
+renderTerm :: FTerm -> String
+renderTerm (FVar v) = v
+renderTerm (FApp f []) = f
+renderTerm (FApp f ts) = f ++ "(" ++ intercalate ", " (map renderTerm ts) ++ ")"
+
+termVars :: FTerm -> [String]
+termVars (FVar v) = [v]
+termVars (FApp _ ts) = concatMap termVars ts
+
+renderProblem :: String -> Problem -> String
+renderProblem header pb = unlines $
+  header :
+  [ renderItem it | it <- pbItems pb ] ++
+  [ "", "% the property: find arguments for which it evaluates to False"
+  , let (n, vs, FApp "=" [l, r]) = pbConj pb
+        q = if null vs then "" else "?[" ++ intercalate ", " vs ++ "]: "
+    in "fof(" ++ n ++ ", conjecture, " ++ q ++ renderTerm l ++ " = " ++ renderTerm r ++ ")."
+  , ""
+  , metaPrefix ++ show (pbMeta pb)
+  ]
+  where
+    renderItem (IComment c) = "\n% " ++ c
+    renderItem (IEq n l r) =
+      let vs = nub (termVars l ++ termVars r)
+          q = if null vs then "" else "![" ++ intercalate ", " vs ++ "]: "
+      in "fof(" ++ n ++ ", axiom, " ++ q ++ renderTerm l ++ " = " ++ renderTerm r ++ ")."

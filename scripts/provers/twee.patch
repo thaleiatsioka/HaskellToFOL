@@ -1,0 +1,50 @@
+diff --git a/executable/SequentialMain.hs b/executable/SequentialMain.hs
+index 2ad59a5..e63cd42 100644
+--- a/executable/SequentialMain.hs
++++ b/executable/SequentialMain.hs
+@@ -1043,8 +1043,8 @@ runTwee globals (TSTPFlags tstp) horn precedence config0 flags@MainFlags{..} lat
+             Just inp -> go inp
+            where
+             go Input{source = Unknown} = []
+-            go Input{source = Inference _ _ inps} = concatMap (go . inputValue) inps
+-            go inp@Input{source = FromFile _ _} = [inp]
++            go Input{source = Inference _ _ _ inps} = concatMap (go . inputValue) inps
++            go inp@Input{source = FromFile _ _ _} = [inp]
+ 
+       when flags_explain_encoding $ do
+         putStrLn "Take the following subset of the input axioms:"
+@@ -1206,7 +1206,7 @@ presentToJukebox ctx toEquation axioms goals Presentation{..} =
+           -- Check if this looks like the correct clause;
+           -- if not, try its ancestors.
+           find inp | ok inp = [inp]
+-          find Input{source = Inference _ _ inps} =
++          find Input{source = Inference _ _ _ inps} =
+             concatMap (find . inputValue) inps
+           find _ = []
+ 
+diff --git a/src/Twee.hs b/src/Twee.hs
+index ff2bbc2..db9c929 100644
+--- a/src/Twee.hs
++++ b/src/Twee.hs
+@@ -1038,7 +1038,7 @@ complete1 config@Config{..} state
+           (Just (info, overlap, _, _), state) ->
+             (True, consider config state info overlap)
+       Just (ReadShowBinary g) -> -- random mode
+-        let (g1, g2) = Random.splitGen g in
++        let (g1, g2) = Random.split g in
+         let state' = state { st_random_seed = Just (ReadShowBinary g2) } in
+         case findCriticalPair config state' g1 of
+           Nothing -> (True, state'{st_problem_term = Nothing})
+diff --git a/src/twee-lib.cabal b/src/twee-lib.cabal
+index 0829ecb..7f0dce0 100644
+--- a/src/twee-lib.cabal
++++ b/src/twee-lib.cabal
+@@ -84,7 +84,7 @@ library
+     ghc-prim,
+     primitive >= 0.7.1.0,
+     uglymemo,
+-    random >= 1.3,
++    random >= 1.2,
+     bytestring,
+     binary,
+     QuickCheck,
