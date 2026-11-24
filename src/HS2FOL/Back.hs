@@ -412,6 +412,9 @@ render meta vt p mty tm = case tm of
       | otherwise -> "(let { " ++ intercalate "; " [ v ++ " = " ++ render meta vt 0 Nothing a | (v, a) <- zip fvs args ]
                      ++ " } in " ++ txt ++ ")"
     Just (SIFunCode t) | [c] <- args -> renderCode p t c
+    Just SIConst | [a] <- args -> paren (p > 0) ("const " ++ render meta vt 1 (case mty of Just (TFun _ b) -> Just b; _ -> Nothing) a)
+    Just SIId -> "id"
+    Just (SICase d) -> caseLam d args
     Just SIApp -> case args of
       [f, x] -> paren (p > 0) (render meta vt 0 Nothing f ++ " " ++ render meta vt 1 Nothing x)
       _ -> "undefined"

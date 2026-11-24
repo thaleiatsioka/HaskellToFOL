@@ -188,8 +188,8 @@ simp tbl = go
 ------------------------------------------------------------------------
 -- Translation of one property
 
-translateProp :: String -> FilePath -> ConTable -> [DataDecl] -> [MFun] -> Name -> Either String Problem
-translateProp modName srcFile tbl datas mfuns root = evalStateT run st0
+translateProp :: Bool -> String -> FilePath -> ConTable -> [DataDecl] -> [MFun] -> Name -> Either String Problem
+translateProp untypedFuns modName srcFile tbl datas mfuns root = evalStateT run st0
   where
     st0 = GS { gsItems = [], gsSym = M.fromList [("app", "app")], gsUsed = S.fromList ["app"]
              , gsInfo = M.fromList [("app", SIApp)], gsQueue = [], gsNeeded = S.empty
@@ -239,9 +239,16 @@ translateProp modName srcFile tbl datas mfuns root = evalStateT run st0
       let (vs, _) = freshVars S.empty (mfParams rootF)
           (argTys, _) = funArgs (mfType rootF)
       unless (null (concatMap funTys argTys)) $
-        comment "typed function codes (for function-valued counterexamples)"
-      conjArgs <- zipWithM (\v t -> wrapVal 0 t (FVar v)) vs argTys
-      builderLoop
+        comment (if untypedFuns then "untyped function builders (--untyped-functions: unsound for function arguments)"
+                                else "typed function codes (for function-valued counterexamples)")
+      conjArgs <- if untypedFuns
+        then do
+          untypedBuilders argTys
+          return (map FVar vs)
+        else do
+          as <- zipWithM (\v t -> wrapVal 0 t (FVar v)) vs argTys
+          builderLoop
+          return as
       items <- gets (reverse . gsItems)
       info <- gets gsInfo
       tys <- gets gsTypes
@@ -488,6 +495,34 @@ translateProp modName srcFile tbl datas mfuns root = evalStateT run st0
               emit cse (FApp ev [FApp cse bs, FApp cs xs]) rhs
           _ -> return ()
       _ -> return ()
+    -- The original, *untyped* function builders (kept for experiments,
+    -- option --untyped-functions).  They are unsound for function-typed
+    -- variables: the generic app lets a variable of type T be instantiated
+    -- with a closure of another type.
+    untypedBuilders argTys = do
+      let fts = nub (concatMap funTys argTys)
+      forM_ fts $ \t -> case t of
+        TFun a b -> do
+          once "u:const" $ do
+            c <- allocSym "fn_const" "fn_const" SIConst
+            emit c (FApp "app" [FApp c [FVar "Y"], FVar "X"]) (FVar "Y")
+          when (a == b) $ once "u:id" $ do
+            i <- allocSym "fn_id" "fn_id" SIId
+            emit i (FApp "app" [FApp i [], FVar "X"]) (FVar "X")
+          case a of
+            TCon d _ | Just dd <- lookupDataDecl d -> once ("u:case:" ++ d) $ do
+              cs <- allocSym ("fn_case:" ++ d) ("fn_case_" ++ mangleType (TCon d [])) (SICase d)
+              let bs = [ FVar ("B" ++ show i) | i <- [1 .. length (dataCons dd)] ]
+              forM_ (zip bs (dataCons dd)) $ \(bi, (c, fts')) -> do
+                con <- conSym c
+                let xs = [ FVar ("X" ++ show j) | j <- [1 .. length fts'] ]
+                emit cs (FApp "app" [FApp cs bs, FApp con xs]) (appAll bi xs)
+            _ -> return ()
+          case b of
+            TCon d _ | Just dd <- lookupDataDecl d ->
+              forM_ [ (c, length fs) | (c, fs) <- dataCons dd, not (null fs) ] $ \(c, k) -> void (closure (Right c) k 0)
+            _ -> return ()
+        _ -> return ()
     once k act = do
       b <- gets gsBuilt
       unless (k `S.member` b) $ do

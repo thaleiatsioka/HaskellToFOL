@@ -65,7 +65,7 @@ translate file opts = do
     r <- return $ do
       sp <- specialise typed p
       mfs <- mapM (compileFun tbl) (spFuns sp)
-      translateProp (lpMainModule lp) absFile tbl (tyData typed) mfs p
+      translateProp ("--untyped-functions" `elem` opts) (lpMainModule lp) absFile tbl (tyData typed) mfs p
     case r of
       Left err -> hPutStrLn stderr ("hs2fol: " ++ p ++ ": " ++ err)
       Right pb -> do
@@ -78,9 +78,11 @@ translate file opts = do
         writeFile path (renderProblem header pb)
         putStrLn path
   where
+    argTy t@(TFun _ _) = "(" ++ showType t ++ ")"
+    argTy t = showType t
     propType pb = case metaParams (pbMeta pb) of
       [] -> "Bool"
-      ps -> concat [ showType t ++ " -> " | (_, t) <- ps ] ++ "Bool"
+      ps -> concat [ argTy t ++ " -> " | (_, t) <- ps ] ++ "Bool"
 
 cex :: FilePath -> FilePath -> Bool -> Maybe String -> IO ()
 cex prob outFile doVerify proverName = do

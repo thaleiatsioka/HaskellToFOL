@@ -10,6 +10,9 @@ data SymInfo
   | SIFun Name Int                 -- ^ (specialised) top-level function (Haskell name, arity)
   | SIClosure Name Int Int Bool    -- ^ partial application: name, arity, #args given, is constructor
   | SILam String [Name]            -- ^ lambda closure: source text, free variables
+  | SIConst                        -- ^ untyped builder: const
+  | SIId                           -- ^ untyped builder: id
+  | SICase Name                    -- ^ untyped builder: case analysis
   | SIFunCode Type                 -- ^ fn_T(C): the function of type T coded by C
   | SICodeConst                    -- ^ code: const v
   | SICodeId                       -- ^ code: id
