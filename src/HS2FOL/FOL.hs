@@ -22,6 +22,8 @@ import Control.Monad
 import Control.Monad.State.Strict
 import Data.Char (isAlphaNum, isUpper, toLower, toUpper, isDigit)
 import Data.List (intercalate, nub)
+import qualified Data.List
+import Data.Graph (stronglyConnComp, flattenSCC)
 import Data.Maybe (fromMaybe)
 import qualified Data.Map as M
 import qualified Data.Set as S
@@ -188,8 +190,8 @@ simp tbl = go
 ------------------------------------------------------------------------
 -- Translation of one property
 
-translateProp :: Bool -> String -> FilePath -> ConTable -> [DataDecl] -> [MFun] -> Name -> Either String Problem
-translateProp untypedFuns modName srcFile tbl datas mfuns root = evalStateT run st0
+translateProp :: Bool -> Bool -> String -> FilePath -> ConTable -> [DataDecl] -> [MFun] -> Name -> Either String Problem
+translateProp bottomUp untypedFuns modName srcFile tbl datas mfuns root = evalStateT run st0
   where
     st0 = GS { gsItems = [], gsSym = M.fromList [("app", "app")], gsUsed = S.fromList ["app"]
              , gsInfo = M.fromList [("app", SIApp)], gsQueue = [], gsNeeded = S.empty
@@ -249,7 +251,7 @@ translateProp untypedFuns modName srcFile tbl datas mfuns root = evalStateT run 
           as <- zipWithM (\v t -> wrapVal 0 t (FVar v)) vs argTys
           builderLoop
           return as
-      items <- gets (reorder . reverse . gsItems)
+      items <- gets ((if bottomUp then reorderBottomUp else reorder) . reverse . gsItems)
       info <- gets gsInfo
       tys <- gets gsTypes
       let meta = Meta { metaProp = root, metaModule = modName, metaSource = srcFile
@@ -556,6 +558,58 @@ reorder items = concat (builders ++ reverse defs ++ take 1 groups)
     splitGroups (x : xs) = let (g, r) = break isComment xs in (x : g) : splitGroups r
     isComment (IComment _) = True
     isComment _ = False
+
+-- | Bottom-up output order: function builders first, then the definitions
+-- so that every function comes after the functions it calls (mutually
+-- recursive functions are kept together, independent definitions are
+-- ordered by name), and the property's definition last.
+reorderBottomUp :: [Item] -> [Item]
+reorderBottomUp items = concat (builders ++ map (gm M.!) (topo (M.keys gm)) ++ take 1 groups)
+  where
+    groups = splitGroups items
+    rest = drop 1 groups
+    isBuilder (IComment c : _) = any (`isPrefix` c) ["typed function codes", "untyped function builders"]
+    isBuilder _ = False
+    builders = filter isBuilder rest
+    defs = filter (not . isBuilder) rest
+    isPrefix a b = take (length a) b == a
+    splitGroups [] = []
+    splitGroups (x : xs) = let (g, r) = break isComment xs in (x : g) : splitGroups r
+    isComment (IComment _) = True
+    isComment _ = False
+    -- the symbols a group defines: heads of its equations (for app rules,
+    -- the closure symbol inside)
+    defines g = nub [ d | IEq _ l _ <- g, d <- headSym l ]
+    headSym (FApp "app" (FApp c _ : _)) = [c]
+    headSym (FApp f _) = [f]
+    headSym _ = []
+    syms (FVar _) = []
+    syms (FApp f as) = f : concatMap syms as
+    uses g = nub [ f | IEq _ l r <- g, f <- syms r ++ concatMap syms (argsOf l), f /= "app" ]
+    argsOf (FApp _ as) = as
+    argsOf _ = []
+    keyOf g = case defines g of
+      (d : _) -> d
+      [] -> case g of
+        (IComment c : _) -> c
+        _ -> ""
+    gm = M.fromList [ (keyOf g, g) | g <- defs ]
+    owner = M.fromList [ (d, keyOf g) | g <- defs, d <- defines g ]
+    deps k = S.fromList [ o | f <- uses (gm M.! k), Just o <- [M.lookup f owner], o /= k ]
+    -- strongly connected components (mutual recursion), then Kahn's
+    -- algorithm on the components, always taking the smallest name
+    sccs = map flattenSCC (stronglyConnComp [ (k, k, S.toList (deps k)) | k <- M.keys gm ])
+    comp = M.fromList [ (k, i) | (i, ks) <- zip [(0 :: Int) ..] sccs, k <- ks ]
+    compDeps i = S.fromList [ comp M.! d | k <- sccs !! i, d <- S.toList (deps k), comp M.! d /= i ]
+    topo _ = go S.empty [0 .. length sccs - 1]
+    go _ [] = []
+    go done pending =
+      let ready = [ i | i <- pending, compDeps i `S.isSubsetOf` done ]
+          pick = case ready of
+            [] -> head pending
+            _ -> snd (minimum [ (minimum (sccs !! i), i) | i <- ready ])
+      in sortOn' (sccs !! pick) ++ go (S.insert pick done) (filter (/= pick) pending)
+    sortOn' = Data.List.sort
 
 ------------------------------------------------------------------------
 -- Rendering

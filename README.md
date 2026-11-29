@@ -87,11 +87,14 @@ understood (`==>` becomes the function `implies`).
   Eta-redexes and trivial wrappers (e.g. `===`) are inlined.
 * Each property `prop_x a1 .. an` gets its defining equation and the
   conjecture `?[A1,..,An]: prop_x(A1,..,An) = false`.
-* Output order: function builders first, then the definitions in reverse
-  order of discovery (callees tend to come before their callers), and the
-  property's own definition last, just before the conjecture.  The order is
-  logically irrelevant but affects the provers' search (see
-  `results/REPORT.md`, "Sensitivity to the order of the axioms").
+* Output order (default `--order bottomup`, typed and untyped alike):
+  function builders first, then the definitions bottom-up, so that every
+  function comes after the functions it calls (mutually recursive
+  functions together, independent ones by name), and the property's own
+  definition last, just before the conjecture.  `--order discovery` gives
+  the earlier order (reverse order of discovery).  The order is logically
+  irrelevant but affects the provers' search (see `results/REPORT.md`,
+  "Sensitivity to the order of the axioms").
 
 ### Why the answers are sound
 
