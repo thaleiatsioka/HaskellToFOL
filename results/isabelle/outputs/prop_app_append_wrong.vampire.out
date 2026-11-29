@@ -1,7 +1,7 @@
 % Running in auto input_syntax mode. Trying TPTP
 % Detected formulas, will run a generic FOF schedule.
 % WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
-% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=1863145334:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_app_append_wrong for (1ds/107Mi)
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=3872009610:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_app_append_wrong for (1ds/107Mi)
 % Time limit reached! 
 % ------------------------------
 % Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
@@ -9,12 +9,12 @@
 % Termination reason: Time limit
 % Termination phase: Saturation
 % Time elapsed: 0.100 s
-% Peak memory usage: 12 MB
+% Peak memory usage: 13 MB
 % ------------------------------
 % ------------------------------
 % WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
-% lrs+10_2:3_to=lpo:sil=16000:sp=arity:random_seed=499783567:i=114:bd=all:qa=plain:ss=on:sgt=4_1 on prop_app_append_wrong for (1ds/114Mi)
-%  found proof, printing to "/tmp/vampire-proof-5855-5859"...
+% lrs+10_2:3_to=lpo:sil=16000:sp=arity:random_seed=1679172918:i=114:bd=all:qa=plain:ss=on:sgt=4_1 on prop_app_append_wrong for (1ds/114Mi)
+%  found proof, printing to "/tmp/vampire-proof-2091-2095"...
 % SZS answers Tuple [∀X1,X0.[cons(fn_case_Nat_Nat(zero,fn_case_Nat_Nat(zero,X0)),nil),cons(fn_case_Nat_Nat(suc(zero),X1),nil),zero]|_] for prop_app_append_wrong
 % ...printing done.
 % Refutation found. Thanks to Tanya!
@@ -36,20 +36,20 @@ fof(f8,axiom,(
   ! [X0, X1, X2] : (eval_Nat_Nat(fn_case_Nat_Nat(X0,X1),suc(X2)) = app(fn_Nat_Nat(X1),X2))),
   file('results/isabelle/problems/prop_app_append_wrong.p','fn_case_Nat_Nat_2')).
 fof(f9,axiom,(
-  ! [X0] : (opAppend(nil,X0) = X0)),
-  file('results/isabelle/problems/prop_app_append_wrong.p','opAppend_1')).
-fof(f10,axiom,(
-  ! [X0, X1, X2] : (opAppend(cons(X0,X1),X2) = cons(X0,opAppend(X1,X2)))),
-  file('results/isabelle/problems/prop_app_append_wrong.p','opAppend_2')).
-fof(f11,axiom,(
   ! [X0] : (app_1(nil,X0) = X0)),
   file('results/isabelle/problems/prop_app_append_wrong.p','app_1_1')).
-fof(f12,axiom,(
+fof(f10,axiom,(
   ! [X0, X1, X2] : (app_1(cons(X0,X1),X2) = app_1(X1,app(X0,X2)))),
   file('results/isabelle/problems/prop_app_append_wrong.p','app_1_2')).
-fof(f15,axiom,(
+fof(f13,axiom,(
   ! [X0] : (eqNat(suc(X0),zero) = false)),
   file('results/isabelle/problems/prop_app_append_wrong.p','eqNat_3')).
+fof(f15,axiom,(
+  ! [X0] : (opAppend(nil,X0) = X0)),
+  file('results/isabelle/problems/prop_app_append_wrong.p','opAppend_1')).
+fof(f16,axiom,(
+  ! [X0, X1, X2] : (opAppend(cons(X0,X1),X2) = cons(X0,opAppend(X1,X2)))),
+  file('results/isabelle/problems/prop_app_append_wrong.p','opAppend_2')).
 fof(f17,axiom,(
   ! [X0, X1, X2] : (prop_app_append_wrong(X0,X1,X2) = eqNat(app_1(opAppend(X0,X1),X2),app_1(X0,app_1(X1,X2))))),
   file('results/isabelle/problems/prop_app_append_wrong.p','prop_app_append_wrong_1')).
@@ -76,15 +76,15 @@ fof(f24,plain,(
   inference(cnf_transformation,[],[f1])).
 fof(f25,plain,(
   (! [X0] : (false = eqNat(suc(X0),zero)))),
-  inference(cnf_transformation,[],[f15])).
+  inference(cnf_transformation,[],[f13])).
 fof(f27,plain,(
   (! [X0,X1,X2] : (prop_app_append_wrong(X0,X1,X2) = eqNat(app_1(opAppend(X0,X1),X2),app_1(X0,app_1(X1,X2)))))),
   inference(cnf_transformation,[],[f17])).
 fof(f28,plain,(
-  (! [X0,X1,X2] : (app_1(cons(X0,X1),X2) = app_1(X1,app(X0,X2))))),
-  inference(cnf_transformation,[],[f12])).
-fof(f29,plain,(
   (! [X0,X1,X2] : (opAppend(cons(X0,X1),X2) = cons(X0,opAppend(X1,X2))))),
+  inference(cnf_transformation,[],[f16])).
+fof(f29,plain,(
+  (! [X0,X1,X2] : (app_1(cons(X0,X1),X2) = app_1(X1,app(X0,X2))))),
   inference(cnf_transformation,[],[f10])).
 fof(f30,plain,(
   (! [X0,X1,X2] : (eval_Nat_Nat(fn_case_Nat_Nat(X0,X1),suc(X2)) = app(fn_Nat_Nat(X1),X2)))),
@@ -93,10 +93,10 @@ fof(f31,plain,(
   (! [X0,X1] : (app(fn_Nat_Nat(X0),X1) = eval_Nat_Nat(X0,X1)))),
   inference(cnf_transformation,[],[f3])).
 fof(f32,plain,(
-  (! [X0] : (app_1(nil,X0) = X0))),
-  inference(cnf_transformation,[],[f11])).
-fof(f33,plain,(
   (! [X0] : (opAppend(nil,X0) = X0))),
+  inference(cnf_transformation,[],[f15])).
+fof(f33,plain,(
+  (! [X0] : (app_1(nil,X0) = X0))),
   inference(cnf_transformation,[],[f9])).
 fof(f36,plain,(
   (! [X0,X1] : (eval_Nat_Nat(fn_case_Nat_Nat(X0,X1),zero) = X0))),
@@ -114,44 +114,44 @@ fof(f61,plain,(
   (! [X0,X1,X2] : (ans0(X0,X1,X2)))),
   introduced(theory,[answer_literal_resolver],[])).
 fof(f72,plain,(
-  (! [X0,X1,X2] : (app_1(decode_List_Fun_Nat_Nat(X1),app(fn_Nat_Nat(X0),X2)) = app_1(decode_List_Fun_Nat_Nat(cons(X0,X1)),X2)))),
+  (! [X0,X1,X2] : (cons(fn_Nat_Nat(X0),opAppend(decode_List_Fun_Nat_Nat(X1),X2)) = opAppend(decode_List_Fun_Nat_Nat(cons(X0,X1)),X2)))),
   inference(superposition,[],[f28,f23])).
 fof(f77,plain,(
-  (! [X0,X1,X2] : (cons(fn_Nat_Nat(X0),opAppend(decode_List_Fun_Nat_Nat(X1),X2)) = opAppend(decode_List_Fun_Nat_Nat(cons(X0,X1)),X2)))),
+  (! [X0,X1,X2] : (app_1(decode_List_Fun_Nat_Nat(X1),app(fn_Nat_Nat(X0),X2)) = app_1(decode_List_Fun_Nat_Nat(cons(X0,X1)),X2)))),
   inference(superposition,[],[f29,f23])).
-fof(f95,plain,(
-  (! [X0,X1,X2,X3] : (false != eqNat(app_1(opAppend(decode_List_Fun_Nat_Nat(cons(X1,X0)),decode_List_Fun_Nat_Nat(X2)),X3),app_1(decode_List_Fun_Nat_Nat(X0),app(fn_Nat_Nat(X1),app_1(decode_List_Fun_Nat_Nat(X2),X3)))) | ~ans0(cons(X1,X0),X2,X3)))),
+fof(f92,plain,(
+  (! [X0,X1,X2,X3] : (false != eqNat(app_1(cons(fn_Nat_Nat(X0),opAppend(decode_List_Fun_Nat_Nat(X1),decode_List_Fun_Nat_Nat(X2))),X3),app_1(decode_List_Fun_Nat_Nat(cons(X0,X1)),app_1(decode_List_Fun_Nat_Nat(X2),X3))) | ~ans0(cons(X0,X1),X2,X3)))),
   inference(superposition,[],[f37,f72])).
-fof(f96,plain,(
-  (! [X0,X1,X2,X3] : (false != eqNat(app_1(cons(fn_Nat_Nat(X1),opAppend(decode_List_Fun_Nat_Nat(X0),decode_List_Fun_Nat_Nat(X2))),X3),app_1(decode_List_Fun_Nat_Nat(X0),app(fn_Nat_Nat(X1),app_1(decode_List_Fun_Nat_Nat(X2),X3)))) | ~ans0(cons(X1,X0),X2,X3)))),
-  inference(forward_demodulation,[],[f95,f77])).
-fof(f99,plain,(
-  (! [X0,X1,X2,X3] : (false != eqNat(app_1(opAppend(decode_List_Fun_Nat_Nat(X0),decode_List_Fun_Nat_Nat(X2)),app(fn_Nat_Nat(X1),X3)),app_1(decode_List_Fun_Nat_Nat(X0),app(fn_Nat_Nat(X1),app_1(decode_List_Fun_Nat_Nat(X2),X3)))) | ~ans0(cons(X1,X0),X2,X3)))),
-  inference(forward_demodulation,[],[f96,f28])).
+fof(f95,plain,(
+  (! [X0,X1,X2,X3] : (false != eqNat(app_1(cons(fn_Nat_Nat(X0),opAppend(decode_List_Fun_Nat_Nat(X1),decode_List_Fun_Nat_Nat(X2))),X3),app_1(decode_List_Fun_Nat_Nat(X1),app(fn_Nat_Nat(X0),app_1(decode_List_Fun_Nat_Nat(X2),X3)))) | ~ans0(cons(X0,X1),X2,X3)))),
+  inference(forward_demodulation,[],[f92,f77])).
+fof(f98,plain,(
+  (! [X0,X1,X2,X3] : (false != eqNat(app_1(opAppend(decode_List_Fun_Nat_Nat(X1),decode_List_Fun_Nat_Nat(X2)),app(fn_Nat_Nat(X0),X3)),app_1(decode_List_Fun_Nat_Nat(X1),app(fn_Nat_Nat(X0),app_1(decode_List_Fun_Nat_Nat(X2),X3)))) | ~ans0(cons(X0,X1),X2,X3)))),
+  inference(forward_demodulation,[],[f95,f29])).
 fof(f173,plain,(
   (! [X0,X1,X2] : (false != eqNat(app_1(opAppend(nil,decode_List_Fun_Nat_Nat(X0)),app(fn_Nat_Nat(X1),X2)),app_1(nil,app(fn_Nat_Nat(X1),app_1(decode_List_Fun_Nat_Nat(X0),X2)))) | ~ans0(cons(X1,nil),X0,X2)))),
-  inference(superposition,[],[f99,f24])).
+  inference(superposition,[],[f98,f24])).
 fof(f179,plain,(
   (! [X0,X1,X2] : (false != eqNat(app_1(opAppend(nil,decode_List_Fun_Nat_Nat(X0)),app(fn_Nat_Nat(X1),X2)),app(fn_Nat_Nat(X1),app_1(decode_List_Fun_Nat_Nat(X0),X2))) | ~ans0(cons(X1,nil),X0,X2)))),
-  inference(forward_demodulation,[],[f173,f32])).
+  inference(forward_demodulation,[],[f173,f33])).
 fof(f182,plain,(
   (! [X0,X1,X2] : (false != eqNat(app_1(decode_List_Fun_Nat_Nat(X0),app(fn_Nat_Nat(X1),X2)),app(fn_Nat_Nat(X1),app_1(decode_List_Fun_Nat_Nat(X0),X2))) | ~ans0(cons(X1,nil),X0,X2)))),
-  inference(forward_demodulation,[],[f179,f33])).
+  inference(forward_demodulation,[],[f179,f32])).
 fof(f276,plain,(
   (! [X0,X1,X2,X3] : (false != eqNat(app_1(decode_List_Fun_Nat_Nat(cons(X1,X0)),app(fn_Nat_Nat(X3),X2)),app(fn_Nat_Nat(X3),app_1(decode_List_Fun_Nat_Nat(X0),app(fn_Nat_Nat(X1),X2)))) | ~ans0(cons(X3,nil),cons(X1,X0),X2)))),
-  inference(superposition,[],[f182,f72])).
+  inference(superposition,[],[f182,f77])).
 fof(f279,plain,(
   (! [X0,X1,X2,X3] : (false != eqNat(app_1(decode_List_Fun_Nat_Nat(X0),app(fn_Nat_Nat(X1),app(fn_Nat_Nat(X3),X2))),app(fn_Nat_Nat(X3),app_1(decode_List_Fun_Nat_Nat(X0),app(fn_Nat_Nat(X1),X2)))) | ~ans0(cons(X3,nil),cons(X1,X0),X2)))),
-  inference(forward_demodulation,[],[f276,f72])).
+  inference(forward_demodulation,[],[f276,f77])).
 fof(f1163,plain,(
   (! [X0,X1,X2] : (false != eqNat(app_1(nil,app(fn_Nat_Nat(X0),app(fn_Nat_Nat(X1),X2))),app(fn_Nat_Nat(X1),app_1(nil,app(fn_Nat_Nat(X0),X2)))) | ~ans0(cons(X1,nil),cons(X0,nil),X2)))),
   inference(superposition,[],[f279,f24])).
 fof(f1172,plain,(
   (! [X0,X1,X2] : (false != eqNat(app_1(nil,app(fn_Nat_Nat(X0),app(fn_Nat_Nat(X1),X2))),app(fn_Nat_Nat(X1),app(fn_Nat_Nat(X0),X2))) | ~ans0(cons(X1,nil),cons(X0,nil),X2)))),
-  inference(forward_demodulation,[],[f1163,f32])).
+  inference(forward_demodulation,[],[f1163,f33])).
 fof(f1176,plain,(
   (! [X0,X1,X2] : (false != eqNat(app(fn_Nat_Nat(X0),app(fn_Nat_Nat(X1),X2)),app(fn_Nat_Nat(X1),app(fn_Nat_Nat(X0),X2))) | ~ans0(cons(X1,nil),cons(X0,nil),X2)))),
-  inference(forward_demodulation,[],[f1172,f32])).
+  inference(forward_demodulation,[],[f1172,f33])).
 fof(f1741,plain,(
   (! [X0,X1,X2] : (false != eqNat(app(fn_Nat_Nat(X1),X0),app(fn_Nat_Nat(fn_case_Nat_Nat(X0,X2)),app(fn_Nat_Nat(X1),zero))) | ~ans0(cons(fn_case_Nat_Nat(X0,X2),nil),cons(X1,nil),zero)))),
   inference(superposition,[],[f1176,f39])).
@@ -178,6 +178,6 @@ fof(f2149,plain,(
 % Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
 % CaDiCaL version: 2.1.3
 % Termination reason: Refutation
-% Time elapsed: 0.046 s
+% Time elapsed: 0.035 s
 % Peak memory usage: 11 MB
-% Success in time 0.152 s
+% Success in time 0.139 s

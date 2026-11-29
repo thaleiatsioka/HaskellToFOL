@@ -4,26 +4,26 @@
 % of the property to False, i.e. a counterexample.
 
 
-% ++ :: [t1323] -> [t1323] -> [t1323]
-fof(opAppend_1, axiom, ![Ys]: opAppend(nil, Ys) = Ys).
-fof(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppend(Xs, Ys))).
-
-% root :: NTree -> Nat
-fof(root_1, axiom, ![A]: root(tip(A)) = A).
-fof(root_2, axiom, ![F, Y, Y1]: root(node(F, Y, Y1)) = F).
-
-% inOrder :: NTree -> [Nat]
-fof(inOrder_1, axiom, ![A]: inOrder(tip(A)) = cons(A, nil)).
-fof(inOrder_2, axiom, ![F, X, Y]: inOrder(node(F, X, Y)) = opAppend(inOrder(X), opAppend(cons(F, nil), inOrder(Y)))).
-
-% head :: [t471] -> t471
-fof(head_1, axiom, ![X, Y]: head(cons(X, Y)) = X).
-
 % == :: Nat -> Nat -> Bool   (eqNat)
 fof(eqNat_1, axiom, eqNat(zero, zero) = true).
 fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
 fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
 fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
+
+% head :: [t471] -> t471
+fof(head_1, axiom, ![X, Y]: head(cons(X, Y)) = X).
+
+% ++ :: [t1323] -> [t1323] -> [t1323]
+fof(opAppend_1, axiom, ![Ys]: opAppend(nil, Ys) = Ys).
+fof(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppend(Xs, Ys))).
+
+% inOrder :: NTree -> [Nat]
+fof(inOrder_1, axiom, ![A]: inOrder(tip(A)) = cons(A, nil)).
+fof(inOrder_2, axiom, ![F, X, Y]: inOrder(node(F, X, Y)) = opAppend(inOrder(X), opAppend(cons(F, nil), inOrder(Y)))).
+
+% root :: NTree -> Nat
+fof(root_1, axiom, ![A]: root(tip(A)) = A).
+fof(root_2, axiom, ![F, Y, Y1]: root(node(F, Y, Y1)) = F).
 
 % prop_inorder_root :: NTree -> Bool
 fof(prop_inorder_root_1, axiom, ![Xt]: prop_inorder_root(Xt) = eqNat(head(inOrder(Xt)), root(Xt))).

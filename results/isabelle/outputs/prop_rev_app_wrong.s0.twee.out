@@ -3,14 +3,14 @@ Here is the input problem:
   Axiom 2 (opAnd_2): opAnd(true, X) = X.
   Axiom 3 (opAnd_1): opAnd(false, X) = false.
   Axiom 4 (eqNat_1): eqNat(zero, zero) = true.
-  Axiom 5 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
-  Axiom 6 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 5 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 6 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
   Axiom 7 (eqNat_2): eqNat(zero, suc(X)) = false.
   Axiom 8 (eqNat_3): eqNat(suc(X), zero) = false.
   Axiom 9 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
-  Axiom 10 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
-  Axiom 11 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
-  Axiom 12 (reverse_2): reverse(cons(X, Y)) = opAppend(reverse(Y), cons(X, nil)).
+  Axiom 10 (reverse_2): reverse(cons(X, Y)) = opAppend(reverse(Y), cons(X, nil)).
+  Axiom 11 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
+  Axiom 12 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
   Axiom 13 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
   Axiom 14 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
   Axiom 15 (prop_rev_app_wrong_1): prop_rev_app_wrong(X, Y) = eqList_Nat(reverse(opAppend(X, Y)), opAppend(reverse(X), reverse(Y))).
@@ -22,14 +22,14 @@ Here is the input problem:
 2. opAnd(true, X) -> X
 3. opAnd(false, X) -> false
 4. eqNat(zero, zero) -> true
-5. eqList_Nat(nil, nil) -> true
-6. opAppend(nil, X) -> X
+5. opAppend(nil, X) -> X
+6. eqList_Nat(nil, nil) -> true
 7. eqNat(zero, suc(X)) -> false
 8. eqNat(suc(X), zero) -> false
 9. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
-10. eqList_Nat(nil, cons(X, Y)) -> false
-11. eqList_Nat(cons(X, Y), nil) -> false
-12. opAppend(reverse(X), cons(Y, nil)) -> reverse(cons(Y, X))
+10. opAppend(reverse(X), cons(Y, nil)) -> reverse(cons(Y, X))
+11. eqList_Nat(nil, cons(X, Y)) -> false
+12. eqList_Nat(cons(X, Y), nil) -> false
 13. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
 14. eqList_Nat(cons(X, Y), cons(Z, W)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, W))
 15. eqList_Nat(reverse(opAppend(X, Y)), opAppend(reverse(X), reverse(Y))) -> prop_rev_app_wrong(X, Y)
@@ -66,8 +66,8 @@ The conjecture is true! Here is a proof.
 
 Axiom 1 (reverse_1): reverse(nil) = nil.
 Axiom 2 (opAnd_1): opAnd(false, X) = false.
-Axiom 3 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
-Axiom 4 (opAppend_1): opAppend(nil, X) = X.
+Axiom 3 (opAppend_1): opAppend(nil, X) = X.
+Axiom 4 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
 Axiom 5 (eqNat_2): eqNat(zero, suc(X)) = false.
 Axiom 6 (reverse_2): reverse(cons(X, Y)) = opAppend(reverse(Y), cons(X, nil)).
 Axiom 7 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
@@ -81,7 +81,7 @@ Proof:
   opAppend(reverse(nil), cons(X, nil))
 = { by axiom 1 (reverse_1) }
   opAppend(nil, cons(X, nil))
-= { by axiom 4 (opAppend_1) }
+= { by axiom 3 (opAppend_1) }
   cons(X, nil)
 
 Lemma 11: opAppend(cons(X, nil), Y) = cons(X, Y).
@@ -89,7 +89,7 @@ Proof:
   opAppend(cons(X, nil), Y)
 = { by axiom 7 (opAppend_2) }
   cons(X, opAppend(nil, Y))
-= { by axiom 4 (opAppend_1) }
+= { by axiom 3 (opAppend_1) }
   cons(X, Y)
 
 Goal 1 (prop_rev_app_wrong): prop_rev_app_wrong(X, Y) = false.
@@ -119,7 +119,7 @@ Proof:
   opAnd(eqNat(zero, suc(X)), eqList_Nat(cons(suc(X), nil), cons(zero, nil)))
 = { by axiom 8 (eqList_Nat_4) }
   opAnd(eqNat(zero, suc(X)), opAnd(eqNat(suc(X), zero), eqList_Nat(nil, nil)))
-= { by axiom 3 (eqList_Nat_1) }
+= { by axiom 4 (eqList_Nat_1) }
   opAnd(eqNat(zero, suc(X)), opAnd(eqNat(suc(X), zero), true))
 = { by axiom 5 (eqNat_2) }
   opAnd(false, opAnd(eqNat(suc(X), zero), true))

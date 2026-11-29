@@ -9,9 +9,9 @@ Here is the input problem:
   Axiom 8 (eqNat_3): eqNat(suc(X), zero) = false.
   Axiom 9 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
   Axiom 10 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
-  Axiom 11 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
-  Axiom 12 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
-  Axiom 13 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
+  Axiom 11 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
+  Axiom 12 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
+  Axiom 13 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
   Axiom 14 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
   Axiom 15 (prop_append_cons_1): prop_append_cons(X, Y, Z, W, V) = implies(eqList_Nat(X, cons(Y, Z)), implies(eqList_Nat(W, opAppend(Z, V)), eqList_Nat(opAppend(X, W), cons(Y, V)))).
   Axiom 16 (reflexivity): equals(X, X) = true.
@@ -28,9 +28,9 @@ Here is the input problem:
 8. eqNat(suc(X), zero) -> false
 9. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
 10. eqList_Nat(nil, nil) -> true
-11. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
-12. eqList_Nat(nil, cons(X, Y)) -> false
-13. eqList_Nat(cons(X, Y), nil) -> false
+11. eqList_Nat(nil, cons(X, Y)) -> false
+12. eqList_Nat(cons(X, Y), nil) -> false
+13. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
 14. eqList_Nat(cons(X, Y), cons(Z, W)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, W))
 15. implies(eqList_Nat(X, cons(Y, Z)), implies(eqList_Nat(W, opAppend(Z, V)), eqList_Nat(opAppend(X, W), cons(Y, V)))) -> prop_append_cons(X, Y, Z, W, V)
 16. equals(X, X) -> true
@@ -459,8 +459,8 @@ Axiom 2 (implies_2): implies(true, X) = X.
 Axiom 3 (opAppend_1): opAppend(nil, X) = X.
 Axiom 4 (eqNat_1): eqNat(zero, zero) = true.
 Axiom 5 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
-Axiom 6 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
-Axiom 7 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
+Axiom 6 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
+Axiom 7 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
 Axiom 8 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
 Axiom 9 (prop_append_cons_1): prop_append_cons(X, Y, Z, W, V) = implies(eqList_Nat(X, cons(Y, Z)), implies(eqList_Nat(W, opAppend(Z, V)), eqList_Nat(opAppend(X, W), cons(Y, V)))).
 
@@ -476,7 +476,7 @@ Proof:
   prop_append_cons(cons(zero, cons(zero, nil)), zero, cons(zero, nil), cons(zero, nil), nil)
 = { by axiom 9 (prop_append_cons_1) }
   implies(eqList_Nat(cons(zero, cons(zero, nil)), cons(zero, cons(zero, nil))), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), eqList_Nat(opAppend(cons(zero, cons(zero, nil)), cons(zero, nil)), cons(zero, nil))))
-= { by axiom 6 (opAppend_2) }
+= { by axiom 7 (opAppend_2) }
   implies(eqList_Nat(cons(zero, cons(zero, nil)), cons(zero, cons(zero, nil))), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), eqList_Nat(cons(zero, opAppend(cons(zero, nil), cons(zero, nil))), cons(zero, nil))))
 = { by axiom 8 (eqList_Nat_4) }
   implies(eqList_Nat(cons(zero, cons(zero, nil)), cons(zero, cons(zero, nil))), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), opAnd(eqNat(zero, zero), eqList_Nat(opAppend(cons(zero, nil), cons(zero, nil)), nil))))
@@ -490,11 +490,11 @@ Proof:
   implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), opAnd(true, eqList_Nat(opAppend(cons(zero, nil), cons(zero, nil)), nil))))
 = { by axiom 1 (opAnd_2) }
   implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), eqList_Nat(opAppend(cons(zero, nil), cons(zero, nil)), nil)))
-= { by axiom 6 (opAppend_2) }
+= { by axiom 7 (opAppend_2) }
   implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), eqList_Nat(cons(zero, opAppend(nil, cons(zero, nil))), nil)))
-= { by axiom 7 (eqList_Nat_3) }
+= { by axiom 6 (eqList_Nat_3) }
   implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), false))
-= { by axiom 6 (opAppend_2) }
+= { by axiom 7 (opAppend_2) }
   implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), implies(eqList_Nat(cons(zero, nil), cons(zero, opAppend(nil, nil))), false))
 = { by axiom 3 (opAppend_1) }
   implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), false))

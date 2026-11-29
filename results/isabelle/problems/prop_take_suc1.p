@@ -10,28 +10,9 @@ fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
 fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
 fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
 
-% && :: Bool -> Bool -> Bool
-fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
-fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
-
-% !! :: [t1909] -> Nat -> t1909
-fof(opIndex_1, axiom, ![X, Xs]: opIndex(cons(X, Xs), zero) = X).
-fof(opIndex_2, axiom, ![X, Xs, N]: opIndex(cons(X, Xs), suc(N)) = opIndex(Xs, N)).
-
-% ++ :: [t1323] -> [t1323] -> [t1323]
-fof(opAppend_1, axiom, ![Ys]: opAppend(nil, Ys) = Ys).
-fof(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppend(Xs, Ys))).
-
-% take :: Nat -> [t145] -> [t145]
-fof(take_1, axiom, ![X1]: take(zero, X1) = nil).
-fof(take_2, axiom, ![N]: take(suc(N), nil) = nil).
-fof(take_3, axiom, ![N, X, Xs]: take(suc(N), cons(X, Xs)) = cons(X, take(N, Xs))).
-
-% == :: [Nat] -> [Nat] -> Bool   (eqList_Nat)
-fof(eqList_Nat_1, axiom, eqList_Nat(nil, nil) = true).
-fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
-fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
-fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
+% ==> :: Bool -> Bool -> Bool
+fof(implies_1, axiom, ![P]: implies(false, P) = true).
+fof(implies_2, axiom, ![P]: implies(true, P) = P).
 
 % length :: [t435] -> Nat
 fof(length_1, axiom, length(nil) = zero).
@@ -43,9 +24,28 @@ fof(ltNat_2, axiom, ![Y]: ltNat(zero, suc(Y)) = true).
 fof(ltNat_3, axiom, ![M]: ltNat(suc(M), zero) = false).
 fof(ltNat_4, axiom, ![M, N]: ltNat(suc(M), suc(N)) = ltNat(M, N)).
 
-% ==> :: Bool -> Bool -> Bool
-fof(implies_1, axiom, ![P]: implies(false, P) = true).
-fof(implies_2, axiom, ![P]: implies(true, P) = P).
+% && :: Bool -> Bool -> Bool
+fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
+fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
+
+% == :: [Nat] -> [Nat] -> Bool   (eqList_Nat)
+fof(eqList_Nat_1, axiom, eqList_Nat(nil, nil) = true).
+fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
+fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
+fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
+
+% ++ :: [t1323] -> [t1323] -> [t1323]
+fof(opAppend_1, axiom, ![Ys]: opAppend(nil, Ys) = Ys).
+fof(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppend(Xs, Ys))).
+
+% !! :: [t1909] -> Nat -> t1909
+fof(opIndex_1, axiom, ![X, Xs]: opIndex(cons(X, Xs), zero) = X).
+fof(opIndex_2, axiom, ![X, Xs, N]: opIndex(cons(X, Xs), suc(N)) = opIndex(Xs, N)).
+
+% take :: Nat -> [t145] -> [t145]
+fof(take_1, axiom, ![X1]: take(zero, X1) = nil).
+fof(take_2, axiom, ![N]: take(suc(N), nil) = nil).
+fof(take_3, axiom, ![N, X, Xs]: take(suc(N), cons(X, Xs)) = cons(X, take(N, Xs))).
 
 % prop_take_suc1 :: Nat -> [Nat] -> Bool
 fof(prop_take_suc1_1, axiom, ![I, Xs]: prop_take_suc1(I, Xs) = implies(ltNat(I, length(Xs)), eqList_Nat(take(suc(I), Xs), opAppend(nil, cons(opIndex(Xs, I), take(I, Xs)))))).

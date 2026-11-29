@@ -4,6 +4,27 @@
 % of the property to False, i.e. a counterexample.
 
 
+% == :: Nat -> Nat -> Bool   (eqNat)
+fof(eqNat_1, axiom, eqNat(zero, zero) = true).
+fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
+fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
+fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
+
+% head :: [t471] -> t471
+fof(head_1, axiom, ![X, Y]: head(cons(X, Y)) = X).
+
+% ==> :: Bool -> Bool -> Bool
+fof(implies_1, axiom, ![P]: implies(false, P) = true).
+fof(implies_2, axiom, ![P]: implies(true, P) = P).
+
+% last :: [t446] -> t446
+fof(last_1, axiom, ![X]: last(cons(X, nil)) = X).
+fof(last_2, axiom, ![X, Y, Y1]: last(cons(X, cons(Y, Y1))) = last(cons(Y, Y1))).
+
+% not :: Bool -> Bool
+fof(not_1, axiom, not(false) = true).
+fof(not_2, axiom, not(true) = false).
+
 % && :: Bool -> Bool -> Bool
 fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
 fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
@@ -14,29 +35,8 @@ fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
 fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
 fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
 
-% not :: Bool -> Bool
-fof(not_1, axiom, not(false) = true).
-fof(not_2, axiom, not(true) = false).
-
-% last :: [t446] -> t446
-fof(last_1, axiom, ![X]: last(cons(X, nil)) = X).
-fof(last_2, axiom, ![X, Y, Y1]: last(cons(X, cons(Y, Y1))) = last(cons(Y, Y1))).
-
-% head :: [t471] -> t471
-fof(head_1, axiom, ![X, Y]: head(cons(X, Y)) = X).
-
-% == :: Nat -> Nat -> Bool   (eqNat)
-fof(eqNat_1, axiom, eqNat(zero, zero) = true).
-fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
-fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
-fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
-
 % /= :: [Nat] -> [Nat] -> Bool   (neqList_Nat)
 fof(neqList_Nat_1, axiom, ![X, Y]: neqList_Nat(X, Y) = not(eqList_Nat(X, Y))).
-
-% ==> :: Bool -> Bool -> Bool
-fof(implies_1, axiom, ![P]: implies(false, P) = true).
-fof(implies_2, axiom, ![P]: implies(true, P) = P).
 
 % prop_hd_last :: [Nat] -> Nat -> Bool
 fof(prop_hd_last_1, axiom, ![Xs, X]: prop_hd_last(Xs, X) = implies(neqList_Nat(nil, Xs), eqNat(head(Xs), last(cons(X, Xs))))).

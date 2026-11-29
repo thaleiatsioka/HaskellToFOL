@@ -4,13 +4,30 @@
 % of the property to False, i.e. a counterexample.
 
 
-% || :: Bool -> Bool -> Bool
-fof(opOr_1, axiom, ![X1]: opOr(false, X1) = X1).
-fof(opOr_2, axiom, ![X1]: opOr(true, X1) = true).
+% == :: Nat -> Nat -> Bool   (eqNat)
+fof(eqNat_1, axiom, eqNat(zero, zero) = true).
+fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
+fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
+fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
 
-% elem :: Nat -> [Nat] -> Bool   (elem_Nat)
-fof(elem_Nat_1, axiom, ![X]: elem_Nat(X, nil) = false).
-fof(elem_Nat_2, axiom, ![X, Y, Ys]: elem_Nat(X, cons(Y, Ys)) = opOr(eqNat(X, Y), elem_Nat(X, Ys))).
+% del1 :: Nat -> [Nat] -> [Nat]
+fof(del1_1, axiom, ![A]: del1(A, nil) = nil).
+fof(del1_2, axiom, ![X, A, Xs]: del1_case1(X, A, Xs, false) = cons(X, del1(A, Xs))).
+fof(del1_3, axiom, ![X, A, Xs]: del1_case1(X, A, Xs, true) = Xs).
+fof(del1_4, axiom, ![A, X, Xs]: del1(A, cons(X, Xs)) = del1_case1(X, A, Xs, eqNat(X, A))).
+
+% ==> :: Bool -> Bool -> Bool
+fof(implies_1, axiom, ![P]: implies(false, P) = true).
+fof(implies_2, axiom, ![P]: implies(true, P) = P).
+
+% length :: [t435] -> Nat
+fof(length_1, axiom, length(nil) = zero).
+fof(length_2, axiom, ![Y, Xs]: length(cons(Y, Xs)) = suc(length(Xs))).
+
+% - :: Nat -> Nat -> Nat   (minusNat)
+fof(minusNat_1, axiom, ![M]: minusNat(M, zero) = M).
+fof(minusNat_2, axiom, ![Y]: minusNat(zero, suc(Y)) = zero).
+fof(minusNat_3, axiom, ![M, Y]: minusNat(suc(M), suc(Y)) = minusNat(M, Y)).
 
 % not :: Bool -> Bool
 fof(not_1, axiom, not(false) = true).
@@ -20,34 +37,17 @@ fof(not_2, axiom, not(true) = false).
 fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
 fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
 
-% - :: Nat -> Nat -> Nat   (minusNat)
-fof(minusNat_1, axiom, ![M]: minusNat(M, zero) = M).
-fof(minusNat_2, axiom, ![Y]: minusNat(zero, suc(Y)) = zero).
-fof(minusNat_3, axiom, ![M, Y]: minusNat(suc(M), suc(Y)) = minusNat(M, Y)).
+% || :: Bool -> Bool -> Bool
+fof(opOr_1, axiom, ![X1]: opOr(false, X1) = X1).
+fof(opOr_2, axiom, ![X1]: opOr(true, X1) = true).
 
-% del1 :: Nat -> [Nat] -> [Nat]
-fof(del1_1, axiom, ![A]: del1(A, nil) = nil).
-fof(del1_2, axiom, ![X, A, Xs]: del1_case1(X, A, Xs, false) = cons(X, del1(A, Xs))).
-fof(del1_3, axiom, ![X, A, Xs]: del1_case1(X, A, Xs, true) = Xs).
-fof(del1_4, axiom, ![A, X, Xs]: del1(A, cons(X, Xs)) = del1_case1(X, A, Xs, eqNat(X, A))).
-
-% length :: [t435] -> Nat
-fof(length_1, axiom, length(nil) = zero).
-fof(length_2, axiom, ![Y, Xs]: length(cons(Y, Xs)) = suc(length(Xs))).
-
-% == :: Nat -> Nat -> Bool   (eqNat)
-fof(eqNat_1, axiom, eqNat(zero, zero) = true).
-fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
-fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
-fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
+% elem :: Nat -> [Nat] -> Bool   (elem_Nat)
+fof(elem_Nat_1, axiom, ![X]: elem_Nat(X, nil) = false).
+fof(elem_Nat_2, axiom, ![X, Y, Ys]: elem_Nat(X, cons(Y, Ys)) = opOr(eqNat(X, Y), elem_Nat(X, Ys))).
 
 % distinct :: [Nat] -> Bool
 fof(distinct_1, axiom, distinct(nil) = true).
 fof(distinct_2, axiom, ![X, Xs]: distinct(cons(X, Xs)) = opAnd(not(elem_Nat(X, Xs)), distinct(Xs))).
-
-% ==> :: Bool -> Bool -> Bool
-fof(implies_1, axiom, ![P]: implies(false, P) = true).
-fof(implies_2, axiom, ![P]: implies(true, P) = P).
 
 % prop_dlist_remove :: Nat -> [Nat] -> Bool
 fof(prop_dlist_remove_1, axiom, ![X, Xs]: prop_dlist_remove(X, Xs) = implies(distinct(Xs), eqNat(length(del1(X, Xs)), minusNat(length(Xs), suc(zero))))).

@@ -18,22 +18,22 @@ fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
 fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
 fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
 
-% && :: Bool -> Bool -> Bool
-fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
-fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
-
-% . :: (t1256 -> t1257) -> (t1258 -> t1256) -> t1258 -> t1257
-fof(opCompose_1, axiom, ![F, G, X]: opCompose(F, G, X) = app(F, app(G, X))).
-
 % map :: (t401 -> t402) -> [t401] -> [t402]
 fof(map_1, axiom, ![F]: map(F, nil) = nil).
 fof(map_2, axiom, ![F, X, Xs]: map(F, cons(X, Xs)) = cons(app(F, X), map(F, Xs))).
+
+% && :: Bool -> Bool -> Bool
+fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
+fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
 
 % == :: [Nat] -> [Nat] -> Bool   (eqList_Nat)
 fof(eqList_Nat_1, axiom, eqList_Nat(nil, nil) = true).
 fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
 fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
 fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
+
+% . :: (t1256 -> t1257) -> (t1258 -> t1256) -> t1258 -> t1257
+fof(opCompose_1, axiom, ![F, G, X]: opCompose(F, G, X) = app(F, app(G, X))).
 
 % prop_map_comp_wrong :: (Nat -> Nat) -> (Nat -> Nat) -> [Nat] -> Bool
 fof(opCompose_pa2_1, axiom, ![X1, X2, Y]: app(opCompose_pa2(X1, X2), Y) = opCompose(X1, X2, Y)).

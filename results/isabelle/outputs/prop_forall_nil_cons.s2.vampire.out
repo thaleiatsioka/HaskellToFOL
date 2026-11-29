@@ -1,23 +1,23 @@
 % Running in auto input_syntax mode. Trying TPTP
 % Detected formulas, will run a generic FOF schedule.
 % WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
-% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=1213255339:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_forall_nil_cons.s2 for (1ds/107Mi)
-%  found proof, printing to "/tmp/vampire-proof-13302-13304"...
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=2632367593:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_forall_nil_cons.s2 for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-9330-9332"...
 % SZS answers Tuple [∀X0.[nil,X0,nil]|_] for prop_forall_nil_cons.s2
 % ...printing done.
 % Refutation found. Thanks to Tanya!
 % SZS status Theorem for prop_forall_nil_cons.s2
 % SZS output start Proof for prop_forall_nil_cons.s2
-fof(f3,axiom,(
-  eqList_Nat(nil,nil) = true),
-  file('results/isabelle/problems/shuffled/prop_forall_nil_cons.s2.p','eqList_Nat_1')).
+fof(f1,axiom,(
+  ! [X0, X1] : (eqList_Nat(nil,cons(X0,X1)) = false)),
+  file('results/isabelle/problems/shuffled/prop_forall_nil_cons.s2.p','eqList_Nat_2')).
 fof(f4,axiom,(
   ! [X0, X1, X2] : (prop_forall_nil_cons(X0,X1,X2) = implies(eqList_Nat(X0,nil),implies(eqList_Nat(X2,nil),eqList_Nat(X2,cons(X1,X0)))))),
   file('results/isabelle/problems/shuffled/prop_forall_nil_cons.s2.p','prop_forall_nil_cons_1')).
-fof(f6,axiom,(
-  ! [X0, X1] : (eqList_Nat(nil,cons(X0,X1)) = false)),
-  file('results/isabelle/problems/shuffled/prop_forall_nil_cons.s2.p','eqList_Nat_2')).
-fof(f11,axiom,(
+fof(f7,axiom,(
+  eqList_Nat(nil,nil) = true),
+  file('results/isabelle/problems/shuffled/prop_forall_nil_cons.s2.p','eqList_Nat_1')).
+fof(f10,axiom,(
   ! [X0] : (implies(true,X0) = X0)),
   file('results/isabelle/problems/shuffled/prop_forall_nil_cons.s2.p','implies_2')).
 fof(f14,conjecture,(
@@ -30,25 +30,25 @@ fof(f16,plain,(
   ~ ? [X0, X1, X2] : ((prop_forall_nil_cons(X0,X1,X2) = false) & ans0(X0,X1,X2))),
   inference(answer_literal_injection,[],[f15])).
 fof(f17,plain,(
-  ! [X0, X1, X2] : ((prop_forall_nil_cons(X0,X1,X2) != false) | ~ans0(X0,X1,X2))),
+  ! [X0, X1, X2] : ((false != prop_forall_nil_cons(X0,X1,X2)) | ~ans0(X0,X1,X2))),
   inference(ennf_transformation,[],[f16])).
-fof(f20,plain,(
-  eqList_Nat(nil,nil) = true),
-  inference(cnf_transformation,[],[f3])).
+fof(f18,plain,(
+  (! [X0,X1] : (eqList_Nat(nil,cons(X0,X1)) = false))),
+  inference(cnf_transformation,[],[f1])).
 fof(f21,plain,(
   (! [X0,X1,X2] : (prop_forall_nil_cons(X0,X1,X2) = implies(eqList_Nat(X0,nil),implies(eqList_Nat(X2,nil),eqList_Nat(X2,cons(X1,X0))))))),
   inference(cnf_transformation,[],[f4])).
-fof(f23,plain,(
-  (! [X0,X1] : (false = eqList_Nat(nil,cons(X0,X1))))),
-  inference(cnf_transformation,[],[f6])).
-fof(f28,plain,(
+fof(f24,plain,(
+  true = eqList_Nat(nil,nil)),
+  inference(cnf_transformation,[],[f7])).
+fof(f27,plain,(
   (! [X0] : (implies(true,X0) = X0))),
-  inference(cnf_transformation,[],[f11])).
+  inference(cnf_transformation,[],[f10])).
 fof(f31,plain,(
-  (! [X0,X1,X2] : (prop_forall_nil_cons(X0,X1,X2) != false | ~ans0(X0,X1,X2)))),
+  (! [X0,X1,X2] : (false != prop_forall_nil_cons(X0,X1,X2) | ~ans0(X0,X1,X2)))),
   inference(cnf_transformation,[],[f17])).
 fof(f32,plain,(
-  (! [X0,X1,X2] : (implies(eqList_Nat(X0,nil),implies(eqList_Nat(X2,nil),eqList_Nat(X2,cons(X1,X0)))) != false | ~ans0(X0,X1,X2)))),
+  (! [X0,X1,X2] : (false != implies(eqList_Nat(X0,nil),implies(eqList_Nat(X2,nil),eqList_Nat(X2,cons(X1,X0)))) | ~ans0(X0,X1,X2)))),
   inference(definition_unfolding,[],[f31,f21])).
 fof(f33,definition,(
   (! [X0] : (sF1(X0) = eqList_Nat(X0,nil)))),
@@ -79,10 +79,10 @@ fof(f41,plain,(
   inference(definition_folding,[],[f32,f40,f38,f36,f34,f34])).
 fof(f43,plain,(
   true = sF1(nil)),
-  inference(superposition,[],[f20,f34])).
+  inference(superposition,[],[f24,f34])).
 fof(f47,plain,(
   (! [X0,X1] : (false = sF2(nil,X0,X1)))),
-  inference(superposition,[],[f23,f36])).
+  inference(superposition,[],[f18,f36])).
 fof(f50,plain,(
   (! [X0,X1] : (sF3(nil,X0,X1) = implies(sF1(nil),false)))),
   inference(superposition,[],[f38,f47])).
@@ -91,13 +91,13 @@ fof(f51,plain,(
   inference(forward_demodulation,[],[f50,f43])).
 fof(f54,plain,(
   (! [X0,X1] : (false = sF3(nil,X0,X1)))),
-  inference(forward_demodulation,[],[f51,f28])).
+  inference(forward_demodulation,[],[f51,f27])).
 fof(f56,plain,(
   (! [X0,X1] : (sF4(nil,X0,X1) = implies(true,sF3(X0,X1,nil))))),
   inference(superposition,[],[f40,f43])).
 fof(f61,plain,(
   (! [X0,X1] : (sF3(X0,X1,nil) = sF4(nil,X0,X1)))),
-  inference(forward_demodulation,[],[f56,f28])).
+  inference(forward_demodulation,[],[f56,f27])).
 fof(f71,plain,(
   (! [X0,X1,X2] : (ans0(X0,X1,X2)))),
   introduced(theory,[answer_literal_resolver],[])).
@@ -119,5 +119,5 @@ fof(f78,plain,(
 % CaDiCaL version: 2.1.3
 % Termination reason: Refutation
 % Time elapsed: 0.001 s
-% Peak memory usage: 9 MB
-% Success in time 0.004 s
+% Peak memory usage: 8 MB
+% Success in time 0.003 s

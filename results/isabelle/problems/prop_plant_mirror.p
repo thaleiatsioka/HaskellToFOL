@@ -4,14 +4,6 @@
 % of the property to False, i.e. a counterexample.
 
 
-% ++ :: [t1323] -> [t1323] -> [t1323]
-fof(opAppend_1, axiom, ![Ys]: opAppend(nil, Ys) = Ys).
-fof(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppend(Xs, Ys))).
-
-% && :: Bool -> Bool -> Bool
-fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
-fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
-
 % == :: Nat -> Nat -> Bool   (eqNat)
 fof(eqNat_1, axiom, eqNat(zero, zero) = true).
 fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
@@ -23,18 +15,9 @@ fof(mirror_1, axiom, mirror(twig) = twig).
 fof(mirror_2, axiom, ![A]: mirror(leaf(A)) = leaf(A)).
 fof(mirror_3, axiom, ![L, R]: mirror(branch(L, R)) = branch(mirror(R), mirror(L))).
 
-% leaves :: Tree -> [Nat]
-fof(leaves_1, axiom, leaves(twig) = nil).
-fof(leaves_2, axiom, ![A]: leaves(leaf(A)) = cons(A, nil)).
-fof(leaves_3, axiom, ![L, R]: leaves(branch(L, R)) = opAppend(leaves(L), leaves(R))).
-
-% reverse :: [t1576] -> [t1576]
-fof(reverse_1, axiom, reverse(nil) = nil).
-fof(reverse_2, axiom, ![X, Xs]: reverse(cons(X, Xs)) = opAppend(reverse(Xs), cons(X, nil))).
-
-% plant :: [Nat] -> Tree
-fof(plant_1, axiom, plant(nil) = twig).
-fof(plant_2, axiom, ![X, Xs]: plant(cons(X, Xs)) = branch(leaf(X), plant(Xs))).
+% && :: Bool -> Bool -> Bool
+fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
+fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
 
 % == :: Tree -> Tree -> Bool   (eqTree)
 fof(eqTree_1, axiom, eqTree(twig, twig) = true).
@@ -46,6 +29,23 @@ fof(eqTree_6, axiom, ![X, Y, Y1]: eqTree(leaf(X), branch(Y, Y1)) = false).
 fof(eqTree_7, axiom, ![X, X2]: eqTree(branch(X, X2), twig) = false).
 fof(eqTree_8, axiom, ![X, X2, Y]: eqTree(branch(X, X2), leaf(Y)) = false).
 fof(eqTree_9, axiom, ![X, X2, Y, Y1]: eqTree(branch(X, X2), branch(Y, Y1)) = opAnd(eqTree(X, Y), eqTree(X2, Y1))).
+
+% ++ :: [t1323] -> [t1323] -> [t1323]
+fof(opAppend_1, axiom, ![Ys]: opAppend(nil, Ys) = Ys).
+fof(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppend(Xs, Ys))).
+
+% leaves :: Tree -> [Nat]
+fof(leaves_1, axiom, leaves(twig) = nil).
+fof(leaves_2, axiom, ![A]: leaves(leaf(A)) = cons(A, nil)).
+fof(leaves_3, axiom, ![L, R]: leaves(branch(L, R)) = opAppend(leaves(L), leaves(R))).
+
+% plant :: [Nat] -> Tree
+fof(plant_1, axiom, plant(nil) = twig).
+fof(plant_2, axiom, ![X, Xs]: plant(cons(X, Xs)) = branch(leaf(X), plant(Xs))).
+
+% reverse :: [t1576] -> [t1576]
+fof(reverse_1, axiom, reverse(nil) = nil).
+fof(reverse_2, axiom, ![X, Xs]: reverse(cons(X, Xs)) = opAppend(reverse(Xs), cons(X, nil))).
 
 % prop_plant_mirror :: Tree -> Bool
 fof(prop_plant_mirror_1, axiom, ![Xt]: prop_plant_mirror(Xt) = eqTree(plant(reverse(leaves(Xt))), mirror(Xt))).

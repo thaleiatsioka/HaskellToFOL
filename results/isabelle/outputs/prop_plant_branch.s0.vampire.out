@@ -1,26 +1,26 @@
 % Running in auto input_syntax mode. Trying TPTP
 % Detected formulas, will run a generic FOF schedule.
 % WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
-% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=3478331396:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_plant_branch.s0 for (1ds/107Mi)
-%  found proof, printing to "/tmp/vampire-proof-11330-11332"...
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=3495244397:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_plant_branch.s0 for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-7348-7350"...
 % SZS answers Tuple [[twig,twig]|_] for prop_plant_branch.s0
 % ...printing done.
 % Refutation found. Thanks to Tanya!
 % SZS status Theorem for prop_plant_branch.s0
 % SZS output start Proof for prop_plant_branch.s0
-fof(f3,axiom,(
+fof(f1,axiom,(
   plant(nil) = twig),
   file('results/isabelle/problems/shuffled/prop_plant_branch.s0.p','plant_1')).
-fof(f7,axiom,(
+fof(f13,axiom,(
   leaves(twig) = nil),
   file('results/isabelle/problems/shuffled/prop_plant_branch.s0.p','leaves_1')).
-fof(f16,axiom,(
-  ! [X0] : (opAppend(nil,X0) = X0)),
-  file('results/isabelle/problems/shuffled/prop_plant_branch.s0.p','opAppend_1')).
 fof(f17,axiom,(
   ! [X0, X1] : (prop_plant_branch(X0,X1) = eqTree(plant(opAppend(leaves(X0),leaves(X1))),branch(X0,X1)))),
   file('results/isabelle/problems/shuffled/prop_plant_branch.s0.p','prop_plant_branch_1')).
 fof(f18,axiom,(
+  ! [X0] : (opAppend(nil,X0) = X0)),
+  file('results/isabelle/problems/shuffled/prop_plant_branch.s0.p','opAppend_1')).
+fof(f20,axiom,(
   ! [X0, X1] : (eqTree(twig,branch(X0,X1)) = false)),
   file('results/isabelle/problems/shuffled/prop_plant_branch.s0.p','eqTree_3')).
 fof(f24,conjecture,(
@@ -35,21 +35,21 @@ fof(f26,plain,(
 fof(f27,plain,(
   ! [X0, X1] : ((false != prop_plant_branch(X0,X1)) | ~ans0(X0,X1))),
   inference(ennf_transformation,[],[f26])).
-fof(f30,plain,(
+fof(f28,plain,(
   plant(nil) = twig),
-  inference(cnf_transformation,[],[f3])).
-fof(f34,plain,(
+  inference(cnf_transformation,[],[f1])).
+fof(f40,plain,(
   nil = leaves(twig)),
-  inference(cnf_transformation,[],[f7])).
-fof(f43,plain,(
-  (! [X0] : (opAppend(nil,X0) = X0))),
-  inference(cnf_transformation,[],[f16])).
+  inference(cnf_transformation,[],[f13])).
 fof(f44,plain,(
   (! [X0,X1] : (prop_plant_branch(X0,X1) = eqTree(plant(opAppend(leaves(X0),leaves(X1))),branch(X0,X1))))),
   inference(cnf_transformation,[],[f17])).
 fof(f45,plain,(
-  (! [X0,X1] : (false = eqTree(twig,branch(X0,X1))))),
+  (! [X0] : (opAppend(nil,X0) = X0))),
   inference(cnf_transformation,[],[f18])).
+fof(f47,plain,(
+  (! [X0,X1] : (false = eqTree(twig,branch(X0,X1))))),
+  inference(cnf_transformation,[],[f20])).
 fof(f51,plain,(
   (! [X0,X1] : (false != prop_plant_branch(X0,X1) | ~ans0(X0,X1)))),
   inference(cnf_transformation,[],[f27])).
@@ -79,10 +79,10 @@ fof(f63,plain,(
   inference(definition_folding,[],[f56,f62,f60,f58])).
 fof(f64,plain,(
   (! [X0] : (sF1(twig,X0) = opAppend(nil,leaves(X0))))),
-  inference(superposition,[],[f58,f34])).
+  inference(superposition,[],[f58,f40])).
 fof(f66,plain,(
   (! [X0] : (leaves(X0) = sF1(twig,X0)))),
-  inference(forward_demodulation,[],[f64,f43])).
+  inference(forward_demodulation,[],[f64,f45])).
 fof(f67,plain,(
   (! [X0] : (sF2(twig,X0) = plant(leaves(X0))))),
   inference(superposition,[],[f60,f66])).
@@ -91,13 +91,13 @@ fof(f129,plain,(
   inference(superposition,[],[f62,f67])).
 fof(f179,plain,(
   sF3(twig,twig) = eqTree(plant(nil),branch(twig,twig))),
-  inference(superposition,[],[f129,f34])).
+  inference(superposition,[],[f129,f40])).
 fof(f183,plain,(
   sF3(twig,twig) = eqTree(twig,branch(twig,twig))),
-  inference(forward_demodulation,[],[f179,f30])).
+  inference(forward_demodulation,[],[f179,f28])).
 fof(f184,plain,(
   false = sF3(twig,twig)),
-  inference(forward_demodulation,[],[f183,f45])).
+  inference(forward_demodulation,[],[f183,f47])).
 fof(f185,plain,(
   false != false | ~ans0(twig,twig)),
   inference(superposition,[],[f63,f184])).
@@ -117,4 +117,4 @@ fof(f188,plain,(
 % Termination reason: Refutation
 % Time elapsed: 0.002 s
 % Peak memory usage: 8 MB
-% Success in time 0.003 s
+% Success in time 0.004 s

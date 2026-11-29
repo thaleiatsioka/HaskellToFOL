@@ -35,364 +35,147 @@ Here is the input problem:
 12. ltNat(suc(X), suc(Y)) -> ltNat(X, Y)
 13. suc(plusNat(X, Y)) -> plusNat(suc(X), Y)
 14. length(cons(X, Y)) -> suc(length(Y))
-15. plusNat(X, sum_Nat(Y)) -> sum_Nat(cons(X, Y))
+15. sum_Nat(cons(X, Y)) -> plusNat(X, sum_Nat(Y))
 16. opIndex(cons(X, Y), zero) -> X
 17. opIndex(cons(X, Y), suc(Z)) -> opIndex(Y, Z)
 18. implies(ltNat(opIndex(X, Y), length(X)), leNat(Y, sum_Nat(X))) -> prop_nth_sum(X, Y)
 19. equals(X, X) -> true
 20. equals(prop_nth_sum(X, Y), false) -> false
 21. plusNat(suc(zero), X) -> suc(X)
-22. sum_Nat(cons(zero, X)) -> sum_Nat(X)
-23. sum_Nat(cons(X, nil)) -> plusNat(X, zero)
-24. suc(sum_Nat(cons(X, Y))) -> sum_Nat(cons(suc(X), Y))
-25. leNat(plusNat(suc(X), Y), zero) -> false
-26. ltNat(zero, plusNat(suc(X), Y)) -> true
-27. ltNat(plusNat(suc(X), Y), zero) -> false
-28. plusNat(suc(suc(zero)), X) -> suc(suc(X))
-29. sum_Nat(cons(suc(zero), X)) -> suc(sum_Nat(X))
-30. sum_Nat(cons(X, cons(zero, Y))) -> sum_Nat(cons(X, Y))
-31. sum_Nat(cons(X, cons(Y, nil))) -> plusNat(X, plusNat(Y, zero))
-32. leNat(sum_Nat(cons(suc(X), Y)), zero) -> false
-33. ltNat(zero, sum_Nat(cons(suc(X), Y))) -> true
-34. ltNat(sum_Nat(cons(suc(X), Y)), zero) -> false
-35. leNat(plusNat(suc(X), Y), suc(Z)) -> leNat(plusNat(X, Y), Z)
-36. leNat(suc(X), plusNat(suc(Y), Z)) -> leNat(X, plusNat(Y, Z))
-37. ltNat(plusNat(suc(X), Y), suc(Z)) -> ltNat(plusNat(X, Y), Z)
-38. ltNat(suc(X), plusNat(suc(Y), Z)) -> ltNat(X, plusNat(Y, Z))
-39. plusNat(suc(suc(suc(zero))), X) -> suc(suc(suc(X)))
-40. sum_Nat(cons(suc(suc(zero)), X)) -> suc(suc(sum_Nat(X)))
-41. implies(ltNat(X, suc(length(Y))), true) -> prop_nth_sum(cons(X, Y), zero)
-42. prop_nth_sum(cons(zero, X), zero) -> true
-43. equals(true, false) -> false
-44. implies(ltNat(X, suc(zero)), true) -> prop_nth_sum(cons(X, nil), zero)
-45. implies(ltNat(X, length(Y)), true) -> prop_nth_sum(cons(suc(X), Y), zero)
-46. implies(ltNat(X, zero), true) -> prop_nth_sum(cons(suc(X), nil), zero)
-47. prop_nth_sum(cons(suc(zero), nil), zero) -> true
-48. leNat(plusNat(plusNat(suc(X), Y), Z), zero) -> false
-49. ltNat(zero, plusNat(plusNat(suc(X), Y), Z)) -> true
-50. ltNat(plusNat(plusNat(suc(X), Y), Z), zero) -> false
-51. prop_nth_sum(cons(suc(opIndex(X, zero)), X), zero) -> prop_nth_sum(X, zero)
-52. opIndex(cons(X, Y), plusNat(suc(Z), W)) -> opIndex(Y, plusNat(Z, W))
-53. prop_nth_sum(cons(suc(suc(X)), nil), zero) -> true
-54. sum_Nat(cons(X, cons(suc(zero), Y))) -> plusNat(X, suc(sum_Nat(Y)))
-55. prop_nth_sum(cons(suc(X), cons(X, Y)), zero) -> prop_nth_sum(cons(X, Y), zero)
-56. leNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), zero) -> false
-57. ltNat(zero, plusNat(sum_Nat(cons(suc(X), Y)), Z)) -> true
-58. ltNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), zero) -> false
-59. implies(ltNat(opIndex(nil, X), zero), leNat(X, zero)) -> prop_nth_sum(nil, X)
-60. implies(ltNat(opIndex(nil, suc(X)), zero), false) -> prop_nth_sum(nil, suc(X))
-61. leNat(sum_Nat(cons(suc(X), Y)), suc(Z)) -> leNat(sum_Nat(cons(X, Y)), Z)
-62. leNat(suc(X), sum_Nat(cons(suc(Y), Z))) -> leNat(X, sum_Nat(cons(Y, Z)))
-63. ltNat(sum_Nat(cons(suc(X), Y)), suc(Z)) -> ltNat(sum_Nat(cons(X, Y)), Z)
-64. ltNat(suc(X), sum_Nat(cons(suc(Y), Z))) -> ltNat(X, sum_Nat(cons(Y, Z)))
-65. plusNat(suc(suc(suc(suc(zero)))), X) -> suc(suc(suc(suc(X))))
-66. sum_Nat(cons(suc(suc(suc(zero))), X)) -> suc(suc(suc(sum_Nat(X))))
-67. prop_nth_sum(cons(suc(X), cons(Y, Z)), zero) -> prop_nth_sum(cons(X, Z), zero)
-68. leNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), zero) -> false
-69. ltNat(zero, sum_Nat(cons(plusNat(suc(X), Y), Z))) -> true
-70. ltNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), zero) -> false
-71. prop_nth_sum(cons(X, cons(Y, Z)), zero) -> implies(ltNat(X, suc(suc(length(Z)))), true)
-72. sum_Nat(cons(X, cons(Y, cons(zero, Z)))) -> sum_Nat(cons(X, cons(Y, Z)))
-73. sum_Nat(cons(X, cons(Y, cons(Z, nil)))) -> plusNat(X, plusNat(Y, plusNat(Z, zero)))
-74. opIndex(cons(X, Y), sum_Nat(cons(suc(Z), W))) -> opIndex(Y, sum_Nat(cons(Z, W)))
-75. prop_nth_sum(cons(plusNat(suc(suc(X)), Y), nil), zero) -> true
-76. leNat(plusNat(plusNat(suc(X), Y), Z), suc(W)) -> leNat(plusNat(plusNat(X, Y), Z), W)
-77. leNat(plusNat(suc(X), Y), plusNat(suc(Z), W)) -> leNat(plusNat(X, Y), plusNat(Z, W))
-78. leNat(suc(X), plusNat(plusNat(suc(Y), Z), W)) -> leNat(X, plusNat(plusNat(Y, Z), W))
-79. ltNat(plusNat(plusNat(suc(X), Y), Z), suc(W)) -> ltNat(plusNat(plusNat(X, Y), Z), W)
-80. ltNat(plusNat(suc(X), Y), plusNat(suc(Z), W)) -> ltNat(plusNat(X, Y), plusNat(Z, W))
-81. ltNat(suc(X), plusNat(plusNat(suc(Y), Z), W)) -> ltNat(X, plusNat(plusNat(Y, Z), W))
-82. sum_Nat(cons(X, cons(suc(suc(zero)), Y))) -> plusNat(X, suc(suc(sum_Nat(Y))))
-83. ltNat(zero, plusNat(plusNat(plusNat(suc(X), Y), Z), W)) -> true
-84. leNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), zero) -> false
-85. ltNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), zero) -> false
-86. leNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), zero) -> false
-87. ltNat(zero, sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z))) -> true
-88. ltNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), zero) -> false
-89. equals(implies(ltNat(X, suc(suc(length(Y)))), true), false) -> false
-90. equals(implies(ltNat(X, suc(suc(zero))), true), false) -> false
-91. plusNat(suc(suc(suc(suc(suc(zero))))), X) -> suc(suc(suc(suc(suc(X)))))
-92. sum_Nat(cons(suc(suc(suc(suc(zero)))), X)) -> suc(suc(suc(suc(sum_Nat(X)))))
-93. opIndex(cons(X, Y), plusNat(plusNat(suc(Z), W), V)) -> opIndex(Y, plusNat(plusNat(Z, W), V))
-94. prop_nth_sum(cons(sum_Nat(cons(suc(suc(X)), Y)), nil), zero) -> true
-95. implies(ltNat(opIndex(nil, plusNat(suc(X), Y)), zero), false) -> prop_nth_sum(nil, plusNat(suc(X), Y))
-96. leNat(plusNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), W), zero) -> false
-97. ltNat(zero, plusNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), W)) -> true
-98. ltNat(plusNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), W), zero) -> false
-99. leNat(plusNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), W), zero) -> false
-100. ltNat(zero, plusNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), W)) -> true
-101. ltNat(plusNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), W), zero) -> false
-102. sum_Nat(cons(X, cons(Y, cons(suc(zero), Z)))) -> plusNat(X, plusNat(Y, suc(sum_Nat(Z))))
-103. leNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), suc(W)) -> leNat(plusNat(sum_Nat(cons(X, Y)), Z), W)
-104. leNat(plusNat(suc(X), Y), sum_Nat(cons(suc(Z), W))) -> leNat(plusNat(X, Y), sum_Nat(cons(Z, W)))
-105. leNat(sum_Nat(cons(suc(X), Y)), plusNat(suc(Z), W)) -> leNat(sum_Nat(cons(X, Y)), plusNat(Z, W))
-106. leNat(suc(X), plusNat(sum_Nat(cons(suc(Y), Z)), W)) -> leNat(X, plusNat(sum_Nat(cons(Y, Z)), W))
-107. ltNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), suc(W)) -> ltNat(plusNat(sum_Nat(cons(X, Y)), Z), W)
-108. ltNat(plusNat(suc(X), Y), sum_Nat(cons(suc(Z), W))) -> ltNat(plusNat(X, Y), sum_Nat(cons(Z, W)))
-109. ltNat(sum_Nat(cons(suc(X), Y)), plusNat(suc(Z), W)) -> ltNat(sum_Nat(cons(X, Y)), plusNat(Z, W))
-110. ltNat(suc(X), plusNat(sum_Nat(cons(suc(Y), Z)), W)) -> ltNat(X, plusNat(sum_Nat(cons(Y, Z)), W))
-111. leNat(sum_Nat(cons(plusNat(plusNat(suc(X), Y), Z), W)), zero) -> false
-112. ltNat(zero, sum_Nat(cons(plusNat(plusNat(suc(X), Y), Z), W))) -> true
-113. ltNat(sum_Nat(cons(plusNat(plusNat(suc(X), Y), Z), W)), zero) -> false
-114. leNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), suc(W)) -> leNat(sum_Nat(cons(plusNat(X, Y), Z)), W)
-115. leNat(suc(X), sum_Nat(cons(plusNat(suc(Y), Z), W))) -> leNat(X, sum_Nat(cons(plusNat(Y, Z), W)))
-116. ltNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), suc(W)) -> ltNat(sum_Nat(cons(plusNat(X, Y), Z)), W)
-117. ltNat(suc(X), sum_Nat(cons(plusNat(suc(Y), Z), W))) -> ltNat(X, sum_Nat(cons(plusNat(Y, Z), W)))
-118. prop_nth_sum(cons(plusNat(plusNat(suc(suc(X)), Y), Z), nil), zero) -> true
-119. sum_Nat(cons(X, cons(suc(suc(suc(zero))), Y))) -> plusNat(X, suc(suc(suc(sum_Nat(Y)))))
-120. equals(implies(ltNat(X, suc(suc(suc(length(Y))))), true), false) -> false
-121. equals(implies(ltNat(X, suc(suc(suc(zero)))), true), false) -> false
-122. sum_Nat(cons(suc(suc(suc(suc(suc(zero))))), X)) -> suc(suc(suc(suc(suc(sum_Nat(X))))))
-123. opIndex(cons(X, Y), plusNat(sum_Nat(cons(suc(Z), W)), V)) -> opIndex(Y, plusNat(sum_Nat(cons(Z, W)), V))
-124. ltNat(zero, plusNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W)) -> true
-125. leNat(plusNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W), zero) -> false
-126. ltNat(plusNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W), zero) -> false
-127. sum_Nat(cons(X, cons(Y, cons(Z, cons(zero, W))))) -> sum_Nat(cons(X, cons(Y, cons(Z, W))))
-128. ltNat(zero, plusNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V)) -> true
-129. leNat(plusNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V), zero) -> false
-130. ltNat(plusNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V), zero) -> false
-131. sum_Nat(cons(X, cons(Y, cons(Z, cons(W, nil))))) -> plusNat(X, plusNat(Y, plusNat(Z, plusNat(W, zero))))
-132. plusNat(suc(suc(suc(suc(suc(suc(zero)))))), X) -> suc(suc(suc(suc(suc(suc(X))))))
-133. opIndex(cons(X, Y), sum_Nat(cons(plusNat(suc(Z), W), V))) -> opIndex(Y, sum_Nat(cons(plusNat(Z, W), V)))
-134. ltNat(zero, sum_Nat(cons(plusNat(sum_Nat(cons(suc(X), Y)), Z), W))) -> true
-135. ltNat(zero, sum_Nat(cons(sum_Nat(cons(plusNat(suc(X), Y), Z)), W))) -> true
-136. leNat(sum_Nat(cons(plusNat(sum_Nat(cons(suc(X), Y)), Z), W)), zero) -> false
-137. ltNat(sum_Nat(cons(plusNat(sum_Nat(cons(suc(X), Y)), Z), W)), zero) -> false
-138. leNat(sum_Nat(cons(sum_Nat(cons(plusNat(suc(X), Y), Z)), W)), zero) -> false
-139. ltNat(sum_Nat(cons(sum_Nat(cons(plusNat(suc(X), Y), Z)), W)), zero) -> false
-140. prop_nth_sum(cons(plusNat(sum_Nat(cons(suc(suc(X)), Y)), Z), nil), zero) -> true
-141. prop_nth_sum(cons(sum_Nat(cons(plusNat(suc(suc(X)), Y), Z)), nil), zero) -> true
-142. leNat(plusNat(plusNat(suc(X), Y), Z), plusNat(suc(W), V)) -> leNat(plusNat(plusNat(X, Y), Z), plusNat(W, V))
-143. leNat(plusNat(suc(X), Y), plusNat(plusNat(suc(Z), W), V)) -> leNat(plusNat(X, Y), plusNat(plusNat(Z, W), V))
-144. leNat(suc(X), plusNat(plusNat(plusNat(suc(Y), Z), W), V)) -> leNat(X, plusNat(plusNat(plusNat(Y, Z), W), V))
-145. ltNat(plusNat(plusNat(suc(X), Y), Z), plusNat(suc(W), V)) -> ltNat(plusNat(plusNat(X, Y), Z), plusNat(W, V))
-146. ltNat(plusNat(suc(X), Y), plusNat(plusNat(suc(Z), W), V)) -> ltNat(plusNat(X, Y), plusNat(plusNat(Z, W), V))
-147. ltNat(suc(X), plusNat(plusNat(plusNat(suc(Y), Z), W), V)) -> ltNat(X, plusNat(plusNat(plusNat(Y, Z), W), V))
-148. leNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), suc(V)) -> leNat(plusNat(plusNat(plusNat(X, Y), Z), W), V)
-149. ltNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), suc(V)) -> ltNat(plusNat(plusNat(plusNat(X, Y), Z), W), V)
-150. implies(ltNat(opIndex(nil, sum_Nat(cons(suc(X), Y))), zero), false) -> prop_nth_sum(nil, sum_Nat(cons(suc(X), Y)))
-151. sum_Nat(cons(X, cons(Y, cons(suc(suc(zero)), Z)))) -> plusNat(X, plusNat(Y, suc(suc(sum_Nat(Z)))))
-152. leNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), suc(W)) -> leNat(sum_Nat(cons(sum_Nat(cons(X, Y)), Z)), W)
-153. leNat(sum_Nat(cons(suc(X), Y)), sum_Nat(cons(suc(Z), W))) -> leNat(sum_Nat(cons(X, Y)), sum_Nat(cons(Z, W)))
-154. leNat(suc(X), sum_Nat(cons(sum_Nat(cons(suc(Y), Z)), W))) -> leNat(X, sum_Nat(cons(sum_Nat(cons(Y, Z)), W)))
-155. ltNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), suc(W)) -> ltNat(sum_Nat(cons(sum_Nat(cons(X, Y)), Z)), W)
-156. ltNat(sum_Nat(cons(suc(X), Y)), sum_Nat(cons(suc(Z), W))) -> ltNat(sum_Nat(cons(X, Y)), sum_Nat(cons(Z, W)))
-157. ltNat(suc(X), sum_Nat(cons(sum_Nat(cons(suc(Y), Z)), W))) -> ltNat(X, sum_Nat(cons(sum_Nat(cons(Y, Z)), W)))
-158. equals(implies(ltNat(X, suc(suc(suc(suc(length(Y)))))), true), false) -> false
-159. equals(implies(ltNat(X, suc(suc(suc(suc(zero))))), true), false) -> false
-160. ltNat(zero, plusNat(plusNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), W), V)) -> true
-161. ltNat(zero, plusNat(plusNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), W), V)) -> true
-162. ltNat(zero, plusNat(sum_Nat(cons(plusNat(plusNat(suc(X), Y), Z), W)), V)) -> true
-163. leNat(plusNat(plusNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), W), V), zero) -> false
-164. ltNat(plusNat(plusNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), W), V), zero) -> false
-165. leNat(plusNat(plusNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), W), V), zero) -> false
-166. ltNat(plusNat(plusNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), W), V), zero) -> false
-167. leNat(plusNat(sum_Nat(cons(plusNat(plusNat(suc(X), Y), Z), W)), V), zero) -> false
-168. ltNat(plusNat(sum_Nat(cons(plusNat(plusNat(suc(X), Y), Z), W)), V), zero) -> false
-169. sum_Nat(cons(X, cons(suc(suc(suc(suc(zero)))), Y))) -> plusNat(X, suc(suc(suc(suc(sum_Nat(Y))))))
-170. leNat(sum_Nat(cons(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W)), zero) -> false
-171. ltNat(zero, sum_Nat(cons(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W))) -> true
-172. ltNat(sum_Nat(cons(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W)), zero) -> false
-173. prop_nth_sum(cons(plusNat(plusNat(plusNat(suc(suc(X)), Y), Z), W), nil), zero) -> true
-174. opIndex(cons(X, Y), plusNat(plusNat(plusNat(suc(Z), W), V), U)) -> opIndex(Y, plusNat(plusNat(plusNat(Z, W), V), U))
-175. prop_nth_sum(cons(sum_Nat(cons(sum_Nat(cons(suc(suc(X)), Y)), Z)), nil), zero) -> true
-176. sum_Nat(cons(suc(suc(suc(suc(suc(suc(zero)))))), X)) -> suc(suc(suc(suc(suc(suc(sum_Nat(X)))))))
-177. opIndex(cons(X, Y), sum_Nat(cons(sum_Nat(cons(suc(Z), W)), V))) -> opIndex(Y, sum_Nat(cons(sum_Nat(cons(Z, W)), V)))
-178. implies(ltNat(opIndex(cons(X, Y), Z), suc(length(Y))), leNat(Z, sum_Nat(cons(X, Y)))) -> prop_nth_sum(cons(X, Y), Z)
-179. implies(ltNat(opIndex(nil, plusNat(plusNat(suc(X), Y), Z)), zero), false) -> prop_nth_sum(nil, plusNat(plusNat(suc(X), Y), Z))
-180. ltNat(zero, sum_Nat(cons(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V))) -> true
-181. leNat(sum_Nat(cons(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V)), zero) -> false
-182. ltNat(sum_Nat(cons(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V)), zero) -> false
-183. sum_Nat(cons(X, cons(Y, cons(Z, cons(suc(zero), W))))) -> plusNat(X, plusNat(Y, plusNat(Z, suc(sum_Nat(W)))))
-184. leNat(plusNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), W), suc(V)) -> leNat(plusNat(plusNat(sum_Nat(cons(X, Y)), Z), W), V)
-185. leNat(plusNat(plusNat(suc(X), Y), Z), sum_Nat(cons(suc(W), V))) -> leNat(plusNat(plusNat(X, Y), Z), sum_Nat(cons(W, V)))
-186. leNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), plusNat(suc(W), V)) -> leNat(plusNat(sum_Nat(cons(X, Y)), Z), plusNat(W, V))
-187. leNat(plusNat(suc(X), Y), plusNat(sum_Nat(cons(suc(Z), W)), V)) -> leNat(plusNat(X, Y), plusNat(sum_Nat(cons(Z, W)), V))
-188. leNat(sum_Nat(cons(suc(X), Y)), plusNat(plusNat(suc(Z), W), V)) -> leNat(sum_Nat(cons(X, Y)), plusNat(plusNat(Z, W), V))
-189. leNat(suc(X), plusNat(plusNat(sum_Nat(cons(suc(Y), Z)), W), V)) -> leNat(X, plusNat(plusNat(sum_Nat(cons(Y, Z)), W), V))
-190. ltNat(plusNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), W), suc(V)) -> ltNat(plusNat(plusNat(sum_Nat(cons(X, Y)), Z), W), V)
-191. ltNat(plusNat(plusNat(suc(X), Y), Z), sum_Nat(cons(suc(W), V))) -> ltNat(plusNat(plusNat(X, Y), Z), sum_Nat(cons(W, V)))
-192. ltNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), plusNat(suc(W), V)) -> ltNat(plusNat(sum_Nat(cons(X, Y)), Z), plusNat(W, V))
-193. ltNat(plusNat(suc(X), Y), plusNat(sum_Nat(cons(suc(Z), W)), V)) -> ltNat(plusNat(X, Y), plusNat(sum_Nat(cons(Z, W)), V))
-194. ltNat(sum_Nat(cons(suc(X), Y)), plusNat(plusNat(suc(Z), W), V)) -> ltNat(sum_Nat(cons(X, Y)), plusNat(plusNat(Z, W), V))
-195. ltNat(suc(X), plusNat(plusNat(sum_Nat(cons(suc(Y), Z)), W), V)) -> ltNat(X, plusNat(plusNat(sum_Nat(cons(Y, Z)), W), V))
-196. leNat(plusNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), W), suc(V)) -> leNat(plusNat(sum_Nat(cons(plusNat(X, Y), Z)), W), V)
-197. leNat(plusNat(suc(X), Y), sum_Nat(cons(plusNat(suc(Z), W), V))) -> leNat(plusNat(X, Y), sum_Nat(cons(plusNat(Z, W), V)))
-198. leNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), plusNat(suc(W), V)) -> leNat(sum_Nat(cons(plusNat(X, Y), Z)), plusNat(W, V))
-199. leNat(suc(X), plusNat(sum_Nat(cons(plusNat(suc(Y), Z), W)), V)) -> leNat(X, plusNat(sum_Nat(cons(plusNat(Y, Z), W)), V))
-200. ltNat(plusNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), W), suc(V)) -> ltNat(plusNat(sum_Nat(cons(plusNat(X, Y), Z)), W), V)
-201. ltNat(plusNat(suc(X), Y), sum_Nat(cons(plusNat(suc(Z), W), V))) -> ltNat(plusNat(X, Y), sum_Nat(cons(plusNat(Z, W), V)))
-202. ltNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), plusNat(suc(W), V)) -> ltNat(sum_Nat(cons(plusNat(X, Y), Z)), plusNat(W, V))
-203. ltNat(suc(X), plusNat(sum_Nat(cons(plusNat(suc(Y), Z), W)), V)) -> ltNat(X, plusNat(sum_Nat(cons(plusNat(Y, Z), W)), V))
-204. plusNat(suc(suc(suc(suc(suc(suc(suc(zero))))))), X) -> suc(suc(suc(suc(suc(suc(suc(X)))))))
-205. implies(ltNat(opIndex(cons(zero, X), Y), suc(length(X))), leNat(Y, sum_Nat(X))) -> prop_nth_sum(cons(zero, X), Y)
-206. implies(ltNat(opIndex(cons(zero, nil), X), suc(zero)), leNat(X, zero)) -> prop_nth_sum(cons(zero, nil), X)
-207. implies(ltNat(opIndex(nil, X), suc(zero)), false) -> prop_nth_sum(cons(zero, nil), suc(X))
-208. implies(ltNat(opIndex(X, Y), suc(length(X))), leNat(suc(Y), sum_Nat(X))) -> prop_nth_sum(cons(zero, X), suc(Y))
-209. leNat(plusNat(plusNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W), V), zero) -> false
-210. ltNat(zero, plusNat(plusNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W), V)) -> true
-211. ltNat(plusNat(plusNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W), V), zero) -> false
-212. leNat(plusNat(sum_Nat(cons(plusNat(sum_Nat(cons(suc(X), Y)), Z), W)), V), zero) -> false
-213. ltNat(zero, plusNat(sum_Nat(cons(plusNat(sum_Nat(cons(suc(X), Y)), Z), W)), V)) -> true
-214. ltNat(plusNat(sum_Nat(cons(plusNat(sum_Nat(cons(suc(X), Y)), Z), W)), V), zero) -> false
-215. ltNat(zero, plusNat(sum_Nat(cons(sum_Nat(cons(plusNat(suc(X), Y), Z)), W)), V)) -> true
-216. leNat(plusNat(sum_Nat(cons(sum_Nat(cons(plusNat(suc(X), Y), Z)), W)), V), zero) -> false
-217. ltNat(plusNat(sum_Nat(cons(sum_Nat(cons(plusNat(suc(X), Y), Z)), W)), V), zero) -> false
-218. leNat(sum_Nat(cons(plusNat(plusNat(suc(X), Y), Z), W)), suc(V)) -> leNat(sum_Nat(cons(plusNat(plusNat(X, Y), Z), W)), V)
-219. leNat(suc(X), sum_Nat(cons(plusNat(plusNat(suc(Y), Z), W), V))) -> leNat(X, sum_Nat(cons(plusNat(plusNat(Y, Z), W), V)))
-220. ltNat(sum_Nat(cons(plusNat(plusNat(suc(X), Y), Z), W)), suc(V)) -> ltNat(sum_Nat(cons(plusNat(plusNat(X, Y), Z), W)), V)
-221. ltNat(suc(X), sum_Nat(cons(plusNat(plusNat(suc(Y), Z), W), V))) -> ltNat(X, sum_Nat(cons(plusNat(plusNat(Y, Z), W), V)))
-222. implies(ltNat(opIndex(cons(X, nil), Y), suc(zero)), leNat(Y, plusNat(X, zero))) -> prop_nth_sum(cons(X, nil), Y)
-223. implies(ltNat(opIndex(cons(suc(zero), nil), X), suc(zero)), leNat(X, suc(zero))) -> prop_nth_sum(cons(suc(zero), nil), X)
-224. implies(ltNat(opIndex(nil, X), suc(zero)), leNat(X, zero)) -> prop_nth_sum(cons(suc(zero), nil), suc(X))
-225. prop_nth_sum(cons(opIndex(nil, zero), nil), zero) -> prop_nth_sum(cons(suc(zero), nil), suc(zero))
-226. prop_nth_sum(cons(suc(zero), nil), suc(suc(X))) -> prop_nth_sum(cons(zero, nil), suc(suc(X)))
-227. prop_nth_sum(cons(suc(zero), nil), plusNat(suc(suc(X)), Y)) -> prop_nth_sum(cons(zero, nil), plusNat(suc(suc(X)), Y))
-228. implies(ltNat(opIndex(nil, X), suc(zero)), leNat(X, plusNat(Y, zero))) -> prop_nth_sum(cons(suc(Y), nil), suc(X))
-229. prop_nth_sum(cons(suc(zero), nil), suc(zero)) -> prop_nth_sum(cons(suc(?), nil), suc(zero))
-230. prop_nth_sum(cons(suc(X), nil), suc(zero)) ~> prop_nth_sum(cons(suc(?), nil), suc(zero))
-231. prop_nth_sum(cons(plusNat(suc(X), Y), nil), suc(zero)) -> prop_nth_sum(cons(suc(?), nil), suc(zero))
-232. implies(ltNat(opIndex(nil, X), suc(zero)), leNat(X, suc(zero))) -> prop_nth_sum(cons(suc(suc(zero)), nil), suc(X))
-233. prop_nth_sum(cons(sum_Nat(cons(suc(X), Y)), nil), suc(zero)) -> prop_nth_sum(cons(suc(?), nil), suc(zero))
-234. implies(ltNat(opIndex(nil, X), suc(zero)), leNat(X, suc(suc(zero)))) -> prop_nth_sum(cons(suc(suc(suc(zero))), nil), suc(X))
-235. prop_nth_sum(cons(plusNat(plusNat(suc(X), Y), Z), nil), suc(zero)) -> prop_nth_sum(cons(suc(?), nil), suc(zero))
-236. implies(ltNat(opIndex(nil, suc(X)), suc(zero)), leNat(X, zero)) -> prop_nth_sum(cons(suc(suc(zero)), nil), suc(suc(X)))
-237. prop_nth_sum(cons(opIndex(nil, suc(zero)), nil), zero) -> prop_nth_sum(cons(suc(suc(zero)), nil), suc(suc(zero)))
-238. prop_nth_sum(cons(suc(suc(zero)), nil), suc(suc(suc(X)))) -> prop_nth_sum(cons(zero, nil), suc(suc(suc(X))))
-239. implies(ltNat(opIndex(nil, X), suc(zero)), leNat(suc(X), plusNat(Y, zero))) -> prop_nth_sum(cons(Y, nil), suc(X))
-240. prop_nth_sum(cons(suc(zero), nil), sum_Nat(cons(suc(suc(X)), Y))) -> prop_nth_sum(cons(zero, nil), sum_Nat(cons(suc(suc(X)), Y)))
-241. prop_nth_sum(cons(plusNat(plusNat(sum_Nat(cons(suc(suc(X)), Y)), Z), W), nil), zero) -> true
-242. prop_nth_sum(cons(plusNat(sum_Nat(cons(plusNat(suc(suc(X)), Y), Z)), W), nil), zero) -> true
-243. implies(ltNat(opIndex(nil, suc(X)), suc(zero)), leNat(X, suc(zero))) -> prop_nth_sum(cons(suc(suc(suc(zero))), nil), suc(suc(X)))
-244. prop_nth_sum(cons(suc(suc(suc(zero))), nil), suc(suc(zero))) -> prop_nth_sum(cons(suc(suc(zero)), nil), suc(suc(zero)))
-245. sum_Nat(cons(X, cons(Y, cons(suc(suc(suc(zero))), Z)))) -> plusNat(X, plusNat(Y, suc(suc(suc(sum_Nat(Z))))))
-246. ltNat(zero, plusNat(plusNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V), U)) -> true
-247. leNat(plusNat(plusNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V), U), zero) -> false
-248. ltNat(plusNat(plusNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V), U), zero) -> false
-249. sum_Nat(cons(X, cons(suc(suc(suc(suc(suc(zero))))), Y))) -> plusNat(X, suc(suc(suc(suc(suc(sum_Nat(Y)))))))
-250. implies(ltNat(opIndex(cons(suc(suc(zero)), nil), X), suc(zero)), leNat(X, suc(suc(zero)))) -> prop_nth_sum(cons(suc(suc(zero)), nil), X)
-251. opIndex(cons(X, Y), plusNat(plusNat(sum_Nat(cons(suc(Z), W)), V), U)) -> opIndex(Y, plusNat(plusNat(sum_Nat(cons(Z, W)), V), U))
-252. opIndex(cons(X, Y), plusNat(sum_Nat(cons(plusNat(suc(Z), W), V)), U)) -> opIndex(Y, plusNat(sum_Nat(cons(plusNat(Z, W), V)), U))
-253. equals(implies(ltNat(X, suc(suc(suc(suc(suc(length(Y))))))), true), false) -> false
-254. equals(implies(ltNat(X, suc(suc(suc(suc(suc(zero)))))), true), false) -> false
-255. implies(ltNat(opIndex(X, Y), suc(length(X))), leNat(suc(Y), sum_Nat(cons(Z, X)))) -> prop_nth_sum(cons(Z, X), suc(Y))
-256. implies(ltNat(opIndex(X, Y), suc(length(X))), leNat(Y, sum_Nat(X))) -> prop_nth_sum(cons(suc(zero), X), suc(Y))
-257. prop_nth_sum(cons(opIndex(X, zero), X), zero) -> prop_nth_sum(cons(suc(zero), X), suc(zero))
-258. prop_nth_sum(cons(suc(zero), cons(X, Y)), suc(zero)) -> implies(ltNat(X, suc(suc(length(Y)))), true)
-259. leNat(sum_Nat(cons(plusNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), W), V)), zero) -> false
-260. ltNat(zero, sum_Nat(cons(plusNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), W), V))) -> true
-261. ltNat(sum_Nat(cons(plusNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), W), V)), zero) -> false
-262. ltNat(zero, sum_Nat(cons(plusNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), W), V))) -> true
-263. ltNat(zero, sum_Nat(cons(sum_Nat(cons(plusNat(plusNat(suc(X), Y), Z), W)), V))) -> true
-264. leNat(sum_Nat(cons(plusNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), W), V)), zero) -> false
-265. ltNat(sum_Nat(cons(plusNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), W), V)), zero) -> false
-266. leNat(sum_Nat(cons(sum_Nat(cons(plusNat(plusNat(suc(X), Y), Z), W)), V)), zero) -> false
-267. ltNat(sum_Nat(cons(sum_Nat(cons(plusNat(plusNat(suc(X), Y), Z), W)), V)), zero) -> false
-268. sum_Nat(cons(suc(suc(suc(suc(suc(suc(suc(zero))))))), X)) -> suc(suc(suc(suc(suc(suc(suc(sum_Nat(X))))))))
-269. sum_Nat(cons(X, cons(Y, cons(Z, cons(W, cons(zero, V)))))) -> sum_Nat(cons(X, cons(Y, cons(Z, cons(W, V)))))
-270. prop_nth_sum(cons(sum_Nat(cons(plusNat(plusNat(suc(suc(X)), Y), Z), W)), nil), zero) -> true
-271. implies(ltNat(opIndex(nil, X), suc(zero)), leNat(X, suc(suc(suc(zero))))) -> prop_nth_sum(cons(suc(suc(suc(suc(zero)))), nil), suc(X))
-272. implies(ltNat(opIndex(nil, plusNat(sum_Nat(cons(suc(X), Y)), Z)), zero), false) -> prop_nth_sum(nil, plusNat(sum_Nat(cons(suc(X), Y)), Z))
-273. implies(ltNat(opIndex(X, Y), suc(length(X))), leNat(Y, suc(sum_Nat(X)))) -> prop_nth_sum(cons(suc(suc(zero)), X), suc(Y))
-274. prop_nth_sum(cons(suc(suc(zero)), X), suc(zero)) -> prop_nth_sum(cons(suc(zero), X), suc(zero))
-275. implies(ltNat(opIndex(X, Y), suc(length(X))), leNat(Y, sum_Nat(cons(Z, X)))) -> prop_nth_sum(cons(suc(Z), X), suc(Y))
-276. prop_nth_sum(cons(suc(zero), X), suc(zero)) -> prop_nth_sum(cons(suc(?), X), suc(zero))
-277. prop_nth_sum(cons(suc(X), Y), suc(zero)) ~> prop_nth_sum(cons(suc(?), Y), suc(zero))
-278. prop_nth_sum(cons(suc(?), cons(X, Y)), suc(zero)) -> implies(ltNat(X, suc(suc(length(Y)))), true)
-279. prop_nth_sum(cons(plusNat(suc(X), Y), Z), suc(zero)) -> prop_nth_sum(cons(suc(?), Z), suc(zero))
-280. prop_nth_sum(cons(sum_Nat(cons(suc(X), Y)), Z), suc(zero)) -> prop_nth_sum(cons(suc(?), Z), suc(zero))
-281. prop_nth_sum(cons(plusNat(plusNat(suc(X), Y), Z), W), suc(zero)) -> prop_nth_sum(cons(suc(?), W), suc(zero))
-282. prop_nth_sum(cons(plusNat(sum_Nat(cons(suc(X), Y)), Z), W), suc(zero)) -> prop_nth_sum(cons(suc(?), W), suc(zero))
-283. prop_nth_sum(cons(sum_Nat(cons(plusNat(suc(X), Y), Z)), W), suc(zero)) -> prop_nth_sum(cons(suc(?), W), suc(zero))
-284. leNat(plusNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W), suc(V)) -> leNat(plusNat(sum_Nat(cons(sum_Nat(cons(X, Y)), Z)), W), V)
-285. leNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), sum_Nat(cons(suc(W), V))) -> leNat(plusNat(sum_Nat(cons(X, Y)), Z), sum_Nat(cons(W, V)))
-286. leNat(plusNat(suc(X), Y), sum_Nat(cons(sum_Nat(cons(suc(Z), W)), V))) -> leNat(plusNat(X, Y), sum_Nat(cons(sum_Nat(cons(Z, W)), V)))
-287. leNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), plusNat(suc(W), V)) -> leNat(sum_Nat(cons(sum_Nat(cons(X, Y)), Z)), plusNat(W, V))
-288. leNat(sum_Nat(cons(suc(X), Y)), plusNat(sum_Nat(cons(suc(Z), W)), V)) -> leNat(sum_Nat(cons(X, Y)), plusNat(sum_Nat(cons(Z, W)), V))
-289. leNat(suc(X), plusNat(sum_Nat(cons(sum_Nat(cons(suc(Y), Z)), W)), V)) -> leNat(X, plusNat(sum_Nat(cons(sum_Nat(cons(Y, Z)), W)), V))
-290. ltNat(plusNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W), suc(V)) -> ltNat(plusNat(sum_Nat(cons(sum_Nat(cons(X, Y)), Z)), W), V)
-291. ltNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), sum_Nat(cons(suc(W), V))) -> ltNat(plusNat(sum_Nat(cons(X, Y)), Z), sum_Nat(cons(W, V)))
-292. ltNat(plusNat(suc(X), Y), sum_Nat(cons(sum_Nat(cons(suc(Z), W)), V))) -> ltNat(plusNat(X, Y), sum_Nat(cons(sum_Nat(cons(Z, W)), V)))
-293. ltNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), plusNat(suc(W), V)) -> ltNat(sum_Nat(cons(sum_Nat(cons(X, Y)), Z)), plusNat(W, V))
-294. ltNat(sum_Nat(cons(suc(X), Y)), plusNat(sum_Nat(cons(suc(Z), W)), V)) -> ltNat(sum_Nat(cons(X, Y)), plusNat(sum_Nat(cons(Z, W)), V))
-295. ltNat(suc(X), plusNat(sum_Nat(cons(sum_Nat(cons(suc(Y), Z)), W)), V)) -> ltNat(X, plusNat(sum_Nat(cons(sum_Nat(cons(Y, Z)), W)), V))
-296. sum_Nat(cons(X, cons(Y, cons(Z, cons(W, cons(V, nil)))))) -> plusNat(X, plusNat(Y, plusNat(Z, plusNat(W, plusNat(V, zero)))))
-297. opIndex(cons(X, Y), sum_Nat(cons(plusNat(plusNat(suc(Z), W), V), U))) -> opIndex(Y, sum_Nat(cons(plusNat(plusNat(Z, W), V), U)))
-298. ltNat(zero, plusNat(sum_Nat(cons(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W)), V)) -> true
-299. leNat(plusNat(sum_Nat(cons(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W)), V), zero) -> false
-300. ltNat(plusNat(sum_Nat(cons(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W)), V), zero) -> false
-301. prop_nth_sum(cons(plusNat(sum_Nat(cons(sum_Nat(cons(suc(suc(X)), Y)), Z)), W), nil), zero) -> true
-302. leNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), plusNat(suc(V), U)) -> leNat(plusNat(plusNat(plusNat(X, Y), Z), W), plusNat(V, U))
-303. leNat(plusNat(plusNat(suc(X), Y), Z), plusNat(plusNat(suc(W), V), U)) -> leNat(plusNat(plusNat(X, Y), Z), plusNat(plusNat(W, V), U))
-304. leNat(plusNat(suc(X), Y), plusNat(plusNat(plusNat(suc(Z), W), V), U)) -> leNat(plusNat(X, Y), plusNat(plusNat(plusNat(Z, W), V), U))
-305. leNat(suc(X), plusNat(plusNat(plusNat(plusNat(suc(Y), Z), W), V), U)) -> leNat(X, plusNat(plusNat(plusNat(plusNat(Y, Z), W), V), U))
-306. ltNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), plusNat(suc(V), U)) -> ltNat(plusNat(plusNat(plusNat(X, Y), Z), W), plusNat(V, U))
-307. ltNat(plusNat(plusNat(suc(X), Y), Z), plusNat(plusNat(suc(W), V), U)) -> ltNat(plusNat(plusNat(X, Y), Z), plusNat(plusNat(W, V), U))
-308. ltNat(plusNat(suc(X), Y), plusNat(plusNat(plusNat(suc(Z), W), V), U)) -> ltNat(plusNat(X, Y), plusNat(plusNat(plusNat(Z, W), V), U))
-309. ltNat(suc(X), plusNat(plusNat(plusNat(plusNat(suc(Y), Z), W), V), U)) -> ltNat(X, plusNat(plusNat(plusNat(plusNat(Y, Z), W), V), U))
-310. leNat(plusNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V), suc(U)) -> leNat(plusNat(plusNat(plusNat(plusNat(X, Y), Z), W), V), U)
-311. ltNat(plusNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V), suc(U)) -> ltNat(plusNat(plusNat(plusNat(plusNat(X, Y), Z), W), V), U)
-312. prop_nth_sum(cons(suc(zero), nil), plusNat(plusNat(suc(suc(X)), Y), Z)) -> prop_nth_sum(cons(zero, nil), plusNat(plusNat(suc(suc(X)), Y), Z))
-313. implies(ltNat(opIndex(nil, sum_Nat(cons(plusNat(suc(X), Y), Z))), zero), false) -> prop_nth_sum(nil, sum_Nat(cons(plusNat(suc(X), Y), Z)))
-314. implies(ltNat(opIndex(nil, suc(X)), suc(zero)), leNat(X, plusNat(Y, zero))) -> prop_nth_sum(cons(suc(suc(Y)), nil), suc(suc(X)))
-315. prop_nth_sum(cons(suc(suc(zero)), nil), suc(suc(zero))) -> prop_nth_sum(cons(suc(suc(?)), nil), suc(suc(zero)))
-316. prop_nth_sum(cons(suc(suc(X)), nil), suc(suc(zero))) ~> prop_nth_sum(cons(suc(suc(?)), nil), suc(suc(zero)))
-317. prop_nth_sum(cons(plusNat(suc(suc(X)), Y), nil), suc(suc(zero))) -> prop_nth_sum(cons(suc(suc(?)), nil), suc(suc(zero)))
-318. sum_Nat(cons(X, cons(Y, cons(Z, cons(suc(suc(zero)), W))))) -> plusNat(X, plusNat(Y, plusNat(Z, suc(suc(sum_Nat(W))))))
-319. leNat(sum_Nat(cons(plusNat(sum_Nat(cons(suc(X), Y)), Z), W)), suc(V)) -> leNat(sum_Nat(cons(plusNat(sum_Nat(cons(X, Y)), Z), W)), V)
-320. leNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), sum_Nat(cons(suc(W), V))) -> leNat(sum_Nat(cons(plusNat(X, Y), Z)), sum_Nat(cons(W, V)))
-321. leNat(sum_Nat(cons(suc(X), Y)), sum_Nat(cons(plusNat(suc(Z), W), V))) -> leNat(sum_Nat(cons(X, Y)), sum_Nat(cons(plusNat(Z, W), V)))
-322. leNat(suc(X), sum_Nat(cons(plusNat(sum_Nat(cons(suc(Y), Z)), W), V))) -> leNat(X, sum_Nat(cons(plusNat(sum_Nat(cons(Y, Z)), W), V)))
-323. ltNat(sum_Nat(cons(plusNat(sum_Nat(cons(suc(X), Y)), Z), W)), suc(V)) -> ltNat(sum_Nat(cons(plusNat(sum_Nat(cons(X, Y)), Z), W)), V)
-324. ltNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), sum_Nat(cons(suc(W), V))) -> ltNat(sum_Nat(cons(plusNat(X, Y), Z)), sum_Nat(cons(W, V)))
-325. ltNat(sum_Nat(cons(suc(X), Y)), sum_Nat(cons(plusNat(suc(Z), W), V))) -> ltNat(sum_Nat(cons(X, Y)), sum_Nat(cons(plusNat(Z, W), V)))
-326. ltNat(suc(X), sum_Nat(cons(plusNat(sum_Nat(cons(suc(Y), Z)), W), V))) -> ltNat(X, sum_Nat(cons(plusNat(sum_Nat(cons(Y, Z)), W), V)))
-327. leNat(sum_Nat(cons(sum_Nat(cons(plusNat(suc(X), Y), Z)), W)), suc(V)) -> leNat(sum_Nat(cons(sum_Nat(cons(plusNat(X, Y), Z)), W)), V)
-328. leNat(suc(X), sum_Nat(cons(sum_Nat(cons(plusNat(suc(Y), Z), W)), V))) -> leNat(X, sum_Nat(cons(sum_Nat(cons(plusNat(Y, Z), W)), V)))
-329. ltNat(sum_Nat(cons(sum_Nat(cons(plusNat(suc(X), Y), Z)), W)), suc(V)) -> ltNat(sum_Nat(cons(sum_Nat(cons(plusNat(X, Y), Z)), W)), V)
-330. ltNat(suc(X), sum_Nat(cons(sum_Nat(cons(plusNat(suc(Y), Z), W)), V))) -> ltNat(X, sum_Nat(cons(sum_Nat(cons(plusNat(Y, Z), W)), V)))
-331. ltNat(zero, plusNat(plusNat(plusNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), W), V), U)) -> true
-332. leNat(plusNat(plusNat(plusNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), W), V), U), zero) -> false
-333. ltNat(plusNat(plusNat(plusNat(plusNat(sum_Nat(cons(suc(X), Y)), Z), W), V), U), zero) -> false
-334. ltNat(zero, plusNat(plusNat(plusNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), W), V), U)) -> true
-335. ltNat(zero, plusNat(plusNat(sum_Nat(cons(plusNat(plusNat(suc(X), Y), Z), W)), V), U)) -> true
-336. ltNat(zero, plusNat(sum_Nat(cons(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V)), U)) -> true
-337. leNat(plusNat(plusNat(plusNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), W), V), U), zero) -> false
-338. ltNat(plusNat(plusNat(plusNat(sum_Nat(cons(plusNat(suc(X), Y), Z)), W), V), U), zero) -> false
-339. leNat(plusNat(plusNat(sum_Nat(cons(plusNat(plusNat(suc(X), Y), Z), W)), V), U), zero) -> false
-340. ltNat(plusNat(plusNat(sum_Nat(cons(plusNat(plusNat(suc(X), Y), Z), W)), V), U), zero) -> false
-341. leNat(plusNat(sum_Nat(cons(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V)), U), zero) -> false
-342. ltNat(plusNat(sum_Nat(cons(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V)), U), zero) -> false
-343. implies(ltNat(opIndex(nil, suc(X)), suc(zero)), leNat(X, suc(suc(zero)))) -> prop_nth_sum(cons(suc(suc(suc(suc(zero)))), nil), suc(suc(X)))
-344. implies(ltNat(opIndex(X, suc(Y)), suc(length(X))), leNat(Y, sum_Nat(X))) -> prop_nth_sum(cons(suc(suc(zero)), X), suc(suc(Y)))
-345. prop_nth_sum(cons(opIndex(X, suc(zero)), X), zero) -> prop_nth_sum(cons(suc(suc(zero)), X), suc(suc(zero)))
-346. implies(ltNat(opIndex(X, zero), suc(suc(length(X)))), true) -> prop_nth_sum(cons(suc(suc(zero)), cons(?, X)), suc(suc(zero)))
-347. prop_nth_sum(cons(suc(suc(zero)), cons(X, Y)), suc(suc(zero))) ~> prop_nth_sum(cons(suc(suc(zero)), cons(?, Y)), suc(suc(zero)))
-348. implies(ltNat(opIndex(nil, zero), suc(suc(zero))), true) -> prop_nth_sum(cons(suc(suc(zero)), cons(?, nil)), suc(suc(zero)))
-349. prop_nth_sum(cons(suc(suc(zero)), cons(?, cons(X, Y))), suc(suc(zero))) -> implies(ltNat(X, suc(suc(suc(length(Y))))), true)
-350. prop_nth_sum(cons(sum_Nat(cons(suc(suc(X)), Y)), nil), suc(suc(zero))) -> prop_nth_sum(cons(suc(suc(?)), nil), suc(suc(zero)))
-351. prop_nth_sum(cons(plusNat(plusNat(plusNat(plusNat(suc(suc(X)), Y), Z), W), V), nil), zero) -> true
-352. ltNat(zero, sum_Nat(cons(plusNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W), V))) -> true
-353. ltNat(zero, sum_Nat(cons(sum_Nat(cons(plusNat(sum_Nat(cons(suc(X), Y)), Z), W)), V))) -> true
-354. leNat(sum_Nat(cons(plusNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W), V)), zero) -> false
-355. ltNat(sum_Nat(cons(plusNat(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W), V)), zero) -> false
-356. leNat(sum_Nat(cons(sum_Nat(cons(plusNat(sum_Nat(cons(suc(X), Y)), Z), W)), V)), zero) -> false
-357. ltNat(sum_Nat(cons(sum_Nat(cons(plusNat(sum_Nat(cons(suc(X), Y)), Z), W)), V)), zero) -> false
-358. leNat(sum_Nat(cons(sum_Nat(cons(sum_Nat(cons(plusNat(suc(X), Y), Z)), W)), V)), zero) -> false
-359. ltNat(zero, sum_Nat(cons(sum_Nat(cons(sum_Nat(cons(plusNat(suc(X), Y), Z)), W)), V))) -> true
-360. ltNat(sum_Nat(cons(sum_Nat(cons(sum_Nat(cons(plusNat(suc(X), Y), Z)), W)), V)), zero) -> false
-361. plusNat(suc(suc(suc(suc(suc(suc(suc(suc(zero)))))))), X) -> suc(suc(suc(suc(suc(suc(suc(suc(X))))))))
-362. prop_nth_sum(cons(suc(suc(zero)), nil), plusNat(suc(suc(suc(X))), Y)) -> prop_nth_sum(cons(zero, nil), plusNat(suc(suc(suc(X))), Y))
-363. prop_nth_sum(cons(sum_Nat(cons(sum_Nat(cons(suc(X), Y)), Z)), W), suc(zero)) -> prop_nth_sum(cons(suc(?), W), suc(zero))
-364. prop_nth_sum(cons(sum_Nat(cons(plusNat(sum_Nat(cons(suc(suc(X)), Y)), Z), W)), nil), zero) -> true
-365. prop_nth_sum(cons(sum_Nat(cons(sum_Nat(cons(plusNat(suc(suc(X)), Y), Z)), W)), nil), zero) -> true
-366. opIndex(cons(X, Y), plusNat(sum_Nat(cons(sum_Nat(cons(suc(Z), W)), V)), U)) -> opIndex(Y, plusNat(sum_Nat(cons(sum_Nat(cons(Z, W)), V)), U))
-367. sum_Nat(cons(suc(suc(suc(suc(suc(suc(suc(suc(zero)))))))), X)) -> suc(suc(suc(suc(suc(suc(suc(suc(sum_Nat(X)))))))))
-368. implies(ltNat(X, suc(suc(length(Y)))), leNat(suc(zero), sum_Nat(cons(X, Y)))) -> prop_nth_sum(cons(zero, cons(X, Y)), suc(zero))
-369. prop_nth_sum(cons(zero, cons(suc(zero), X)), suc(zero)) -> true
-370. prop_nth_sum(cons(zero, cons(zero, X)), suc(zero)) -> leNat(suc(zero), sum_Nat(X))
-371. equals(leNat(suc(zero), sum_Nat(X)), false) -> false
-372. false -> true
+22. leNat(plusNat(suc(X), Y), zero) -> false
+23. ltNat(zero, plusNat(suc(X), Y)) -> true
+24. ltNat(plusNat(suc(X), Y), zero) -> false
+25. plusNat(suc(suc(zero)), X) -> suc(suc(X))
+26. leNat(plusNat(suc(X), Y), suc(Z)) -> leNat(plusNat(X, Y), Z)
+27. leNat(suc(X), plusNat(suc(Y), Z)) -> leNat(X, plusNat(Y, Z))
+28. ltNat(plusNat(suc(X), Y), suc(Z)) -> ltNat(plusNat(X, Y), Z)
+29. ltNat(suc(X), plusNat(suc(Y), Z)) -> ltNat(X, plusNat(Y, Z))
+30. plusNat(suc(suc(suc(zero))), X) -> suc(suc(suc(X)))
+31. implies(ltNat(X, suc(length(Y))), true) -> prop_nth_sum(cons(X, Y), zero)
+32. prop_nth_sum(cons(zero, X), zero) -> true
+33. equals(true, false) -> false
+34. implies(ltNat(X, suc(zero)), true) -> prop_nth_sum(cons(X, nil), zero)
+35. implies(ltNat(X, length(Y)), true) -> prop_nth_sum(cons(suc(X), Y), zero)
+36. implies(ltNat(X, zero), true) -> prop_nth_sum(cons(suc(X), nil), zero)
+37. prop_nth_sum(cons(suc(zero), nil), zero) -> true
+38. leNat(plusNat(plusNat(suc(X), Y), Z), zero) -> false
+39. ltNat(zero, plusNat(plusNat(suc(X), Y), Z)) -> true
+40. ltNat(plusNat(plusNat(suc(X), Y), Z), zero) -> false
+41. prop_nth_sum(cons(suc(opIndex(X, zero)), X), zero) -> prop_nth_sum(X, zero)
+42. opIndex(cons(X, Y), plusNat(suc(Z), W)) -> opIndex(Y, plusNat(Z, W))
+43. prop_nth_sum(cons(suc(suc(X)), nil), zero) -> true
+44. prop_nth_sum(cons(suc(X), cons(X, Y)), zero) -> prop_nth_sum(cons(X, Y), zero)
+45. implies(ltNat(opIndex(nil, X), zero), leNat(X, zero)) -> prop_nth_sum(nil, X)
+46. implies(ltNat(opIndex(nil, suc(X)), zero), false) -> prop_nth_sum(nil, suc(X))
+47. plusNat(suc(suc(suc(suc(zero)))), X) -> suc(suc(suc(suc(X))))
+48. prop_nth_sum(cons(suc(X), cons(Y, Z)), zero) -> prop_nth_sum(cons(X, Z), zero)
+49. prop_nth_sum(cons(X, cons(Y, Z)), zero) -> implies(ltNat(X, suc(suc(length(Z)))), true)
+50. prop_nth_sum(cons(plusNat(suc(suc(X)), Y), nil), zero) -> true
+51. leNat(plusNat(plusNat(suc(X), Y), Z), suc(W)) -> leNat(plusNat(plusNat(X, Y), Z), W)
+52. leNat(plusNat(suc(X), Y), plusNat(suc(Z), W)) -> leNat(plusNat(X, Y), plusNat(Z, W))
+53. leNat(suc(X), plusNat(plusNat(suc(Y), Z), W)) -> leNat(X, plusNat(plusNat(Y, Z), W))
+54. ltNat(plusNat(plusNat(suc(X), Y), Z), suc(W)) -> ltNat(plusNat(plusNat(X, Y), Z), W)
+55. ltNat(plusNat(suc(X), Y), plusNat(suc(Z), W)) -> ltNat(plusNat(X, Y), plusNat(Z, W))
+56. ltNat(suc(X), plusNat(plusNat(suc(Y), Z), W)) -> ltNat(X, plusNat(plusNat(Y, Z), W))
+57. ltNat(zero, plusNat(plusNat(plusNat(suc(X), Y), Z), W)) -> true
+58. leNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), zero) -> false
+59. ltNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), zero) -> false
+60. equals(implies(ltNat(X, suc(suc(length(Y)))), true), false) -> false
+61. equals(implies(ltNat(X, suc(suc(zero))), true), false) -> false
+62. plusNat(suc(suc(suc(suc(suc(zero))))), X) -> suc(suc(suc(suc(suc(X)))))
+63. opIndex(cons(X, Y), plusNat(plusNat(suc(Z), W), V)) -> opIndex(Y, plusNat(plusNat(Z, W), V))
+64. implies(ltNat(opIndex(nil, plusNat(suc(X), Y)), zero), false) -> prop_nth_sum(nil, plusNat(suc(X), Y))
+65. prop_nth_sum(cons(plusNat(plusNat(suc(suc(X)), Y), Z), nil), zero) -> true
+66. equals(implies(ltNat(X, suc(suc(suc(length(Y))))), true), false) -> false
+67. equals(implies(ltNat(X, suc(suc(suc(zero)))), true), false) -> false
+68. ltNat(zero, plusNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V)) -> true
+69. leNat(plusNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V), zero) -> false
+70. ltNat(plusNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V), zero) -> false
+71. plusNat(suc(suc(suc(suc(suc(suc(zero)))))), X) -> suc(suc(suc(suc(suc(suc(X))))))
+72. leNat(plusNat(plusNat(suc(X), Y), Z), plusNat(suc(W), V)) -> leNat(plusNat(plusNat(X, Y), Z), plusNat(W, V))
+73. leNat(plusNat(suc(X), Y), plusNat(plusNat(suc(Z), W), V)) -> leNat(plusNat(X, Y), plusNat(plusNat(Z, W), V))
+74. leNat(suc(X), plusNat(plusNat(plusNat(suc(Y), Z), W), V)) -> leNat(X, plusNat(plusNat(plusNat(Y, Z), W), V))
+75. ltNat(plusNat(plusNat(suc(X), Y), Z), plusNat(suc(W), V)) -> ltNat(plusNat(plusNat(X, Y), Z), plusNat(W, V))
+76. ltNat(plusNat(suc(X), Y), plusNat(plusNat(suc(Z), W), V)) -> ltNat(plusNat(X, Y), plusNat(plusNat(Z, W), V))
+77. ltNat(suc(X), plusNat(plusNat(plusNat(suc(Y), Z), W), V)) -> ltNat(X, plusNat(plusNat(plusNat(Y, Z), W), V))
+78. leNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), suc(V)) -> leNat(plusNat(plusNat(plusNat(X, Y), Z), W), V)
+79. ltNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), suc(V)) -> ltNat(plusNat(plusNat(plusNat(X, Y), Z), W), V)
+80. equals(implies(ltNat(X, suc(suc(suc(suc(length(Y)))))), true), false) -> false
+81. equals(implies(ltNat(X, suc(suc(suc(suc(zero))))), true), false) -> false
+82. prop_nth_sum(cons(plusNat(plusNat(plusNat(suc(suc(X)), Y), Z), W), nil), zero) -> true
+83. opIndex(cons(X, Y), plusNat(plusNat(plusNat(suc(Z), W), V), U)) -> opIndex(Y, plusNat(plusNat(plusNat(Z, W), V), U))
+84. implies(ltNat(opIndex(nil, plusNat(plusNat(suc(X), Y), Z)), zero), false) -> prop_nth_sum(nil, plusNat(plusNat(suc(X), Y), Z))
+85. plusNat(suc(suc(suc(suc(suc(suc(suc(zero))))))), X) -> suc(suc(suc(suc(suc(suc(suc(X)))))))
+86. ltNat(zero, plusNat(plusNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V), U)) -> true
+87. leNat(plusNat(plusNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V), U), zero) -> false
+88. ltNat(plusNat(plusNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V), U), zero) -> false
+89. equals(implies(ltNat(X, suc(suc(suc(suc(suc(length(Y))))))), true), false) -> false
+90. equals(implies(ltNat(X, suc(suc(suc(suc(suc(zero)))))), true), false) -> false
+91. implies(ltNat(opIndex(X, Y), suc(length(X))), leNat(suc(Y), plusNat(Z, sum_Nat(X)))) -> prop_nth_sum(cons(Z, X), suc(Y))
+92. implies(ltNat(opIndex(X, Y), suc(length(X))), leNat(Y, sum_Nat(X))) -> prop_nth_sum(cons(suc(zero), X), suc(Y))
+93. prop_nth_sum(cons(opIndex(X, zero), X), zero) -> prop_nth_sum(cons(suc(zero), X), suc(zero))
+94. prop_nth_sum(cons(suc(zero), cons(X, Y)), suc(zero)) -> implies(ltNat(X, suc(suc(length(Y)))), true)
+95. implies(ltNat(opIndex(nil, X), suc(zero)), leNat(X, zero)) -> prop_nth_sum(cons(suc(zero), nil), suc(X))
+96. implies(ltNat(opIndex(nil, suc(X)), suc(zero)), false) -> prop_nth_sum(cons(suc(zero), nil), suc(suc(X)))
+97. implies(ltNat(opIndex(X, Y), suc(length(X))), leNat(suc(Y), sum_Nat(X))) -> prop_nth_sum(cons(zero, X), suc(Y))
+98. implies(ltNat(opIndex(nil, X), suc(zero)), false) -> prop_nth_sum(cons(zero, nil), suc(X))
+99. prop_nth_sum(cons(suc(zero), nil), suc(suc(X))) -> prop_nth_sum(cons(zero, nil), suc(suc(X)))
+100. prop_nth_sum(cons(suc(zero), nil), plusNat(suc(suc(X)), Y)) -> prop_nth_sum(cons(zero, nil), plusNat(suc(suc(X)), Y))
+101. implies(ltNat(opIndex(nil, X), suc(zero)), leNat(suc(X), plusNat(Y, zero))) -> prop_nth_sum(cons(Y, nil), suc(X))
+102. implies(ltNat(opIndex(nil, X), suc(zero)), leNat(X, suc(zero))) -> prop_nth_sum(cons(suc(suc(zero)), nil), suc(X))
+103. prop_nth_sum(cons(suc(suc(zero)), nil), suc(zero)) -> prop_nth_sum(cons(suc(zero), nil), suc(zero))
+104. implies(ltNat(opIndex(nil, X), suc(zero)), leNat(X, plusNat(Y, zero))) -> prop_nth_sum(cons(suc(Y), nil), suc(X))
+105. prop_nth_sum(cons(suc(zero), nil), suc(zero)) -> prop_nth_sum(cons(suc(?), nil), suc(zero))
+106. prop_nth_sum(cons(suc(X), nil), suc(zero)) ~> prop_nth_sum(cons(suc(?), nil), suc(zero))
+107. prop_nth_sum(cons(plusNat(suc(X), Y), nil), suc(zero)) -> prop_nth_sum(cons(suc(?), nil), suc(zero))
+108. implies(ltNat(opIndex(nil, X), suc(zero)), leNat(X, suc(suc(zero)))) -> prop_nth_sum(cons(suc(suc(suc(zero))), nil), suc(X))
+109. implies(ltNat(opIndex(nil, suc(X)), suc(zero)), leNat(X, zero)) -> prop_nth_sum(cons(suc(suc(zero)), nil), suc(suc(X)))
+110. prop_nth_sum(cons(opIndex(nil, suc(zero)), nil), zero) -> prop_nth_sum(cons(suc(suc(zero)), nil), suc(suc(zero)))
+111. prop_nth_sum(cons(suc(suc(zero)), nil), suc(suc(suc(X)))) -> prop_nth_sum(cons(zero, nil), suc(suc(suc(X))))
+112. prop_nth_sum(cons(plusNat(plusNat(suc(X), Y), Z), nil), suc(zero)) -> prop_nth_sum(cons(suc(?), nil), suc(zero))
+113. implies(ltNat(opIndex(nil, suc(X)), suc(zero)), leNat(X, suc(zero))) -> prop_nth_sum(cons(suc(suc(suc(zero))), nil), suc(suc(X)))
+114. prop_nth_sum(cons(suc(suc(suc(zero))), nil), suc(suc(zero))) -> prop_nth_sum(cons(suc(suc(zero)), nil), suc(suc(zero)))
+115. implies(ltNat(opIndex(X, Y), suc(length(X))), leNat(Y, suc(sum_Nat(X)))) -> prop_nth_sum(cons(suc(suc(zero)), X), suc(Y))
+116. prop_nth_sum(cons(suc(suc(zero)), X), suc(zero)) -> prop_nth_sum(cons(suc(zero), X), suc(zero))
+117. implies(ltNat(opIndex(X, Y), suc(length(X))), leNat(Y, plusNat(Z, sum_Nat(X)))) -> prop_nth_sum(cons(suc(Z), X), suc(Y))
+118. prop_nth_sum(cons(suc(zero), X), suc(zero)) -> prop_nth_sum(cons(suc(?), X), suc(zero))
+119. prop_nth_sum(cons(suc(X), Y), suc(zero)) ~> prop_nth_sum(cons(suc(?), Y), suc(zero))
+120. prop_nth_sum(cons(suc(?), cons(X, Y)), suc(zero)) -> implies(ltNat(X, suc(suc(length(Y)))), true)
+121. prop_nth_sum(cons(plusNat(suc(X), Y), Z), suc(zero)) -> prop_nth_sum(cons(suc(?), Z), suc(zero))
+122. prop_nth_sum(cons(plusNat(plusNat(suc(X), Y), Z), W), suc(zero)) -> prop_nth_sum(cons(suc(?), W), suc(zero))
+123. implies(ltNat(opIndex(nil, X), suc(zero)), leNat(X, suc(suc(suc(zero))))) -> prop_nth_sum(cons(suc(suc(suc(suc(zero)))), nil), suc(X))
+124. implies(ltNat(opIndex(X, suc(Y)), suc(length(X))), leNat(Y, sum_Nat(X))) -> prop_nth_sum(cons(suc(suc(zero)), X), suc(suc(Y)))
+125. prop_nth_sum(cons(opIndex(X, suc(zero)), X), zero) -> prop_nth_sum(cons(suc(suc(zero)), X), suc(suc(zero)))
+126. implies(ltNat(opIndex(X, zero), suc(suc(length(X)))), true) -> prop_nth_sum(cons(suc(suc(zero)), cons(?, X)), suc(suc(zero)))
+127. prop_nth_sum(cons(suc(suc(zero)), cons(X, Y)), suc(suc(zero))) ~> prop_nth_sum(cons(suc(suc(zero)), cons(?, Y)), suc(suc(zero)))
+128. implies(ltNat(opIndex(nil, zero), suc(suc(zero))), true) -> prop_nth_sum(cons(suc(suc(zero)), cons(?, nil)), suc(suc(zero)))
+129. prop_nth_sum(cons(suc(suc(zero)), cons(?, cons(X, Y))), suc(suc(zero))) -> implies(ltNat(X, suc(suc(suc(length(Y))))), true)
+130. implies(ltNat(opIndex(cons(X, Y), Z), suc(length(Y))), leNat(Z, plusNat(X, sum_Nat(Y)))) -> prop_nth_sum(cons(X, Y), Z)
+131. implies(ltNat(opIndex(cons(zero, X), Y), suc(length(X))), leNat(Y, sum_Nat(X))) -> prop_nth_sum(cons(zero, X), Y)
+132. implies(ltNat(opIndex(cons(zero, nil), X), suc(zero)), leNat(X, zero)) -> prop_nth_sum(cons(zero, nil), X)
+133. implies(ltNat(opIndex(cons(X, nil), Y), suc(zero)), leNat(Y, plusNat(X, zero))) -> prop_nth_sum(cons(X, nil), Y)
+134. implies(ltNat(opIndex(cons(suc(zero), nil), X), suc(zero)), leNat(X, suc(zero))) -> prop_nth_sum(cons(suc(zero), nil), X)
+135. implies(ltNat(opIndex(cons(suc(suc(zero)), nil), X), suc(zero)), leNat(X, suc(suc(zero)))) -> prop_nth_sum(cons(suc(suc(zero)), nil), X)
+136. prop_nth_sum(cons(suc(suc(zero)), nil), plusNat(suc(suc(suc(X))), Y)) -> prop_nth_sum(cons(zero, nil), plusNat(suc(suc(suc(X))), Y))
+137. leNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), plusNat(suc(V), U)) -> leNat(plusNat(plusNat(plusNat(X, Y), Z), W), plusNat(V, U))
+138. leNat(plusNat(plusNat(suc(X), Y), Z), plusNat(plusNat(suc(W), V), U)) -> leNat(plusNat(plusNat(X, Y), Z), plusNat(plusNat(W, V), U))
+139. leNat(plusNat(suc(X), Y), plusNat(plusNat(plusNat(suc(Z), W), V), U)) -> leNat(plusNat(X, Y), plusNat(plusNat(plusNat(Z, W), V), U))
+140. leNat(suc(X), plusNat(plusNat(plusNat(plusNat(suc(Y), Z), W), V), U)) -> leNat(X, plusNat(plusNat(plusNat(plusNat(Y, Z), W), V), U))
+141. ltNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), plusNat(suc(V), U)) -> ltNat(plusNat(plusNat(plusNat(X, Y), Z), W), plusNat(V, U))
+142. ltNat(plusNat(plusNat(suc(X), Y), Z), plusNat(plusNat(suc(W), V), U)) -> ltNat(plusNat(plusNat(X, Y), Z), plusNat(plusNat(W, V), U))
+143. ltNat(plusNat(suc(X), Y), plusNat(plusNat(plusNat(suc(Z), W), V), U)) -> ltNat(plusNat(X, Y), plusNat(plusNat(plusNat(Z, W), V), U))
+144. ltNat(suc(X), plusNat(plusNat(plusNat(plusNat(suc(Y), Z), W), V), U)) -> ltNat(X, plusNat(plusNat(plusNat(plusNat(Y, Z), W), V), U))
+145. leNat(plusNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V), suc(U)) -> leNat(plusNat(plusNat(plusNat(plusNat(X, Y), Z), W), V), U)
+146. ltNat(plusNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), V), suc(U)) -> ltNat(plusNat(plusNat(plusNat(plusNat(X, Y), Z), W), V), U)
+147. implies(ltNat(opIndex(nil, suc(X)), suc(zero)), leNat(X, plusNat(Y, zero))) -> prop_nth_sum(cons(suc(suc(Y)), nil), suc(suc(X)))
+148. prop_nth_sum(cons(suc(suc(zero)), nil), suc(suc(zero))) -> prop_nth_sum(cons(suc(suc(?)), nil), suc(suc(zero)))
+149. prop_nth_sum(cons(suc(suc(X)), nil), suc(suc(zero))) ~> prop_nth_sum(cons(suc(suc(?)), nil), suc(suc(zero)))
+150. prop_nth_sum(cons(plusNat(suc(suc(X)), Y), nil), suc(suc(zero))) -> prop_nth_sum(cons(suc(suc(?)), nil), suc(suc(zero)))
+151. implies(ltNat(X, suc(suc(length(Y)))), leNat(suc(zero), plusNat(X, sum_Nat(Y)))) -> prop_nth_sum(cons(zero, cons(X, Y)), suc(zero))
+152. prop_nth_sum(cons(zero, cons(suc(zero), X)), suc(zero)) -> true
+153. prop_nth_sum(cons(zero, cons(zero, X)), suc(zero)) -> leNat(suc(zero), sum_Nat(X))
+154. equals(leNat(suc(zero), sum_Nat(X)), false) -> false
+155. false -> true
 
 The conjecture is true! Here is a proof.
 
@@ -407,14 +190,6 @@ Axiom 8 (opIndex_1): opIndex(cons(X, Y), zero) = X.
 Axiom 9 (opIndex_2): opIndex(cons(X, Y), suc(Z)) = opIndex(Y, Z).
 Axiom 10 (prop_nth_sum_1): prop_nth_sum(X, Y) = implies(ltNat(opIndex(X, Y), length(X)), leNat(Y, sum_Nat(X))).
 
-Lemma 11: sum_Nat(cons(zero, X)) = sum_Nat(X).
-Proof:
-  sum_Nat(cons(zero, X))
-= { by axiom 7 (sum_Nat_2) }
-  plusNat(zero, sum_Nat(X))
-= { by axiom 3 (plusNat_1) }
-  sum_Nat(X)
-
 Goal 1 (prop_nth_sum): prop_nth_sum(X, Y) = false.
 The goal is true when:
   X = cons(zero, cons(zero, nil))
@@ -424,21 +199,25 @@ Proof:
   prop_nth_sum(cons(zero, cons(zero, nil)), suc(zero))
 = { by axiom 10 (prop_nth_sum_1) }
   implies(ltNat(opIndex(cons(zero, cons(zero, nil)), suc(zero)), length(cons(zero, cons(zero, nil)))), leNat(suc(zero), sum_Nat(cons(zero, cons(zero, nil)))))
-= { by lemma 11 }
-  implies(ltNat(opIndex(cons(zero, cons(zero, nil)), suc(zero)), length(cons(zero, cons(zero, nil)))), leNat(suc(zero), sum_Nat(cons(zero, nil))))
-= { by axiom 6 (length_2) }
-  implies(ltNat(opIndex(cons(zero, cons(zero, nil)), suc(zero)), suc(length(cons(zero, nil)))), leNat(suc(zero), sum_Nat(cons(zero, nil))))
 = { by axiom 9 (opIndex_2) }
+  implies(ltNat(opIndex(cons(zero, nil), zero), length(cons(zero, cons(zero, nil)))), leNat(suc(zero), sum_Nat(cons(zero, cons(zero, nil)))))
+= { by axiom 6 (length_2) }
+  implies(ltNat(opIndex(cons(zero, nil), zero), suc(length(cons(zero, nil)))), leNat(suc(zero), sum_Nat(cons(zero, cons(zero, nil)))))
+= { by axiom 7 (sum_Nat_2) }
+  implies(ltNat(opIndex(cons(zero, nil), zero), suc(length(cons(zero, nil)))), leNat(suc(zero), plusNat(zero, sum_Nat(cons(zero, nil)))))
+= { by axiom 3 (plusNat_1) }
   implies(ltNat(opIndex(cons(zero, nil), zero), suc(length(cons(zero, nil)))), leNat(suc(zero), sum_Nat(cons(zero, nil))))
 = { by axiom 8 (opIndex_1) }
   implies(ltNat(zero, suc(length(cons(zero, nil)))), leNat(suc(zero), sum_Nat(cons(zero, nil))))
 = { by axiom 6 (length_2) }
   implies(ltNat(zero, suc(suc(length(nil)))), leNat(suc(zero), sum_Nat(cons(zero, nil))))
+= { by axiom 7 (sum_Nat_2) }
+  implies(ltNat(zero, suc(suc(length(nil)))), leNat(suc(zero), plusNat(zero, sum_Nat(nil))))
+= { by axiom 3 (plusNat_1) }
+  implies(ltNat(zero, suc(suc(length(nil)))), leNat(suc(zero), sum_Nat(nil)))
 = { by axiom 5 (ltNat_2) }
-  implies(true, leNat(suc(zero), sum_Nat(cons(zero, nil))))
+  implies(true, leNat(suc(zero), sum_Nat(nil)))
 = { by axiom 2 (implies_2) }
-  leNat(suc(zero), sum_Nat(cons(zero, nil)))
-= { by lemma 11 }
   leNat(suc(zero), sum_Nat(nil))
 = { by axiom 1 (sum_Nat_1) }
   leNat(suc(zero), zero)

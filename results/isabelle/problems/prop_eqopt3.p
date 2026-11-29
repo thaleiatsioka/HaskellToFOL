@@ -16,6 +16,10 @@ fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
 fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
 fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
 
+% ==> :: Bool -> Bool -> Bool
+fof(implies_1, axiom, ![P]: implies(false, P) = true).
+fof(implies_2, axiom, ![P]: implies(true, P) = P).
+
 % && :: Bool -> Bool -> Bool
 fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
 fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
@@ -25,10 +29,6 @@ fof(eqList_Nat_1, axiom, eqList_Nat(nil, nil) = true).
 fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
 fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
 fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
-
-% ==> :: Bool -> Bool -> Bool
-fof(implies_1, axiom, ![P]: implies(false, P) = true).
-fof(implies_2, axiom, ![P]: implies(true, P) = P).
 
 % prop_eqopt3 :: (Nat -> [Nat]) -> Nat -> Nat -> [Nat] -> Bool
 fof(prop_eqopt3_1, axiom, ![F, Y, Zz, Zzs]: prop_eqopt3(F, Y, Zz, Zzs) = implies(eqList_Nat(app(F, Y), cons(Zz, Zzs)), opAnd(eqNat(Zz, zero), eqList_Nat(Zzs, nil)))).

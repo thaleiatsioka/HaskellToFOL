@@ -14,10 +14,6 @@ fof(fn_suc_Nat_Nat_1, axiom, ![X]: eval_Nat_Nat(fn_suc_Nat_Nat, X) = suc(X)).
 fof(fn_case_Nat_Nat_1, axiom, ![B1, B2]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), zero) = B1).
 fof(fn_case_Nat_Nat_2, axiom, ![B1, B2, X1]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), suc(X1)) = app(fn_Nat_Nat(B2), X1)).
 
-% ++ :: [t1323] -> [t1323] -> [t1323]
-fof(opAppend_1, axiom, ![Ys]: opAppend(nil, Ys) = Ys).
-fof(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppend(Xs, Ys))).
-
 % app :: [Nat -> Nat] -> Nat -> Nat   (app_1)
 fof(app_1_1, axiom, ![X1]: app_1(nil, X1) = X1).
 fof(app_1_2, axiom, ![F, Fs, X1]: app_1(cons(F, Fs), X1) = app_1(Fs, app(F, X1))).
@@ -27,6 +23,10 @@ fof(eqNat_1, axiom, eqNat(zero, zero) = true).
 fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
 fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
 fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
+
+% ++ :: [t1323] -> [t1323] -> [t1323]
+fof(opAppend_1, axiom, ![Ys]: opAppend(nil, Ys) = Ys).
+fof(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppend(Xs, Ys))).
 
 % prop_app_append :: [Nat -> Nat] -> [Nat -> Nat] -> Nat -> Bool
 fof(prop_app_append_1, axiom, ![Fs, Gs, X]: prop_app_append(Fs, Gs, X) = eqNat(app_1(opAppend(Fs, Gs), X), app_1(Gs, app_1(Fs, X)))).

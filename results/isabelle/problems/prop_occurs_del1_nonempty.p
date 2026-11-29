@@ -4,6 +4,32 @@
 % of the property to False, i.e. a counterexample.
 
 
+% == :: Nat -> Nat -> Bool   (eqNat)
+fof(eqNat_1, axiom, eqNat(zero, zero) = true).
+fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
+fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
+fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
+
+% del1 :: Nat -> [Nat] -> [Nat]
+fof(del1_1, axiom, ![A]: del1(A, nil) = nil).
+fof(del1_2, axiom, ![X, A, Xs]: del1_case1(X, A, Xs, false) = cons(X, del1(A, Xs))).
+fof(del1_3, axiom, ![X, A, Xs]: del1_case1(X, A, Xs, true) = Xs).
+fof(del1_4, axiom, ![A, X, Xs]: del1(A, cons(X, Xs)) = del1_case1(X, A, Xs, eqNat(X, A))).
+
+% ==> :: Bool -> Bool -> Bool
+fof(implies_1, axiom, ![P]: implies(false, P) = true).
+fof(implies_2, axiom, ![P]: implies(true, P) = P).
+
+% not :: Bool -> Bool
+fof(not_1, axiom, not(false) = true).
+fof(not_2, axiom, not(true) = false).
+
+% occurs :: Nat -> [Nat] -> Nat
+fof(occurs_1, axiom, ![A]: occurs(A, nil) = zero).
+fof(occurs_2, axiom, ![A, Xs]: occurs_case1(A, Xs, false) = occurs(A, Xs)).
+fof(occurs_3, axiom, ![A, Xs]: occurs_case1(A, Xs, true) = suc(occurs(A, Xs))).
+fof(occurs_4, axiom, ![A, X, Xs]: occurs(A, cons(X, Xs)) = occurs_case1(A, Xs, eqNat(X, A))).
+
 % && :: Bool -> Bool -> Bool
 fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
 fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
@@ -14,34 +40,8 @@ fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
 fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
 fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
 
-% not :: Bool -> Bool
-fof(not_1, axiom, not(false) = true).
-fof(not_2, axiom, not(true) = false).
-
-% del1 :: Nat -> [Nat] -> [Nat]
-fof(del1_1, axiom, ![A]: del1(A, nil) = nil).
-fof(del1_2, axiom, ![X, A, Xs]: del1_case1(X, A, Xs, false) = cons(X, del1(A, Xs))).
-fof(del1_3, axiom, ![X, A, Xs]: del1_case1(X, A, Xs, true) = Xs).
-fof(del1_4, axiom, ![A, X, Xs]: del1(A, cons(X, Xs)) = del1_case1(X, A, Xs, eqNat(X, A))).
-
-% occurs :: Nat -> [Nat] -> Nat
-fof(occurs_1, axiom, ![A]: occurs(A, nil) = zero).
-fof(occurs_2, axiom, ![A, Xs]: occurs_case1(A, Xs, false) = occurs(A, Xs)).
-fof(occurs_3, axiom, ![A, Xs]: occurs_case1(A, Xs, true) = suc(occurs(A, Xs))).
-fof(occurs_4, axiom, ![A, X, Xs]: occurs(A, cons(X, Xs)) = occurs_case1(A, Xs, eqNat(X, A))).
-
-% == :: Nat -> Nat -> Bool   (eqNat)
-fof(eqNat_1, axiom, eqNat(zero, zero) = true).
-fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
-fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
-fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
-
 % /= :: [Nat] -> [Nat] -> Bool   (neqList_Nat)
 fof(neqList_Nat_1, axiom, ![X, Y]: neqList_Nat(X, Y) = not(eqList_Nat(X, Y))).
-
-% ==> :: Bool -> Bool -> Bool
-fof(implies_1, axiom, ![P]: implies(false, P) = true).
-fof(implies_2, axiom, ![P]: implies(true, P) = P).
 
 % prop_occurs_del1_nonempty :: Nat -> [Nat] -> Bool
 fof(prop_occurs_del1_nonempty_1, axiom, ![A, Xs]: prop_occurs_del1_nonempty(A, Xs) = implies(neqList_Nat(Xs, nil), eqNat(suc(occurs(A, del1(A, Xs))), occurs(A, Xs)))).

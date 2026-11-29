@@ -1,21 +1,21 @@
-fof(elem_Nat_1, axiom, ![X]: elem_Nat(X, nil) = false).
-fof(prop_mset_minus_1, axiom, ![X, Y, Z]: prop_mset_minus(X, Y, Z) = isPerm(mdiff(X, Y), mdiff(Y, Z))).
-fof(del1_2, axiom, ![X, A, Xs]: del1_case1(X, A, Xs, false) = cons(X, del1(A, Xs))).
-fof(del1_3, axiom, ![X, A, Xs]: del1_case1(X, A, Xs, true) = Xs).
 fof(null_1, axiom, null(nil) = true).
-fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
+fof(prop_mset_minus_1, axiom, ![X, Y, Z]: prop_mset_minus(X, Y, Z) = isPerm(mdiff(X, Y), mdiff(Y, Z))).
+fof(del1_4, axiom, ![A, X, Xs]: del1(A, cons(X, Xs)) = del1_case1(X, A, Xs, eqNat(X, A))).
 fof(mdiff_1, axiom, ![Xs]: mdiff(Xs, nil) = Xs).
-fof(del1_1, axiom, ![A]: del1(A, nil) = nil).
+fof(opOr_1, axiom, ![X1]: opOr(false, X1) = X1).
+fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
+fof(elem_Nat_1, axiom, ![X]: elem_Nat(X, nil) = false).
+fof(del1_3, axiom, ![X, A, Xs]: del1_case1(X, A, Xs, true) = Xs).
 fof(isPerm_1, axiom, ![Ys]: isPerm(nil, Ys) = null(Ys)).
-fof(mdiff_2, axiom, ![Xs, Y, Ys]: mdiff(Xs, cons(Y, Ys)) = mdiff(del1(Y, Xs), Ys)).
+fof(elem_Nat_2, axiom, ![X, Y, Ys]: elem_Nat(X, cons(Y, Ys)) = opOr(eqNat(X, Y), elem_Nat(X, Ys))).
 fof(eqNat_1, axiom, eqNat(zero, zero) = true).
 fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
 fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
-fof(null_2, axiom, ![Y, Y1]: null(cons(Y, Y1)) = false).
-fof(opOr_1, axiom, ![X1]: opOr(false, X1) = X1).
-fof(del1_4, axiom, ![A, X, Xs]: del1(A, cons(X, Xs)) = del1_case1(X, A, Xs, eqNat(X, A))).
 fof(opOr_2, axiom, ![X1]: opOr(true, X1) = true).
-fof(elem_Nat_2, axiom, ![X, Y, Ys]: elem_Nat(X, cons(Y, Ys)) = opOr(eqNat(X, Y), elem_Nat(X, Ys))).
+fof(del1_1, axiom, ![A]: del1(A, nil) = nil).
+fof(mdiff_2, axiom, ![Xs, Y, Ys]: mdiff(Xs, cons(Y, Ys)) = mdiff(del1(Y, Xs), Ys)).
+fof(del1_2, axiom, ![X, A, Xs]: del1_case1(X, A, Xs, false) = cons(X, del1(A, Xs))).
+fof(null_2, axiom, ![Y, Y1]: null(cons(Y, Y1)) = false).
 fof(isPerm_2, axiom, ![X, Xs, Ys]: isPerm(cons(X, Xs), Ys) = opAnd(elem_Nat(X, Ys), isPerm(Xs, del1(X, Ys)))).
 fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
 fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
@@ -27,17 +27,17 @@ fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
 
 % == :: Nat -> Nat -> Bool   (eqNat)
 
-% || :: Bool -> Bool -> Bool
-
 % del1 :: Nat -> [Nat] -> [Nat]
 
-% elem :: Nat -> [Nat] -> Bool   (elem_Nat)
-
-% && :: Bool -> Bool -> Bool
+% mdiff :: [Nat] -> [Nat] -> [Nat]
 
 % null :: [t297] -> Bool
 
-% mdiff :: [Nat] -> [Nat] -> [Nat]
+% && :: Bool -> Bool -> Bool
+
+% || :: Bool -> Bool -> Bool
+
+% elem :: Nat -> [Nat] -> Bool   (elem_Nat)
 
 % isPerm :: [Nat] -> [Nat] -> Bool
 

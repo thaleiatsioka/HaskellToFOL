@@ -1,16 +1,16 @@
-fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
-fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
+fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
+fof(eqList_Nat_1, axiom, eqList_Nat(nil, nil) = true).
 fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
-fof(implies_1, axiom, ![P]: implies(false, P) = true).
+fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
 fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
 fof(fn_Nat_List_Nat_1, axiom, ![C, X]: app(fn_Nat_List_Nat(C), X) = eval_Nat_List_Nat(C, X)).
-fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
+fof(implies_1, axiom, ![P]: implies(false, P) = true).
 fof(fn_case_Nat_List_Nat_2, axiom, ![B1, B2, X1]: eval_Nat_List_Nat(fn_case_Nat_List_Nat(B1, B2), suc(X1)) = app(fn_Nat_List_Nat(B2), X1)).
-fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
-fof(eqNat_1, axiom, eqNat(zero, zero) = true).
-fof(eqList_Nat_1, axiom, eqList_Nat(nil, nil) = true).
-fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
 fof(implies_2, axiom, ![P]: implies(true, P) = P).
+fof(eqNat_1, axiom, eqNat(zero, zero) = true).
+fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
+fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
+fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
 fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
 fof(prop_eqopt3_1, axiom, ![F, Y, Zz, Zzs]: prop_eqopt3(F, Y, Zz, Zzs) = implies(eqList_Nat(app(F, Y), cons(Zz, Zzs)), opAnd(eqNat(Zz, zero), eqList_Nat(Zzs, nil)))).
 fof(fn_case_Nat_List_Nat_1, axiom, ![B1, B2]: eval_Nat_List_Nat(fn_case_Nat_List_Nat(B1, B2), zero) = B1).
@@ -25,11 +25,11 @@ fof(fn_const_Nat_List_Nat_1, axiom, ![V, X]: eval_Nat_List_Nat(fn_const_Nat_List
 
 % == :: Nat -> Nat -> Bool   (eqNat)
 
+% ==> :: Bool -> Bool -> Bool
+
 % && :: Bool -> Bool -> Bool
 
 % == :: [Nat] -> [Nat] -> Bool   (eqList_Nat)
-
-% ==> :: Bool -> Bool -> Bool
 
 % prop_eqopt3 :: (Nat -> [Nat]) -> Nat -> Nat -> [Nat] -> Bool
 

@@ -14,6 +14,12 @@ fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
 fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
 fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
 
+% == :: [Nat] -> [Nat] -> Bool   (eqList_Nat)
+fof(eqList_Nat_1, axiom, eqList_Nat(nil, nil) = true).
+fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
+fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
+fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
+
 % ++ :: [t1323] -> [t1323] -> [t1323]
 fof(opAppend_1, axiom, ![Ys]: opAppend(nil, Ys) = Ys).
 fof(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppend(Xs, Ys))).
@@ -21,12 +27,6 @@ fof(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppen
 % reverse :: [t1576] -> [t1576]
 fof(reverse_1, axiom, reverse(nil) = nil).
 fof(reverse_2, axiom, ![X, Xs]: reverse(cons(X, Xs)) = opAppend(reverse(Xs), cons(X, nil))).
-
-% == :: [Nat] -> [Nat] -> Bool   (eqList_Nat)
-fof(eqList_Nat_1, axiom, eqList_Nat(nil, nil) = true).
-fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
-fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
-fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
 
 % prop_rev_app :: [Nat] -> [Nat] -> Bool
 fof(prop_rev_app_1, axiom, ![Xs, Ys]: prop_rev_app(Xs, Ys) = eqList_Nat(reverse(opAppend(Xs, Ys)), opAppend(reverse(Ys), reverse(Xs)))).

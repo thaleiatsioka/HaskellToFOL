@@ -1,52 +1,52 @@
-fof(ltNat_2, axiom, ![Y]: ltNat(zero, suc(Y)) = true).
-fof(fn_const_Nat_Nat_1, axiom, ![V, X]: eval_Nat_Nat(fn_const_Nat_Nat(V), X) = V).
-fof(map_1, axiom, ![F]: map(F, nil) = nil).
-fof(opOr_2, axiom, ![X1]: opOr(true, X1) = true).
-fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
-fof(plusNat_2, axiom, ![M, N]: plusNat(suc(M), N) = suc(plusNat(M, N))).
-fof(fn_Nat_Nat_1, axiom, ![C, X]: app(fn_Nat_Nat(C), X) = eval_Nat_Nat(C, X)).
-fof(upt_3, axiom, ![M, N]: upt(M, N) = upt_case1(M, N, ltNat(M, N))).
-fof(implies_2, axiom, ![P]: implies(true, P) = P).
-fof(modN_2, axiom, ![M, N]: modN_case2(M, N, true) = M).
 fof(lcmN_2, axiom, ![M, N]: lcmN_case1(M, N, true) = zero).
-fof(lcmN_3, axiom, ![M, N]: lcmN(M, N) = lcmN_case1(M, N, opOr(eqNat(M, zero), eqNat(N, zero)))).
-fof(divN_1, axiom, ![M, N]: divN_case2(M, N, false) = suc(divN(minusNat(M, N), N))).
-fof(prop_lcm_upt_1, axiom, ![F, I, N, M]: prop_lcm_upt(F, I, N, M) = implies(ltNat(I, minusNat(N, M)), eqNat(app(F, lcmN(M, I)), opIndex(map(F, upt(M, N)), I)))).
-fof(fn_case_Nat_Nat_2, axiom, ![B1, B2, X1]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), suc(X1)) = app(fn_Nat_Nat(B2), X1)).
-fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
-fof(plusNat_1, axiom, ![N]: plusNat(zero, N) = N).
-fof(divN_4, axiom, ![M, N]: divN_case1(M, N, true) = zero).
-fof(minusNat_2, axiom, ![Y]: minusNat(zero, suc(Y)) = zero).
-fof(gcdN_1, axiom, ![N, M]: gcdN_case1(N, M, false) = gcdN(N, modN(M, N))).
-fof(modN_5, axiom, ![M, N]: modN(M, N) = modN_case1(M, N, eqNat(N, zero))).
-fof(divN_2, axiom, ![M, N]: divN_case2(M, N, true) = zero).
-fof(implies_1, axiom, ![P]: implies(false, P) = true).
-fof(fn_suc_Nat_Nat_1, axiom, ![X]: eval_Nat_Nat(fn_suc_Nat_Nat, X) = suc(X)).
-fof(modN_4, axiom, ![M, N]: modN_case1(M, N, true) = M).
-fof(fn_case_Nat_Nat_1, axiom, ![B1, B2]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), zero) = B1).
-fof(minusNat_3, axiom, ![M, Y]: minusNat(suc(M), suc(Y)) = minusNat(M, Y)).
-fof(ltNat_1, axiom, ltNat(zero, zero) = false).
-fof(minusNat_1, axiom, ![M]: minusNat(M, zero) = M).
-fof(gcdN_3, axiom, ![M, N]: gcdN(M, N) = gcdN_case1(N, M, eqNat(N, zero))).
-fof(map_2, axiom, ![F, X, Xs]: map(F, cons(X, Xs)) = cons(app(F, X), map(F, Xs))).
-fof(ltNat_4, axiom, ![M, N]: ltNat(suc(M), suc(N)) = ltNat(M, N)).
-fof(modN_1, axiom, ![M, N]: modN_case2(M, N, false) = modN(minusNat(M, N), N)).
-fof(eqNat_1, axiom, eqNat(zero, zero) = true).
-fof(timesNat_1, axiom, ![N]: timesNat(zero, N) = zero).
+fof(fn_const_Nat_Nat_1, axiom, ![V, X]: eval_Nat_Nat(fn_const_Nat_Nat(V), X) = V).
 fof(modN_3, axiom, ![M, N]: modN_case1(M, N, false) = modN_case2(M, N, ltNat(M, N))).
 fof(ltNat_3, axiom, ![M]: ltNat(suc(M), zero) = false).
 fof(opOr_1, axiom, ![X1]: opOr(false, X1) = X1).
-fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
-fof(divN_3, axiom, ![M, N]: divN_case1(M, N, false) = divN_case2(M, N, ltNat(M, N))).
+fof(ltNat_1, axiom, ltNat(zero, zero) = false).
+fof(fn_Nat_Nat_1, axiom, ![C, X]: app(fn_Nat_Nat(C), X) = eval_Nat_Nat(C, X)).
+fof(modN_2, axiom, ![M, N]: modN_case2(M, N, true) = M).
+fof(upt_3, axiom, ![M, N]: upt(M, N) = upt_case1(M, N, ltNat(M, N))).
+fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
+fof(gcdN_3, axiom, ![M, N]: gcdN(M, N) = gcdN_case1(N, M, eqNat(N, zero))).
 fof(opIndex_1, axiom, ![X, Xs]: opIndex(cons(X, Xs), zero) = X).
-fof(timesNat_2, axiom, ![M, N]: timesNat(suc(M), N) = plusNat(N, timesNat(M, N))).
-fof(upt_1, axiom, ![M, N]: upt_case1(M, N, false) = nil).
-fof(opIndex_2, axiom, ![X, Xs, N]: opIndex(cons(X, Xs), suc(N)) = opIndex(Xs, N)).
-fof(lcmN_1, axiom, ![M, N]: lcmN_case1(M, N, false) = divN(timesNat(M, N), gcdN(M, N))).
-fof(gcdN_2, axiom, ![N, M]: gcdN_case1(N, M, true) = M).
-fof(fn_id_Nat_Nat_1, axiom, ![X]: eval_Nat_Nat(fn_id_Nat_Nat, X) = X).
+fof(minusNat_3, axiom, ![M, Y]: minusNat(suc(M), suc(Y)) = minusNat(M, Y)).
+fof(prop_lcm_upt_1, axiom, ![F, I, N, M]: prop_lcm_upt(F, I, N, M) = implies(ltNat(I, minusNat(N, M)), eqNat(app(F, lcmN(M, I)), opIndex(map(F, upt(M, N)), I)))).
+fof(fn_case_Nat_Nat_2, axiom, ![B1, B2, X1]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), suc(X1)) = app(fn_Nat_Nat(B2), X1)).
+fof(plusNat_1, axiom, ![N]: plusNat(zero, N) = N).
+fof(implies_2, axiom, ![P]: implies(true, P) = P).
+fof(divN_3, axiom, ![M, N]: divN_case1(M, N, false) = divN_case2(M, N, ltNat(M, N))).
+fof(timesNat_1, axiom, ![N]: timesNat(zero, N) = zero).
+fof(ltNat_4, axiom, ![M, N]: ltNat(suc(M), suc(N)) = ltNat(M, N)).
+fof(implies_1, axiom, ![P]: implies(false, P) = true).
+fof(divN_1, axiom, ![M, N]: divN_case2(M, N, false) = suc(divN(minusNat(M, N), N))).
 fof(upt_2, axiom, ![M, N]: upt_case1(M, N, true) = cons(M, upt(suc(M), N))).
+fof(fn_suc_Nat_Nat_1, axiom, ![X]: eval_Nat_Nat(fn_suc_Nat_Nat, X) = suc(X)).
+fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
+fof(fn_case_Nat_Nat_1, axiom, ![B1, B2]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), zero) = B1).
+fof(timesNat_2, axiom, ![M, N]: timesNat(suc(M), N) = plusNat(N, timesNat(M, N))).
+fof(lcmN_1, axiom, ![M, N]: lcmN_case1(M, N, false) = divN(timesNat(M, N), gcdN(M, N))).
+fof(plusNat_2, axiom, ![M, N]: plusNat(suc(M), N) = suc(plusNat(M, N))).
+fof(map_2, axiom, ![F, X, Xs]: map(F, cons(X, Xs)) = cons(app(F, X), map(F, Xs))).
+fof(modN_4, axiom, ![M, N]: modN_case1(M, N, true) = M).
+fof(upt_1, axiom, ![M, N]: upt_case1(M, N, false) = nil).
+fof(eqNat_1, axiom, eqNat(zero, zero) = true).
+fof(opIndex_2, axiom, ![X, Xs, N]: opIndex(cons(X, Xs), suc(N)) = opIndex(Xs, N)).
+fof(minusNat_1, axiom, ![M]: minusNat(M, zero) = M).
+fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
+fof(lcmN_3, axiom, ![M, N]: lcmN(M, N) = lcmN_case1(M, N, opOr(eqNat(M, zero), eqNat(N, zero)))).
+fof(ltNat_2, axiom, ![Y]: ltNat(zero, suc(Y)) = true).
+fof(opOr_2, axiom, ![X1]: opOr(true, X1) = true).
+fof(divN_2, axiom, ![M, N]: divN_case2(M, N, true) = zero).
+fof(modN_5, axiom, ![M, N]: modN(M, N) = modN_case1(M, N, eqNat(N, zero))).
+fof(minusNat_2, axiom, ![Y]: minusNat(zero, suc(Y)) = zero).
 fof(divN_5, axiom, ![M, N]: divN(M, N) = divN_case1(M, N, eqNat(N, zero))).
+fof(gcdN_1, axiom, ![N, M]: gcdN_case1(N, M, false) = gcdN(N, modN(M, N))).
+fof(gcdN_2, axiom, ![N, M]: gcdN_case1(N, M, true) = M).
+fof(map_1, axiom, ![F]: map(F, nil) = nil).
+fof(fn_id_Nat_Nat_1, axiom, ![X]: eval_Nat_Nat(fn_id_Nat_Nat, X) = X).
+fof(modN_1, axiom, ![M, N]: modN_case2(M, N, false) = modN(minusNat(M, N), N)).
+fof(divN_4, axiom, ![M, N]: divN_case1(M, N, true) = zero).
 % Generated by hs2fol from Isabelle.hs
 % Property prop_lcm_upt :: (Nat -> Nat) -> Nat -> Nat -> Nat -> Bool
 % No axioms for datatypes: a proof of the conjecture is a computation
@@ -55,33 +55,33 @@ fof(divN_5, axiom, ![M, N]: divN(M, N) = divN_case1(M, N, eqNat(N, zero))).
 
 % typed function codes (for function-valued counterexamples)
 
-% modN :: Nat -> Nat -> Nat
-
-% + :: Nat -> Nat -> Nat   (plusNat)
-
-% || :: Bool -> Bool -> Bool
-
-% gcdN :: Nat -> Nat -> Nat
-
-% * :: Nat -> Nat -> Nat   (timesNat)
-
-% divN :: Nat -> Nat -> Nat
-
-% upt :: Nat -> Nat -> [Nat]
-
-% map :: (t401 -> t402) -> [t401] -> [t402]
-
-% !! :: [t1909] -> Nat -> t1909
-
-% lcmN :: Nat -> Nat -> Nat
-
 % == :: Nat -> Nat -> Bool   (eqNat)
 
-% - :: Nat -> Nat -> Nat   (minusNat)
+% ==> :: Bool -> Bool -> Bool
 
 % < :: Nat -> Nat -> Bool   (ltNat)
 
-% ==> :: Bool -> Bool -> Bool
+% map :: (t401 -> t402) -> [t401] -> [t402]
+
+% - :: Nat -> Nat -> Nat   (minusNat)
+
+% divN :: Nat -> Nat -> Nat
+
+% modN :: Nat -> Nat -> Nat
+
+% gcdN :: Nat -> Nat -> Nat
+
+% !! :: [t1909] -> Nat -> t1909
+
+% || :: Bool -> Bool -> Bool
+
+% + :: Nat -> Nat -> Nat   (plusNat)
+
+% * :: Nat -> Nat -> Nat   (timesNat)
+
+% lcmN :: Nat -> Nat -> Nat
+
+% upt :: Nat -> Nat -> [Nat]
 
 % prop_lcm_upt :: (Nat -> Nat) -> Nat -> Nat -> Nat -> Bool
 

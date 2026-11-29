@@ -1,28 +1,28 @@
 % Running in auto input_syntax mode. Trying TPTP
 % Detected formulas, will run a generic FOF schedule.
 % WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
-% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=808440048:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_occurs_replace.s1 for (1ds/107Mi)
-%  found proof, printing to "/tmp/vampire-proof-11114-11116"...
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=2196901799:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_occurs_replace.s1 for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-7132-7134"...
 % SZS answers Tuple [∀X0.[suc(X0),zero,cons(zero,nil)]|_] for prop_occurs_replace.s1
 % ...printing done.
 % Refutation found. Thanks to Tanya!
 % SZS status Theorem for prop_occurs_replace.s1
 % SZS output start Proof for prop_occurs_replace.s1
 fof(f1,axiom,(
-  eqNat(zero,zero) = true),
-  file('results/isabelle/problems/shuffled/prop_occurs_replace.s1.p','eqNat_1')).
+  ! [X0, X1] : (replace(X0,X1,nil) = nil)),
+  file('results/isabelle/problems/shuffled/prop_occurs_replace.s1.p','replace_1')).
 fof(f2,axiom,(
   ! [X0, X1, X2] : (prop_occurs_replace(X0,X1,X2) = eqNat(occurs(X0,X2),occurs(X1,replace(X0,X1,X2))))),
   file('results/isabelle/problems/shuffled/prop_occurs_replace.s1.p','prop_occurs_replace_1')).
 fof(f3,axiom,(
-  ! [X0, X1] : (replace(X0,X1,nil) = nil)),
-  file('results/isabelle/problems/shuffled/prop_occurs_replace.s1.p','replace_1')).
+  eqNat(zero,zero) = true),
+  file('results/isabelle/problems/shuffled/prop_occurs_replace.s1.p','eqNat_1')).
+fof(f4,axiom,(
+  ! [X0, X1, X2, X3] : (replace(X0,X1,cons(X2,X3)) = replace_case1(X2,X0,X1,X3,eqNat(X2,X0)))),
+  file('results/isabelle/problems/shuffled/prop_occurs_replace.s1.p','replace_4')).
 fof(f5,axiom,(
   ! [X0, X1] : (occurs_case1(X0,X1,false) = occurs(X0,X1))),
   file('results/isabelle/problems/shuffled/prop_occurs_replace.s1.p','occurs_2')).
-fof(f6,axiom,(
-  ! [X0, X1, X2, X3] : (replace(X0,X1,cons(X2,X3)) = replace_case1(X2,X0,X1,X3,eqNat(X2,X0)))),
-  file('results/isabelle/problems/shuffled/prop_occurs_replace.s1.p','replace_4')).
 fof(f7,axiom,(
   ! [X0, X1] : (occurs_case1(X0,X1,true) = suc(occurs(X0,X1)))),
   file('results/isabelle/problems/shuffled/prop_occurs_replace.s1.p','occurs_3')).
@@ -33,11 +33,11 @@ fof(f10,axiom,(
   ! [X0] : (occurs(X0,nil) = zero)),
   file('results/isabelle/problems/shuffled/prop_occurs_replace.s1.p','occurs_1')).
 fof(f11,axiom,(
-  ! [X0, X1, X2, X3] : (replace_case1(X0,X1,X2,X3,false) = cons(X0,replace(X1,X2,X3)))),
-  file('results/isabelle/problems/shuffled/prop_occurs_replace.s1.p','replace_2')).
-fof(f12,axiom,(
   ! [X0] : (eqNat(zero,suc(X0)) = false)),
   file('results/isabelle/problems/shuffled/prop_occurs_replace.s1.p','eqNat_2')).
+fof(f12,axiom,(
+  ! [X0, X1, X2, X3] : (replace_case1(X0,X1,X2,X3,false) = cons(X0,replace(X1,X2,X3)))),
+  file('results/isabelle/problems/shuffled/prop_occurs_replace.s1.p','replace_2')).
 fof(f14,conjecture,(
   ? [X0, X1, X2] : (prop_occurs_replace(X0,X1,X2) = false)),
   file('results/isabelle/problems/shuffled/prop_occurs_replace.s1.p','prop_occurs_replace')).
@@ -51,20 +51,20 @@ fof(f17,plain,(
   ! [X0, X1, X2] : ((prop_occurs_replace(X0,X1,X2) != false) | ~ans0(X0,X1,X2))),
   inference(ennf_transformation,[],[f16])).
 fof(f18,plain,(
-  eqNat(zero,zero) = true),
+  (! [X0,X1] : (nil = replace(X0,X1,nil)))),
   inference(cnf_transformation,[],[f1])).
 fof(f19,plain,(
   (! [X0,X1,X2] : (prop_occurs_replace(X0,X1,X2) = eqNat(occurs(X0,X2),occurs(X1,replace(X0,X1,X2)))))),
   inference(cnf_transformation,[],[f2])).
 fof(f20,plain,(
-  (! [X0,X1] : (nil = replace(X0,X1,nil)))),
+  eqNat(zero,zero) = true),
   inference(cnf_transformation,[],[f3])).
+fof(f21,plain,(
+  (! [X0,X1,X2,X3] : (replace(X0,X1,cons(X2,X3)) = replace_case1(X2,X0,X1,X3,eqNat(X2,X0))))),
+  inference(cnf_transformation,[],[f4])).
 fof(f22,plain,(
   (! [X0,X1] : (occurs_case1(X0,X1,false) = occurs(X0,X1)))),
   inference(cnf_transformation,[],[f5])).
-fof(f23,plain,(
-  (! [X0,X1,X2,X3] : (replace(X0,X1,cons(X2,X3)) = replace_case1(X2,X0,X1,X3,eqNat(X2,X0))))),
-  inference(cnf_transformation,[],[f6])).
 fof(f24,plain,(
   (! [X0,X1] : (occurs_case1(X0,X1,true) = suc(occurs(X0,X1))))),
   inference(cnf_transformation,[],[f7])).
@@ -75,10 +75,10 @@ fof(f27,plain,(
   (! [X0] : (zero = occurs(X0,nil)))),
   inference(cnf_transformation,[],[f10])).
 fof(f28,plain,(
-  (! [X0,X1,X2,X3] : (replace_case1(X0,X1,X2,X3,false) = cons(X0,replace(X1,X2,X3))))),
+  (! [X0] : (false = eqNat(zero,suc(X0))))),
   inference(cnf_transformation,[],[f11])).
 fof(f29,plain,(
-  (! [X0] : (false = eqNat(zero,suc(X0))))),
+  (! [X0,X1,X2,X3] : (replace_case1(X0,X1,X2,X3,false) = cons(X0,replace(X1,X2,X3))))),
   inference(cnf_transformation,[],[f12])).
 fof(f31,plain,(
   (! [X0,X1,X2] : (prop_occurs_replace(X0,X1,X2) != false | ~ans0(X0,X1,X2)))),
@@ -125,12 +125,12 @@ fof(f44,plain,(
 fof(f46,plain,(
   (! [X0] : (zero = sF1(X0,nil)))),
   inference(superposition,[],[f35,f38])).
-fof(f51,plain,(
+fof(f52,plain,(
   (! [X0,X1] : (false = eqNat(zero,occurs_case1(X0,X1,true))))),
-  inference(superposition,[],[f29,f33])).
+  inference(superposition,[],[f28,f33])).
 fof(f69,plain,(
   (! [X0,X1] : (occurs_case1(suc(X0),cons(zero,X1),false) = occurs_case1(suc(X0),X1,false)))),
-  inference(superposition,[],[f34,f29])).
+  inference(superposition,[],[f34,f28])).
 fof(f75,plain,(
   (! [X0,X1,X2] : (occurs_case1(X0,X1,eqNat(X2,X0)) = sF1(X0,cons(X2,X1))))),
   inference(superposition,[],[f38,f34])).
@@ -142,43 +142,43 @@ fof(f83,plain,(
   inference(forward_demodulation,[],[f80,f38])).
 fof(f88,plain,(
   (! [X0] : (sF1(zero,cons(zero,X0)) = occurs_case1(zero,X0,true)))),
-  inference(superposition,[],[f75,f18])).
+  inference(superposition,[],[f75,f20])).
 fof(f142,plain,(
   (! [X0,X1,X2] : (ans0(X0,X1,X2)))),
   introduced(theory,[answer_literal_resolver],[])).
-fof(f193,plain,(
+fof(f191,plain,(
   (! [X0,X1,X2] : (replace(suc(X0),X1,cons(zero,X2)) = replace_case1(zero,suc(X0),X1,X2,false)))),
-  inference(superposition,[],[f23,f29])).
-fof(f200,plain,(
+  inference(superposition,[],[f21,f28])).
+fof(f202,plain,(
   (! [X0,X1,X2] : (replace(suc(X0),X1,cons(zero,X2)) = cons(zero,replace(suc(X0),X1,X2))))),
-  inference(forward_demodulation,[],[f193,f28])).
-fof(f403,plain,(
+  inference(forward_demodulation,[],[f191,f29])).
+fof(f541,plain,(
   (! [X0,X1] : (cons(zero,nil) = replace(suc(X0),X1,cons(zero,nil))))),
-  inference(superposition,[],[f200,f20])).
-fof(f418,plain,(
+  inference(superposition,[],[f202,f18])).
+fof(f557,plain,(
   (! [X0,X1] : (sF2(X0,suc(X1),cons(zero,nil)) = sF1(X0,cons(zero,nil))))),
-  inference(superposition,[],[f44,f403])).
-fof(f437,plain,(
+  inference(superposition,[],[f44,f541])).
+fof(f573,plain,(
   (! [X0,X1] : (sF3(suc(X1),cons(zero,nil),X0) = eqNat(sF1(suc(X1),cons(zero,nil)),sF1(X0,cons(zero,nil)))))),
-  inference(superposition,[],[f42,f418])).
-fof(f438,plain,(
+  inference(superposition,[],[f42,f557])).
+fof(f574,plain,(
   (! [X0,X1] : (sF3(suc(X1),cons(zero,nil),X0) = eqNat(sF1(suc(X1),nil),sF1(X0,cons(zero,nil)))))),
-  inference(forward_demodulation,[],[f437,f83])).
-fof(f439,plain,(
+  inference(forward_demodulation,[],[f573,f83])).
+fof(f575,plain,(
   (! [X0,X1] : (sF3(suc(X1),cons(zero,nil),X0) = eqNat(zero,sF1(X0,cons(zero,nil)))))),
-  inference(forward_demodulation,[],[f438,f46])).
-fof(f649,plain,(
-  (! [X0,X1] : (false != eqNat(zero,sF1(X0,cons(zero,nil))) | ~ans0(suc(X1),X0,cons(zero,nil))))),
-  inference(superposition,[],[f43,f439])).
-fof(f650,plain,(
-  (! [X0] : (false != eqNat(zero,occurs_case1(zero,nil,true)) | ~ans0(suc(X0),zero,cons(zero,nil))))),
-  inference(superposition,[],[f649,f88])).
+  inference(forward_demodulation,[],[f574,f46])).
 fof(f655,plain,(
-  (! [X0] : (~ans0(suc(X0),zero,cons(zero,nil))))),
-  inference(forward_subsumption_resolution,[],[f650,f51])).
+  (! [X0,X1] : (false != eqNat(zero,sF1(X0,cons(zero,nil))) | ~ans0(suc(X1),X0,cons(zero,nil))))),
+  inference(superposition,[],[f43,f575])).
 fof(f656,plain,(
+  (! [X0] : (false != eqNat(zero,occurs_case1(zero,nil,true)) | ~ans0(suc(X0),zero,cons(zero,nil))))),
+  inference(superposition,[],[f655,f88])).
+fof(f661,plain,(
+  (! [X0] : (~ans0(suc(X0),zero,cons(zero,nil))))),
+  inference(forward_subsumption_resolution,[],[f656,f52])).
+fof(f662,plain,(
   $false),
-  inference(unit_resulting_resolution,[],[f655,f142])).
+  inference(unit_resulting_resolution,[],[f661,f142])).
 % SZS output end Proof for prop_occurs_replace.s1
 % ------------------------------
 % Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
@@ -186,4 +186,4 @@ fof(f656,plain,(
 % Termination reason: Refutation
 % Time elapsed: 0.007 s
 % Peak memory usage: 9 MB
-% Success in time 0.009 s
+% Success in time 0.01 s

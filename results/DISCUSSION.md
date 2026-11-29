@@ -16,28 +16,36 @@ first-order arguments no such problem can arise: ill-typed parts of an
 answer are never inspected by the (typed) pattern matching, and the
 back-mapper replaces them.
 
-**Coverage.**  In the default axiom order the provers find 39 of the 40
-falsifiable properties: Vampire 39, Twee 39, E 37.  Most answers take well
-under a second; the slowest are `prop_lcm_upt` (unary `lcm`) and
-`prop_sorted_remdups`.  Across all four orders tried (see below) every one of the
-40 is found by some prover.  The hard case is `prop_pythagoras`
+**Coverage.**  In the default (bottom-up) axiom order the provers find
+all 40 falsifiable properties: Vampire 40, Twee 39, E 36.  Most answers
+take well under a second.  The hard case is `prop_pythagoras`
 (`x > 0 ==> y > 0 ==> z > 0 ==> x*x + y*y /= z*z`): the smallest
-counterexample (3, 4, 5) needs 25 in unary, and only Vampire finds it, in
-17 s, in just one of the four orders.  Random testing does better here
-(QuickCheck with 10,000 tests always finds it).
+counterexample (3, 4, 5) needs 25 in unary, and only Vampire finds it (17 s).
+Random testing does better here (QuickCheck with 10,000 tests always
+finds it).  Other answers close to the 60 s limit: E on `prop_lcm_upt`
+(54–59 s when it succeeds; 74 s in the default order with a longer limit)
+and Twee on `prop_sorted_remdups` (59 s).
 
 **Sensitivity to axiom order.**  The order of the axioms in the input is
-logically irrelevant, but it changes the provers' search.  Each falsifiable property was
-run in the default order and in 3 random orders.  For 37 of the 40
-properties every prover succeeds in all four orders.  The exceptions are
-`prop_pythagoras` (Vampire 1/4, E and Twee 0/4), `prop_append_cons` for E
-(2/4, 13–14 s when it succeeds) and `prop_transpose_transpose` for E (0/4).
-On `prop_pythagoras` alone, Vampire solved 7 of 10 further random orders,
-always in about 17 s.  Results near the time limit therefore depend on
-arbitrary choices in the output, and a single run per problem understates
-what the provers can do.  hs2fol now emits the function builders first, then
-the definitions in reverse order of discovery (callees tend to come before
-callers), and the property's definition last, just before the conjecture.
+logically irrelevant, but it changes the provers' search.  hs2fol emits the
+definitions **bottom-up**: every function after the functions it calls,
+the property's definition last, just before the conjecture.  This is the
+layout of a hand-written version of `prop_pythagoras` that Vampire
+solved while hs2fol's earlier order (reverse order of discovery, which put
+`timesNat` before `plusNat`) did not.  For `prop_pythagoras` all 8
+bottom-up orders tried were solved by Vampire in about 17 s; random orders
+(which interleave equations of different functions) were solved in roughly
+two thirds of the cases.  Over the whole suite, bottom-up compared with the
+earlier order gains `prop_pythagoras` for Vampire and loses `prop_lcm_upt`
+for E (which was already at 47–53 s), and changes nothing else.
+
+Each falsifiable property was also run in 3 random orders.  For 36 of the
+40 properties every prover succeeds in all four orders.  The exceptions are
+`prop_pythagoras` (Vampire 2/4, E and Twee 0/4), `prop_lcm_upt` for E
+(3/4), `prop_append_cons` for E (2/4) and `prop_transpose_transpose` for E
+(0/4).  Results near the time limit therefore depend on arbitrary choices
+in the output, and a single run per problem understates what the provers
+can do.
 
 **Benchmark fidelity.**  Isabelle assumptions written
 `[| A; B |] ==> C` or `A ==> B ==> C` are now translated as nested
@@ -53,7 +61,7 @@ exactly the properties whose antecedent is an *equation*:
 
 | property | antecedent | QuickCheck basic (100 / 10,000 tests) | provers |
 |---|---|---|---|
-| `prop_append_cons` | `ys == x : xs1 ==> zs == xs1 ++ xs ==>` | gives up in every run (1,000 / 100,000 discards) | Vampire, Twee 0.2 s; E 13 s in 2 of 4 orders |
+| `prop_append_cons` | `ys == x : xs1 ==> zs == xs1 ++ xs ==>` | gives up in every run (1,000 / 100,000 discards) | Vampire, Twee 0.3 s; E 11–15 s in 2 of 4 orders |
 | `prop_eqopt4` | `f y == x : x' : xs` | 80% give up, 20% found | all three, ≤ 0.1 s |
 | `prop_eqopt6` | `f y == x : x : xs` | 84% / 80% give up | all three, ≤ 0.1 s |
 | `prop_eqopt3` | `f y == zz : zzs` | 12% / 5% give up | all three, 0.0 s |

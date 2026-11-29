@@ -10,20 +10,9 @@ fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
 fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
 fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
 
-% not :: Bool -> Bool
-fof(not_1, axiom, not(false) = true).
-fof(not_2, axiom, not(true) = false).
-
-% * :: Nat -> Nat -> Nat   (timesNat)
-fof(timesNat_1, axiom, ![N]: timesNat(zero, N) = zero).
-fof(timesNat_2, axiom, ![M, N]: timesNat(suc(M), N) = plusNat(N, timesNat(M, N))).
-
-% + :: Nat -> Nat -> Nat   (plusNat)
-fof(plusNat_1, axiom, ![N]: plusNat(zero, N) = N).
-fof(plusNat_2, axiom, ![M, N]: plusNat(suc(M), N) = suc(plusNat(M, N))).
-
-% /= :: Nat -> Nat -> Bool   (neqNat)
-fof(neqNat_1, axiom, ![X, Y]: neqNat(X, Y) = not(eqNat(X, Y))).
+% ==> :: Bool -> Bool -> Bool
+fof(implies_1, axiom, ![P]: implies(false, P) = true).
+fof(implies_2, axiom, ![P]: implies(true, P) = P).
 
 % < :: Nat -> Nat -> Bool   (ltNat)
 fof(ltNat_1, axiom, ltNat(zero, zero) = false).
@@ -31,9 +20,20 @@ fof(ltNat_2, axiom, ![Y]: ltNat(zero, suc(Y)) = true).
 fof(ltNat_3, axiom, ![M]: ltNat(suc(M), zero) = false).
 fof(ltNat_4, axiom, ![M, N]: ltNat(suc(M), suc(N)) = ltNat(M, N)).
 
-% ==> :: Bool -> Bool -> Bool
-fof(implies_1, axiom, ![P]: implies(false, P) = true).
-fof(implies_2, axiom, ![P]: implies(true, P) = P).
+% not :: Bool -> Bool
+fof(not_1, axiom, not(false) = true).
+fof(not_2, axiom, not(true) = false).
+
+% /= :: Nat -> Nat -> Bool   (neqNat)
+fof(neqNat_1, axiom, ![X, Y]: neqNat(X, Y) = not(eqNat(X, Y))).
+
+% + :: Nat -> Nat -> Nat   (plusNat)
+fof(plusNat_1, axiom, ![N]: plusNat(zero, N) = N).
+fof(plusNat_2, axiom, ![M, N]: plusNat(suc(M), N) = suc(plusNat(M, N))).
+
+% * :: Nat -> Nat -> Nat   (timesNat)
+fof(timesNat_1, axiom, ![N]: timesNat(zero, N) = zero).
+fof(timesNat_2, axiom, ![M, N]: timesNat(suc(M), N) = plusNat(N, timesNat(M, N))).
 
 % prop_pythagoras :: Nat -> Nat -> Nat -> Bool
 fof(prop_pythagoras_1, axiom, ![X, Y, Z]: prop_pythagoras(X, Y, Z) = implies(ltNat(zero, X), implies(ltNat(zero, Y), implies(ltNat(zero, Z), neqNat(plusNat(timesNat(X, X), timesNat(Y, Y)), timesNat(Z, Z)))))).

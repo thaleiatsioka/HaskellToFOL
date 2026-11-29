@@ -1,17 +1,17 @@
-fof(mapAdd_3, axiom, ![M1, M2, K]: mapAdd(M1, M2, K) = mapAdd_case1(M1, K, app(M2, K))).
-fof(eqNat_1, axiom, eqNat(zero, zero) = true).
-fof(implies_2, axiom, ![P]: implies(true, P) = P).
-fof(prop_map_add_1, axiom, ![M1, M2, K, V]: prop_map_add(M1, M2, K, V) = implies(eqMaybe_Nat(app(M1, K), just(V)), eqMaybe_Nat(mapAdd(M1, M2, K), just(V)))).
-fof(mapAdd_1, axiom, ![M1, K]: mapAdd_case1(M1, K, nothing) = app(M1, K)).
-fof(fn_Nat_Maybe_Nat_1, axiom, ![C, X]: app(fn_Nat_Maybe_Nat(C), X) = eval_Nat_Maybe_Nat(C, X)).
-fof(implies_1, axiom, ![P]: implies(false, P) = true).
-fof(fn_const_Nat_Maybe_Nat_1, axiom, ![V, X]: eval_Nat_Maybe_Nat(fn_const_Nat_Maybe_Nat(V), X) = V).
-fof(eqMaybe_Nat_4, axiom, ![X, Y]: eqMaybe_Nat(just(X), just(Y)) = eqNat(X, Y)).
-fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
-fof(mapAdd_2, axiom, ![M1, K, V]: mapAdd_case1(M1, K, just(V)) = just(V)).
-fof(eqMaybe_Nat_2, axiom, ![Y]: eqMaybe_Nat(nothing, just(Y)) = false).
 fof(eqMaybe_Nat_3, axiom, ![X]: eqMaybe_Nat(just(X), nothing) = false).
+fof(eqNat_1, axiom, eqNat(zero, zero) = true).
+fof(mapAdd_3, axiom, ![M1, M2, K]: mapAdd(M1, M2, K) = mapAdd_case1(M1, K, app(M2, K))).
+fof(prop_map_add_1, axiom, ![M1, M2, K, V]: prop_map_add(M1, M2, K, V) = implies(eqMaybe_Nat(app(M1, K), just(V)), eqMaybe_Nat(mapAdd(M1, M2, K), just(V)))).
 fof(eqMaybe_Nat_1, axiom, eqMaybe_Nat(nothing, nothing) = true).
+fof(fn_Nat_Maybe_Nat_1, axiom, ![C, X]: app(fn_Nat_Maybe_Nat(C), X) = eval_Nat_Maybe_Nat(C, X)).
+fof(mapAdd_2, axiom, ![M1, K, V]: mapAdd_case1(M1, K, just(V)) = just(V)).
+fof(fn_const_Nat_Maybe_Nat_1, axiom, ![V, X]: eval_Nat_Maybe_Nat(fn_const_Nat_Maybe_Nat(V), X) = V).
+fof(mapAdd_1, axiom, ![M1, K]: mapAdd_case1(M1, K, nothing) = app(M1, K)).
+fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
+fof(eqMaybe_Nat_2, axiom, ![Y]: eqMaybe_Nat(nothing, just(Y)) = false).
+fof(implies_1, axiom, ![P]: implies(false, P) = true).
+fof(implies_2, axiom, ![P]: implies(true, P) = P).
+fof(eqMaybe_Nat_4, axiom, ![X, Y]: eqMaybe_Nat(just(X), just(Y)) = eqNat(X, Y)).
 fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
 fof(fn_case_Nat_Maybe_Nat_1, axiom, ![B1, B2]: eval_Nat_Maybe_Nat(fn_case_Nat_Maybe_Nat(B1, B2), zero) = B1).
 fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
@@ -27,11 +27,11 @@ fof(fn_case_Nat_Maybe_Nat_2, axiom, ![B1, B2, X1]: eval_Nat_Maybe_Nat(fn_case_Na
 
 % == :: Nat -> Nat -> Bool   (eqNat)
 
-% mapAdd :: (Nat -> Maybe Nat) -> (Nat -> Maybe Nat) -> Nat -> Maybe Nat
-
 % == :: Maybe Nat -> Maybe Nat -> Bool   (eqMaybe_Nat)
 
 % ==> :: Bool -> Bool -> Bool
+
+% mapAdd :: (Nat -> Maybe Nat) -> (Nat -> Maybe Nat) -> Nat -> Maybe Nat
 
 % prop_map_add :: (Nat -> Maybe Nat) -> (Nat -> Maybe Nat) -> Nat -> Nat -> Bool
 

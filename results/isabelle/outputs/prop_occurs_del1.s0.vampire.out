@@ -1,20 +1,20 @@
 % Running in auto input_syntax mode. Trying TPTP
 % Detected formulas, will run a generic FOF schedule.
 % WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
-% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=3746392794:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_occurs_del1.s0 for (1ds/107Mi)
-%  found proof, printing to "/tmp/vampire-proof-10812-10814"...
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=2717714159:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_occurs_del1.s0 for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-6831-6833"...
 % SZS answers Tuple [∀X0.[X0,nil]|_] for prop_occurs_del1.s0
 % ...printing done.
 % Refutation found. Thanks to Tanya!
 % SZS status Theorem for prop_occurs_del1.s0
 % SZS output start Proof for prop_occurs_del1.s0
-fof(f2,axiom,(
-  ! [X0] : (eqNat(suc(X0),zero) = false)),
-  file('results/isabelle/problems/shuffled/prop_occurs_del1.s0.p','eqNat_3')).
-fof(f4,axiom,(
+fof(f3,axiom,(
   ! [X0, X1] : (occurs_case1(X0,X1,false) = occurs(X0,X1))),
   file('results/isabelle/problems/shuffled/prop_occurs_del1.s0.p','occurs_2')).
-fof(f10,axiom,(
+fof(f6,axiom,(
+  ! [X0] : (eqNat(suc(X0),zero) = false)),
+  file('results/isabelle/problems/shuffled/prop_occurs_del1.s0.p','eqNat_3')).
+fof(f9,axiom,(
   ! [X0] : (occurs(X0,nil) = zero)),
   file('results/isabelle/problems/shuffled/prop_occurs_del1.s0.p','occurs_1')).
 fof(f12,axiom,(
@@ -32,15 +32,15 @@ fof(f16,plain,(
 fof(f17,plain,(
   ! [X0, X1] : ((false != prop_occurs_del1(X0,X1)) | ~ans0(X0,X1))),
   inference(ennf_transformation,[],[f16])).
-fof(f19,plain,(
+fof(f20,plain,(
+  (! [X0,X1] : (occurs(X0,X1) = occurs_case1(X0,X1,false)))),
+  inference(cnf_transformation,[],[f3])).
+fof(f23,plain,(
   (! [X0] : (false = eqNat(suc(X0),zero)))),
-  inference(cnf_transformation,[],[f2])).
-fof(f21,plain,(
-  (! [X0,X1] : (occurs_case1(X0,X1,false) = occurs(X0,X1)))),
-  inference(cnf_transformation,[],[f4])).
-fof(f27,plain,(
+  inference(cnf_transformation,[],[f6])).
+fof(f26,plain,(
   (! [X0] : (zero = occurs(X0,nil)))),
-  inference(cnf_transformation,[],[f10])).
+  inference(cnf_transformation,[],[f9])).
 fof(f29,plain,(
   (! [X0,X1] : (prop_occurs_del1(X0,X1) = eqNat(suc(occurs(X0,del1(X0,X1))),occurs(X0,X1))))),
   inference(cnf_transformation,[],[f12])).
@@ -49,10 +49,10 @@ fof(f31,plain,(
   inference(cnf_transformation,[],[f17])).
 fof(f32,plain,(
   (! [X0,X1] : (prop_occurs_del1(X0,X1) = eqNat(suc(occurs_case1(X0,del1(X0,X1),false)),occurs_case1(X0,X1,false))))),
-  inference(definition_unfolding,[],[f29,f21,f21])).
-fof(f34,plain,(
+  inference(definition_unfolding,[],[f29,f20,f20])).
+fof(f35,plain,(
   (! [X0] : (zero = occurs_case1(X0,nil,false)))),
-  inference(definition_unfolding,[],[f27,f21])).
+  inference(definition_unfolding,[],[f26,f20])).
 fof(f36,plain,(
   (! [X0,X1] : (false != eqNat(suc(occurs_case1(X0,del1(X0,X1),false)),occurs_case1(X0,X1,false)) | ~ans0(X0,X1)))),
   inference(definition_unfolding,[],[f31,f32])).
@@ -83,18 +83,18 @@ fof(f44,plain,(
 fof(f45,plain,(
   (! [X0,X1] : (false != sF4(X0,X1) | ~ans0(X0,X1)))),
   inference(definition_folding,[],[f36,f44,f42,f40,f38])).
-fof(f47,plain,(
+fof(f46,plain,(
   (! [X0,X1] : (false = eqNat(sF2(X0,X1),zero)))),
-  inference(superposition,[],[f19,f40])).
+  inference(superposition,[],[f23,f40])).
 fof(f49,plain,(
   (! [X0] : (zero = sF3(X0,nil)))),
-  inference(superposition,[],[f34,f42])).
+  inference(superposition,[],[f35,f42])).
 fof(f86,plain,(
   (! [X0] : (eqNat(sF2(X0,nil),zero) = sF4(X0,nil)))),
   inference(superposition,[],[f44,f49])).
 fof(f88,plain,(
   (! [X0] : (false = sF4(X0,nil)))),
-  inference(forward_demodulation,[],[f86,f47])).
+  inference(forward_demodulation,[],[f86,f46])).
 fof(f91,plain,(
   (! [X0] : (false != false | ~ans0(X0,nil)))),
   inference(superposition,[],[f45,f88])).

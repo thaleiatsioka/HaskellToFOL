@@ -1,16 +1,16 @@
 % Running in auto input_syntax mode. Trying TPTP
 % Detected formulas, will run a generic FOF schedule.
 % WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
-% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=2397270996:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_eqopt3.s2 for (1ds/107Mi)
-%  found proof, printing to "/tmp/vampire-proof-16094-16096"...
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=1847589056:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_eqopt3.s2 for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-12132-12134"...
 % SZS answers Tuple [∀X0.[fn_const_Nat_List_Nat(cons(suc(zero),nil)),X0,suc(zero),nil]|_] for prop_eqopt3.s2
 % ...printing done.
 % Refutation found. Thanks to Tanya!
 % SZS status Theorem for prop_eqopt3.s2
 % SZS output start Proof for prop_eqopt3.s2
-fof(f1,axiom,(
-  ! [X0, X1, X2, X3] : (eqList_Nat(cons(X0,X1),cons(X2,X3)) = opAnd(eqNat(X0,X2),eqList_Nat(X1,X3)))),
-  file('results/isabelle/problems/shuffled/prop_eqopt3.s2.p','eqList_Nat_4')).
+fof(f2,axiom,(
+  eqList_Nat(nil,nil) = true),
+  file('results/isabelle/problems/shuffled/prop_eqopt3.s2.p','eqList_Nat_1')).
 fof(f3,axiom,(
   ! [X0, X1] : (eqNat(suc(X0),suc(X1)) = eqNat(X0,X1))),
   file('results/isabelle/problems/shuffled/prop_eqopt3.s2.p','eqNat_4')).
@@ -20,21 +20,21 @@ fof(f5,axiom,(
 fof(f6,axiom,(
   ! [X0, X1] : (app(fn_Nat_List_Nat(X0),X1) = eval_Nat_List_Nat(X0,X1))),
   file('results/isabelle/problems/shuffled/prop_eqopt3.s2.p','fn_Nat_List_Nat_1')).
-fof(f7,axiom,(
-  ! [X0] : (opAnd(false,X0) = false)),
-  file('results/isabelle/problems/shuffled/prop_eqopt3.s2.p','opAnd_1')).
 fof(f9,axiom,(
-  ! [X0] : (opAnd(true,X0) = X0)),
-  file('results/isabelle/problems/shuffled/prop_eqopt3.s2.p','opAnd_2')).
+  ! [X0] : (implies(true,X0) = X0)),
+  file('results/isabelle/problems/shuffled/prop_eqopt3.s2.p','implies_2')).
 fof(f10,axiom,(
   eqNat(zero,zero) = true),
   file('results/isabelle/problems/shuffled/prop_eqopt3.s2.p','eqNat_1')).
 fof(f11,axiom,(
-  eqList_Nat(nil,nil) = true),
-  file('results/isabelle/problems/shuffled/prop_eqopt3.s2.p','eqList_Nat_1')).
+  ! [X0] : (opAnd(false,X0) = false)),
+  file('results/isabelle/problems/shuffled/prop_eqopt3.s2.p','opAnd_1')).
+fof(f12,axiom,(
+  ! [X0] : (opAnd(true,X0) = X0)),
+  file('results/isabelle/problems/shuffled/prop_eqopt3.s2.p','opAnd_2')).
 fof(f13,axiom,(
-  ! [X0] : (implies(true,X0) = X0)),
-  file('results/isabelle/problems/shuffled/prop_eqopt3.s2.p','implies_2')).
+  ! [X0, X1, X2, X3] : (eqList_Nat(cons(X0,X1),cons(X2,X3)) = opAnd(eqNat(X0,X2),eqList_Nat(X1,X3)))),
+  file('results/isabelle/problems/shuffled/prop_eqopt3.s2.p','eqList_Nat_4')).
 fof(f15,axiom,(
   ! [X0, X1, X2, X3] : (prop_eqopt3(X0,X1,X2,X3) = implies(eqList_Nat(app(X0,X1),cons(X2,X3)),opAnd(eqNat(X2,zero),eqList_Nat(X3,nil))))),
   file('results/isabelle/problems/shuffled/prop_eqopt3.s2.p','prop_eqopt3_1')).
@@ -53,9 +53,9 @@ fof(f20,plain,(
 fof(f21,plain,(
   ! [X0, X1, X2, X3] : ((false != prop_eqopt3(fn_Nat_List_Nat(X0),X1,X2,X3)) | ~ans0(X0,X1,X2,X3))),
   inference(ennf_transformation,[],[f20])).
-fof(f22,plain,(
-  (! [X0,X1,X2,X3] : (eqList_Nat(cons(X0,X1),cons(X2,X3)) = opAnd(eqNat(X0,X2),eqList_Nat(X1,X3))))),
-  inference(cnf_transformation,[],[f1])).
+fof(f23,plain,(
+  eqList_Nat(nil,nil) = true),
+  inference(cnf_transformation,[],[f2])).
 fof(f24,plain,(
   (! [X0,X1] : (eqNat(suc(X0),suc(X1)) = eqNat(X0,X1)))),
   inference(cnf_transformation,[],[f3])).
@@ -65,20 +65,20 @@ fof(f26,plain,(
 fof(f27,plain,(
   (! [X0,X1] : (app(fn_Nat_List_Nat(X0),X1) = eval_Nat_List_Nat(X0,X1)))),
   inference(cnf_transformation,[],[f6])).
-fof(f28,plain,(
-  (! [X0] : (false = opAnd(false,X0)))),
-  inference(cnf_transformation,[],[f7])).
 fof(f30,plain,(
-  (! [X0] : (opAnd(true,X0) = X0))),
+  (! [X0] : (implies(true,X0) = X0))),
   inference(cnf_transformation,[],[f9])).
 fof(f31,plain,(
   true = eqNat(zero,zero)),
   inference(cnf_transformation,[],[f10])).
 fof(f32,plain,(
-  true = eqList_Nat(nil,nil)),
+  (! [X0] : (false = opAnd(false,X0)))),
   inference(cnf_transformation,[],[f11])).
+fof(f33,plain,(
+  (! [X0] : (opAnd(true,X0) = X0))),
+  inference(cnf_transformation,[],[f12])).
 fof(f34,plain,(
-  (! [X0] : (implies(true,X0) = X0))),
+  (! [X0,X1,X2,X3] : (eqList_Nat(cons(X0,X1),cons(X2,X3)) = opAnd(eqNat(X0,X2),eqList_Nat(X1,X3))))),
   inference(cnf_transformation,[],[f13])).
 fof(f36,plain,(
   (! [X0,X1,X2,X3] : (prop_eqopt3(X0,X1,X2,X3) = implies(eqList_Nat(app(X0,X1),cons(X2,X3)),opAnd(eqNat(X2,zero),eqList_Nat(X3,nil)))))),
@@ -139,7 +139,7 @@ fof(f60,plain,(
   inference(superposition,[],[f26,f49])).
 fof(f62,plain,(
   true = sF4(nil)),
-  inference(superposition,[],[f32,f51])).
+  inference(superposition,[],[f23,f51])).
 fof(f67,plain,(
   (! [X0,X1] : (sF1(fn_const_Nat_List_Nat(X0),X1) = X0))),
   inference(superposition,[],[f42,f45])).
@@ -148,13 +148,13 @@ fof(f70,plain,(
   inference(superposition,[],[f53,f60])).
 fof(f73,plain,(
   (! [X0,X1] : (false = sF5(suc(X0),X1)))),
-  inference(forward_demodulation,[],[f70,f28])).
+  inference(forward_demodulation,[],[f70,f32])).
 fof(f94,plain,(
   (! [X0,X1,X2,X3] : (sF2(fn_const_Nat_List_Nat(X0),X1,X2,X3) = eqList_Nat(X0,cons(X2,X3))))),
   inference(superposition,[],[f47,f67])).
 fof(f104,plain,(
   (! [X0,X1,X2] : (eqList_Nat(cons(X1,X0),cons(X2,nil)) = opAnd(eqNat(X1,X2),sF4(X0))))),
-  inference(superposition,[],[f22,f51])).
+  inference(superposition,[],[f34,f51])).
 fof(f128,plain,(
   (! [X0,X1,X2,X3] : (sF6(fn_const_Nat_List_Nat(X0),X3,X1,X2) = implies(eqList_Nat(X0,cons(X1,X2)),sF5(X1,X2))))),
   inference(superposition,[],[f55,f94])).
@@ -164,12 +164,12 @@ fof(f277,plain,(
 fof(f2063,plain,(
   (! [X0,X1,X2,X3] : (false != implies(eqList_Nat(X0,cons(X1,X2)),sF5(X1,X2)) | ~ans0(fn_const_Nat_List_Nat(X0),X3,X1,X2)))),
   inference(superposition,[],[f56,f128])).
-fof(f2529,plain,(
+fof(f2521,plain,(
   (! [X0,X1,X2,X3] : (false != implies(opAnd(eqNat(X0,X1),sF4(X2)),sF5(X1,nil)) | ~ans0(fn_const_Nat_List_Nat(cons(X0,X2)),X3,X1,nil)))),
   inference(superposition,[],[f2063,f104])).
 fof(f2822,plain,(
   (! [X0,X1,X2] : (false != implies(opAnd(eqNat(X0,X1),true),sF5(X1,nil)) | ~ans0(fn_const_Nat_List_Nat(cons(X0,nil)),X2,X1,nil)))),
-  inference(superposition,[],[f2529,f62])).
+  inference(superposition,[],[f2521,f62])).
 fof(f2847,plain,(
   (! [X0,X1,X2] : (false != implies(opAnd(eqNat(X0,X1),true),sF5(suc(X1),nil)) | ~ans0(fn_const_Nat_List_Nat(cons(suc(X0),nil)),X2,suc(X1),nil)))),
   inference(superposition,[],[f2822,f24])).
@@ -181,10 +181,10 @@ fof(f2872,plain,(
   inference(superposition,[],[f2851,f31])).
 fof(f2880,plain,(
   (! [X0] : (false != implies(true,false) | ~ans0(fn_const_Nat_List_Nat(cons(suc(zero),nil)),X0,suc(zero),nil)))),
-  inference(forward_demodulation,[],[f2872,f30])).
+  inference(forward_demodulation,[],[f2872,f33])).
 fof(f2883,plain,(
   (! [X0] : (~ans0(fn_const_Nat_List_Nat(cons(suc(zero),nil)),X0,suc(zero),nil)))),
-  inference(forward_subsumption_resolution,[],[f2880,f34])).
+  inference(forward_subsumption_resolution,[],[f2880,f30])).
 fof(f2884,plain,(
   $false),
   inference(unit_resulting_resolution,[],[f2883,f277])).
@@ -195,4 +195,4 @@ fof(f2884,plain,(
 % Termination reason: Refutation
 % Time elapsed: 0.022 s
 % Peak memory usage: 10 MB
-% Success in time 0.023 s
+% Success in time 0.024 s

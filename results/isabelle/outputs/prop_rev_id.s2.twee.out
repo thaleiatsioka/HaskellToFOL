@@ -3,16 +3,16 @@ Here is the input problem:
   Axiom 2 (opAnd_2): opAnd(true, X) = X.
   Axiom 3 (opAnd_1): opAnd(false, X) = false.
   Axiom 4 (opAppend_1): opAppend(nil, X) = X.
-  Axiom 5 (eqNat_1): eqNat(zero, zero) = true.
-  Axiom 6 (eqNat_2): eqNat(zero, suc(X)) = false.
-  Axiom 7 (eqNat_3): eqNat(suc(X), zero) = false.
-  Axiom 8 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
-  Axiom 9 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
-  Axiom 10 (prop_rev_id_1): prop_rev_id(X) = eqList_Nat(reverse(X), X).
+  Axiom 5 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
+  Axiom 6 (prop_rev_id_1): prop_rev_id(X) = eqList_Nat(reverse(X), X).
+  Axiom 7 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 8 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 9 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 10 (reverse_2): reverse(cons(X, Y)) = opAppend(reverse(Y), cons(X, nil)).
   Axiom 11 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
   Axiom 12 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
-  Axiom 13 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
-  Axiom 14 (reverse_2): reverse(cons(X, Y)) = opAppend(reverse(Y), cons(X, nil)).
+  Axiom 13 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 14 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
   Axiom 15 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
   Axiom 16 (reflexivity): equals(X, X) = true.
   Axiom 17 (prop_rev_id): equals(prop_rev_id(X), false) = false.
@@ -22,16 +22,16 @@ Here is the input problem:
 2. opAnd(true, X) -> X
 3. opAnd(false, X) -> false
 4. opAppend(nil, X) -> X
-5. eqNat(zero, zero) -> true
-6. eqNat(zero, suc(X)) -> false
-7. eqNat(suc(X), zero) -> false
-8. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
-9. eqList_Nat(nil, nil) -> true
-10. eqList_Nat(reverse(X), X) -> prop_rev_id(X)
+5. eqList_Nat(nil, nil) -> true
+6. eqList_Nat(reverse(X), X) -> prop_rev_id(X)
+7. eqNat(zero, zero) -> true
+8. eqNat(zero, suc(X)) -> false
+9. eqNat(suc(X), zero) -> false
+10. opAppend(reverse(X), cons(Y, nil)) -> reverse(cons(Y, X))
 11. eqList_Nat(nil, cons(X, Y)) -> false
 12. eqList_Nat(cons(X, Y), nil) -> false
-13. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
-14. opAppend(reverse(X), cons(Y, nil)) -> reverse(cons(Y, X))
+13. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+14. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
 15. eqList_Nat(cons(X, Y), cons(Z, W)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, W))
 16. equals(X, X) -> true
 17. equals(prop_rev_id(X), false) -> false
@@ -62,11 +62,11 @@ The conjecture is true! Here is a proof.
 Axiom 1 (reverse_1): reverse(nil) = nil.
 Axiom 2 (opAnd_1): opAnd(false, X) = false.
 Axiom 3 (opAppend_1): opAppend(nil, X) = X.
-Axiom 4 (eqNat_2): eqNat(zero, suc(X)) = false.
-Axiom 5 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
-Axiom 6 (prop_rev_id_1): prop_rev_id(X) = eqList_Nat(reverse(X), X).
-Axiom 7 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
-Axiom 8 (reverse_2): reverse(cons(X, Y)) = opAppend(reverse(Y), cons(X, nil)).
+Axiom 4 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
+Axiom 5 (prop_rev_id_1): prop_rev_id(X) = eqList_Nat(reverse(X), X).
+Axiom 6 (eqNat_2): eqNat(zero, suc(X)) = false.
+Axiom 7 (reverse_2): reverse(cons(X, Y)) = opAppend(reverse(Y), cons(X, nil)).
+Axiom 8 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
 Axiom 9 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
 
 Goal 1 (prop_rev_id): prop_rev_id(X) = false.
@@ -75,17 +75,17 @@ The goal is true when:
 
 Proof:
   prop_rev_id(cons(suc(X), cons(zero, nil)))
-= { by axiom 6 (prop_rev_id_1) }
+= { by axiom 5 (prop_rev_id_1) }
   eqList_Nat(reverse(cons(suc(X), cons(zero, nil))), cons(suc(X), cons(zero, nil)))
-= { by axiom 8 (reverse_2) }
+= { by axiom 7 (reverse_2) }
   eqList_Nat(opAppend(reverse(cons(zero, nil)), cons(suc(X), nil)), cons(suc(X), cons(zero, nil)))
-= { by axiom 8 (reverse_2) }
+= { by axiom 7 (reverse_2) }
   eqList_Nat(opAppend(opAppend(reverse(nil), cons(zero, nil)), cons(suc(X), nil)), cons(suc(X), cons(zero, nil)))
 = { by axiom 1 (reverse_1) }
   eqList_Nat(opAppend(opAppend(nil, cons(zero, nil)), cons(suc(X), nil)), cons(suc(X), cons(zero, nil)))
 = { by axiom 3 (opAppend_1) }
   eqList_Nat(opAppend(cons(zero, nil), cons(suc(X), nil)), cons(suc(X), cons(zero, nil)))
-= { by axiom 7 (opAppend_2) }
+= { by axiom 8 (opAppend_2) }
   eqList_Nat(cons(zero, opAppend(nil, cons(suc(X), nil))), cons(suc(X), cons(zero, nil)))
 = { by axiom 3 (opAppend_1) }
   eqList_Nat(cons(zero, cons(suc(X), nil)), cons(suc(X), cons(zero, nil)))
@@ -93,9 +93,9 @@ Proof:
   opAnd(eqNat(zero, suc(X)), eqList_Nat(cons(suc(X), nil), cons(zero, nil)))
 = { by axiom 9 (eqList_Nat_4) }
   opAnd(eqNat(zero, suc(X)), opAnd(eqNat(suc(X), zero), eqList_Nat(nil, nil)))
-= { by axiom 5 (eqList_Nat_1) }
+= { by axiom 4 (eqList_Nat_1) }
   opAnd(eqNat(zero, suc(X)), opAnd(eqNat(suc(X), zero), true))
-= { by axiom 4 (eqNat_2) }
+= { by axiom 6 (eqNat_2) }
   opAnd(false, opAnd(eqNat(suc(X), zero), true))
 = { by axiom 2 (opAnd_1) }
   false

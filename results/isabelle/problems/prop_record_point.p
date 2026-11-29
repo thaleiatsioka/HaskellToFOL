@@ -4,16 +4,6 @@
 % of the property to False, i.e. a counterexample.
 
 
-% && :: Bool -> Bool -> Bool
-fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
-fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
-
-% == :: Point -> Point -> Bool   (eqPoint)
-fof(eqPoint_1, axiom, ![X, X2, Y, Y1]: eqPoint(point(X, X2), point(Y, Y1)) = opAnd(eqNat(X, Y), eqNat(X2, Y1))).
-
-% xpos :: Point -> Nat
-fof(xpos_1, axiom, ![R, Y]: xpos(point(R, Y)) = R).
-
 % == :: Nat -> Nat -> Bool   (eqNat)
 fof(eqNat_1, axiom, eqNat(zero, zero) = true).
 fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
@@ -23,6 +13,16 @@ fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
 % ==> :: Bool -> Bool -> Bool
 fof(implies_1, axiom, ![P]: implies(false, P) = true).
 fof(implies_2, axiom, ![P]: implies(true, P) = P).
+
+% && :: Bool -> Bool -> Bool
+fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
+fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
+
+% == :: Point -> Point -> Bool   (eqPoint)
+fof(eqPoint_1, axiom, ![X, X2, Y, Y1]: eqPoint(point(X, X2), point(Y, Y1)) = opAnd(eqNat(X, Y), eqNat(X2, Y1))).
+
+% xpos :: Point -> Nat
+fof(xpos_1, axiom, ![R, Y]: xpos(point(R, Y)) = R).
 
 % prop_record_point :: Point -> Point -> Bool
 fof(prop_record_point_1, axiom, ![R, R_p]: prop_record_point(R, R_p) = implies(eqNat(xpos(R), xpos(R_p)), eqPoint(R, R_p))).

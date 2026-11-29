@@ -4,11 +4,15 @@
 % of the property to False, i.e. a counterexample.
 
 
-% replace :: Nat -> Nat -> [Nat] -> [Nat]
-fof(replace_1, axiom, ![A, B]: replace(A, B, nil) = nil).
-fof(replace_2, axiom, ![X, A, B, Xs]: replace_case1(X, A, B, Xs, false) = cons(X, replace(A, B, Xs))).
-fof(replace_3, axiom, ![X, A, B, Xs]: replace_case1(X, A, B, Xs, true) = cons(B, replace(A, B, Xs))).
-fof(replace_4, axiom, ![A, B, X, Xs]: replace(A, B, cons(X, Xs)) = replace_case1(X, A, B, Xs, eqNat(X, A))).
+% == :: Nat -> Nat -> Bool   (eqNat)
+fof(eqNat_1, axiom, eqNat(zero, zero) = true).
+fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
+fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
+fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
+
+% ==> :: Bool -> Bool -> Bool
+fof(implies_1, axiom, ![P]: implies(false, P) = true).
+fof(implies_2, axiom, ![P]: implies(true, P) = P).
 
 % occurs :: Nat -> [Nat] -> Nat
 fof(occurs_1, axiom, ![A]: occurs(A, nil) = zero).
@@ -16,19 +20,15 @@ fof(occurs_2, axiom, ![A, Xs]: occurs_case1(A, Xs, false) = occurs(A, Xs)).
 fof(occurs_3, axiom, ![A, Xs]: occurs_case1(A, Xs, true) = suc(occurs(A, Xs))).
 fof(occurs_4, axiom, ![A, X, Xs]: occurs(A, cons(X, Xs)) = occurs_case1(A, Xs, eqNat(X, A))).
 
-% == :: Nat -> Nat -> Bool   (eqNat)
-fof(eqNat_1, axiom, eqNat(zero, zero) = true).
-fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
-fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
-fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
-
 % || :: Bool -> Bool -> Bool
 fof(opOr_1, axiom, ![X1]: opOr(false, X1) = X1).
 fof(opOr_2, axiom, ![X1]: opOr(true, X1) = true).
 
-% ==> :: Bool -> Bool -> Bool
-fof(implies_1, axiom, ![P]: implies(false, P) = true).
-fof(implies_2, axiom, ![P]: implies(true, P) = P).
+% replace :: Nat -> Nat -> [Nat] -> [Nat]
+fof(replace_1, axiom, ![A, B]: replace(A, B, nil) = nil).
+fof(replace_2, axiom, ![X, A, B, Xs]: replace_case1(X, A, B, Xs, false) = cons(X, replace(A, B, Xs))).
+fof(replace_3, axiom, ![X, A, B, Xs]: replace_case1(X, A, B, Xs, true) = cons(B, replace(A, B, Xs))).
+fof(replace_4, axiom, ![A, B, X, Xs]: replace(A, B, cons(X, Xs)) = replace_case1(X, A, B, Xs, eqNat(X, A))).
 
 % prop_occurs_replace_ok :: Nat -> Nat -> [Nat] -> Bool
 fof(prop_occurs_replace_ok_1, axiom, ![A, B, Xs]: prop_occurs_replace_ok(A, B, Xs) = implies(opOr(eqNat(occurs(B, Xs), zero), eqNat(A, B)), eqNat(occurs(A, Xs), occurs(B, replace(A, B, Xs))))).

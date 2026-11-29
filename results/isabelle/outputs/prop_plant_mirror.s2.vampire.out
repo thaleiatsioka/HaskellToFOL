@@ -1,34 +1,37 @@
 % Running in auto input_syntax mode. Trying TPTP
 % Detected formulas, will run a generic FOF schedule.
 % WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
-% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=2658076350:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_plant_mirror.s2 for (1ds/107Mi)
-%  found proof, printing to "/tmp/vampire-proof-11287-11289"...
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=1766129427:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_plant_mirror.s2 for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-7305-7307"...
 % SZS answers Tuple [∀X0.[leaf(X0)]|_] for prop_plant_mirror.s2
 % ...printing done.
 % Refutation found. Thanks to Tanya!
 % SZS status Theorem for prop_plant_mirror.s2
 % SZS output start Proof for prop_plant_mirror.s2
-fof(f3,axiom,(
+fof(f6,axiom,(
   ! [X0, X1] : (plant(cons(X0,X1)) = branch(leaf(X0),plant(X1)))),
   file('results/isabelle/problems/shuffled/prop_plant_mirror.s2.p','plant_2')).
-fof(f4,axiom,(
-  ! [X0, X1] : (reverse(cons(X0,X1)) = opAppend(reverse(X1),cons(X0,nil)))),
-  file('results/isabelle/problems/shuffled/prop_plant_mirror.s2.p','reverse_2')).
-fof(f5,axiom,(
+fof(f10,axiom,(
+  ! [X0, X1, X2] : (eqTree(branch(X0,X1),leaf(X2)) = false)),
+  file('results/isabelle/problems/shuffled/prop_plant_mirror.s2.p','eqTree_8')).
+fof(f12,axiom,(
+  plant(nil) = twig),
+  file('results/isabelle/problems/shuffled/prop_plant_mirror.s2.p','plant_1')).
+fof(f14,axiom,(
   ! [X0] : (opAppend(nil,X0) = X0)),
   file('results/isabelle/problems/shuffled/prop_plant_mirror.s2.p','opAppend_1')).
-fof(f9,axiom,(
-  reverse(nil) = nil),
-  file('results/isabelle/problems/shuffled/prop_plant_mirror.s2.p','reverse_1')).
-fof(f13,axiom,(
+fof(f18,axiom,(
+  ! [X0, X1] : (reverse(cons(X0,X1)) = opAppend(reverse(X1),cons(X0,nil)))),
+  file('results/isabelle/problems/shuffled/prop_plant_mirror.s2.p','reverse_2')).
+fof(f22,axiom,(
   ! [X0] : (leaves(leaf(X0)) = cons(X0,nil))),
   file('results/isabelle/problems/shuffled/prop_plant_mirror.s2.p','leaves_2')).
-fof(f21,axiom,(
+fof(f23,axiom,(
   ! [X0] : (mirror(leaf(X0)) = leaf(X0))),
   file('results/isabelle/problems/shuffled/prop_plant_mirror.s2.p','mirror_2')).
 fof(f25,axiom,(
-  ! [X0, X1, X2] : (eqTree(branch(X0,X1),leaf(X2)) = false)),
-  file('results/isabelle/problems/shuffled/prop_plant_mirror.s2.p','eqTree_8')).
+  reverse(nil) = nil),
+  file('results/isabelle/problems/shuffled/prop_plant_mirror.s2.p','reverse_1')).
 fof(f28,axiom,(
   ! [X0] : (prop_plant_mirror(X0) = eqTree(plant(reverse(leaves(X0))),mirror(X0)))),
   file('results/isabelle/problems/shuffled/prop_plant_mirror.s2.p','prop_plant_mirror_1')).
@@ -44,26 +47,29 @@ fof(f31,plain,(
 fof(f32,plain,(
   ! [X0] : ((false != prop_plant_mirror(X0)) | ~ans0(X0))),
   inference(ennf_transformation,[],[f31])).
-fof(f35,plain,(
+fof(f38,plain,(
   (! [X0,X1] : (plant(cons(X0,X1)) = branch(leaf(X0),plant(X1))))),
-  inference(cnf_transformation,[],[f3])).
-fof(f36,plain,(
-  (! [X0,X1] : (reverse(cons(X0,X1)) = opAppend(reverse(X1),cons(X0,nil))))),
-  inference(cnf_transformation,[],[f4])).
-fof(f37,plain,(
-  (! [X0] : (opAppend(nil,X0) = X0))),
-  inference(cnf_transformation,[],[f5])).
-fof(f41,plain,(
-  nil = reverse(nil)),
-  inference(cnf_transformation,[],[f9])).
-fof(f45,plain,(
-  (! [X0] : (cons(X0,nil) = leaves(leaf(X0))))),
-  inference(cnf_transformation,[],[f13])).
-fof(f53,plain,(
-  (! [X0] : (leaf(X0) = mirror(leaf(X0))))),
-  inference(cnf_transformation,[],[f21])).
-fof(f57,plain,(
+  inference(cnf_transformation,[],[f6])).
+fof(f42,plain,(
   (! [X0,X1,X2] : (false = eqTree(branch(X0,X1),leaf(X2))))),
+  inference(cnf_transformation,[],[f10])).
+fof(f44,plain,(
+  twig = plant(nil)),
+  inference(cnf_transformation,[],[f12])).
+fof(f46,plain,(
+  (! [X0] : (opAppend(nil,X0) = X0))),
+  inference(cnf_transformation,[],[f14])).
+fof(f50,plain,(
+  (! [X0,X1] : (reverse(cons(X0,X1)) = opAppend(reverse(X1),cons(X0,nil))))),
+  inference(cnf_transformation,[],[f18])).
+fof(f54,plain,(
+  (! [X0] : (cons(X0,nil) = leaves(leaf(X0))))),
+  inference(cnf_transformation,[],[f22])).
+fof(f55,plain,(
+  (! [X0] : (leaf(X0) = mirror(leaf(X0))))),
+  inference(cnf_transformation,[],[f23])).
+fof(f57,plain,(
+  nil = reverse(nil)),
   inference(cnf_transformation,[],[f25])).
 fof(f60,plain,(
   (! [X0] : (prop_plant_mirror(X0) = eqTree(plant(reverse(leaves(X0))),mirror(X0))))),
@@ -95,36 +101,45 @@ fof(f72,plain,(
 fof(f73,plain,(
   (! [X0] : (false != sF3(X0) | ~ans0(X0)))),
   inference(definition_folding,[],[f66,f72,f70,f68])).
-fof(f78,plain,(
-  (! [X0] : (sF1(leaf(X0)) = reverse(cons(X0,nil))))),
-  inference(superposition,[],[f68,f45])).
+fof(f74,plain,(
+  (! [X0,X1] : (reverse(cons(X0,X1)) = opAppend(reverse(X1),leaves(leaf(X0)))))),
+  inference(forward_demodulation,[],[f50,f54])).
 fof(f81,plain,(
   (! [X0] : (sF3(leaf(X0)) = eqTree(sF2(leaf(X0)),leaf(X0))))),
-  inference(superposition,[],[f72,f53])).
+  inference(superposition,[],[f72,f55])).
 fof(f96,plain,(
   (! [X0] : (ans0(X0)))),
   introduced(theory,[answer_literal_resolver],[])).
-fof(f101,plain,(
-  (! [X0,X1,X2] : (false = eqTree(plant(cons(X0,X1)),leaf(X2))))),
-  inference(superposition,[],[f57,f35])).
-fof(f207,plain,(
-  (! [X0] : (reverse(cons(X0,nil)) = opAppend(nil,cons(X0,nil))))),
-  inference(superposition,[],[f36,f41])).
-fof(f210,plain,(
-  (! [X0] : (cons(X0,nil) = reverse(cons(X0,nil))))),
-  inference(forward_demodulation,[],[f207,f37])).
-fof(f212,plain,(
-  (! [X0] : (cons(X0,nil) = sF1(leaf(X0))))),
-  inference(superposition,[],[f78,f210])).
-fof(f216,plain,(
-  (! [X0] : (sF2(leaf(X0)) = plant(cons(X0,nil))))),
-  inference(superposition,[],[f70,f212])).
-fof(f219,plain,(
+fof(f99,plain,(
+  (! [X0] : (plant(cons(X0,nil)) = branch(leaf(X0),twig)))),
+  inference(superposition,[],[f38,f44])).
+fof(f105,plain,(
+  (! [X0] : (branch(leaf(X0),twig) = plant(leaves(leaf(X0)))))),
+  inference(forward_demodulation,[],[f99,f54])).
+fof(f220,plain,(
+  (! [X0] : (reverse(cons(X0,nil)) = opAppend(nil,leaves(leaf(X0)))))),
+  inference(superposition,[],[f74,f57])).
+fof(f222,plain,(
+  (! [X0] : (leaves(leaf(X0)) = reverse(cons(X0,nil))))),
+  inference(forward_demodulation,[],[f220,f46])).
+fof(f223,plain,(
+  (! [X0] : (leaves(leaf(X0)) = reverse(leaves(leaf(X0)))))),
+  inference(forward_demodulation,[],[f222,f54])).
+fof(f224,plain,(
+  (! [X0] : (leaves(leaf(X0)) = sF1(leaf(X0))))),
+  inference(forward_demodulation,[],[f223,f68])).
+fof(f225,plain,(
+  (! [X0] : (sF2(leaf(X0)) = plant(leaves(leaf(X0)))))),
+  inference(superposition,[],[f70,f224])).
+fof(f227,plain,(
+  (! [X0] : (sF2(leaf(X0)) = branch(leaf(X0),twig)))),
+  inference(superposition,[],[f105,f225])).
+fof(f233,plain,(
   (! [X0,X1] : (false = eqTree(sF2(leaf(X0)),leaf(X1))))),
-  inference(superposition,[],[f101,f216])).
+  inference(superposition,[],[f42,f227])).
 fof(f249,plain,(
   (! [X0] : (false = sF3(leaf(X0))))),
-  inference(superposition,[],[f81,f219])).
+  inference(superposition,[],[f81,f233])).
 fof(f250,plain,(
   (! [X0] : (false != false | ~ans0(leaf(X0))))),
   inference(superposition,[],[f73,f249])).
@@ -141,4 +156,4 @@ fof(f252,plain,(
 % Termination reason: Refutation
 % Time elapsed: 0.003 s
 % Peak memory usage: 9 MB
-% Success in time 0.004 s
+% Success in time 0.005 s

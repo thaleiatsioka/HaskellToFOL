@@ -1,16 +1,16 @@
-fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
-fof(eqNat_1, axiom, eqNat(zero, zero) = true).
-fof(fn_case_Nat_Nat_2, axiom, ![B1, B2, X1]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), suc(X1)) = app(fn_Nat_Nat(B2), X1)).
+fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
 fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
+fof(fn_case_Nat_Nat_2, axiom, ![B1, B2, X1]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), suc(X1)) = app(fn_Nat_Nat(B2), X1)).
+fof(opAppend_1, axiom, ![Ys]: opAppend(nil, Ys) = Ys).
 fof(fn_case_Nat_Nat_1, axiom, ![B1, B2]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), zero) = B1).
 fof(decode_List_Fun_Nat_Nat_1, axiom, decode_List_Fun_Nat_Nat(nil) = nil).
-fof(opAppend_1, axiom, ![Ys]: opAppend(nil, Ys) = Ys).
-fof(fn_const_Nat_Nat_1, axiom, ![V, X]: eval_Nat_Nat(fn_const_Nat_Nat(V), X) = V).
-fof(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppend(Xs, Ys))).
-fof(fn_id_Nat_Nat_1, axiom, ![X]: eval_Nat_Nat(fn_id_Nat_Nat, X) = X).
 fof(app_1_1, axiom, ![X1]: app_1(nil, X1) = X1).
+fof(fn_const_Nat_Nat_1, axiom, ![V, X]: eval_Nat_Nat(fn_const_Nat_Nat(V), X) = V).
 fof(app_1_2, axiom, ![F, Fs, X1]: app_1(cons(F, Fs), X1) = app_1(Fs, app(F, X1))).
-fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
+fof(fn_id_Nat_Nat_1, axiom, ![X]: eval_Nat_Nat(fn_id_Nat_Nat, X) = X).
+fof(eqNat_1, axiom, eqNat(zero, zero) = true).
+fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
+fof(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppend(Xs, Ys))).
 fof(fn_suc_Nat_Nat_1, axiom, ![X]: eval_Nat_Nat(fn_suc_Nat_Nat, X) = suc(X)).
 fof(prop_app_append_wrong_1, axiom, ![Fs, Gs, X]: prop_app_append_wrong(Fs, Gs, X) = eqNat(app_1(opAppend(Fs, Gs), X), app_1(Fs, app_1(Gs, X)))).
 fof(fn_Nat_Nat_1, axiom, ![C, X]: app(fn_Nat_Nat(C), X) = eval_Nat_Nat(C, X)).
@@ -23,11 +23,11 @@ fof(decode_List_Fun_Nat_Nat_2, axiom, ![X1, X2]: decode_List_Fun_Nat_Nat(cons(X1
 
 % typed function codes (for function-valued counterexamples)
 
-% ++ :: [t1323] -> [t1323] -> [t1323]
-
 % app :: [Nat -> Nat] -> Nat -> Nat   (app_1)
 
 % == :: Nat -> Nat -> Bool   (eqNat)
+
+% ++ :: [t1323] -> [t1323] -> [t1323]
 
 % prop_app_append_wrong :: [Nat -> Nat] -> [Nat -> Nat] -> Nat -> Bool
 

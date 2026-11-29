@@ -10,36 +10,20 @@ fof(fn_const_Nat_Bool_1, axiom, ![V, X]: eval_Nat_Bool(fn_const_Nat_Bool(V), X) 
 fof(fn_case_Nat_Bool_1, axiom, ![B1, B2]: eval_Nat_Bool(fn_case_Nat_Bool(B1, B2), zero) = B1).
 fof(fn_case_Nat_Bool_2, axiom, ![B1, B2, X1]: eval_Nat_Bool(fn_case_Nat_Bool(B1, B2), suc(X1)) = app(fn_Nat_Bool(B2), X1)).
 
+% drop :: Nat -> [t714] -> [t714]
+fof(drop_1, axiom, ![Xs]: drop(zero, Xs) = Xs).
+fof(drop_2, axiom, ![N]: drop(suc(N), nil) = nil).
+fof(drop_3, axiom, ![N, Y, Xs]: drop(suc(N), cons(Y, Xs)) = drop(N, Xs)).
+
 % == :: Nat -> Nat -> Bool   (eqNat)
 fof(eqNat_1, axiom, eqNat(zero, zero) = true).
 fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
 fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
 fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
 
-% && :: Bool -> Bool -> Bool
-fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
-fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
-
-% takeWhile :: (t126 -> Bool) -> [t126] -> [t126]
-fof(takeWhile_1, axiom, ![P]: takeWhile(P, nil) = nil).
-fof(takeWhile_2, axiom, ![X, P, Xs]: takeWhile_case1(X, P, Xs, false) = nil).
-fof(takeWhile_3, axiom, ![X, P, Xs]: takeWhile_case1(X, P, Xs, true) = cons(X, takeWhile(P, Xs))).
-fof(takeWhile_4, axiom, ![P, X, Xs]: takeWhile(P, cons(X, Xs)) = takeWhile_case1(X, P, Xs, app(P, X))).
-
-% drop :: Nat -> [t714] -> [t714]
-fof(drop_1, axiom, ![Xs]: drop(zero, Xs) = Xs).
-fof(drop_2, axiom, ![N]: drop(suc(N), nil) = nil).
-fof(drop_3, axiom, ![N, Y, Xs]: drop(suc(N), cons(Y, Xs)) = drop(N, Xs)).
-
-% == :: [Nat] -> [Nat] -> Bool   (eqList_Nat)
-fof(eqList_Nat_1, axiom, eqList_Nat(nil, nil) = true).
-fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
-fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
-fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
-
-% !! :: [t1909] -> Nat -> t1909
-fof(opIndex_1, axiom, ![X, Xs]: opIndex(cons(X, Xs), zero) = X).
-fof(opIndex_2, axiom, ![X, Xs, N]: opIndex(cons(X, Xs), suc(N)) = opIndex(Xs, N)).
+% ==> :: Bool -> Bool -> Bool
+fof(implies_1, axiom, ![P]: implies(false, P) = true).
+fof(implies_2, axiom, ![P]: implies(true, P) = P).
 
 % length :: [t435] -> Nat
 fof(length_1, axiom, length(nil) = zero).
@@ -55,6 +39,24 @@ fof(ltNat_4, axiom, ![M, N]: ltNat(suc(M), suc(N)) = ltNat(M, N)).
 fof(not_1, axiom, not(false) = true).
 fof(not_2, axiom, not(true) = false).
 
+% && :: Bool -> Bool -> Bool
+fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
+fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
+
+% all :: (t1663 -> Bool) -> [t1663] -> Bool
+fof(all_1, axiom, ![P]: all(P, nil) = true).
+fof(all_2, axiom, ![P, X, Xs]: all(P, cons(X, Xs)) = opAnd(app(P, X), all(P, Xs))).
+
+% == :: [Nat] -> [Nat] -> Bool   (eqList_Nat)
+fof(eqList_Nat_1, axiom, eqList_Nat(nil, nil) = true).
+fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
+fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
+fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
+
+% !! :: [t1909] -> Nat -> t1909
+fof(opIndex_1, axiom, ![X, Xs]: opIndex(cons(X, Xs), zero) = X).
+fof(opIndex_2, axiom, ![X, Xs, N]: opIndex(cons(X, Xs), suc(N)) = opIndex(Xs, N)).
+
 % || :: Bool -> Bool -> Bool
 fof(opOr_1, axiom, ![X1]: opOr(false, X1) = X1).
 fof(opOr_2, axiom, ![X1]: opOr(true, X1) = true).
@@ -64,13 +66,11 @@ fof(take_1, axiom, ![X1]: take(zero, X1) = nil).
 fof(take_2, axiom, ![N]: take(suc(N), nil) = nil).
 fof(take_3, axiom, ![N, X, Xs]: take(suc(N), cons(X, Xs)) = cons(X, take(N, Xs))).
 
-% all :: (t1663 -> Bool) -> [t1663] -> Bool
-fof(all_1, axiom, ![P]: all(P, nil) = true).
-fof(all_2, axiom, ![P, X, Xs]: all(P, cons(X, Xs)) = opAnd(app(P, X), all(P, Xs))).
-
-% ==> :: Bool -> Bool -> Bool
-fof(implies_1, axiom, ![P]: implies(false, P) = true).
-fof(implies_2, axiom, ![P]: implies(true, P) = P).
+% takeWhile :: (t126 -> Bool) -> [t126] -> [t126]
+fof(takeWhile_1, axiom, ![P]: takeWhile(P, nil) = nil).
+fof(takeWhile_2, axiom, ![X, P, Xs]: takeWhile_case1(X, P, Xs, false) = nil).
+fof(takeWhile_3, axiom, ![X, P, Xs]: takeWhile_case1(X, P, Xs, true) = cons(X, takeWhile(P, Xs))).
+fof(takeWhile_4, axiom, ![P, X, Xs]: takeWhile(P, cons(X, Xs)) = takeWhile_case1(X, P, Xs, app(P, X))).
 
 % prop_drop_takeWhile :: (Nat -> Bool) -> Nat -> [Nat] -> Bool
 fof(prop_drop_takeWhile_1, axiom, ![P, N, Xs]: prop_drop_takeWhile(P, N, Xs) = implies(all(P, take(N, Xs)), implies(opOr(not(ltNat(N, length(Xs))), not(app(P, opIndex(Xs, N)))), eqList_Nat(drop(N, Xs), takeWhile(P, Xs))))).

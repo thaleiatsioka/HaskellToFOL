@@ -1,72 +1,72 @@
-fof(transpose_2, axiom, ![Xss]: transpose(cons(nil, Xss)) = transpose(Xss)).
-fof(eqNat_1, axiom, eqNat(zero, zero) = true).
-fof(filter_2, axiom, ![P, Xs, X]: filter_case1(P, Xs, X, false) = filter(P, Xs)).
-fof(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppend(Xs, Ys))).
-fof(lam1_1, axiom, ![I, Ys]: app(lam1(I), Ys) = opIndex(Ys, I)).
-fof(ltNat_2, axiom, ![Y]: ltNat(zero, suc(Y)) = true).
-fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
-fof(concatMap_2, axiom, ![F, X, Xs]: concatMap(F, cons(X, Xs)) = opAppend(app(F, X), concatMap(F, Xs))).
-fof(opIndex_2, axiom, ![X, Xs, N]: opIndex(cons(X, Xs), suc(N)) = opIndex(Xs, N)).
-fof(length_1, axiom, length(nil) = zero).
-fof(ltNat_4, axiom, ![M, N]: ltNat(suc(M), suc(N)) = ltNat(M, N)).
-fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
-fof(lam2_1, axiom, ![I, Ys]: app(lam2(I), Ys) = ltNat(I, length(Ys))).
 fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
-fof(lam4_2, axiom, ![Y, T]: app(lam4, cons(Y, T)) = cons(T, nil)).
-fof(transpose_1, axiom, transpose(nil) = nil).
-fof(filter_1, axiom, ![P]: filter(P, nil) = nil).
-fof(ltNat_3, axiom, ![M]: ltNat(suc(M), zero) = false).
-fof(eqList_Nat_1, axiom, eqList_Nat(nil, nil) = true).
-fof(implies_1, axiom, ![P]: implies(false, P) = true).
-fof(prop_transpose_transpose_1, axiom, ![Xs, I]: prop_transpose_transpose(Xs, I) = implies(ltNat(I, length(transpose(transpose(Xs)))), eqList_Nat(opIndex(Xs, I), map(lam1(I), filter(lam2(I), Xs))))).
-fof(map_1, axiom, ![F]: map(F, nil) = nil).
-fof(lam4_1, axiom, app(lam4, nil) = nil).
-fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
-fof(filter_4, axiom, ![P, X, Xs]: filter(P, cons(X, Xs)) = filter_case1(P, Xs, X, app(P, X))).
-fof(filter_3, axiom, ![P, Xs, X]: filter_case1(P, Xs, X, true) = cons(X, filter(P, Xs))).
-fof(opAppend_1, axiom, ![Ys]: opAppend(nil, Ys) = Ys).
-fof(map_2, axiom, ![F, X, Xs]: map(F, cons(X, Xs)) = cons(app(F, X), map(F, Xs))).
-fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
-fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
-fof(lam3_2, axiom, ![H, Y]: app(lam3, cons(H, Y)) = cons(H, nil)).
-fof(lam3_1, axiom, app(lam3, nil) = nil).
-fof(length_2, axiom, ![Y, Xs]: length(cons(Y, Xs)) = suc(length(Xs))).
-fof(transpose_3, axiom, ![X, Xs, Xss]: transpose(cons(cons(X, Xs), Xss)) = cons(cons(X, concatMap(lam3, Xss)), transpose(cons(Xs, concatMap(lam4, Xss))))).
-fof(ltNat_1, axiom, ltNat(zero, zero) = false).
-fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
-fof(opIndex_1, axiom, ![X, Xs]: opIndex(cons(X, Xs), zero) = X).
 fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
+fof(length_2, axiom, ![Y, Xs]: length(cons(Y, Xs)) = suc(length(Xs))).
+fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
+fof(lam1_1, axiom, ![I, Ys]: app(lam1(I), Ys) = opIndex(Ys, I)).
+fof(lam3_1, axiom, app(lam3, nil) = nil).
+fof(filter_2, axiom, ![P, Xs, X]: filter_case1(P, Xs, X, false) = filter(P, Xs)).
 fof(implies_2, axiom, ![P]: implies(true, P) = P).
+fof(map_2, axiom, ![F, X, Xs]: map(F, cons(X, Xs)) = cons(app(F, X), map(F, Xs))).
+fof(opIndex_2, axiom, ![X, Xs, N]: opIndex(cons(X, Xs), suc(N)) = opIndex(Xs, N)).
+fof(lam4_1, axiom, app(lam4, nil) = nil).
+fof(eqList_Nat_1, axiom, eqList_Nat(nil, nil) = true).
+fof(lam2_1, axiom, ![I, Ys]: app(lam2(I), Ys) = ltNat(I, length(Ys))).
+fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
+fof(concatMap_2, axiom, ![F, X, Xs]: concatMap(F, cons(X, Xs)) = opAppend(app(F, X), concatMap(F, Xs))).
+fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
+fof(length_1, axiom, length(nil) = zero).
+fof(lam3_2, axiom, ![H, Y]: app(lam3, cons(H, Y)) = cons(H, nil)).
+fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
+fof(lam4_2, axiom, ![Y, T]: app(lam4, cons(Y, T)) = cons(T, nil)).
+fof(prop_transpose_transpose_1, axiom, ![Xs, I]: prop_transpose_transpose(Xs, I) = implies(ltNat(I, length(transpose(transpose(Xs)))), eqList_Nat(opIndex(Xs, I), map(lam1(I), filter(lam2(I), Xs))))).
+fof(ltNat_3, axiom, ![M]: ltNat(suc(M), zero) = false).
 fof(concatMap_1, axiom, ![F]: concatMap(F, nil) = nil).
+fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
+fof(ltNat_2, axiom, ![Y]: ltNat(zero, suc(Y)) = true).
+fof(ltNat_1, axiom, ltNat(zero, zero) = false).
+fof(eqNat_1, axiom, eqNat(zero, zero) = true).
+fof(ltNat_4, axiom, ![M, N]: ltNat(suc(M), suc(N)) = ltNat(M, N)).
+fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
+fof(filter_3, axiom, ![P, Xs, X]: filter_case1(P, Xs, X, true) = cons(X, filter(P, Xs))).
+fof(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppend(Xs, Ys))).
+fof(opAppend_1, axiom, ![Ys]: opAppend(nil, Ys) = Ys).
+fof(transpose_1, axiom, transpose(nil) = nil).
+fof(opIndex_1, axiom, ![X, Xs]: opIndex(cons(X, Xs), zero) = X).
+fof(transpose_2, axiom, ![Xss]: transpose(cons(nil, Xss)) = transpose(Xss)).
+fof(filter_4, axiom, ![P, X, Xs]: filter(P, cons(X, Xs)) = filter_case1(P, Xs, X, app(P, X))).
+fof(map_1, axiom, ![F]: map(F, nil) = nil).
+fof(filter_1, axiom, ![P]: filter(P, nil) = nil).
+fof(transpose_3, axiom, ![X, Xs, Xss]: transpose(cons(cons(X, Xs), Xss)) = cons(cons(X, concatMap(lam3, Xss)), transpose(cons(Xs, concatMap(lam4, Xss))))).
+fof(implies_1, axiom, ![P]: implies(false, P) = true).
 % Generated by hs2fol from Isabelle.hs
 % Property prop_transpose_transpose :: [[Nat]] -> Nat -> Bool
 % No axioms for datatypes: a proof of the conjecture is a computation
 % of the property to False, i.e. a counterexample.
 
 
-% ++ :: [t1323] -> [t1323] -> [t1323]
-
 % == :: Nat -> Nat -> Bool   (eqNat)
-
-% && :: Bool -> Bool -> Bool
-
-% concatMap :: (t1353 -> [t1354]) -> [t1353] -> [t1354]
 
 % filter :: (t603 -> Bool) -> [t603] -> [t603]
 
-% map :: (t401 -> t402) -> [t401] -> [t402]
-
-% !! :: [t1909] -> Nat -> t1909
-
-% == :: [Nat] -> [Nat] -> Bool   (eqList_Nat)
-
-% transpose :: [[Nat]] -> [[Nat]]
+% ==> :: Bool -> Bool -> Bool
 
 % length :: [t435] -> Nat
 
 % < :: Nat -> Nat -> Bool   (ltNat)
 
-% ==> :: Bool -> Bool -> Bool
+% map :: (t401 -> t402) -> [t401] -> [t402]
+
+% && :: Bool -> Bool -> Bool
+
+% == :: [Nat] -> [Nat] -> Bool   (eqList_Nat)
+
+% ++ :: [t1323] -> [t1323] -> [t1323]
+
+% concatMap :: (t1353 -> [t1354]) -> [t1353] -> [t1354]
+
+% !! :: [t1909] -> Nat -> t1909
+
+% transpose :: [[Nat]] -> [[Nat]]
 
 % prop_transpose_transpose :: [[Nat]] -> Nat -> Bool
 

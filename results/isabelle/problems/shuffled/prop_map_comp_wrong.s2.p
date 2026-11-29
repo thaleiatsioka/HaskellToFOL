@@ -1,21 +1,21 @@
-fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
+fof(map_1, axiom, ![F]: map(F, nil) = nil).
 fof(prop_map_comp_wrong_1, axiom, ![F, G, Xs]: prop_map_comp_wrong(F, G, Xs) = eqList_Nat(map(G, map(F, Xs)), map(opCompose_pa2(F, G), Xs))).
 fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
 fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
-fof(map_2, axiom, ![F, X, Xs]: map(F, cons(X, Xs)) = cons(app(F, X), map(F, Xs))).
-fof(opCompose_1, axiom, ![F, G, X]: opCompose(F, G, X) = app(F, app(G, X))).
-fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
-fof(eqNat_1, axiom, eqNat(zero, zero) = true).
-fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
-fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
-fof(fn_Nat_Nat_1, axiom, ![C, X]: app(fn_Nat_Nat(C), X) = eval_Nat_Nat(C, X)).
-fof(map_1, axiom, ![F]: map(F, nil) = nil).
-fof(fn_suc_Nat_Nat_1, axiom, ![X]: eval_Nat_Nat(fn_suc_Nat_Nat, X) = suc(X)).
 fof(eqList_Nat_1, axiom, eqList_Nat(nil, nil) = true).
+fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
+fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
+fof(eqNat_1, axiom, eqNat(zero, zero) = true).
+fof(opCompose_1, axiom, ![F, G, X]: opCompose(F, G, X) = app(F, app(G, X))).
+fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
+fof(fn_Nat_Nat_1, axiom, ![C, X]: app(fn_Nat_Nat(C), X) = eval_Nat_Nat(C, X)).
+fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
+fof(fn_suc_Nat_Nat_1, axiom, ![X]: eval_Nat_Nat(fn_suc_Nat_Nat, X) = suc(X)).
+fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
 fof(fn_case_Nat_Nat_1, axiom, ![B1, B2]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), zero) = B1).
 fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
 fof(fn_case_Nat_Nat_2, axiom, ![B1, B2, X1]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), suc(X1)) = app(fn_Nat_Nat(B2), X1)).
-fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
+fof(map_2, axiom, ![F, X, Xs]: map(F, cons(X, Xs)) = cons(app(F, X), map(F, Xs))).
 fof(opCompose_pa2_1, axiom, ![X1, X2, Y]: app(opCompose_pa2(X1, X2), Y) = opCompose(X1, X2, Y)).
 fof(fn_id_Nat_Nat_1, axiom, ![X]: eval_Nat_Nat(fn_id_Nat_Nat, X) = X).
 fof(fn_const_Nat_Nat_1, axiom, ![V, X]: eval_Nat_Nat(fn_const_Nat_Nat(V), X) = V).
@@ -29,13 +29,13 @@ fof(fn_const_Nat_Nat_1, axiom, ![V, X]: eval_Nat_Nat(fn_const_Nat_Nat(V), X) = V
 
 % == :: Nat -> Nat -> Bool   (eqNat)
 
-% && :: Bool -> Bool -> Bool
-
-% . :: (t1256 -> t1257) -> (t1258 -> t1256) -> t1258 -> t1257
-
 % map :: (t401 -> t402) -> [t401] -> [t402]
 
+% && :: Bool -> Bool -> Bool
+
 % == :: [Nat] -> [Nat] -> Bool   (eqList_Nat)
+
+% . :: (t1256 -> t1257) -> (t1258 -> t1256) -> t1258 -> t1257
 
 % prop_map_comp_wrong :: (Nat -> Nat) -> (Nat -> Nat) -> [Nat] -> Bool
 

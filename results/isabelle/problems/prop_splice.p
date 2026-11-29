@@ -4,6 +4,12 @@
 % of the property to False, i.e. a counterexample.
 
 
+% == :: Bool -> Bool -> Bool   (eqBool)
+fof(eqBool_1, axiom, eqBool(false, false) = true).
+fof(eqBool_2, axiom, eqBool(false, true) = false).
+fof(eqBool_3, axiom, eqBool(true, false) = false).
+fof(eqBool_4, axiom, eqBool(true, true) = true).
+
 % == :: Nat -> Nat -> Bool   (eqNat)
 fof(eqNat_1, axiom, eqNat(zero, zero) = true).
 fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
@@ -14,25 +20,19 @@ fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
 fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
 fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
 
-% splice :: [Nat] -> [Nat] -> [Nat]
-fof(splice_1, axiom, ![Ys]: splice(nil, Ys) = Ys).
-fof(splice_2, axiom, ![X, Xs, Ys]: splice(cons(X, Xs), Ys) = cons(X, splice(Ys, Xs))).
-
-% ++ :: [t1323] -> [t1323] -> [t1323]
-fof(opAppend_1, axiom, ![Ys]: opAppend(nil, Ys) = Ys).
-fof(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppend(Xs, Ys))).
-
 % == :: [Nat] -> [Nat] -> Bool   (eqList_Nat)
 fof(eqList_Nat_1, axiom, eqList_Nat(nil, nil) = true).
 fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
 fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
 fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
 
-% == :: Bool -> Bool -> Bool   (eqBool)
-fof(eqBool_1, axiom, eqBool(false, false) = true).
-fof(eqBool_2, axiom, eqBool(false, true) = false).
-fof(eqBool_3, axiom, eqBool(true, false) = false).
-fof(eqBool_4, axiom, eqBool(true, true) = true).
+% ++ :: [t1323] -> [t1323] -> [t1323]
+fof(opAppend_1, axiom, ![Ys]: opAppend(nil, Ys) = Ys).
+fof(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppend(Xs, Ys))).
+
+% splice :: [Nat] -> [Nat] -> [Nat]
+fof(splice_1, axiom, ![Ys]: splice(nil, Ys) = Ys).
+fof(splice_2, axiom, ![X, Xs, Ys]: splice(cons(X, Xs), Ys) = cons(X, splice(Ys, Xs))).
 
 % prop_splice :: [Nat] -> [Nat] -> [Nat] -> Bool
 fof(prop_splice_1, axiom, ![Xs, Ys, Zs]: prop_splice(Xs, Ys, Zs) = eqBool(eqList_Nat(Ys, Zs), eqList_Nat(opAppend(Xs, Ys), splice(Xs, Zs)))).
