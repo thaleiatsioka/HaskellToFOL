@@ -44,7 +44,10 @@ for i, line in enumerate(lines):
         cur_e, cur_i = None, None
 
 PV = ["E", "vampire", "twee"]
-res = {(r["prop"], r["prover"]): r for r in provers}
+res = {(r["prop"], r["prover"]): r for r in provers if r.get("order", "default") == "default"}
+orders = {}
+for r in provers:
+    orders.setdefault((r["prop"], r["prover"]), []).append(r)
 
 
 def found(p, pv):
@@ -160,6 +163,36 @@ for p in props:
         pcell(p, "E"), pcell(p, "vampire"), pcell(p, "twee"),
         qcell(p, "basic", 100), qcell(p, "basic", 10000), qcell(p, "custom", 100), qcell(p, "custom", 10000)))
 w("")
+
+# order sensitivity
+if any(r.get("order", "default") != "default" for r in provers):
+    w("## Sensitivity to the order of the axioms\n")
+    w("Every falsifiable property was also run with its axioms in 3 random orders (conjecture last). "
+      "Cells: number of the 4 orders (default + 3 shuffles) that gave a verified counterexample, "
+      "and the range of solving times.  Only properties where some prover is not 4/4 are listed.\n")
+    w("| property | E | Vampire | Twee |")
+    w("|---|---|---|---|")
+    def ocell(p, pv):
+        rs = orders.get((p, pv), [])
+        ok = [r for r in rs if r["verified"] == "VERIFIED"]
+        s = "%d/%d" % (len(ok), len(rs))
+        if ok:
+            ts = [r["time"] for r in ok]
+            s += " (%.1f–%.1fs)" % (min(ts), max(ts)) if len(ts) > 1 else " (%.1fs)" % ts[0]
+        return s
+    for p in cex_props:
+        cells = [ocell(p, pv) for pv in PV]
+        if all(c.startswith("4/4") for c in cells):
+            continue
+        w("| `%s` | %s |" % (p, " | ".join(cells)))
+    tot = {pv: sum(1 for p in cex_props for r in orders.get((p, pv), []) if r["verified"] == "VERIFIED") for pv in PV}
+    n_runs = {pv: sum(len(orders.get((p, pv), [])) for p in cex_props) for pv in PV}
+    w("")
+    w("Verified answers over all orders: " + ", ".join("%s %d/%d" % (pv, tot[pv], n_runs[pv]) for pv in PV) +
+      "; properties solved by some prover in at least one order: %d/%d.\n" % (
+          sum(1 for p in cex_props if any(r["verified"] == "VERIFIED" for pv in PV for r in orders.get((p, pv), []))), len(cex_props)))
+    wrong = [r for r in provers if r["counterexample"] and r["verified"] != "VERIFIED"]
+    w("Answers that did not verify (any order): %d.\n" % len(wrong))
 
 w("## Counterexamples found by the provers (as Haskell)\n")
 w("| property | Isabelle lemma | counterexample (first verified answer) |")

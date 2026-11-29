@@ -87,6 +87,11 @@ understood (`==>` becomes the function `implies`).
   Eta-redexes and trivial wrappers (e.g. `===`) are inlined.
 * Each property `prop_x a1 .. an` gets its defining equation and the
   conjecture `?[A1,..,An]: prop_x(A1,..,An) = false`.
+* Output order: function builders first, then the definitions in reverse
+  order of discovery (callees tend to come before their callers), and the
+  property's own definition last, just before the conjecture.  The order is
+  logically irrelevant but affects the provers' search (see
+  `results/REPORT.md`, "Sensitivity to the order of the axioms").
 
 ### Why the answers are sound
 
@@ -118,6 +123,8 @@ Two subtleties of the untyped encoding are handled explicitly:
    fof(fn_case_Nat_Nat_1, axiom, ![B1, B2]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), zero) = B1).
    fof(fn_case_Nat_Nat_2, axiom, ![B1, B2, X1]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), suc(X1)) = app(fn_Nat_Nat(B2), X1)).
    ```
+   The original untyped builders are still available with
+   `hs2fol translate --untyped-functions` (for experiments only).
    The builders `fn_const_T`, `fn_id_T`, `fn_case_T` and unary
    constructors are interpreted by a per-type `eval_T`, so a code can only
    denote a function of type `T`.  Data containing functions (e.g.
@@ -171,7 +178,7 @@ The problem file carries the metadata needed for this in a
 
 ```
 make
-python3 scripts/run_provers.py benchmarks/isabelle/Isabelle.hs results/isabelle --timeout 60 --jobs 2
+python3 scripts/run_provers.py benchmarks/isabelle/Isabelle.hs results/isabelle --timeout 60 --jobs 2 --shuffles 3
 cd benchmarks/isabelle && ghc -O1 -outputdir /tmp/qc -o /tmp/qc/QC QC.hs && cd -
 /tmp/qc/QC 100 100   > results/isabelle/quickcheck_100.jsonl
 /tmp/qc/QC 20 10000  > results/isabelle/quickcheck_10000.jsonl

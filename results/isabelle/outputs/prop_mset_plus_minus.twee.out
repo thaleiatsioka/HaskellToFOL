@@ -1,13 +1,13 @@
 Here is the input problem:
   Axiom 1 (null_1): null(nil) = true.
-  Axiom 2 (opAnd_2): opAnd(true, X) = X.
-  Axiom 3 (opAnd_1): opAnd(false, X) = false.
-  Axiom 4 (opOr_2): opOr(true, X) = true.
-  Axiom 5 (opOr_1): opOr(false, X) = X.
-  Axiom 6 (isPerm_1): isPerm(nil, X) = null(X).
-  Axiom 7 (mdiff_1): mdiff(X, nil) = X.
-  Axiom 8 (opAppend_1): opAppend(nil, X) = X.
-  Axiom 9 (elem_Nat_1): elem_Nat(X, nil) = false.
+  Axiom 2 (opOr_2): opOr(true, X) = true.
+  Axiom 3 (opOr_1): opOr(false, X) = X.
+  Axiom 4 (opAnd_2): opAnd(true, X) = X.
+  Axiom 5 (opAnd_1): opAnd(false, X) = false.
+  Axiom 6 (elem_Nat_1): elem_Nat(X, nil) = false.
+  Axiom 7 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 8 (mdiff_1): mdiff(X, nil) = X.
+  Axiom 9 (isPerm_1): isPerm(nil, X) = null(X).
   Axiom 10 (del1_1): del1(X, nil) = nil.
   Axiom 11 (eqNat_1): eqNat(zero, zero) = true.
   Axiom 12 (eqNat_2): eqNat(zero, suc(X)) = false.
@@ -27,14 +27,14 @@ Here is the input problem:
   Goal 1 (true_equals_false): true = false.
 
 1. null(nil) -> true
-2. opAnd(true, X) -> X
-3. opAnd(false, X) -> false
-4. opOr(true, X) -> true
-5. opOr(false, X) -> X
-6. isPerm(nil, X) -> null(X)
-7. mdiff(X, nil) -> X
-8. opAppend(nil, X) -> X
-9. elem_Nat(X, nil) -> false
+2. opOr(true, X) -> true
+3. opOr(false, X) -> X
+4. opAnd(true, X) -> X
+5. opAnd(false, X) -> false
+6. elem_Nat(X, nil) -> false
+7. opAppend(nil, X) -> X
+8. mdiff(X, nil) -> X
+9. isPerm(nil, X) -> null(X)
 10. del1(X, nil) -> nil
 11. eqNat(zero, zero) -> true
 12. eqNat(zero, suc(X)) -> false
@@ -60,9 +60,9 @@ Here is the input problem:
 The conjecture is true! Here is a proof.
 
 Axiom 1 (opAnd_1): opAnd(false, X) = false.
-Axiom 2 (mdiff_1): mdiff(X, nil) = X.
+Axiom 2 (elem_Nat_1): elem_Nat(X, nil) = false.
 Axiom 3 (opAppend_1): opAppend(nil, X) = X.
-Axiom 4 (elem_Nat_1): elem_Nat(X, nil) = false.
+Axiom 4 (mdiff_1): mdiff(X, nil) = X.
 Axiom 5 (prop_mset_plus_minus_1): prop_mset_plus_minus(X, Y) = isPerm(mdiff(opAppend(X, Y), X), X).
 Axiom 6 (isPerm_2): isPerm(cons(X, Y), Z) = opAnd(elem_Nat(X, Z), isPerm(Y, del1(X, Z))).
 
@@ -75,13 +75,13 @@ Proof:
   prop_mset_plus_minus(nil, cons(Y, X))
 = { by axiom 5 (prop_mset_plus_minus_1) }
   isPerm(mdiff(opAppend(nil, cons(Y, X)), nil), nil)
-= { by axiom 2 (mdiff_1) }
-  isPerm(opAppend(nil, cons(Y, X)), nil)
 = { by axiom 3 (opAppend_1) }
+  isPerm(mdiff(cons(Y, X), nil), nil)
+= { by axiom 4 (mdiff_1) }
   isPerm(cons(Y, X), nil)
 = { by axiom 6 (isPerm_2) }
   opAnd(elem_Nat(Y, nil), isPerm(X, del1(Y, nil)))
-= { by axiom 4 (elem_Nat_1) }
+= { by axiom 2 (elem_Nat_1) }
   opAnd(false, isPerm(X, del1(Y, nil)))
 = { by axiom 1 (opAnd_1) }
   false

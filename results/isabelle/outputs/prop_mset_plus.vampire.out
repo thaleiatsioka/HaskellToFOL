@@ -1,25 +1,25 @@
 % Running in auto input_syntax mode. Trying TPTP
 % Detected formulas, will run a generic FOF schedule.
 % WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
-% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=1636560768:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_mset_plus for (1ds/107Mi)
-%  found proof, printing to "/tmp/vampire-proof-18807-18809"...
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=182115578:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_mset_plus for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-7645-7647"...
 % SZS answers Tuple [∀X1,X0.[nil,nil,cons(X0,X1)]|_] for prop_mset_plus
 % ...printing done.
 % Refutation found. Thanks to Tanya!
 % SZS status Theorem for prop_mset_plus
 % SZS output start Proof for prop_mset_plus
-fof(f1,axiom,(
-  ! [X0, X1, X2] : (prop_mset_plus(X0,X1,X2) = isPerm(opAppend(X0,X1),opAppend(X1,X2)))),
-  file('results/isabelle/problems/prop_mset_plus.p','prop_mset_plus_1')).
-fof(f2,axiom,(
-  ! [X0] : (isPerm(nil,X0) = null(X0))),
-  file('results/isabelle/problems/prop_mset_plus.p','isPerm_1')).
-fof(f4,axiom,(
-  ! [X0] : (opAppend(nil,X0) = X0)),
-  file('results/isabelle/problems/prop_mset_plus.p','opAppend_1')).
-fof(f7,axiom,(
+fof(f16,axiom,(
   ! [X0, X1] : (null(cons(X0,X1)) = false)),
   file('results/isabelle/problems/prop_mset_plus.p','null_2')).
+fof(f17,axiom,(
+  ! [X0] : (opAppend(nil,X0) = X0)),
+  file('results/isabelle/problems/prop_mset_plus.p','opAppend_1')).
+fof(f19,axiom,(
+  ! [X0] : (isPerm(nil,X0) = null(X0))),
+  file('results/isabelle/problems/prop_mset_plus.p','isPerm_1')).
+fof(f21,axiom,(
+  ! [X0, X1, X2] : (prop_mset_plus(X0,X1,X2) = isPerm(opAppend(X0,X1),opAppend(X1,X2)))),
+  file('results/isabelle/problems/prop_mset_plus.p','prop_mset_plus_1')).
 fof(f22,conjecture,(
   ? [X0, X1, X2] : (prop_mset_plus(X0,X1,X2) = false)),
   file('results/isabelle/problems/prop_mset_plus.p','prop_mset_plus')).
@@ -30,29 +30,29 @@ fof(f24,plain,(
   ~ ? [X0, X1, X2] : ((prop_mset_plus(X0,X1,X2) = false) & ans0(X0,X1,X2))),
   inference(answer_literal_injection,[],[f23])).
 fof(f25,plain,(
-  ! [X0, X1, X2] : ((prop_mset_plus(X0,X1,X2) != false) | ~ans0(X0,X1,X2))),
+  ! [X0, X1, X2] : ((false != prop_mset_plus(X0,X1,X2)) | ~ans0(X0,X1,X2))),
   inference(ennf_transformation,[],[f24])).
-fof(f26,plain,(
-  (! [X0,X1,X2] : (prop_mset_plus(X0,X1,X2) = isPerm(opAppend(X0,X1),opAppend(X1,X2))))),
-  inference(cnf_transformation,[],[f1])).
-fof(f27,plain,(
-  (! [X0] : (isPerm(nil,X0) = null(X0)))),
-  inference(cnf_transformation,[],[f2])).
-fof(f29,plain,(
+fof(f41,plain,(
+  (! [X0,X1] : (false = null(cons(X0,X1))))),
+  inference(cnf_transformation,[],[f16])).
+fof(f42,plain,(
   (! [X0] : (opAppend(nil,X0) = X0))),
-  inference(cnf_transformation,[],[f4])).
-fof(f32,plain,(
-  (! [X0,X1] : (null(cons(X0,X1)) = false))),
-  inference(cnf_transformation,[],[f7])).
+  inference(cnf_transformation,[],[f17])).
+fof(f44,plain,(
+  (! [X0] : (isPerm(nil,X0) = null(X0)))),
+  inference(cnf_transformation,[],[f19])).
+fof(f46,plain,(
+  (! [X0,X1,X2] : (prop_mset_plus(X0,X1,X2) = isPerm(opAppend(X0,X1),opAppend(X1,X2))))),
+  inference(cnf_transformation,[],[f21])).
 fof(f47,plain,(
-  (! [X0,X1,X2] : (prop_mset_plus(X0,X1,X2) != false | ~ans0(X0,X1,X2)))),
+  (! [X0,X1,X2] : (false != prop_mset_plus(X0,X1,X2) | ~ans0(X0,X1,X2)))),
   inference(cnf_transformation,[],[f25])).
 fof(f49,plain,(
   (! [X0,X1] : (false = isPerm(nil,cons(X0,X1))))),
-  inference(definition_unfolding,[],[f32,f27])).
+  inference(definition_unfolding,[],[f41,f44])).
 fof(f50,plain,(
-  (! [X0,X1,X2] : (isPerm(opAppend(X0,X1),opAppend(X1,X2)) != false | ~ans0(X0,X1,X2)))),
-  inference(definition_unfolding,[],[f47,f26])).
+  (! [X0,X1,X2] : (false != isPerm(opAppend(X0,X1),opAppend(X1,X2)) | ~ans0(X0,X1,X2)))),
+  inference(definition_unfolding,[],[f47,f46])).
 fof(f51,definition,(
   (! [X0,X1,X2] : (sF1(X0,X1,X2) = isPerm(opAppend(X0,X1),opAppend(X1,X2))))),
   introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
@@ -64,12 +64,12 @@ fof(f53,plain,(
   inference(definition_folding,[],[f50,f52])).
 fof(f54,plain,(
   (! [X0,X1] : (sF1(nil,X0,X1) = isPerm(X0,opAppend(X0,X1))))),
-  inference(superposition,[],[f52,f29])).
+  inference(superposition,[],[f52,f42])).
 fof(f58,plain,(
   (! [X0] : (isPerm(nil,X0) = sF1(nil,nil,X0)))),
-  inference(superposition,[],[f54,f29])).
+  inference(superposition,[],[f54,f42])).
 fof(f60,plain,(
-  (! [X0] : (isPerm(nil,X0) != false | ~ans0(nil,nil,X0)))),
+  (! [X0] : (false != isPerm(nil,X0) | ~ans0(nil,nil,X0)))),
   inference(superposition,[],[f53,f58])).
 fof(f62,plain,(
   (! [X0,X1] : (false != false | ~ans0(nil,nil,cons(X0,X1))))),
@@ -90,4 +90,4 @@ fof(f66,plain,(
 % Termination reason: Refutation
 % Time elapsed: 0.001 s
 % Peak memory usage: 8 MB
-% Success in time 0.003 s
+% Success in time 0.002 s

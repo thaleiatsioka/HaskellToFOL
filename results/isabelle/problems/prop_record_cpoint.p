@@ -4,32 +4,6 @@
 % of the property to False, i.e. a counterexample.
 
 
-% prop_record_cpoint :: CPoint -> CPoint -> Bool
-fof(prop_record_cpoint_1, axiom, ![R, R_p]: prop_record_cpoint(R, R_p) = implies(opAnd(eqNat(cxpos(R), cxpos(R_p)), eqNat(cypos(R), cypos(R_p))), eqCPoint(R, R_p))).
-
-% ==> :: Bool -> Bool -> Bool
-fof(implies_1, axiom, ![P]: implies(false, P) = true).
-fof(implies_2, axiom, ![P]: implies(true, P) = P).
-
-% && :: Bool -> Bool -> Bool
-fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
-fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
-
-% == :: Nat -> Nat -> Bool   (eqNat)
-fof(eqNat_1, axiom, eqNat(zero, zero) = true).
-fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
-fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
-fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
-
-% cxpos :: CPoint -> Nat
-fof(cxpos_1, axiom, ![R, Y, Y1]: cxpos(cPoint(R, Y, Y1)) = R).
-
-% cypos :: CPoint -> Nat
-fof(cypos_1, axiom, ![Y, R, Y1]: cypos(cPoint(Y, R, Y1)) = R).
-
-% == :: CPoint -> CPoint -> Bool   (eqCPoint)
-fof(eqCPoint_1, axiom, ![X, X2, X3, Y, Y1, Y2]: eqCPoint(cPoint(X, X2, X3), cPoint(Y, Y1, Y2)) = opAnd(eqNat(X, Y), opAnd(eqNat(X2, Y1), eqColour(X3, Y2)))).
-
 % == :: Colour -> Colour -> Bool   (eqColour)
 fof(eqColour_1, axiom, eqColour(red, red) = true).
 fof(eqColour_2, axiom, eqColour(red, green) = false).
@@ -40,6 +14,32 @@ fof(eqColour_6, axiom, eqColour(green, blue) = false).
 fof(eqColour_7, axiom, eqColour(blue, red) = false).
 fof(eqColour_8, axiom, eqColour(blue, green) = false).
 fof(eqColour_9, axiom, eqColour(blue, blue) = true).
+
+% && :: Bool -> Bool -> Bool
+fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
+fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
+
+% == :: CPoint -> CPoint -> Bool   (eqCPoint)
+fof(eqCPoint_1, axiom, ![X, X2, X3, Y, Y1, Y2]: eqCPoint(cPoint(X, X2, X3), cPoint(Y, Y1, Y2)) = opAnd(eqNat(X, Y), opAnd(eqNat(X2, Y1), eqColour(X3, Y2)))).
+
+% cypos :: CPoint -> Nat
+fof(cypos_1, axiom, ![Y, R, Y1]: cypos(cPoint(Y, R, Y1)) = R).
+
+% cxpos :: CPoint -> Nat
+fof(cxpos_1, axiom, ![R, Y, Y1]: cxpos(cPoint(R, Y, Y1)) = R).
+
+% == :: Nat -> Nat -> Bool   (eqNat)
+fof(eqNat_1, axiom, eqNat(zero, zero) = true).
+fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
+fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
+fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
+
+% ==> :: Bool -> Bool -> Bool
+fof(implies_1, axiom, ![P]: implies(false, P) = true).
+fof(implies_2, axiom, ![P]: implies(true, P) = P).
+
+% prop_record_cpoint :: CPoint -> CPoint -> Bool
+fof(prop_record_cpoint_1, axiom, ![R, R_p]: prop_record_cpoint(R, R_p) = implies(eqNat(cxpos(R), cxpos(R_p)), implies(eqNat(cypos(R), cypos(R_p)), eqCPoint(R, R_p)))).
 
 % the property: find arguments for which it evaluates to False
 fof(prop_record_cpoint, conjecture, ?[R, R_p]: prop_record_cpoint(R, R_p) = false).

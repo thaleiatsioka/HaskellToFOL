@@ -1,38 +1,38 @@
 Here is the input problem:
-  Axiom 1 (implies_2): implies(true, X) = X.
-  Axiom 2 (implies_1): implies(false, X) = true.
-  Axiom 3 (opAnd_2): opAnd(true, X) = X.
-  Axiom 4 (opAnd_1): opAnd(false, X) = false.
+  Axiom 1 (opAnd_2): opAnd(true, X) = X.
+  Axiom 2 (opAnd_1): opAnd(false, X) = false.
+  Axiom 3 (implies_2): implies(true, X) = X.
+  Axiom 4 (implies_1): implies(false, X) = true.
   Axiom 5 (opAppend_1): opAppend(nil, X) = X.
   Axiom 6 (eqNat_1): eqNat(zero, zero) = true.
   Axiom 7 (eqNat_2): eqNat(zero, suc(X)) = false.
   Axiom 8 (eqNat_3): eqNat(suc(X), zero) = false.
   Axiom 9 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
   Axiom 10 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
-  Axiom 11 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
-  Axiom 12 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
-  Axiom 13 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 11 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 12 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
+  Axiom 13 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
   Axiom 14 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
-  Axiom 15 (prop_append_cons_1): prop_append_cons(X, Y, Z, W, V) = implies(opAnd(eqList_Nat(X, cons(Y, Z)), eqList_Nat(W, opAppend(Z, V))), eqList_Nat(opAppend(X, W), cons(Y, V))).
+  Axiom 15 (prop_append_cons_1): prop_append_cons(X, Y, Z, W, V) = implies(eqList_Nat(X, cons(Y, Z)), implies(eqList_Nat(W, opAppend(Z, V)), eqList_Nat(opAppend(X, W), cons(Y, V)))).
   Axiom 16 (reflexivity): equals(X, X) = true.
   Axiom 17 (prop_append_cons): equals(prop_append_cons(X, Y, Z, W, V), false) = false.
   Goal 1 (true_equals_false): true = false.
 
-1. implies(true, X) -> X
-2. implies(false, X) -> true
-3. opAnd(true, X) -> X
-4. opAnd(false, X) -> false
+1. opAnd(true, X) -> X
+2. opAnd(false, X) -> false
+3. implies(true, X) -> X
+4. implies(false, X) -> true
 5. opAppend(nil, X) -> X
 6. eqNat(zero, zero) -> true
 7. eqNat(zero, suc(X)) -> false
 8. eqNat(suc(X), zero) -> false
 9. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
 10. eqList_Nat(nil, nil) -> true
-11. eqList_Nat(nil, cons(X, Y)) -> false
-12. eqList_Nat(cons(X, Y), nil) -> false
-13. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+11. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+12. eqList_Nat(nil, cons(X, Y)) -> false
+13. eqList_Nat(cons(X, Y), nil) -> false
 14. eqList_Nat(cons(X, Y), cons(Z, W)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, W))
-15. implies(opAnd(eqList_Nat(X, cons(Y, Z)), eqList_Nat(W, opAppend(Z, V))), eqList_Nat(opAppend(X, W), cons(Y, V))) -> prop_append_cons(X, Y, Z, W, V)
+15. implies(eqList_Nat(X, cons(Y, Z)), implies(eqList_Nat(W, opAppend(Z, V)), eqList_Nat(opAppend(X, W), cons(Y, V)))) -> prop_append_cons(X, Y, Z, W, V)
 16. equals(X, X) -> true
 17. equals(prop_append_cons(X, Y, Z, W, V), false) -> false
 18. opAppend(cons(X, nil), Y) -> cons(X, Y)
@@ -45,601 +45,424 @@ Here is the input problem:
 25. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), nil) -> false
 26. eqList_Nat(opAppend(cons(X, Y), Z), cons(W, V)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), V))
 27. eqList_Nat(cons(X, Y), opAppend(cons(Z, W), V)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(W, V)))
-28. opAppend(cons(X, cons(Y, cons(Z, nil))), W) -> cons(X, cons(Y, cons(Z, W)))
-29. eqList_Nat(nil, opAppend(opAppend(opAppend(cons(X, Y), Z), W), V)) -> false
-30. eqList_Nat(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), nil) -> false
-31. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), cons(V, U)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), U))
-32. eqList_Nat(opAppend(cons(X, Y), Z), opAppend(cons(W, V), U)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(V, U)))
-33. eqList_Nat(cons(X, Y), opAppend(opAppend(cons(Z, W), V), U)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(W, V), U)))
-34. opAppend(cons(X, cons(Y, cons(Z, cons(W, nil)))), V) -> cons(X, cons(Y, cons(Z, cons(W, V))))
-35. eqList_Nat(nil, opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U)) -> false
-36. eqList_Nat(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), nil) -> false
-37. eqList_Nat(cons(X, Y), opAppend(opAppend(opAppend(cons(Z, W), V), U), T)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(opAppend(W, V), U), T)))
-38. eqList_Nat(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), cons(U, T)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(opAppend(opAppend(Y, Z), W), V), T))
-39. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), opAppend(cons(V, U), T)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), opAppend(U, T)))
-40. eqList_Nat(opAppend(cons(X, Y), Z), opAppend(opAppend(cons(W, V), U), T)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(opAppend(V, U), T)))
-41. eqList_Nat(nil, opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
-42. eqList_Nat(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
-43. opAppend(cons(X, cons(Y, cons(Z, cons(W, cons(V, nil))))), U) -> cons(X, cons(Y, cons(Z, cons(W, cons(V, U)))))
-44. implies(opAnd(eqList_Nat(X, cons(Y, nil)), eqList_Nat(Z, W)), eqList_Nat(opAppend(X, Z), cons(Y, W))) -> prop_append_cons(X, Y, nil, Z, W)
-45. implies(opAnd(eqList_Nat(X, cons(Y, nil)), true), eqList_Nat(opAppend(X, nil), cons(Y, nil))) -> prop_append_cons(X, Y, nil, nil, nil)
-46. implies(opAnd(opAnd(eqNat(X, Y), true), true), opAnd(eqNat(X, Y), true)) -> prop_append_cons(cons(X, nil), Y, nil, nil, nil)
-47. prop_append_cons(cons(zero, nil), zero, nil, nil, nil) -> true
-48. prop_append_cons(cons(zero, nil), suc(X), nil, nil, nil) -> true
-49. prop_append_cons(cons(suc(X), nil), zero, nil, nil, nil) -> true
-50. implies(opAnd(opAnd(eqNat(X, Y), false), true), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, cons(?, nil)), Y, nil, nil, nil)
-51. prop_append_cons(cons(X, cons(Y, nil)), Z, nil, nil, nil) ~> prop_append_cons(cons(X, cons(?, nil)), Z, nil, nil, nil)
-52. prop_append_cons(cons(zero, cons(?, nil)), zero, nil, nil, nil) -> true
-53. prop_append_cons(cons(zero, cons(?, nil)), suc(X), nil, nil, nil) -> true
-54. prop_append_cons(cons(suc(X), cons(?, nil)), zero, nil, nil, nil) -> true
-55. prop_append_cons(cons(suc(X), nil), suc(Y), nil, nil, nil) -> prop_append_cons(cons(X, nil), Y, nil, nil, nil)
-56. implies(opAnd(opAnd(eqNat(X, Y), true), eqList_Nat(Z, W)), opAnd(eqNat(X, Y), eqList_Nat(Z, W))) -> prop_append_cons(cons(X, nil), Y, nil, Z, W)
-57. prop_append_cons(cons(zero, nil), suc(X), nil, Y, Z) -> true
-58. prop_append_cons(cons(suc(X), nil), zero, nil, Y, Z) -> true
-59. prop_append_cons(cons(zero, nil), zero, nil, X, Y) = implies(eqList_Nat(X, Y), eqList_Nat(X, Y))
-60. equals(implies(eqList_Nat(X, Y), eqList_Nat(X, Y)), false) -> false
-61. prop_append_cons(cons(zero, nil), zero, nil, nil, cons(X, Y)) -> true
-62. prop_append_cons(cons(zero, nil), zero, nil, cons(X, Y), nil) -> true
-63. prop_append_cons(cons(suc(X), nil), suc(Y), nil, Z, W) -> prop_append_cons(cons(X, nil), Y, nil, Z, W)
-64. equals(implies(opAnd(eqNat(X, Y), eqList_Nat(Z, W)), opAnd(eqNat(X, Y), eqList_Nat(Z, W))), false) -> false
-65. equals(implies(opAnd(eqNat(X, Y), true), opAnd(eqNat(X, Y), true)), false) -> false
-66. equals(implies(opAnd(eqNat(X, Y), false), opAnd(eqNat(X, Y), false)), false) -> false
-67. prop_append_cons(cons(zero, nil), zero, nil, nil, opAppend(cons(X, Y), Z)) -> true
-68. prop_append_cons(cons(zero, nil), zero, nil, opAppend(cons(X, Y), Z), nil) -> true
-69. implies(opAnd(opAnd(eqNat(X, Y), true), false), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-70. prop_append_cons(cons(X, nil), Y, nil, nil, cons(Z, W)) ~> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-71. prop_append_cons(cons(X, nil), Y, nil, cons(Z, W), nil) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-72. prop_append_cons(cons(X, nil), Y, nil, nil, opAppend(cons(Z, W), V)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-73. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(Z, W), V), nil) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-74. implies(opAnd(eqNat(X, Y), eqList_Nat(Z, W)), opAnd(eqNat(X, Y), eqList_Nat(Z, W))) -> prop_append_cons(cons(zero, nil), zero, nil, cons(X, Z), cons(Y, W))
-75. prop_append_cons(cons(zero, nil), zero, nil, cons(zero, X), cons(suc(Y), Z)) -> true
-76. prop_append_cons(cons(zero, nil), zero, nil, cons(suc(X), Y), cons(zero, Z)) -> true
-77. prop_append_cons(cons(zero, nil), zero, nil, cons(zero, X), cons(zero, Y)) = implies(eqList_Nat(X, Y), eqList_Nat(X, Y))
-78. prop_append_cons(cons(zero, nil), zero, nil, cons(zero, nil), cons(zero, cons(X, Y))) -> true
-79. prop_append_cons(cons(zero, nil), zero, nil, cons(zero, cons(X, Y)), cons(zero, nil)) -> true
-80. prop_append_cons(cons(X, cons(Y, cons(Z, nil))), W, nil, nil, nil) -> prop_append_cons(cons(X, cons(?, nil)), W, nil, nil, nil)
-81. prop_append_cons(cons(zero, nil), zero, nil, nil, opAppend(opAppend(cons(X, Y), Z), W)) -> true
-82. prop_append_cons(cons(zero, nil), zero, nil, opAppend(opAppend(cons(X, Y), Z), W), nil) -> true
-83. prop_append_cons(cons(zero, nil), zero, nil, cons(X, nil), cons(Y, nil)) = implies(opAnd(eqNat(X, Y), true), opAnd(eqNat(X, Y), true))
-84. prop_append_cons(cons(suc(X), cons(?, nil)), suc(Y), nil, nil, nil) -> prop_append_cons(cons(X, cons(?, nil)), Y, nil, nil, nil)
-85. prop_append_cons(cons(zero, nil), zero, nil, cons(zero, X), cons(zero, Y)) -> prop_append_cons(cons(zero, nil), zero, nil, X, Y)
-86. implies(opAnd(eqList_Nat(X, cons(Y, nil)), false), eqList_Nat(opAppend(X, cons(Z, W)), cons(Y, nil))) -> prop_append_cons(X, Y, nil, cons(Z, W), nil)
-87. implies(opAnd(opAnd(eqNat(X, Y), false), false), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, cons(?, nil)), Y, nil, cons(?, ?), nil)
-88. prop_append_cons(cons(X, cons(Y, nil)), Z, nil, cons(W, V), nil) ~> prop_append_cons(cons(X, cons(?, nil)), Z, nil, cons(?, ?), nil)
-89. prop_append_cons(cons(zero, cons(?, nil)), zero, nil, cons(?, ?), nil) -> true
-90. prop_append_cons(cons(zero, cons(?, nil)), suc(X), nil, cons(?, ?), nil) -> true
-91. prop_append_cons(cons(suc(X), cons(?, nil)), zero, nil, cons(?, ?), nil) -> true
-92. prop_append_cons(cons(X, nil), Y, nil, nil, opAppend(opAppend(cons(Z, W), V), U)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-93. prop_append_cons(cons(X, nil), Y, nil, opAppend(opAppend(cons(Z, W), V), U), nil) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-94. prop_append_cons(cons(X, cons(Y, cons(Z, nil))), W, nil, cons(V, U), nil) -> prop_append_cons(cons(X, cons(?, nil)), W, nil, cons(?, ?), nil)
-95. equals(implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), eqList_Nat(V, U))), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), eqList_Nat(V, U)))), false) -> false
-96. equals(implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), true)), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), true))), false) -> false
-97. equals(implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), false)), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), false))), false) -> false
-98. prop_append_cons(cons(zero, nil), zero, nil, nil, opAppend(opAppend(opAppend(cons(X, Y), Z), W), V)) -> true
-99. prop_append_cons(cons(zero, nil), zero, nil, opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), nil) -> true
-100. prop_append_cons(cons(zero, nil), zero, nil, cons(X, nil), cons(Y, cons(?, ?))) = implies(opAnd(eqNat(X, Y), false), opAnd(eqNat(X, Y), false))
-101. prop_append_cons(cons(zero, nil), zero, nil, cons(X, nil), cons(Y, cons(Z, W))) ~> prop_append_cons(cons(zero, nil), zero, nil, cons(X, nil), cons(Y, cons(?, ?)))
-102. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(?, ?)), cons(Y, nil)) = implies(opAnd(eqNat(X, Y), false), opAnd(eqNat(X, Y), false))
-103. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(Y, Z)), cons(W, nil)) ~> prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(?, ?)), cons(W, nil))
-104. prop_append_cons(cons(zero, nil), zero, nil, opAppend(cons(zero, X), Y), cons(suc(Z), W)) -> true
-105. prop_append_cons(cons(zero, nil), zero, nil, cons(zero, X), opAppend(cons(suc(Y), Z), W)) -> true
-106. prop_append_cons(cons(zero, nil), zero, nil, opAppend(cons(suc(X), Y), Z), cons(zero, W)) -> true
-107. prop_append_cons(cons(zero, nil), zero, nil, cons(suc(X), Y), opAppend(cons(zero, Z), W)) -> true
-108. prop_append_cons(cons(X, cons(Y, cons(Z, cons(W, nil)))), V, nil, nil, nil) -> prop_append_cons(cons(X, cons(?, nil)), V, nil, nil, nil)
-109. prop_append_cons(cons(X, cons(Y, nil)), Z, nil, opAppend(cons(W, V), U), nil) -> prop_append_cons(cons(X, cons(?, nil)), Z, nil, cons(?, ?), nil)
-110. prop_append_cons(cons(zero, nil), zero, nil, opAppend(cons(zero, X), Y), cons(zero, Z)) -> prop_append_cons(cons(zero, nil), zero, nil, opAppend(X, Y), Z)
-111. prop_append_cons(cons(zero, nil), zero, nil, cons(zero, X), opAppend(cons(zero, Y), Z)) -> prop_append_cons(cons(zero, nil), zero, nil, X, opAppend(Y, Z))
-112. prop_append_cons(cons(zero, nil), zero, nil, cons(suc(X), nil), cons(suc(Y), nil)) = implies(opAnd(eqNat(X, Y), true), opAnd(eqNat(X, Y), true))
-113. prop_append_cons(cons(zero, nil), zero, nil, cons(suc(zero), nil), cons(suc(suc(X)), nil)) -> true
-114. prop_append_cons(cons(zero, nil), zero, nil, cons(suc(suc(X)), nil), cons(suc(zero), nil)) -> true
-115. prop_append_cons(cons(suc(X), cons(?, nil)), suc(Y), nil, cons(?, ?), nil) -> prop_append_cons(cons(X, cons(?, nil)), Y, nil, cons(?, ?), nil)
-116. prop_append_cons(cons(zero, nil), zero, nil, cons(suc(X), Y), cons(suc(Z), W)) -> prop_append_cons(cons(zero, nil), zero, nil, cons(X, Y), cons(Z, W))
-117. implies(opAnd(eqList_Nat(X, cons(Y, cons(Z, W))), false), eqList_Nat(opAppend(X, nil), cons(Y, V))) -> prop_append_cons(X, Y, cons(Z, W), nil, V)
-118. implies(opAnd(opAnd(eqNat(X, Y), false), false), opAnd(eqNat(X, Y), eqList_Nat(nil, Z))) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, Z)
-119. prop_append_cons(cons(X, nil), Y, cons(Z, W), nil, V) ~> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, V)
-120. prop_append_cons(cons(zero, nil), zero, cons(?, ?), nil, X) -> true
-121. prop_append_cons(cons(zero, nil), suc(X), cons(?, ?), nil, Y) -> true
-122. prop_append_cons(cons(suc(X), nil), zero, cons(?, ?), nil, Y) -> true
-123. implies(opAnd(opAnd(eqNat(X, Y), false), false), opAnd(eqNat(X, Y), true)) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, nil)
-124. prop_append_cons(cons(X, nil), Y, opAppend(cons(Z, W), V), nil, U) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, U)
-125. prop_append_cons(cons(suc(X), nil), suc(Y), cons(?, ?), nil, Z) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, Z)
-126. implies(opAnd(opAnd(eqNat(X, Y), false), false), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-127. prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(Z, W)) ~> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-128. prop_append_cons(cons(X, cons(?, nil)), Y, nil, cons(?, ?), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-129. prop_append_cons(cons(X, nil), Y, opAppend(opAppend(cons(Z, W), V), U), nil, T) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, T)
-130. prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, opAppend(cons(Z, W), V)) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-131. implies(opAnd(eqList_Nat(X, cons(Y, nil)), false), eqList_Nat(opAppend(X, nil), cons(Y, cons(Z, W)))) -> prop_append_cons(X, Y, nil, nil, cons(Z, W))
-132. eqList_Nat(nil, opAppend(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
-133. eqList_Nat(opAppend(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
-134. eqList_Nat(opAppend(cons(X, Y), Z), opAppend(opAppend(opAppend(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(opAppend(opAppend(V, U), T), S)))
-135. eqList_Nat(cons(X, Y), opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(opAppend(opAppend(W, V), U), T), S)))
-136. eqList_Nat(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(opAppend(opAppend(opAppend(opAppend(Y, Z), W), V), U), S))
-137. eqList_Nat(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), opAppend(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(opAppend(opAppend(Y, Z), W), V), opAppend(T, S)))
-138. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), opAppend(opAppend(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), opAppend(opAppend(U, T), S)))
-139. prop_append_cons(cons(X, nil), Y, nil, nil, opAppend(opAppend(opAppend(cons(Z, W), V), U), T)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-140. prop_append_cons(cons(X, nil), Y, nil, opAppend(opAppend(opAppend(cons(Z, W), V), U), T), nil) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-141. prop_append_cons(cons(zero, nil), zero, nil, opAppend(cons(X, cons(?, ?)), ?), cons(Y, nil)) = implies(opAnd(eqNat(X, Y), false), opAnd(eqNat(X, Y), false))
-142. prop_append_cons(cons(zero, nil), zero, nil, opAppend(cons(X, cons(Y, Z)), W), cons(V, nil)) ~> prop_append_cons(cons(zero, nil), zero, nil, opAppend(cons(X, cons(?, ?)), ?), cons(V, nil))
-143. implies(opAnd(eqList_Nat(X, cons(Y, nil)), false), eqList_Nat(opAppend(X, opAppend(cons(Z, W), V)), cons(Y, nil))) -> prop_append_cons(X, Y, nil, opAppend(cons(Z, W), V), nil)
-144. prop_append_cons(cons(X, cons(Y, cons(Z, nil))), W, nil, opAppend(cons(V, U), T), nil) -> prop_append_cons(cons(X, nil), W, cons(?, ?), nil, cons(?, ?))
-145. prop_append_cons(cons(zero, nil), zero, nil, cons(X, nil), opAppend(cons(Y, cons(?, ?)), ?)) = implies(opAnd(eqNat(X, Y), false), opAnd(eqNat(X, Y), false))
-146. prop_append_cons(cons(zero, nil), zero, nil, cons(X, nil), opAppend(cons(Y, cons(Z, W)), V)) ~> prop_append_cons(cons(zero, nil), zero, nil, cons(X, nil), opAppend(cons(Y, cons(?, ?)), ?))
-147. prop_append_cons(cons(X, cons(Y, cons(Z, cons(W, nil)))), V, nil, cons(U, T), nil) -> prop_append_cons(cons(X, nil), V, cons(?, ?), nil, cons(?, ?))
-148. implies(opAnd(opAnd(eqNat(X, Y), false), eqList_Nat(Z, W)), opAnd(eqNat(X, Y), eqList_Nat(cons(V, Z), W))) -> prop_append_cons(cons(X, cons(V, nil)), Y, nil, Z, W)
-149. prop_append_cons(cons(zero, cons(X, nil)), zero, nil, Y, Z) -> true
-150. prop_append_cons(cons(zero, cons(X, nil)), suc(Y), nil, Z, W) -> true
-151. prop_append_cons(cons(suc(X), cons(Y, nil)), zero, nil, Z, W) -> true
-152. implies(opAnd(opAnd(eqNat(X, Y), false), eqList_Nat(Z, nil)), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, cons(?, nil)), Y, nil, Z, nil)
-153. prop_append_cons(cons(X, cons(Y, nil)), Z, nil, W, nil) ~> prop_append_cons(cons(X, cons(?, nil)), Z, nil, W, nil)
-154. prop_append_cons(cons(suc(X), cons(Y, nil)), suc(Z), nil, W, V) -> prop_append_cons(cons(X, cons(Y, nil)), Z, nil, W, V)
-155. prop_append_cons(cons(X, cons(?, nil)), Y, nil, opAppend(opAppend(cons(Z, W), V), U), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-156. implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(Z, nil)), true), opAnd(eqNat(X, Y), eqList_Nat(opAppend(Z, nil), nil))) -> prop_append_cons(cons(X, Z), Y, nil, nil, nil)
-157. prop_append_cons(cons(zero, X), suc(Y), nil, nil, nil) -> true
-158. prop_append_cons(cons(suc(X), Y), zero, nil, nil, nil) -> true
-159. prop_append_cons(opAppend(cons(zero, X), Y), suc(Z), nil, nil, nil) -> true
-160. prop_append_cons(opAppend(cons(suc(X), Y), Z), zero, nil, nil, nil) -> true
-161. prop_append_cons(cons(suc(X), Y), suc(Z), nil, nil, nil) -> prop_append_cons(cons(X, Y), Z, nil, nil, nil)
-162. prop_append_cons(cons(X, cons(?, nil)), Y, nil, nil, nil) -> prop_append_cons(cons(X, cons(?, ?)), Y, nil, nil, nil)
-163. prop_append_cons(cons(X, cons(Y, Z)), W, nil, nil, nil) ~> prop_append_cons(cons(X, cons(?, ?)), W, nil, nil, nil)
-164. prop_append_cons(cons(zero, cons(?, ?)), zero, nil, nil, nil) -> true
-165. implies(opAnd(eqList_Nat(X, nil), true), eqList_Nat(opAppend(X, nil), nil)) -> prop_append_cons(cons(zero, X), zero, nil, nil, nil)
-166. prop_append_cons(opAppend(cons(zero, cons(X, Y)), Z), zero, nil, nil, nil) -> true
-167. prop_append_cons(opAppend(opAppend(cons(zero, X), Y), Z), suc(W), nil, nil, nil) -> true
-168. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), zero, nil, nil, nil) -> true
-169. prop_append_cons(opAppend(cons(X, cons(Y, Z)), W), V, nil, nil, nil) -> prop_append_cons(cons(X, cons(?, ?)), V, nil, nil, nil)
-170. prop_append_cons(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), zero, nil, nil, nil) -> true
-171. prop_append_cons(opAppend(cons(suc(X), Y), Z), suc(W), nil, nil, nil) -> prop_append_cons(opAppend(cons(X, Y), Z), W, nil, nil, nil)
-172. prop_append_cons(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U, nil, nil, nil) -> prop_append_cons(cons(X, cons(?, ?)), U, nil, nil, nil)
-173. prop_append_cons(opAppend(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), V), zero, nil, nil, nil) -> true
-174. prop_append_cons(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), suc(V), nil, nil, nil) -> true
-175. prop_append_cons(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), zero, nil, nil, nil) -> true
-176. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), suc(V), nil, nil, nil) -> prop_append_cons(opAppend(opAppend(cons(X, Y), Z), W), V, nil, nil, nil)
-177. prop_append_cons(opAppend(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U), T, nil, nil, nil) -> prop_append_cons(cons(X, cons(?, ?)), T, nil, nil, nil)
-178. prop_append_cons(cons(zero, nil), zero, nil, opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), nil) -> true
-179. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), V), U), zero, nil, nil, nil) -> true
-180. prop_append_cons(cons(zero, nil), zero, nil, nil, opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U)) -> true
-181. opAppend(cons(X, cons(Y, cons(Z, cons(W, cons(V, cons(U, nil)))))), T) -> cons(X, cons(Y, cons(Z, cons(W, cons(V, cons(U, T))))))
-182. prop_append_cons(cons(zero, nil), zero, nil, opAppend(opAppend(cons(zero, X), Y), Z), cons(suc(W), V)) -> true
-183. prop_append_cons(cons(zero, nil), zero, nil, opAppend(cons(zero, X), Y), opAppend(cons(suc(Z), W), V)) -> true
-184. prop_append_cons(cons(zero, nil), zero, nil, cons(zero, X), opAppend(opAppend(cons(suc(Y), Z), W), V)) -> true
-185. prop_append_cons(cons(zero, nil), zero, nil, opAppend(opAppend(cons(suc(X), Y), Z), W), cons(zero, V)) -> true
-186. prop_append_cons(cons(zero, nil), zero, nil, opAppend(cons(suc(X), Y), Z), opAppend(cons(zero, W), V)) -> true
-187. prop_append_cons(cons(zero, nil), zero, nil, cons(suc(X), Y), opAppend(opAppend(cons(zero, Z), W), V)) -> true
-188. prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, opAppend(opAppend(cons(Z, W), V), U)) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-189. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(?, ?)), cons(Y, nil)) -> prop_append_cons(cons(zero, nil), zero, nil, cons(X, nil), cons(Y, cons(?, ?)))
-190. prop_append_cons(cons(X, nil), Y, opAppend(opAppend(opAppend(cons(Z, W), V), U), T), nil, S) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, S)
-191. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), V), suc(U), nil, nil, nil) -> true
-192. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), U), zero, nil, nil, nil) -> true
-193. implies(opAnd(opAnd(eqNat(X, Y), true), opAnd(eqNat(Z, W), eqList_Nat(V, U))), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), eqList_Nat(V, U)))) -> prop_append_cons(cons(X, nil), Y, nil, cons(Z, V), cons(W, U))
-194. prop_append_cons(cons(X, nil), Y, nil, cons(zero, Z), cons(zero, W)) -> prop_append_cons(cons(X, nil), Y, nil, Z, W)
-195. prop_append_cons(cons(X, nil), Y, nil, cons(zero, Z), cons(suc(W), V)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-196. prop_append_cons(cons(X, nil), Y, nil, cons(suc(Z), W), cons(zero, V)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-197. prop_append_cons(cons(X, nil), Y, nil, cons(suc(Z), W), cons(suc(V), U)) -> prop_append_cons(cons(X, nil), Y, nil, cons(Z, W), cons(V, U))
-198. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(zero, Z), W), cons(zero, V)) -> prop_append_cons(cons(X, nil), Y, nil, opAppend(Z, W), V)
-199. prop_append_cons(cons(X, nil), Y, nil, cons(zero, Z), opAppend(cons(zero, W), V)) -> prop_append_cons(cons(X, nil), Y, nil, Z, opAppend(W, V))
-200. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(zero, Z), W), cons(suc(V), U)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-201. prop_append_cons(cons(X, nil), Y, nil, cons(zero, Z), opAppend(cons(suc(W), V), U)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-202. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(suc(Z), W), V), cons(zero, U)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-203. prop_append_cons(cons(X, nil), Y, nil, cons(suc(Z), W), opAppend(cons(zero, V), U)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-204. implies(opAnd(opAnd(eqNat(X, Y), true), opAnd(eqNat(Z, W), true)), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), true))) -> prop_append_cons(cons(X, nil), Y, nil, cons(Z, nil), cons(W, nil))
-205. implies(opAnd(opAnd(eqNat(X, Y), true), opAnd(eqNat(Z, W), false)), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), false))) -> prop_append_cons(cons(X, nil), Y, nil, cons(Z, nil), cons(W, cons(?, ?)))
-206. prop_append_cons(cons(X, nil), Y, nil, cons(Z, nil), cons(W, cons(V, U))) ~> prop_append_cons(cons(X, nil), Y, nil, cons(Z, nil), cons(W, cons(?, ?)))
-207. prop_append_cons(cons(X, nil), Y, nil, cons(Z, cons(W, V)), cons(U, nil)) -> prop_append_cons(cons(X, nil), Y, nil, cons(Z, nil), cons(U, cons(?, ?)))
-208. prop_append_cons(cons(X, nil), Y, nil, cons(Z, nil), opAppend(cons(W, cons(V, U)), T)) -> prop_append_cons(cons(X, nil), Y, nil, cons(Z, nil), cons(W, cons(?, ?)))
-209. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(Z, cons(W, V)), U), cons(T, nil)) -> prop_append_cons(cons(X, nil), Y, nil, cons(Z, nil), cons(T, cons(?, ?)))
-210. implies(opAnd(opAnd(eqNat(X, Y), false), false), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), eqList_Nat(nil, V)))) -> prop_append_cons(cons(X, cons(Z, nil)), Y, nil, nil, cons(W, V))
-211. prop_append_cons(cons(X, cons(zero, nil)), Y, nil, nil, cons(zero, Z)) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, Z)
-212. prop_append_cons(cons(X, cons(zero, nil)), Y, nil, nil, cons(suc(Z), W)) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-213. prop_append_cons(cons(X, cons(suc(Y), nil)), Z, nil, nil, cons(zero, W)) -> prop_append_cons(cons(X, nil), Z, cons(?, ?), nil, cons(?, ?))
-214. prop_append_cons(cons(X, cons(suc(Y), nil)), Z, nil, nil, cons(suc(W), V)) -> prop_append_cons(cons(X, cons(Y, nil)), Z, nil, nil, cons(W, V))
-215. prop_append_cons(cons(X, cons(zero, nil)), Y, nil, nil, opAppend(cons(zero, Z), W)) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, opAppend(Z, W))
-216. prop_append_cons(cons(X, cons(zero, nil)), Y, nil, nil, opAppend(cons(suc(Z), W), V)) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-217. prop_append_cons(cons(X, cons(suc(Y), nil)), Z, nil, nil, opAppend(cons(zero, W), V)) -> prop_append_cons(cons(X, nil), Z, cons(?, ?), nil, cons(?, ?))
-218. implies(opAnd(opAnd(eqNat(X, Y), false), false), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), true))) -> prop_append_cons(cons(X, cons(Z, nil)), Y, nil, nil, cons(W, nil))
-219. implies(opAnd(opAnd(eqNat(X, Y), false), false), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), false))) -> prop_append_cons(cons(X, cons(Z, nil)), Y, nil, nil, cons(W, cons(?, ?)))
-220. prop_append_cons(cons(X, cons(Y, nil)), Z, nil, nil, cons(W, cons(V, U))) ~> prop_append_cons(cons(X, cons(Y, nil)), Z, nil, nil, cons(W, cons(?, ?)))
-221. prop_append_cons(cons(X, cons(Y, nil)), Z, nil, nil, opAppend(cons(W, cons(V, U)), T)) -> prop_append_cons(cons(X, cons(Y, nil)), Z, nil, nil, cons(W, cons(?, ?)))
-222. implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), eqList_Nat(V, U))), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), eqList_Nat(V, U)))) -> prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(Z, V)), cons(Y, cons(W, U)))
-223. implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(nil, Z)), eqList_Nat(W, opAppend(Z, V))), opAnd(eqNat(X, Y), eqList_Nat(W, V))) -> prop_append_cons(cons(X, nil), Y, Z, W, V)
-224. prop_append_cons(cons(zero, nil), suc(X), Y, Z, W) -> true
-225. prop_append_cons(cons(suc(X), nil), zero, Y, Z, W) -> true
-226. prop_append_cons(cons(suc(X), nil), suc(Y), Z, W, V) -> prop_append_cons(cons(X, nil), Y, Z, W, V)
-227. implies(opAnd(eqList_Nat(nil, X), eqList_Nat(Y, opAppend(X, Z))), eqList_Nat(Y, Z)) -> prop_append_cons(cons(zero, nil), zero, X, Y, Z)
-228. prop_append_cons(cons(zero, nil), zero, cons(X, Y), Z, W) -> true
-229. prop_append_cons(cons(zero, nil), zero, opAppend(cons(X, Y), Z), W, V) -> true
-230. implies(opAnd(eqList_Nat(nil, X), eqList_Nat(nil, opAppend(X, nil))), true) -> prop_append_cons(cons(zero, nil), zero, X, nil, nil)
-231. prop_append_cons(cons(zero, nil), zero, opAppend(opAppend(cons(X, Y), Z), W), V, U) -> true
-232. implies(opAnd(eqList_Nat(nil, X), eqList_Nat(nil, opAppend(X, cons(Y, Z)))), false) -> prop_append_cons(cons(zero, nil), zero, X, nil, cons(Y, Z))
-233. implies(opAnd(eqList_Nat(nil, X), eqList_Nat(cons(Y, Z), opAppend(X, nil))), false) -> prop_append_cons(cons(zero, nil), zero, X, cons(Y, Z), nil)
-234. prop_append_cons(cons(zero, nil), zero, opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U, T) -> true
-235. implies(opAnd(eqList_Nat(nil, X), eqList_Nat(nil, opAppend(X, opAppend(cons(Y, Z), W)))), false) -> prop_append_cons(cons(zero, nil), zero, X, nil, opAppend(cons(Y, Z), W))
-236. implies(opAnd(eqList_Nat(nil, X), eqList_Nat(opAppend(cons(Y, Z), W), opAppend(X, nil))), false) -> prop_append_cons(cons(zero, nil), zero, X, opAppend(cons(Y, Z), W), nil)
-237. prop_append_cons(cons(zero, nil), zero, opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T, S) -> true
-238. implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(nil, Z)), eqList_Nat(nil, opAppend(Z, nil))), opAnd(eqNat(X, Y), true)) -> prop_append_cons(cons(X, nil), Y, Z, nil, nil)
-239. implies(opAnd(opAnd(eqNat(X, Y), false), eqList_Nat(Z, cons(W, V))), opAnd(eqNat(X, Y), eqList_Nat(Z, V))) -> prop_append_cons(cons(X, nil), Y, cons(W, nil), Z, V)
-240. implies(opAnd(opAnd(eqNat(X, Y), false), opAnd(eqNat(Z, W), eqList_Nat(V, nil))), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, nil), Y, cons(W, nil), cons(Z, V), nil)
-241. prop_append_cons(cons(X, nil), Y, cons(zero, nil), cons(zero, Z), nil) -> prop_append_cons(cons(X, cons(?, nil)), Y, nil, Z, nil)
-242. prop_append_cons(cons(X, nil), Y, cons(suc(Z), nil), cons(zero, W), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-243. prop_append_cons(cons(X, nil), Y, cons(zero, nil), cons(suc(Z), W), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-244. implies(opAnd(opAnd(eqNat(X, Y), false), opAnd(eqNat(Z, W), true)), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, nil), Y, cons(W, nil), cons(Z, nil), nil)
-245. prop_append_cons(cons(X, nil), Y, cons(suc(Z), nil), cons(suc(W), V), nil) -> prop_append_cons(cons(X, nil), Y, cons(Z, nil), cons(W, V), nil)
-246. implies(opAnd(opAnd(eqNat(X, Y), false), opAnd(eqNat(Z, W), false)), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, nil), Y, cons(W, nil), cons(Z, cons(?, ?)), nil)
-247. prop_append_cons(cons(X, nil), Y, cons(Z, nil), cons(W, cons(V, U)), nil) ~> prop_append_cons(cons(X, nil), Y, cons(Z, nil), cons(W, cons(?, ?)), nil)
-248. prop_append_cons(cons(X, nil), Y, cons(zero, nil), opAppend(cons(zero, Z), W), nil) -> prop_append_cons(cons(X, cons(?, nil)), Y, nil, opAppend(Z, W), nil)
-249. prop_append_cons(cons(X, nil), Y, cons(suc(Z), nil), opAppend(cons(zero, W), V), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-250. prop_append_cons(cons(X, nil), Y, cons(zero, nil), opAppend(cons(suc(Z), W), V), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-251. prop_append_cons(cons(X, nil), Y, cons(Z, nil), opAppend(cons(W, cons(V, U)), T), nil) -> prop_append_cons(cons(X, nil), Y, cons(Z, nil), cons(W, cons(?, ?)), nil)
-252. implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(Z, nil)), eqList_Nat(W, V)), opAnd(eqNat(X, Y), eqList_Nat(opAppend(Z, W), V))) -> prop_append_cons(cons(X, Z), Y, nil, W, V)
-253. prop_append_cons(cons(zero, X), suc(Y), nil, Z, W) -> true
-254. prop_append_cons(cons(suc(X), Y), zero, nil, Z, W) -> true
-255. prop_append_cons(opAppend(cons(zero, X), Y), suc(Z), nil, W, V) -> true
-256. prop_append_cons(opAppend(cons(suc(X), Y), Z), zero, nil, W, V) -> true
-257. prop_append_cons(cons(suc(X), Y), suc(Z), nil, W, V) -> prop_append_cons(cons(X, Y), Z, nil, W, V)
-258. prop_append_cons(cons(X, cons(?, nil)), Y, nil, Z, nil) -> prop_append_cons(cons(X, cons(?, ?)), Y, nil, Z, nil)
-259. prop_append_cons(cons(X, cons(Y, Z)), W, nil, V, nil) ~> prop_append_cons(cons(X, cons(?, ?)), W, nil, V, nil)
-260. prop_append_cons(cons(zero, cons(?, ?)), zero, nil, X, nil) -> true
-261. prop_append_cons(cons(X, cons(?, ?)), Y, nil, cons(?, ?), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-262. prop_append_cons(opAppend(opAppend(cons(zero, X), Y), Z), suc(W), nil, V, U) -> true
-263. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), zero, nil, V, U) -> true
-264. prop_append_cons(opAppend(cons(X, cons(Y, Z)), W), V, nil, U, nil) -> prop_append_cons(cons(X, cons(?, ?)), V, nil, U, nil)
-265. prop_append_cons(opAppend(cons(suc(X), Y), Z), suc(W), nil, V, U) -> prop_append_cons(opAppend(cons(X, Y), Z), W, nil, V, U)
-266. implies(opAnd(eqList_Nat(X, nil), eqList_Nat(Y, Z)), eqList_Nat(opAppend(X, Y), Z)) -> prop_append_cons(cons(zero, X), zero, nil, Y, Z)
-267. prop_append_cons(cons(zero, cons(X, Y)), zero, nil, Z, W) -> true
-268. prop_append_cons(opAppend(cons(zero, cons(X, Y)), Z), zero, nil, W, V) -> true
-269. prop_append_cons(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), zero, nil, V, U) -> true
-270. prop_append_cons(cons(X, cons(?, ?)), Y, nil, cons(Z, W), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-271. implies(opAnd(eqList_Nat(X, nil), false), eqList_Nat(opAppend(X, nil), cons(Y, Z))) -> prop_append_cons(cons(zero, X), zero, nil, nil, cons(Y, Z))
-272. implies(opAnd(eqList_Nat(X, nil), false), eqList_Nat(opAppend(X, cons(Y, Z)), nil)) -> prop_append_cons(cons(zero, X), zero, nil, cons(Y, Z), nil)
-273. prop_append_cons(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), suc(V), nil, U, T) -> true
-274. prop_append_cons(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), zero, nil, U, T) -> true
-275. prop_append_cons(opAppend(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), V), zero, nil, U, T) -> true
-276. prop_append_cons(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U, nil, T, nil) -> prop_append_cons(cons(X, cons(?, ?)), U, nil, T, nil)
-277. prop_append_cons(cons(X, cons(?, ?)), Y, nil, opAppend(cons(Z, W), V), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-278. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), suc(V), nil, U, T) -> prop_append_cons(opAppend(opAppend(cons(X, Y), Z), W), V, nil, U, T)
-279. implies(opAnd(eqList_Nat(X, nil), false), eqList_Nat(opAppend(X, nil), opAppend(cons(Y, Z), W))) -> prop_append_cons(cons(zero, X), zero, nil, nil, opAppend(cons(Y, Z), W))
-280. implies(opAnd(eqList_Nat(X, nil), false), eqList_Nat(opAppend(X, opAppend(cons(Y, Z), W)), nil)) -> prop_append_cons(cons(zero, X), zero, nil, opAppend(cons(Y, Z), W), nil)
-281. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), V), U), zero, nil, T, S) -> true
-282. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), V), suc(U), nil, T, S) -> true
-283. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), U), zero, nil, T, S) -> true
-284. prop_append_cons(opAppend(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U), T, nil, S, nil) -> prop_append_cons(cons(X, cons(?, ?)), T, nil, S, nil)
-285. prop_append_cons(cons(X, cons(?, ?)), Y, nil, opAppend(opAppend(cons(Z, W), V), U), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-286. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(suc(Z), W), V), cons(suc(U), T)) -> prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(Z, W), V), cons(U, T))
-287. prop_append_cons(cons(X, nil), Y, nil, cons(suc(Z), W), opAppend(cons(suc(V), U), T)) -> prop_append_cons(cons(X, nil), Y, nil, cons(Z, W), opAppend(cons(V, U), T))
-288. prop_append_cons(cons(X, nil), Y, nil, opAppend(opAppend(cons(zero, Z), W), V), cons(zero, U)) -> prop_append_cons(cons(X, nil), Y, nil, opAppend(opAppend(Z, W), V), U)
-289. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(zero, Z), W), opAppend(cons(zero, V), U)) -> prop_append_cons(cons(X, nil), Y, nil, opAppend(Z, W), opAppend(V, U))
-290. prop_append_cons(cons(X, nil), Y, nil, cons(zero, Z), opAppend(opAppend(cons(zero, W), V), U)) -> prop_append_cons(cons(X, nil), Y, nil, Z, opAppend(opAppend(W, V), U))
-291. prop_append_cons(cons(X, cons(suc(Y), nil)), Z, nil, nil, opAppend(cons(suc(W), V), U)) -> prop_append_cons(cons(X, cons(Y, nil)), Z, nil, nil, opAppend(cons(W, V), U))
-292. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(zero, ?)), cons(Y, cons(suc(?), ?))) = implies(opAnd(eqNat(X, Y), false), opAnd(eqNat(X, Y), false))
-293. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(zero, Y)), cons(Z, cons(suc(W), V))) ~> prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(zero, ?)), cons(Z, cons(suc(?), ?)))
-294. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(suc(?), ?)), cons(Y, cons(zero, ?))) = implies(opAnd(eqNat(X, Y), false), opAnd(eqNat(X, Y), false))
-295. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(suc(Y), Z)), cons(W, cons(zero, V))) ~> prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(suc(?), ?)), cons(W, cons(zero, ?)))
-296. implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), true)), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), true))) -> prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(Z, nil)), cons(Y, cons(W, nil)))
-297. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(zero, nil)), cons(Y, cons(zero, nil))) = implies(opAnd(eqNat(X, Y), true), opAnd(eqNat(X, Y), true))
-298. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(zero, nil)), cons(Y, cons(zero, nil))) -> prop_append_cons(cons(zero, nil), zero, nil, cons(X, nil), cons(Y, nil))
-299. prop_append_cons(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), suc(U), nil, T, S) -> prop_append_cons(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U, nil, T, S)
-300. prop_append_cons(cons(X, cons(?, ?)), Y, nil, opAppend(opAppend(opAppend(cons(Z, W), V), U), T), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-301. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(zero, Y)), cons(Z, cons(zero, W))) -> prop_append_cons(cons(zero, nil), zero, nil, cons(X, Y), cons(Z, W))
-302. prop_append_cons(cons(zero, nil), zero, nil, opAppend(opAppend(cons(X, cons(?, ?)), ?), ?), cons(Y, nil)) = implies(opAnd(eqNat(X, Y), false), opAnd(eqNat(X, Y), false))
-303. prop_append_cons(cons(zero, nil), zero, nil, opAppend(opAppend(cons(X, cons(Y, Z)), W), V), cons(U, nil)) ~> prop_append_cons(cons(zero, nil), zero, nil, opAppend(opAppend(cons(X, cons(?, ?)), ?), ?), cons(U, nil))
-304. implies(opAnd(eqList_Nat(X, cons(Y, nil)), false), eqList_Nat(opAppend(X, nil), opAppend(cons(Y, cons(Z, W)), V))) -> prop_append_cons(X, Y, nil, nil, opAppend(cons(Z, W), V))
-305. prop_append_cons(cons(zero, nil), zero, nil, cons(X, nil), opAppend(opAppend(cons(Y, cons(?, ?)), ?), ?)) = implies(opAnd(eqNat(X, Y), false), opAnd(eqNat(X, Y), false))
-306. prop_append_cons(cons(zero, nil), zero, nil, cons(X, nil), opAppend(opAppend(cons(Y, cons(Z, W)), V), U)) ~> prop_append_cons(cons(zero, nil), zero, nil, cons(X, nil), opAppend(opAppend(cons(Y, cons(?, ?)), ?), ?))
-307. prop_append_cons(cons(X, nil), Y, nil, opAppend(opAppend(cons(zero, Z), W), V), cons(suc(U), T)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-308. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(zero, Z), W), opAppend(cons(suc(V), U), T)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-309. prop_append_cons(cons(X, nil), Y, nil, cons(zero, Z), opAppend(opAppend(cons(suc(W), V), U), T)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-310. prop_append_cons(cons(X, nil), Y, nil, opAppend(opAppend(cons(suc(Z), W), V), U), cons(zero, T)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-311. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(suc(Z), W), V), opAppend(cons(zero, U), T)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-312. prop_append_cons(cons(X, nil), Y, nil, cons(suc(Z), W), opAppend(opAppend(cons(zero, V), U), T)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-313. prop_append_cons(cons(X, nil), Y, cons(suc(Z), nil), opAppend(cons(suc(W), V), U), nil) -> prop_append_cons(cons(X, nil), Y, cons(Z, nil), opAppend(cons(W, V), U), nil)
-314. prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, opAppend(opAppend(opAppend(cons(Z, W), V), U), T)) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-315. eqList_Nat(nil, opAppend(opAppend(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), X2)) -> false
-316. eqList_Nat(opAppend(opAppend(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), X2), nil) -> false
-317. implies(opAnd(eqList_Nat(nil, X), eqList_Nat(nil, opAppend(X, opAppend(opAppend(cons(Y, Z), W), V)))), false) -> prop_append_cons(cons(zero, nil), zero, X, nil, opAppend(opAppend(cons(Y, Z), W), V))
-318. implies(opAnd(eqList_Nat(nil, X), eqList_Nat(opAppend(opAppend(cons(Y, Z), W), V), opAppend(X, nil))), false) -> prop_append_cons(cons(zero, nil), zero, X, opAppend(opAppend(cons(Y, Z), W), V), nil)
-319. implies(opAnd(eqList_Nat(X, nil), false), eqList_Nat(opAppend(X, nil), opAppend(opAppend(cons(Y, Z), W), V))) -> prop_append_cons(cons(zero, X), zero, nil, nil, opAppend(opAppend(cons(Y, Z), W), V))
-320. implies(opAnd(eqList_Nat(X, nil), false), eqList_Nat(opAppend(X, opAppend(opAppend(cons(Y, Z), W), V)), nil)) -> prop_append_cons(cons(zero, X), zero, nil, opAppend(opAppend(cons(Y, Z), W), V), nil)
-321. prop_append_cons(cons(X, cons(zero, nil)), Y, nil, nil, opAppend(opAppend(cons(suc(Z), W), V), U)) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-322. prop_append_cons(cons(X, cons(suc(Y), nil)), Z, nil, nil, opAppend(opAppend(cons(zero, W), V), U)) -> prop_append_cons(cons(X, nil), Z, cons(?, ?), nil, cons(?, ?))
-323. equals(implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), opAnd(eqNat(V, U), eqList_Nat(T, S)))), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), opAnd(eqNat(V, U), eqList_Nat(T, S))))), false) -> false
-324. equals(implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), opAnd(eqNat(V, U), true))), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), opAnd(eqNat(V, U), true)))), false) -> false
-325. equals(implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), opAnd(eqNat(V, U), false))), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), opAnd(eqNat(V, U), false)))), false) -> false
-326. prop_append_cons(cons(X, cons(zero, nil)), Y, nil, nil, opAppend(opAppend(cons(zero, Z), W), V)) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, opAppend(opAppend(Z, W), V))
-327. implies(opAnd(eqList_Nat(X, opAppend(cons(Y, cons(Z, W)), V)), false), eqList_Nat(opAppend(X, nil), cons(Y, U))) -> prop_append_cons(X, Y, opAppend(cons(Z, W), V), nil, U)
-328. implies(opAnd(eqList_Nat(X, cons(Y, cons(Z, W))), false), eqList_Nat(opAppend(X, nil), opAppend(cons(Y, V), U))) -> prop_append_cons(X, Y, cons(Z, W), nil, opAppend(V, U))
-329. implies(opAnd(opAnd(eqNat(X, Y), false), eqList_Nat(Z, opAppend(cons(W, V), U))), opAnd(eqNat(X, Y), eqList_Nat(Z, U))) -> prop_append_cons(cons(X, nil), Y, cons(W, V), Z, U)
-330. implies(opAnd(opAnd(eqNat(X, Y), false), opAnd(eqNat(Z, W), eqList_Nat(V, opAppend(U, nil)))), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, nil), Y, cons(W, U), cons(Z, V), nil)
-331. prop_append_cons(cons(X, nil), Y, cons(zero, Z), cons(suc(W), V), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-332. prop_append_cons(cons(X, nil), Y, cons(suc(Z), W), cons(zero, V), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-333. implies(opAnd(opAnd(eqNat(X, Y), false), eqList_Nat(Z, opAppend(W, nil))), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, nil), Y, cons(zero, W), cons(zero, Z), nil)
-334. prop_append_cons(cons(X, nil), Y, cons(suc(Z), W), cons(suc(V), U), nil) -> prop_append_cons(cons(X, nil), Y, cons(Z, W), cons(V, U), nil)
-335. prop_append_cons(cons(X, nil), Y, cons(zero, cons(Z, W)), cons(zero, nil), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-336. prop_append_cons(cons(X, nil), Y, cons(Z, cons(W, V)), cons(U, nil), nil) -> prop_append_cons(cons(X, nil), Y, cons(Z, nil), cons(U, cons(?, ?)), nil)
-337. implies(opAnd(opAnd(eqNat(X, Y), false), eqList_Nat(Z, cons(W, nil))), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, nil), Y, cons(zero, cons(W, nil)), cons(zero, Z), nil)
-338. prop_append_cons(cons(X, nil), Y, opAppend(cons(zero, Z), W), cons(suc(V), U), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-339. prop_append_cons(cons(X, nil), Y, cons(zero, Z), opAppend(cons(suc(W), V), U), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-340. prop_append_cons(cons(X, nil), Y, opAppend(cons(suc(Z), W), V), cons(zero, U), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-341. prop_append_cons(cons(X, nil), Y, cons(suc(Z), W), opAppend(cons(zero, V), U), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-342. prop_append_cons(cons(X, nil), Y, opAppend(cons(zero, cons(Z, W)), V), cons(zero, nil), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-343. prop_append_cons(cons(X, nil), Y, opAppend(cons(Z, cons(W, V)), U), cons(T, nil), nil) -> prop_append_cons(cons(X, nil), Y, cons(Z, nil), cons(T, cons(?, ?)), nil)
-344. prop_append_cons(cons(X, nil), Y, cons(zero, cons(Z, W)), cons(zero, cons(V, U)), nil) -> prop_append_cons(cons(X, nil), Y, cons(Z, W), cons(V, U), nil)
-345. prop_append_cons(cons(X, nil), Y, opAppend(cons(suc(Z), W), V), cons(suc(U), T), nil) -> prop_append_cons(cons(X, nil), Y, opAppend(cons(Z, W), V), cons(U, T), nil)
-346. prop_append_cons(cons(X, nil), Y, cons(suc(Z), W), opAppend(cons(suc(V), U), T), nil) -> prop_append_cons(cons(X, nil), Y, cons(Z, W), opAppend(cons(V, U), T), nil)
-347. implies(opAnd(opAnd(eqNat(X, Y), false), eqList_Nat(Z, W)), opAnd(eqNat(X, Y), eqList_Nat(opAppend(cons(V, U), Z), W))) -> prop_append_cons(cons(X, cons(V, U)), Y, nil, Z, W)
-348. prop_append_cons(cons(X, nil), Y, nil, opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S), nil) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-349. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U), T), S, nil, nil, nil) -> prop_append_cons(cons(X, cons(?, ?)), S, nil, nil, nil)
-350. prop_append_cons(cons(X, nil), Y, opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S), nil, nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, nil)
-351. implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(Z, cons(W, V))), false), opAnd(eqNat(X, Y), eqList_Nat(opAppend(Z, nil), U))) -> prop_append_cons(cons(X, Z), Y, cons(W, V), nil, U)
-352. prop_append_cons(cons(zero, X), suc(Y), cons(Z, W), nil, V) -> true
-353. prop_append_cons(cons(suc(X), Y), zero, cons(Z, W), nil, V) -> true
-354. prop_append_cons(opAppend(cons(zero, X), Y), suc(Z), cons(W, V), nil, U) -> true
-355. prop_append_cons(cons(zero, X), suc(Y), opAppend(cons(Z, W), V), nil, U) -> true
-356. prop_append_cons(opAppend(cons(suc(X), Y), Z), zero, cons(W, V), nil, U) -> true
-357. prop_append_cons(cons(suc(X), Y), zero, opAppend(cons(Z, W), V), nil, U) -> true
-358. prop_append_cons(cons(suc(X), Y), suc(Z), cons(W, V), nil, U) -> prop_append_cons(cons(X, Y), Z, cons(W, V), nil, U)
-359. implies(opAnd(eqList_Nat(X, cons(Y, Z)), false), eqList_Nat(opAppend(X, nil), W)) -> prop_append_cons(cons(zero, X), zero, cons(Y, Z), nil, W)
-360. prop_append_cons(cons(zero, cons(X, Y)), zero, cons(Z, W), nil, nil) -> implies(opAnd(opAnd(eqNat(X, Z), eqList_Nat(Y, W)), false), false)
-361. equals(implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(Z, W)), false), false), false) -> false
-362. equals(implies(opAnd(eqList_Nat(X, Y), false), false), false) -> false
-363. equals(implies(opAnd(opAnd(eqNat(X, Y), true), false), false), false) -> false
-364. equals(implies(opAnd(opAnd(eqNat(X, Y), false), false), false), false) -> false
-365. prop_append_cons(opAppend(opAppend(cons(zero, X), Y), Z), suc(W), cons(V, U), nil, T) -> true
-366. prop_append_cons(opAppend(cons(zero, X), Y), suc(Z), opAppend(cons(W, V), U), nil, T) -> true
-367. prop_append_cons(cons(zero, X), suc(Y), opAppend(opAppend(cons(Z, W), V), U), nil, T) -> true
-368. prop_append_cons(opAppend(cons(suc(X), Y), Z), zero, opAppend(cons(W, V), U), nil, T) -> true
-369. prop_append_cons(cons(suc(X), Y), zero, opAppend(opAppend(cons(Z, W), V), U), nil, T) -> true
-370. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), zero, cons(V, U), nil, T) -> true
-371. prop_append_cons(cons(zero, X), zero, cons(Y, cons(Z, W)), nil, cons(Y, V)) -> prop_append_cons(X, Y, cons(Z, W), nil, V)
-372. prop_append_cons(cons(zero, X), zero, cons(Y, nil), nil, cons(Y, cons(Z, W))) -> prop_append_cons(X, Y, nil, nil, cons(Z, W))
-373. prop_append_cons(cons(suc(X), Y), suc(Z), opAppend(cons(W, V), U), nil, T) -> prop_append_cons(cons(X, Y), Z, opAppend(cons(W, V), U), nil, T)
-374. prop_append_cons(opAppend(cons(suc(X), Y), Z), suc(W), cons(V, U), nil, T) -> prop_append_cons(opAppend(cons(X, Y), Z), W, cons(V, U), nil, T)
-375. prop_append_cons(opAppend(cons(zero, cons(X, Y)), Z), zero, cons(W, V), nil, nil) -> implies(opAnd(opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), V)), false), false)
-376. prop_append_cons(cons(zero, cons(X, Y)), zero, opAppend(cons(Z, W), V), nil, nil) -> implies(opAnd(opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(W, V))), false), false)
-377. implies(opAnd(eqList_Nat(X, opAppend(cons(Y, Z), W)), false), eqList_Nat(opAppend(X, nil), V)) -> prop_append_cons(cons(zero, X), zero, opAppend(cons(Y, Z), W), nil, V)
-378. prop_append_cons(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), suc(V), cons(U, T), nil, S) -> true
-379. prop_append_cons(opAppend(opAppend(cons(zero, X), Y), Z), suc(W), opAppend(cons(V, U), T), nil, S) -> true
-380. prop_append_cons(opAppend(cons(zero, X), Y), suc(Z), opAppend(opAppend(cons(W, V), U), T), nil, S) -> true
-381. prop_append_cons(cons(zero, X), suc(Y), opAppend(opAppend(opAppend(cons(Z, W), V), U), T), nil, S) -> true
-382. prop_append_cons(opAppend(cons(suc(X), Y), Z), zero, opAppend(opAppend(cons(W, V), U), T), nil, S) -> true
-383. prop_append_cons(cons(suc(X), Y), zero, opAppend(opAppend(opAppend(cons(Z, W), V), U), T), nil, S) -> true
-384. prop_append_cons(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), zero, cons(U, T), nil, S) -> true
-385. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), zero, opAppend(cons(V, U), T), nil, S) -> true
-386. implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(nil, Z)), false), eqList_Nat(cons(X, nil), W)) -> prop_append_cons(cons(zero, cons(X, nil)), zero, cons(Y, Z), nil, W)
-387. prop_append_cons(cons(zero, cons(zero, nil)), zero, cons(suc(X), Y), nil, Z) -> true
-388. prop_append_cons(cons(zero, cons(suc(X), nil)), zero, cons(zero, Y), nil, Z) -> true
-389. prop_append_cons(cons(zero, cons(zero, nil)), zero, cons(zero, X), nil, Y) -> implies(opAnd(eqList_Nat(nil, X), false), eqList_Nat(cons(zero, nil), Y))
-390. equals(implies(opAnd(eqList_Nat(nil, X), false), eqList_Nat(cons(zero, nil), Y)), false) -> false
-391. prop_append_cons(cons(zero, cons(zero, nil)), zero, opAppend(cons(suc(X), Y), Z), nil, W) -> true
-392. prop_append_cons(cons(zero, cons(suc(X), nil)), zero, opAppend(cons(zero, Y), Z), nil, W) -> true
-393. implies(opAnd(opAnd(eqNat(X, Y), true), false), eqList_Nat(cons(X, nil), Z)) -> prop_append_cons(cons(zero, cons(X, nil)), zero, cons(Y, nil), nil, Z)
-394. equals(implies(opAnd(eqList_Nat(nil, X), false), opAnd(eqNat(zero, Y), eqList_Nat(nil, Z))), false) -> false
-395. equals(implies(opAnd(eqList_Nat(nil, X), false), eqList_Nat(nil, Y)), false) -> false
-396. equals(implies(opAnd(eqList_Nat(nil, X), false), true), false) -> false
-397. equals(implies(opAnd(eqList_Nat(nil, X), false), opAnd(eqNat(zero, Y), true)), false) -> false
-398. equals(implies(opAnd(eqList_Nat(nil, X), false), opAnd(eqNat(zero, Y), false)), false) -> false
-399. prop_append_cons(cons(zero, cons(X, nil)), zero, cons(Y, cons(?, ?)), nil, Z) = implies(opAnd(opAnd(eqNat(X, Y), false), false), eqList_Nat(cons(X, nil), Z))
-400. prop_append_cons(cons(zero, cons(X, nil)), zero, cons(Y, cons(Z, W)), nil, V) ~> prop_append_cons(cons(zero, cons(X, nil)), zero, cons(Y, cons(?, ?)), nil, V)
-401. equals(implies(opAnd(opAnd(eqNat(X, Y), false), false), eqList_Nat(cons(X, nil), Z)), false) -> false
-402. equals(implies(opAnd(opAnd(eqNat(X, Y), false), false), eqList_Nat(cons(suc(X), nil), Z)), false) -> false
-403. prop_append_cons(cons(zero, X), zero, cons(Y, cons(Z, W)), nil, opAppend(cons(Y, V), U)) -> prop_append_cons(X, Y, cons(Z, W), nil, opAppend(V, U))
-404. equals(implies(opAnd(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), eqList_Nat(V, U))), false), false), false) -> false
-405. equals(implies(opAnd(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), true)), false), false), false) -> false
-406. equals(implies(opAnd(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), false)), false), false), false) -> false
-407. prop_append_cons(cons(zero, X), zero, cons(Y, nil), nil, opAppend(cons(Y, cons(Z, W)), V)) -> prop_append_cons(X, Y, nil, nil, opAppend(cons(Z, W), V))
-408. prop_append_cons(cons(zero, cons(zero, nil)), zero, opAppend(cons(zero, X), Y), nil, Z) -> implies(opAnd(eqList_Nat(nil, opAppend(X, Y)), false), eqList_Nat(cons(zero, nil), Z))
-409. prop_append_cons(opAppend(cons(zero, X), Y), zero, cons(Z, cons(W, V)), nil, cons(Z, U)) -> prop_append_cons(opAppend(X, Y), Z, cons(W, V), nil, U)
-410. prop_append_cons(cons(zero, X), zero, opAppend(cons(Y, cons(Z, W)), V), nil, cons(Y, U)) -> prop_append_cons(X, Y, opAppend(cons(Z, W), V), nil, U)
-411. implies(opAnd(opAnd(eqNat(X, Y), true), false), eqList_Nat(cons(suc(X), nil), Z)) -> prop_append_cons(cons(zero, cons(suc(X), nil)), zero, cons(suc(Y), nil), nil, Z)
-412. prop_append_cons(cons(zero, cons(suc(zero), nil)), zero, cons(suc(zero), nil), nil, X) -> true
-413. prop_append_cons(cons(zero, cons(suc(zero), nil)), zero, cons(suc(suc(X)), nil), nil, Y) -> true
-414. prop_append_cons(cons(zero, cons(suc(suc(X)), nil)), zero, cons(suc(zero), nil), nil, Y) -> true
-415. prop_append_cons(opAppend(cons(zero, X), Y), zero, cons(Z, nil), nil, cons(Z, cons(W, V))) -> prop_append_cons(opAppend(X, Y), Z, nil, nil, cons(W, V))
-416. prop_append_cons(cons(zero, cons(zero, nil)), zero, opAppend(opAppend(cons(suc(X), Y), Z), W), nil, V) -> true
-417. prop_append_cons(cons(zero, cons(suc(X), nil)), zero, opAppend(opAppend(cons(zero, Y), Z), W), nil, V) -> true
-418. equals(implies(opAnd(opAnd(eqNat(X, Y), false), false), opAnd(eqNat(X, Z), eqList_Nat(nil, W))), false) -> false
-419. equals(implies(opAnd(opAnd(eqNat(zero, X), false), false), eqList_Nat(nil, Y)), false) -> false
-420. equals(implies(opAnd(opAnd(eqNat(zero, X), false), false), true), false) -> false
-421. equals(implies(opAnd(opAnd(eqNat(X, Y), false), false), opAnd(eqNat(X, Z), true)), false) -> false
-422. equals(implies(opAnd(opAnd(eqNat(X, Y), false), false), opAnd(eqNat(X, Z), false)), false) -> false
-423. equals(implies(opAnd(opAnd(eqNat(X, Y), false), false), opAnd(eqNat(suc(X), Z), true)), false) -> false
-424. equals(implies(opAnd(opAnd(eqNat(suc(X), Y), false), false), opAnd(eqNat(X, Z), true)), false) -> false
-425. equals(implies(opAnd(opAnd(eqNat(suc(zero), X), false), false), true), false) -> false
-426. equals(implies(opAnd(opAnd(eqNat(X, Y), false), false), opAnd(eqNat(suc(X), Z), false)), false) -> false
-427. equals(implies(opAnd(opAnd(eqNat(suc(X), Y), false), false), opAnd(eqNat(X, Z), false)), false) -> false
-428. implies(opAnd(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), eqList_Nat(V, U))), false), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, cons(Z, V)), Y, cons(W, U), nil, nil)
-429. prop_append_cons(cons(X, cons(zero, Y)), Z, cons(suc(W), V), nil, nil) -> prop_append_cons(cons(X, nil), Z, cons(?, ?), nil, cons(?, ?))
-430. prop_append_cons(cons(X, cons(suc(Y), Z)), W, cons(zero, V), nil, nil) -> prop_append_cons(cons(X, nil), W, cons(?, ?), nil, cons(?, ?))
-431. implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(Z, W)), false), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, cons(zero, Z)), Y, cons(zero, W), nil, nil)
-432. prop_append_cons(cons(X, cons(zero, nil)), Y, cons(zero, nil), nil, nil) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-433. prop_append_cons(cons(X, cons(suc(Y), Z)), W, cons(suc(V), U), nil, nil) -> prop_append_cons(cons(X, cons(Y, Z)), W, cons(V, U), nil, nil)
-434. prop_append_cons(cons(X, cons(zero, nil)), Y, cons(zero, cons(Z, W)), nil, nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-435. prop_append_cons(cons(X, cons(zero, cons(Y, Z))), W, cons(zero, nil), nil, nil) -> prop_append_cons(cons(X, nil), W, cons(?, ?), nil, cons(?, ?))
-436. prop_append_cons(cons(X, cons(zero, Y)), Z, opAppend(cons(suc(W), V), U), nil, nil) -> prop_append_cons(cons(X, nil), Z, cons(?, ?), nil, cons(?, ?))
-437. prop_append_cons(opAppend(cons(X, cons(zero, Y)), Z), W, cons(suc(V), U), nil, nil) -> prop_append_cons(cons(X, nil), W, cons(?, ?), nil, cons(?, ?))
-438. prop_append_cons(opAppend(cons(X, cons(suc(Y), Z)), W), V, cons(zero, U), nil, nil) -> prop_append_cons(cons(X, nil), V, cons(?, ?), nil, cons(?, ?))
-439. prop_append_cons(cons(X, cons(suc(Y), Z)), W, opAppend(cons(zero, V), U), nil, nil) -> prop_append_cons(cons(X, nil), W, cons(?, ?), nil, cons(?, ?))
-440. implies(opAnd(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), true)), false), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, cons(Z, nil)), Y, cons(W, nil), nil, nil)
-441. implies(opAnd(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), false)), false), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, cons(Z, nil)), Y, cons(W, cons(?, ?)), nil, nil)
-442. prop_append_cons(cons(X, cons(Y, nil)), Z, cons(W, cons(V, U)), nil, nil) ~> prop_append_cons(cons(X, cons(Y, nil)), Z, cons(W, cons(?, ?)), nil, nil)
-443. prop_append_cons(cons(X, cons(Y, cons(Z, W))), V, cons(U, nil), nil, nil) -> prop_append_cons(cons(X, cons(Y, nil)), V, cons(U, cons(?, ?)), nil, nil)
-444. prop_append_cons(cons(X, cons(zero, nil)), Y, opAppend(cons(zero, cons(Z, W)), V), nil, nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-445. prop_append_cons(opAppend(cons(X, cons(zero, cons(Y, Z))), W), V, cons(zero, nil), nil, nil) -> prop_append_cons(cons(X, nil), V, cons(?, ?), nil, cons(?, ?))
-446. prop_append_cons(cons(X, cons(zero, cons(Y, Z))), W, cons(zero, cons(V, U)), nil, nil) -> prop_append_cons(cons(X, cons(Y, Z)), W, cons(V, U), nil, nil)
-447. prop_append_cons(opAppend(cons(suc(X), Y), Z), suc(W), opAppend(cons(V, U), T), nil, S) -> prop_append_cons(opAppend(cons(X, Y), Z), W, opAppend(cons(V, U), T), nil, S)
-448. prop_append_cons(cons(suc(X), Y), suc(Z), opAppend(opAppend(cons(W, V), U), T), nil, S) -> prop_append_cons(cons(X, Y), Z, opAppend(opAppend(cons(W, V), U), T), nil, S)
-449. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), suc(V), cons(U, T), nil, S) -> prop_append_cons(opAppend(opAppend(cons(X, Y), Z), W), V, cons(U, T), nil, S)
-450. prop_append_cons(cons(X, cons(Y, nil)), Z, opAppend(cons(W, cons(V, U)), T), nil, nil) -> prop_append_cons(cons(X, cons(Y, nil)), Z, cons(W, cons(?, ?)), nil, nil)
-451. prop_append_cons(opAppend(cons(X, cons(Y, cons(Z, W))), V), U, cons(T, nil), nil, nil) -> prop_append_cons(cons(X, cons(Y, nil)), U, cons(T, cons(?, ?)), nil, nil)
-452. implies(opAnd(opAnd(eqNat(X, Y), true), false), opAnd(eqNat(X, Z), eqList_Nat(nil, W))) -> prop_append_cons(cons(zero, cons(X, nil)), zero, cons(Y, nil), nil, cons(Z, W))
-453. prop_append_cons(cons(zero, cons(zero, nil)), zero, cons(X, nil), nil, cons(zero, Y)) -> implies(opAnd(opAnd(eqNat(zero, X), true), false), eqList_Nat(nil, Y))
-454. equals(implies(opAnd(opAnd(eqNat(zero, X), true), false), eqList_Nat(nil, Y)), false) -> false
-455. equals(implies(opAnd(opAnd(eqNat(zero, X), true), false), true), false) -> false
-456. prop_append_cons(cons(zero, cons(X, nil)), zero, cons(Y, nil), nil, cons(Z, nil)) = implies(opAnd(opAnd(eqNat(X, Y), true), false), opAnd(eqNat(X, Z), true))
-457. equals(implies(opAnd(opAnd(eqNat(X, Y), true), false), opAnd(eqNat(X, Z), true)), false) -> false
-458. equals(implies(opAnd(opAnd(eqNat(X, Y), true), false), opAnd(eqNat(suc(X), Z), true)), false) -> false
-459. equals(implies(opAnd(opAnd(eqNat(suc(X), Y), true), false), opAnd(eqNat(X, Z), true)), false) -> false
-460. equals(implies(opAnd(opAnd(eqNat(suc(zero), X), true), false), true), false) -> false
-461. prop_append_cons(cons(zero, cons(zero, nil)), zero, cons(X, nil), nil, cons(suc(Y), Z)) -> implies(opAnd(opAnd(eqNat(zero, X), true), false), false)
-462. prop_append_cons(cons(zero, cons(suc(X), nil)), zero, cons(Y, nil), nil, cons(zero, Z)) -> implies(opAnd(opAnd(eqNat(suc(X), Y), true), false), false)
-463. prop_append_cons(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), zero, cons(V, U), nil, nil) -> implies(opAnd(opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), U)), false), false)
-464. equals(implies(opAnd(opAnd(eqNat(X, Y), false), false), eqList_Nat(cons(suc(suc(X)), nil), Z)), false) -> false
-465. prop_append_cons(cons(zero, cons(X, nil)), zero, opAppend(cons(Y, cons(?, ?)), ?), nil, Z) = implies(opAnd(opAnd(eqNat(X, Y), false), false), eqList_Nat(cons(X, nil), Z))
-466. prop_append_cons(cons(zero, cons(X, nil)), zero, opAppend(cons(Y, cons(Z, W)), V), nil, U) ~> prop_append_cons(cons(zero, cons(X, nil)), zero, opAppend(cons(Y, cons(?, ?)), ?), nil, U)
-467. prop_append_cons(opAppend(cons(X, cons(suc(Y), Z)), W), V, cons(suc(U), T), nil, nil) -> prop_append_cons(opAppend(cons(X, cons(Y, Z)), W), V, cons(U, T), nil, nil)
-468. prop_append_cons(cons(X, cons(suc(Y), Z)), W, opAppend(cons(suc(V), U), T), nil, nil) -> prop_append_cons(cons(X, cons(Y, Z)), W, opAppend(cons(V, U), T), nil, nil)
-469. implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(Z, W)), false), eqList_Nat(opAppend(cons(X, Z), nil), V)) -> prop_append_cons(cons(zero, cons(X, Z)), zero, cons(Y, W), nil, V)
-470. prop_append_cons(cons(zero, cons(zero, X)), zero, cons(suc(Y), Z), nil, W) -> true
-471. prop_append_cons(cons(zero, cons(suc(X), Y)), zero, cons(zero, Z), nil, W) -> true
-472. prop_append_cons(opAppend(cons(zero, cons(zero, X)), Y), zero, cons(suc(Z), W), nil, V) -> true
-473. prop_append_cons(cons(zero, cons(zero, X)), zero, opAppend(cons(suc(Y), Z), W), nil, V) -> true
-474. prop_append_cons(opAppend(cons(zero, cons(suc(X), Y)), Z), zero, cons(zero, W), nil, V) -> true
-475. prop_append_cons(cons(zero, cons(suc(X), Y)), zero, opAppend(cons(zero, Z), W), nil, V) -> true
-476. implies(opAnd(eqList_Nat(X, Y), false), eqList_Nat(opAppend(cons(zero, X), nil), Z)) -> prop_append_cons(cons(zero, cons(zero, X)), zero, cons(zero, Y), nil, Z)
-477. prop_append_cons(cons(zero, cons(zero, cons(X, Y))), zero, cons(zero, nil), nil, Z) -> true
-478. prop_append_cons(opAppend(cons(zero, cons(zero, cons(X, Y))), Z), zero, cons(zero, nil), nil, W) -> true
-479. implies(opAnd(eqList_Nat(cons(X, nil), Y), false), eqList_Nat(cons(zero, cons(X, nil)), Z)) -> prop_append_cons(cons(zero, cons(zero, cons(X, nil))), zero, cons(zero, Y), nil, Z)
-480. prop_append_cons(opAppend(opAppend(cons(zero, cons(zero, X)), Y), Z), zero, cons(suc(W), V), nil, U) -> true
-481. prop_append_cons(opAppend(cons(zero, cons(zero, X)), Y), zero, opAppend(cons(suc(Z), W), V), nil, U) -> true
-482. prop_append_cons(cons(zero, cons(zero, X)), zero, opAppend(opAppend(cons(suc(Y), Z), W), V), nil, U) -> true
-483. prop_append_cons(opAppend(opAppend(cons(zero, cons(suc(X), Y)), Z), W), zero, cons(zero, V), nil, U) -> true
-484. prop_append_cons(opAppend(cons(zero, cons(suc(X), Y)), Z), zero, opAppend(cons(zero, W), V), nil, U) -> true
-485. prop_append_cons(cons(zero, cons(suc(X), Y)), zero, opAppend(opAppend(cons(zero, Z), W), V), nil, U) -> true
-486. prop_append_cons(opAppend(opAppend(cons(zero, cons(zero, cons(X, Y))), Z), W), zero, cons(zero, nil), nil, V) -> true
-487. implies(opAnd(eqList_Nat(X, Y), false), opAnd(eqNat(zero, Z), eqList_Nat(opAppend(X, nil), W))) -> prop_append_cons(cons(zero, cons(zero, X)), zero, cons(zero, Y), nil, cons(Z, W))
-488. prop_append_cons(cons(zero, cons(zero, X)), zero, cons(zero, Y), nil, cons(suc(Z), W)) -> implies(opAnd(eqList_Nat(X, Y), false), false)
-489. prop_append_cons(cons(zero, cons(zero, X)), zero, cons(zero, Y), nil, cons(zero, Z)) = implies(opAnd(eqList_Nat(X, Y), false), eqList_Nat(opAppend(X, nil), Z))
-490. equals(implies(opAnd(eqList_Nat(X, Y), false), eqList_Nat(opAppend(X, nil), Z)), false) -> false
-491. equals(implies(opAnd(eqList_Nat(cons(X, nil), Y), false), eqList_Nat(cons(X, nil), Z)), false) -> false
-492. equals(implies(opAnd(eqList_Nat(cons(X, cons(Y, nil)), Z), false), eqList_Nat(cons(X, cons(Y, nil)), W)), false) -> false
-493. equals(implies(opAnd(eqList_Nat(cons(X, cons(Y, cons(Z, nil))), W), false), eqList_Nat(cons(X, cons(Y, cons(Z, nil))), V)), false) -> false
-494. implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(nil, Z)), false), eqList_Nat(cons(suc(X), nil), W)) -> prop_append_cons(cons(zero, cons(suc(X), nil)), zero, cons(suc(Y), Z), nil, W)
-495. prop_append_cons(cons(zero, cons(suc(zero), nil)), zero, cons(suc(suc(X)), Y), nil, Z) -> true
-496. prop_append_cons(cons(zero, cons(suc(suc(X)), nil)), zero, cons(suc(zero), Y), nil, Z) -> true
-497. prop_append_cons(cons(zero, cons(suc(zero), nil)), zero, cons(suc(zero), X), nil, Y) -> implies(opAnd(eqList_Nat(nil, X), false), eqList_Nat(cons(suc(zero), nil), Y))
-498. equals(implies(opAnd(eqList_Nat(nil, X), false), eqList_Nat(cons(suc(zero), nil), Y)), false) -> false
-499. equals(implies(opAnd(eqList_Nat(nil, X), false), opAnd(eqNat(suc(zero), Y), eqList_Nat(nil, Z))), false) -> false
-500. equals(implies(opAnd(eqList_Nat(nil, X), false), opAnd(eqNat(suc(zero), Y), true)), false) -> false
-501. equals(implies(opAnd(eqList_Nat(nil, X), false), opAnd(eqNat(suc(zero), Y), false)), false) -> false
-502. prop_append_cons(cons(zero, cons(suc(zero), nil)), zero, opAppend(cons(suc(suc(X)), Y), Z), nil, W) -> true
-503. prop_append_cons(cons(zero, cons(suc(suc(X)), nil)), zero, opAppend(cons(suc(zero), Y), Z), nil, W) -> true
-504. prop_append_cons(opAppend(cons(zero, cons(X, Y)), Z), zero, opAppend(cons(W, V), U), nil, nil) -> implies(opAnd(opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(V, U))), false), false)
-505. prop_append_cons(cons(X, nil), Y, nil, nil, opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-506. implies(opAnd(opAnd(eqNat(X, Y), false), eqList_Nat(Z, cons(W, cons(V, nil)))), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, nil), Y, cons(zero, cons(W, cons(V, nil))), cons(zero, Z), nil)
-507. implies(opAnd(opAnd(eqNat(X, Y), false), opAnd(eqNat(Z, W), eqList_Nat(V, cons(U, nil)))), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, nil), Y, cons(W, cons(U, nil)), cons(Z, V), nil)
-508. prop_append_cons(cons(X, nil), Y, opAppend(opAppend(cons(zero, Z), W), V), cons(suc(U), T), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-509. prop_append_cons(cons(X, nil), Y, opAppend(cons(zero, Z), W), opAppend(cons(suc(V), U), T), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-510. prop_append_cons(cons(X, nil), Y, cons(zero, Z), opAppend(opAppend(cons(suc(W), V), U), T), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-511. prop_append_cons(cons(X, nil), Y, opAppend(opAppend(cons(suc(Z), W), V), U), cons(zero, T), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-512. prop_append_cons(cons(X, nil), Y, opAppend(cons(suc(Z), W), V), opAppend(cons(zero, U), T), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-513. prop_append_cons(cons(X, nil), Y, cons(suc(Z), W), opAppend(opAppend(cons(zero, V), U), T), nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-514. prop_append_cons(opAppend(cons(X, cons(zero, Y)), Z), W, opAppend(cons(suc(V), U), T), nil, nil) -> prop_append_cons(cons(X, nil), W, cons(?, ?), nil, cons(?, ?))
-515. prop_append_cons(cons(X, cons(zero, Y)), Z, opAppend(opAppend(cons(suc(W), V), U), T), nil, nil) -> prop_append_cons(cons(X, nil), Z, cons(?, ?), nil, cons(?, ?))
-516. prop_append_cons(opAppend(opAppend(cons(X, cons(zero, Y)), Z), W), V, cons(suc(U), T), nil, nil) -> prop_append_cons(cons(X, nil), V, cons(?, ?), nil, cons(?, ?))
-517. prop_append_cons(opAppend(opAppend(cons(X, cons(suc(Y), Z)), W), V), U, cons(zero, T), nil, nil) -> prop_append_cons(cons(X, nil), U, cons(?, ?), nil, cons(?, ?))
-518. prop_append_cons(opAppend(cons(X, cons(suc(Y), Z)), W), V, opAppend(cons(zero, U), T), nil, nil) -> prop_append_cons(cons(X, nil), V, cons(?, ?), nil, cons(?, ?))
-519. prop_append_cons(cons(X, cons(suc(Y), Z)), W, opAppend(opAppend(cons(zero, V), U), T), nil, nil) -> prop_append_cons(cons(X, nil), W, cons(?, ?), nil, cons(?, ?))
-520. prop_append_cons(opAppend(opAppend(opAppend(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), V), U), T), zero, nil, S, X2) -> true
-521. prop_append_cons(opAppend(opAppend(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), V), U), suc(T), nil, S, X2) -> true
-522. prop_append_cons(opAppend(opAppend(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), U), T), zero, nil, S, X2) -> true
-523. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), V), suc(U), cons(T, S), nil, X2) -> true
-524. prop_append_cons(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), suc(V), opAppend(cons(U, T), S), nil, X2) -> true
-525. prop_append_cons(opAppend(opAppend(cons(zero, X), Y), Z), suc(W), opAppend(opAppend(cons(V, U), T), S), nil, X2) -> true
-526. prop_append_cons(opAppend(cons(zero, X), Y), suc(Z), opAppend(opAppend(opAppend(cons(W, V), U), T), S), nil, X2) -> true
-527. prop_append_cons(cons(zero, X), suc(Y), opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S), nil, X2) -> true
-528. prop_append_cons(opAppend(cons(suc(X), Y), Z), zero, opAppend(opAppend(opAppend(cons(W, V), U), T), S), nil, X2) -> true
-529. prop_append_cons(cons(suc(X), Y), zero, opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S), nil, X2) -> true
-530. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), U), zero, cons(T, S), nil, X2) -> true
-531. prop_append_cons(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), zero, opAppend(cons(U, T), S), nil, X2) -> true
-532. implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(Z, nil)), false), opAnd(eqNat(X, Y), eqList_Nat(opAppend(Z, cons(W, V)), nil))) -> prop_append_cons(cons(X, Z), Y, nil, cons(W, V), nil)
-533. prop_append_cons(opAppend(opAppend(cons(X, cons(zero, cons(Y, Z))), W), V), U, cons(zero, nil), nil, nil) -> prop_append_cons(cons(X, nil), U, cons(?, ?), nil, cons(?, ?))
-534. implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(Z, nil)), false), opAnd(eqNat(X, Y), eqList_Nat(opAppend(Z, nil), cons(W, V)))) -> prop_append_cons(cons(X, Z), Y, nil, nil, cons(W, V))
-535. implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(nil, Z)), eqList_Nat(nil, opAppend(Z, cons(W, V)))), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, nil), Y, Z, nil, cons(W, V))
-536. prop_append_cons(cons(X, cons(zero, nil)), Y, opAppend(opAppend(cons(zero, cons(Z, W)), V), U), nil, nil) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, cons(?, ?))
-537. implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(nil, Z)), eqList_Nat(cons(W, V), opAppend(Z, nil))), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, nil), Y, Z, cons(W, V), nil)
-538. prop_append_cons(cons(zero, nil), zero, opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S, X2) -> true
-539. implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(cons(Z, nil), W)), false), eqList_Nat(cons(X, cons(Z, nil)), V)) -> prop_append_cons(cons(zero, cons(X, cons(Z, nil))), zero, cons(Y, W), nil, V)
-540. implies(opAnd(opAnd(eqNat(X, Y), false), false), eqList_Nat(cons(X, cons(Z, nil)), W)) -> prop_append_cons(cons(zero, cons(X, cons(Z, nil))), zero, cons(Y, nil), nil, W)
-541. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), zero, opAppend(opAppend(cons(V, U), T), S), nil, X2) -> true
-542. prop_append_cons(cons(zero, cons(suc(zero), nil)), zero, opAppend(cons(suc(zero), X), Y), nil, Z) -> implies(opAnd(eqList_Nat(nil, opAppend(X, Y)), false), eqList_Nat(cons(suc(zero), nil), Z))
-543. prop_append_cons(cons(zero, cons(X, nil)), zero, cons(Y, nil), nil, opAppend(opAppend(opAppend(opAppend(cons(Y, cons(Z, W)), V), U), T), S)) -> prop_append_cons(cons(X, nil), Y, nil, nil, cons(?, ?))
-544. prop_append_cons(cons(zero, cons(X, nil)), zero, opAppend(cons(Y, cons(?, ?)), ?), nil, Z) -> prop_append_cons(cons(zero, cons(X, nil)), zero, cons(Y, cons(?, ?)), nil, Z)
-545. equals(implies(opAnd(opAnd(eqNat(X, Y), false), false), opAnd(eqNat(suc(X), Z), eqList_Nat(nil, W))), false) -> false
-546. equals(implies(opAnd(opAnd(eqNat(suc(X), Y), false), false), opAnd(eqNat(X, Z), eqList_Nat(nil, W))), false) -> false
-547. equals(implies(opAnd(opAnd(eqNat(suc(zero), X), false), false), eqList_Nat(nil, Y)), false) -> false
-548. equals(implies(opAnd(eqList_Nat(cons(X, nil), Y), false), opAnd(eqNat(X, Z), eqList_Nat(nil, W))), false) -> false
-549. equals(implies(opAnd(eqList_Nat(cons(zero, nil), X), false), eqList_Nat(nil, Y)), false) -> false
-550. equals(implies(opAnd(eqList_Nat(cons(zero, nil), X), false), true), false) -> false
-551. equals(implies(opAnd(opAnd(eqNat(zero, X), eqList_Nat(nil, Y)), false), true), false) -> false
-552. equals(implies(opAnd(eqList_Nat(cons(X, nil), Y), false), opAnd(eqNat(X, Z), true)), false) -> false
-553. equals(implies(opAnd(eqList_Nat(cons(X, nil), Y), false), opAnd(eqNat(X, Z), false)), false) -> false
-554. equals(implies(opAnd(opAnd(eqNat(zero, X), eqList_Nat(nil, Y)), false), eqList_Nat(nil, Z)), false) -> false
-555. prop_append_cons(cons(X, nil), Y, opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S), nil, X2) -> prop_append_cons(cons(X, nil), Y, cons(?, ?), nil, X2)
-556. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U), T), S, nil, X2, nil) -> prop_append_cons(cons(X, cons(?, ?)), S, nil, X2, nil)
-557. prop_append_cons(cons(X, nil), Y, cons(zero, nil), opAppend(opAppend(cons(zero, Z), W), V), nil) -> prop_append_cons(cons(X, cons(?, ?)), Y, nil, opAppend(opAppend(Z, W), V), nil)
-558. eqList_Nat(cons(X, Y), opAppend(opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S), X2)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(opAppend(opAppend(opAppend(W, V), U), T), S), X2)))
-559. eqList_Nat(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), cons(S, X2)) -> opAnd(eqNat(X, S), eqList_Nat(opAppend(opAppend(opAppend(opAppend(opAppend(Y, Z), W), V), U), T), X2))
-560. eqList_Nat(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), opAppend(cons(T, S), X2)) -> opAnd(eqNat(X, T), eqList_Nat(opAppend(opAppend(opAppend(opAppend(Y, Z), W), V), U), opAppend(S, X2)))
-561. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), opAppend(opAppend(opAppend(cons(V, U), T), S), X2)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), opAppend(opAppend(opAppend(U, T), S), X2)))
-562. eqList_Nat(opAppend(cons(X, Y), Z), opAppend(opAppend(opAppend(opAppend(cons(W, V), U), T), S), X2)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(opAppend(opAppend(opAppend(V, U), T), S), X2)))
-563. eqList_Nat(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), opAppend(opAppend(cons(U, T), S), X2)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(opAppend(opAppend(Y, Z), W), V), opAppend(opAppend(T, S), X2)))
-564. implies(opAnd(opAnd(eqNat(X, Y), false), eqList_Nat(Z, cons(W, cons(V, U)))), opAnd(eqNat(X, Y), eqList_Nat(Z, U))) -> prop_append_cons(cons(X, nil), Y, cons(W, cons(V, nil)), Z, U)
-565. implies(opAnd(opAnd(eqNat(X, Y), false), eqList_Nat(Z, W)), opAnd(eqNat(X, Y), eqList_Nat(cons(V, cons(U, Z)), W))) -> prop_append_cons(cons(X, cons(V, cons(U, nil))), Y, nil, Z, W)
-566. prop_append_cons(cons(zero, cons(X, Y)), zero, opAppend(opAppend(cons(Z, W), V), U), nil, nil) -> implies(opAnd(opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(W, V), U))), false), false)
-567. equals(implies(opAnd(opAnd(eqNat(X, Y), false), false), opAnd(eqNat(suc(suc(X)), Z), true)), false) -> false
-568. equals(implies(opAnd(opAnd(eqNat(suc(suc(X)), Y), false), false), opAnd(eqNat(X, Z), true)), false) -> false
-569. equals(implies(opAnd(opAnd(eqNat(suc(suc(zero)), X), false), false), true), false) -> false
-570. equals(implies(opAnd(opAnd(eqNat(X, Y), false), false), opAnd(eqNat(suc(suc(X)), Z), false)), false) -> false
-571. equals(implies(opAnd(opAnd(eqNat(suc(suc(X)), Y), false), false), opAnd(eqNat(X, Z), false)), false) -> false
-572. equals(implies(opAnd(opAnd(eqNat(X, Y), true), false), opAnd(eqNat(suc(suc(X)), Z), true)), false) -> false
-573. equals(implies(opAnd(opAnd(eqNat(suc(suc(X)), Y), true), false), opAnd(eqNat(X, Z), true)), false) -> false
-574. equals(implies(opAnd(opAnd(eqNat(suc(suc(zero)), X), true), false), true), false) -> false
-575. equals(implies(opAnd(eqList_Nat(cons(suc(X), nil), Y), false), opAnd(eqNat(X, Z), true)), false) -> false
-576. equals(implies(opAnd(eqList_Nat(cons(suc(zero), nil), X), false), true), false) -> false
-577. equals(implies(opAnd(opAnd(eqNat(suc(zero), X), eqList_Nat(nil, Y)), false), true), false) -> false
-578. equals(implies(opAnd(eqList_Nat(cons(suc(X), nil), Y), false), opAnd(eqNat(X, Z), false)), false) -> false
-579. prop_append_cons(cons(zero, cons(zero, cons(X, Y))), zero, cons(zero, Z), nil, cons(zero, nil)) -> implies(opAnd(eqList_Nat(cons(X, Y), Z), false), false)
-580. prop_append_cons(cons(X, nil), Y, opAppend(cons(zero, cons(Z, W)), V), cons(zero, cons(U, T)), nil) -> prop_append_cons(cons(X, nil), Y, opAppend(cons(Z, W), V), cons(U, T), nil)
-581. prop_append_cons(cons(zero, nil), zero, nil, nil, opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
-582. prop_append_cons(cons(zero, nil), zero, nil, opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
-583. implies(opAnd(eqList_Nat(X, opAppend(opAppend(cons(Y, Z), W), V)), false), eqList_Nat(opAppend(X, nil), U)) -> prop_append_cons(cons(zero, X), zero, opAppend(opAppend(cons(Y, Z), W), V), nil, U)
-584. implies(opAnd(eqList_Nat(X, cons(Y, nil)), false), eqList_Nat(opAppend(X, opAppend(opAppend(cons(Z, W), V), U)), cons(Y, nil))) -> prop_append_cons(X, Y, nil, opAppend(opAppend(cons(Z, W), V), U), nil)
-585. implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(Z, W)), eqList_Nat(V, opAppend(W, U))), opAnd(eqNat(X, Y), eqList_Nat(opAppend(Z, V), U))) -> prop_append_cons(cons(X, Z), Y, W, V, U)
-586. prop_append_cons(cons(zero, X), suc(Y), Z, W, V) -> true
-587. prop_append_cons(cons(suc(X), Y), zero, Z, W, V) -> true
-588. prop_append_cons(opAppend(cons(zero, X), Y), suc(Z), W, V, U) -> true
-589. prop_append_cons(opAppend(cons(suc(X), Y), Z), zero, W, V, U) -> true
-590. prop_append_cons(cons(suc(X), Y), suc(Z), W, V, U) -> prop_append_cons(cons(X, Y), Z, W, V, U)
-591. prop_append_cons(opAppend(opAppend(cons(zero, X), Y), Z), suc(W), V, U, T) -> true
-592. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), zero, V, U, T) -> true
-593. prop_append_cons(opAppend(cons(suc(X), Y), Z), suc(W), V, U, T) -> prop_append_cons(opAppend(cons(X, Y), Z), W, V, U, T)
-594. prop_append_cons(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), suc(V), U, T, S) -> true
-595. prop_append_cons(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), zero, U, T, S) -> true
-596. implies(opAnd(eqList_Nat(X, Y), eqList_Nat(Z, opAppend(Y, W))), eqList_Nat(opAppend(X, Z), W)) -> prop_append_cons(cons(zero, X), zero, Y, Z, W)
-597. implies(opAnd(eqList_Nat(cons(X, Y), Z), eqList_Nat(W, opAppend(Z, nil))), false) -> prop_append_cons(cons(zero, cons(X, Y)), zero, Z, W, nil)
-598. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), suc(V), U, T, S) -> prop_append_cons(opAppend(opAppend(cons(X, Y), Z), W), V, U, T, S)
-599. implies(opAnd(eqList_Nat(opAppend(cons(X, Y), Z), W), eqList_Nat(V, opAppend(W, nil))), false) -> prop_append_cons(opAppend(cons(zero, cons(X, Y)), Z), zero, W, V, nil)
-600. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), V), suc(U), T, S, X2) -> true
-601. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), U), zero, T, S, X2) -> true
-602. implies(opAnd(opAnd(eqNat(X, Y), eqList_Nat(Z, nil)), eqList_Nat(W, cons(Y, nil))), false) -> prop_append_cons(cons(zero, cons(X, Z)), zero, cons(Y, nil), W, nil)
-603. prop_append_cons(cons(zero, cons(zero, X)), zero, cons(suc(Y), nil), Z, nil) -> true
-604. prop_append_cons(cons(zero, cons(suc(X), Y)), zero, cons(zero, nil), Z, nil) -> true
-605. prop_append_cons(cons(zero, cons(zero, X)), zero, cons(zero, nil), Y, nil) -> implies(opAnd(eqList_Nat(X, nil), eqList_Nat(Y, cons(zero, nil))), false)
-606. equals(implies(opAnd(eqList_Nat(X, nil), eqList_Nat(Y, cons(zero, nil))), false), false) -> false
-607. equals(implies(eqList_Nat(X, cons(zero, nil)), false), false) -> false
-608. equals(implies(opAnd(eqNat(X, zero), eqList_Nat(Y, nil)), false), false) -> false
-609. equals(implies(eqList_Nat(X, nil), false), false) -> false
-610. false -> true
+28. implies(eqList_Nat(X, cons(Y, cons(Z, W))), true) -> prop_append_cons(X, Y, cons(Z, W), nil, ?)
+29. prop_append_cons(X, Y, cons(Z, W), nil, V) ~> prop_append_cons(X, Y, cons(Z, W), nil, ?)
+30. opAppend(cons(X, cons(Y, cons(Z, nil))), W) -> cons(X, cons(Y, cons(Z, W)))
+31. eqList_Nat(nil, opAppend(opAppend(opAppend(cons(X, Y), Z), W), V)) -> false
+32. eqList_Nat(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), nil) -> false
+33. prop_append_cons(X, Y, opAppend(cons(Z, W), V), nil, U) ~> prop_append_cons(X, Y, opAppend(cons(Z, W), V), nil, ?)
+34. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), cons(V, U)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), U))
+35. eqList_Nat(opAppend(cons(X, Y), Z), opAppend(cons(W, V), U)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(V, U)))
+36. eqList_Nat(cons(X, Y), opAppend(opAppend(cons(Z, W), V), U)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(W, V), U)))
+37. implies(eqList_Nat(X, opAppend(cons(Y, cons(Z, W)), V)), true) -> prop_append_cons(X, Y, opAppend(cons(Z, W), V), nil, ?)
+38. implies(opAnd(eqNat(X, Y), eqList_Nat(Z, cons(W, V))), true) -> prop_append_cons(cons(X, Z), Y, cons(W, V), nil, ?)
+39. prop_append_cons(cons(zero, X), suc(Y), cons(Z, W), nil, ?) -> true
+40. prop_append_cons(cons(suc(X), Y), zero, cons(Z, W), nil, ?) -> true
+41. prop_append_cons(cons(X, nil), Y, cons(Z, W), nil, ?) -> implies(opAnd(eqNat(X, Y), false), true)
+42. equals(implies(opAnd(eqNat(X, Y), false), true), false) -> false
+43. prop_append_cons(cons(zero, X), zero, cons(Y, Z), nil, ?) -> implies(eqList_Nat(X, cons(Y, Z)), true)
+44. equals(implies(eqList_Nat(X, cons(Y, Z)), true), false) -> false
+45. equals(implies(eqList_Nat(X, opAppend(cons(Y, Z), W)), true), false) -> false
+46. equals(implies(opAnd(eqNat(X, Y), eqList_Nat(Z, W)), true), false) -> false
+47. equals(implies(eqList_Nat(X, Y), true), false) -> false
+48. equals(implies(opAnd(eqNat(X, Y), true), true), false) -> false
+49. opAppend(cons(X, cons(Y, cons(Z, cons(W, nil)))), V) -> cons(X, cons(Y, cons(Z, cons(W, V))))
+50. eqList_Nat(nil, opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U)) -> false
+51. eqList_Nat(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), nil) -> false
+52. prop_append_cons(opAppend(cons(zero, X), Y), suc(Z), cons(W, V), nil, ?) -> true
+53. prop_append_cons(cons(zero, X), suc(Y), opAppend(cons(Z, W), V), nil, ?) -> true
+54. prop_append_cons(opAppend(cons(suc(X), Y), Z), zero, cons(W, V), nil, ?) -> true
+55. prop_append_cons(cons(suc(X), Y), zero, opAppend(cons(Z, W), V), nil, ?) -> true
+56. prop_append_cons(cons(X, nil), Y, opAppend(cons(Z, W), V), nil, ?) -> implies(opAnd(eqNat(X, Y), false), true)
+57. prop_append_cons(cons(suc(X), Y), suc(Z), cons(W, V), nil, ?) -> prop_append_cons(cons(X, Y), Z, cons(W, V), nil, ?)
+58. prop_append_cons(X, Y, opAppend(opAppend(cons(Z, W), V), U), nil, T) ~> prop_append_cons(X, Y, opAppend(opAppend(cons(Z, W), V), U), nil, ?)
+59. prop_append_cons(opAppend(cons(zero, X), Y), zero, cons(Z, W), nil, ?) -> implies(eqList_Nat(opAppend(X, Y), cons(Z, W)), true)
+60. prop_append_cons(cons(zero, X), zero, opAppend(cons(Y, Z), W), nil, ?) -> implies(eqList_Nat(X, opAppend(cons(Y, Z), W)), true)
+61. eqList_Nat(cons(X, Y), opAppend(opAppend(opAppend(cons(Z, W), V), U), T)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(opAppend(W, V), U), T)))
+62. eqList_Nat(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), cons(U, T)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(opAppend(opAppend(Y, Z), W), V), T))
+63. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), opAppend(cons(V, U), T)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), opAppend(U, T)))
+64. eqList_Nat(opAppend(cons(X, Y), Z), opAppend(opAppend(cons(W, V), U), T)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(opAppend(V, U), T)))
+65. eqList_Nat(nil, opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+66. eqList_Nat(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+67. implies(eqList_Nat(X, opAppend(opAppend(cons(Y, cons(Z, W)), V), U)), true) -> prop_append_cons(X, Y, opAppend(opAppend(cons(Z, W), V), U), nil, ?)
+68. implies(opAnd(eqNat(X, Y), eqList_Nat(Z, opAppend(cons(W, V), U))), true) -> prop_append_cons(cons(X, Z), Y, opAppend(cons(W, V), U), nil, ?)
+69. implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), eqList_Nat(V, U))), true) -> prop_append_cons(cons(X, cons(Z, V)), Y, cons(W, U), nil, ?)
+70. prop_append_cons(cons(X, cons(zero, Y)), Z, cons(zero, W), nil, ?) -> implies(opAnd(eqNat(X, Z), eqList_Nat(Y, W)), true)
+71. prop_append_cons(cons(X, cons(zero, Y)), Z, cons(suc(W), V), nil, ?) -> implies(opAnd(eqNat(X, Z), false), true)
+72. prop_append_cons(cons(X, cons(suc(Y), Z)), W, cons(zero, V), nil, ?) -> implies(opAnd(eqNat(X, W), false), true)
+73. prop_append_cons(cons(X, cons(Y, nil)), Z, cons(W, nil), nil, ?) -> implies(opAnd(eqNat(X, Z), opAnd(eqNat(Y, W), true)), true)
+74. equals(implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), true)), true), false) -> false
+75. opAppend(cons(X, cons(Y, cons(Z, cons(W, cons(V, nil))))), U) -> cons(X, cons(Y, cons(Z, cons(W, cons(V, U)))))
+76. prop_append_cons(opAppend(opAppend(cons(zero, X), Y), Z), suc(W), cons(V, U), nil, ?) -> true
+77. prop_append_cons(opAppend(cons(zero, X), Y), suc(Z), opAppend(cons(W, V), U), nil, ?) -> true
+78. prop_append_cons(cons(zero, X), suc(Y), opAppend(opAppend(cons(Z, W), V), U), nil, ?) -> true
+79. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), zero, cons(V, U), nil, ?) -> true
+80. prop_append_cons(opAppend(cons(suc(X), Y), Z), zero, opAppend(cons(W, V), U), nil, ?) -> true
+81. prop_append_cons(cons(suc(X), Y), zero, opAppend(opAppend(cons(Z, W), V), U), nil, ?) -> true
+82. implies(eqList_Nat(X, cons(Y, nil)), implies(eqList_Nat(Z, W), eqList_Nat(opAppend(X, Z), cons(Y, W)))) -> prop_append_cons(X, Y, nil, Z, W)
+83. prop_append_cons(X, Y, nil, nil, cons(Z, W)) -> implies(eqList_Nat(X, cons(Y, nil)), true)
+84. prop_append_cons(X, Y, nil, cons(Z, W), nil) -> implies(eqList_Nat(X, cons(Y, nil)), true)
+85. prop_append_cons(X, Y, nil, nil, opAppend(cons(Z, W), V)) -> implies(eqList_Nat(X, cons(Y, nil)), true)
+86. prop_append_cons(X, Y, nil, opAppend(cons(Z, W), V), nil) -> implies(eqList_Nat(X, cons(Y, nil)), true)
+87. implies(eqList_Nat(X, cons(Y, nil)), eqList_Nat(opAppend(X, nil), cons(Y, nil))) -> prop_append_cons(X, Y, nil, nil, nil)
+88. implies(opAnd(eqNat(X, Y), true), opAnd(eqNat(X, Y), true)) -> prop_append_cons(cons(X, nil), Y, nil, nil, nil)
+89. prop_append_cons(cons(zero, nil), zero, nil, nil, nil) -> true
+90. prop_append_cons(cons(zero, nil), suc(X), nil, nil, nil) -> true
+91. prop_append_cons(cons(suc(X), nil), zero, nil, nil, nil) -> true
+92. implies(opAnd(eqNat(X, Y), false), opAnd(eqNat(X, Y), false)) -> prop_append_cons(cons(X, cons(?, nil)), Y, nil, nil, nil)
+93. prop_append_cons(cons(X, cons(Y, nil)), Z, nil, nil, nil) ~> prop_append_cons(cons(X, cons(?, nil)), Z, nil, nil, nil)
+94. prop_append_cons(cons(zero, cons(?, nil)), zero, nil, nil, nil) -> true
+95. prop_append_cons(cons(zero, cons(?, nil)), suc(X), nil, nil, nil) -> true
+96. prop_append_cons(cons(suc(X), cons(?, nil)), zero, nil, nil, nil) -> true
+97. prop_append_cons(cons(suc(X), nil), suc(Y), nil, nil, nil) -> prop_append_cons(cons(X, nil), Y, nil, nil, nil)
+98. prop_append_cons(X, Y, nil, nil, opAppend(opAppend(cons(Z, W), V), U)) -> implies(eqList_Nat(X, cons(Y, nil)), true)
+99. prop_append_cons(X, Y, nil, opAppend(opAppend(cons(Z, W), V), U), nil) -> implies(eqList_Nat(X, cons(Y, nil)), true)
+100. prop_append_cons(cons(X, cons(Y, cons(Z, nil))), W, nil, nil, nil) -> prop_append_cons(cons(X, cons(?, nil)), W, nil, nil, nil)
+101. implies(opAnd(eqNat(X, Y), true), implies(eqList_Nat(Z, W), opAnd(eqNat(X, Y), eqList_Nat(Z, W)))) -> prop_append_cons(cons(X, nil), Y, nil, Z, W)
+102. prop_append_cons(cons(zero, nil), suc(X), nil, Y, Z) -> true
+103. prop_append_cons(cons(suc(X), nil), zero, nil, Y, Z) -> true
+104. prop_append_cons(cons(zero, nil), zero, nil, X, Y) = implies(eqList_Nat(X, Y), eqList_Nat(X, Y))
+105. equals(implies(eqList_Nat(X, Y), eqList_Nat(X, Y)), false) -> false
+106. prop_append_cons(cons(suc(X), nil), suc(Y), nil, Z, W) -> prop_append_cons(cons(X, nil), Y, nil, Z, W)
+107. equals(implies(opAnd(eqNat(X, Y), eqList_Nat(Z, W)), opAnd(eqNat(X, Y), eqList_Nat(Z, W))), false) -> false
+108. implies(opAnd(eqNat(X, Y), eqList_Nat(Z, W)), opAnd(eqNat(X, Y), eqList_Nat(Z, W))) -> prop_append_cons(cons(zero, nil), zero, nil, cons(X, Z), cons(Y, W))
+109. prop_append_cons(cons(zero, nil), zero, nil, cons(zero, X), cons(suc(Y), Z)) -> true
+110. prop_append_cons(cons(zero, nil), zero, nil, cons(suc(X), Y), cons(zero, Z)) -> true
+111. prop_append_cons(cons(zero, nil), zero, nil, cons(zero, X), cons(zero, Y)) = implies(eqList_Nat(X, Y), eqList_Nat(X, Y))
+112. prop_append_cons(cons(zero, nil), zero, nil, cons(zero, nil), cons(zero, cons(X, Y))) -> true
+113. prop_append_cons(cons(zero, nil), zero, nil, cons(zero, cons(X, Y)), cons(zero, nil)) -> true
+114. prop_append_cons(cons(suc(X), cons(?, nil)), suc(Y), nil, nil, nil) -> prop_append_cons(cons(X, cons(?, nil)), Y, nil, nil, nil)
+115. prop_append_cons(cons(zero, nil), zero, nil, cons(X, nil), cons(Y, nil)) -> prop_append_cons(cons(X, nil), Y, nil, nil, nil)
+116. prop_append_cons(cons(zero, nil), zero, nil, cons(zero, X), cons(zero, Y)) -> prop_append_cons(cons(zero, nil), zero, nil, X, Y)
+117. prop_append_cons(X, Y, nil, nil, opAppend(opAppend(opAppend(cons(Z, W), V), U), T)) -> implies(eqList_Nat(X, cons(Y, nil)), true)
+118. prop_append_cons(X, Y, nil, opAppend(opAppend(opAppend(cons(Z, W), V), U), T), nil) -> implies(eqList_Nat(X, cons(Y, nil)), true)
+119. equals(implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), eqList_Nat(V, U))), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), eqList_Nat(V, U)))), false) -> false
+120. equals(implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), true)), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), true))), false) -> false
+121. equals(implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), false)), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), false))), false) -> false
+122. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(Y, cons(Z, cons(W, nil)))), cons(V, nil)) -> prop_append_cons(cons(X, cons(Y, cons(Z, cons(W, nil)))), V, nil, nil, nil)
+123. prop_append_cons(cons(zero, cons(X, cons(Y, cons(Z, nil)))), zero, nil, nil, nil) -> true
+124. prop_append_cons(cons(zero, nil), zero, nil, opAppend(cons(zero, X), Y), cons(suc(Z), W)) -> true
+125. prop_append_cons(cons(zero, nil), zero, nil, cons(zero, X), opAppend(cons(suc(Y), Z), W)) -> true
+126. prop_append_cons(cons(zero, nil), zero, nil, opAppend(cons(suc(X), Y), Z), cons(zero, W)) -> true
+127. prop_append_cons(cons(zero, nil), zero, nil, cons(suc(X), Y), opAppend(cons(zero, Z), W)) -> true
+128. prop_append_cons(cons(zero, cons(X, cons(Y, cons(Z, nil)))), suc(W), nil, nil, nil) -> true
+129. prop_append_cons(cons(suc(X), cons(Y, cons(Z, cons(W, nil)))), zero, nil, nil, nil) -> true
+130. prop_append_cons(cons(X, nil), Y, opAppend(opAppend(cons(Z, W), V), U), nil, ?) -> implies(opAnd(eqNat(X, Y), false), true)
+131. implies(opAnd(eqNat(X, Y), eqList_Nat(Z, nil)), opAnd(eqNat(X, Y), eqList_Nat(opAppend(Z, nil), nil))) -> prop_append_cons(cons(X, Z), Y, nil, nil, nil)
+132. prop_append_cons(cons(zero, X), suc(Y), nil, nil, nil) -> true
+133. prop_append_cons(cons(suc(X), Y), zero, nil, nil, nil) -> true
+134. implies(eqList_Nat(X, nil), eqList_Nat(opAppend(X, nil), nil)) -> prop_append_cons(cons(zero, X), zero, nil, nil, nil)
+135. prop_append_cons(cons(zero, cons(X, Y)), zero, nil, nil, nil) -> true
+136. prop_append_cons(opAppend(cons(zero, X), Y), suc(Z), nil, nil, nil) -> true
+137. prop_append_cons(opAppend(cons(suc(X), Y), Z), zero, nil, nil, nil) -> true
+138. prop_append_cons(cons(suc(X), Y), suc(Z), nil, nil, nil) -> prop_append_cons(cons(X, Y), Z, nil, nil, nil)
+139. prop_append_cons(cons(X, cons(?, nil)), Y, nil, nil, nil) -> prop_append_cons(cons(X, cons(?, ?)), Y, nil, nil, nil)
+140. prop_append_cons(cons(X, cons(Y, Z)), W, nil, nil, nil) ~> prop_append_cons(cons(X, cons(?, ?)), W, nil, nil, nil)
+141. prop_append_cons(opAppend(cons(zero, cons(X, Y)), Z), zero, nil, nil, nil) -> true
+142. prop_append_cons(opAppend(opAppend(cons(zero, X), Y), Z), suc(W), nil, nil, nil) -> true
+143. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), zero, nil, nil, nil) -> true
+144. prop_append_cons(opAppend(cons(X, cons(Y, Z)), W), V, nil, nil, nil) -> prop_append_cons(cons(X, cons(?, ?)), V, nil, nil, nil)
+145. prop_append_cons(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), zero, nil, nil, nil) -> true
+146. prop_append_cons(opAppend(cons(suc(X), Y), Z), suc(W), nil, nil, nil) -> prop_append_cons(opAppend(cons(X, Y), Z), W, nil, nil, nil)
+147. prop_append_cons(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U, nil, nil, nil) -> prop_append_cons(cons(X, cons(?, ?)), U, nil, nil, nil)
+148. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(Y, nil)), cons(Z, nil)) -> prop_append_cons(cons(X, cons(?, ?)), Z, nil, nil, nil)
+149. prop_append_cons(opAppend(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), V), zero, nil, nil, nil) -> true
+150. prop_append_cons(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), suc(V), nil, nil, nil) -> true
+151. prop_append_cons(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), zero, nil, nil, nil) -> true
+152. prop_append_cons(cons(zero, nil), zero, nil, opAppend(cons(zero, X), Y), cons(zero, Z)) -> prop_append_cons(cons(zero, nil), zero, nil, opAppend(X, Y), Z)
+153. prop_append_cons(cons(zero, nil), zero, nil, cons(zero, X), opAppend(cons(zero, Y), Z)) -> prop_append_cons(cons(zero, nil), zero, nil, X, opAppend(Y, Z))
+154. prop_append_cons(cons(X, cons(Y, nil)), Z, cons(W, cons(V, U)), nil, ?) -> implies(opAnd(eqNat(X, Z), opAnd(eqNat(Y, W), false)), true)
+155. equals(implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), false)), true), false) -> false
+156. prop_append_cons(cons(X, cons(Y, cons(Z, W))), V, cons(U, nil), nil, ?) -> implies(opAnd(eqNat(X, V), opAnd(eqNat(Y, U), false)), true)
+157. prop_append_cons(cons(zero, nil), zero, nil, cons(X, nil), cons(Y, cons(Z, W))) -> prop_append_cons(cons(X, cons(?, ?)), Y, nil, nil, nil)
+158. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(Y, Z)), cons(W, nil)) -> prop_append_cons(cons(X, cons(?, ?)), W, nil, nil, nil)
+159. prop_append_cons(opAppend(cons(suc(X), Y), Z), suc(W), cons(V, U), nil, ?) -> prop_append_cons(opAppend(cons(X, Y), Z), W, cons(V, U), nil, ?)
+160. prop_append_cons(cons(suc(X), Y), suc(Z), opAppend(cons(W, V), U), nil, ?) -> prop_append_cons(cons(X, Y), Z, opAppend(cons(W, V), U), nil, ?)
+161. prop_append_cons(cons(X, cons(suc(Y), Z)), W, cons(suc(V), U), nil, ?) -> prop_append_cons(cons(X, cons(Y, Z)), W, cons(V, U), nil, ?)
+162. prop_append_cons(X, Y, opAppend(opAppend(opAppend(cons(Z, W), V), U), T), nil, S) ~> prop_append_cons(X, Y, opAppend(opAppend(opAppend(cons(Z, W), V), U), T), nil, ?)
+163. prop_append_cons(cons(zero, nil), zero, nil, cons(suc(X), Y), cons(suc(Z), W)) -> prop_append_cons(cons(zero, nil), zero, nil, cons(X, Y), cons(Z, W))
+164. prop_append_cons(cons(X, cons(zero, Y)), Z, opAppend(cons(suc(W), V), U), nil, ?) -> implies(opAnd(eqNat(X, Z), false), true)
+165. prop_append_cons(opAppend(cons(X, cons(zero, Y)), Z), W, cons(suc(V), U), nil, ?) -> implies(opAnd(eqNat(X, W), false), true)
+166. prop_append_cons(opAppend(cons(X, cons(suc(Y), Z)), W), V, cons(zero, U), nil, ?) -> implies(opAnd(eqNat(X, V), false), true)
+167. prop_append_cons(cons(X, cons(suc(Y), Z)), W, opAppend(cons(zero, V), U), nil, ?) -> implies(opAnd(eqNat(X, W), false), true)
+168. prop_append_cons(opAppend(opAppend(cons(zero, X), Y), Z), zero, cons(W, V), nil, ?) -> implies(eqList_Nat(opAppend(opAppend(X, Y), Z), cons(W, V)), true)
+169. prop_append_cons(opAppend(cons(zero, X), Y), zero, opAppend(cons(Z, W), V), nil, ?) -> implies(eqList_Nat(opAppend(X, Y), opAppend(cons(Z, W), V)), true)
+170. prop_append_cons(cons(zero, X), zero, opAppend(opAppend(cons(Y, Z), W), V), nil, ?) -> implies(eqList_Nat(X, opAppend(opAppend(cons(Y, Z), W), V)), true)
+171. prop_append_cons(cons(X, cons(zero, Y)), Z, opAppend(cons(zero, W), V), nil, ?) -> implies(opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(W, V))), true)
+172. prop_append_cons(opAppend(cons(X, cons(zero, Y)), Z), W, cons(zero, V), nil, ?) -> implies(opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), V)), true)
+173. prop_append_cons(X, Y, nil, nil, opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S)) -> implies(eqList_Nat(X, cons(Y, nil)), true)
+174. prop_append_cons(X, Y, nil, opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S), nil) -> implies(eqList_Nat(X, cons(Y, nil)), true)
+175. eqList_Nat(nil, opAppend(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+176. eqList_Nat(opAppend(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+177. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), suc(V), nil, nil, nil) -> prop_append_cons(opAppend(opAppend(cons(X, Y), Z), W), V, nil, nil, nil)
+178. eqList_Nat(opAppend(cons(X, Y), Z), opAppend(opAppend(opAppend(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(opAppend(opAppend(V, U), T), S)))
+179. eqList_Nat(cons(X, Y), opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(opAppend(opAppend(W, V), U), T), S)))
+180. eqList_Nat(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(opAppend(opAppend(opAppend(opAppend(Y, Z), W), V), U), S))
+181. eqList_Nat(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), opAppend(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(opAppend(opAppend(Y, Z), W), V), opAppend(T, S)))
+182. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), opAppend(opAppend(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), opAppend(opAppend(U, T), S)))
+183. prop_append_cons(opAppend(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U), T, nil, nil, nil) -> prop_append_cons(cons(X, cons(?, ?)), T, nil, nil, nil)
+184. implies(eqList_Nat(X, opAppend(opAppend(opAppend(cons(Y, cons(Z, W)), V), U), T)), true) -> prop_append_cons(X, Y, opAppend(opAppend(opAppend(cons(Z, W), V), U), T), nil, ?)
+185. implies(opAnd(eqNat(X, Y), eqList_Nat(Z, opAppend(opAppend(cons(W, V), U), T))), true) -> prop_append_cons(cons(X, Z), Y, opAppend(opAppend(cons(W, V), U), T), nil, ?)
+186. prop_append_cons(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), suc(V), cons(U, T), nil, ?) -> true
+187. prop_append_cons(opAppend(opAppend(cons(zero, X), Y), Z), suc(W), opAppend(cons(V, U), T), nil, ?) -> true
+188. prop_append_cons(opAppend(cons(zero, X), Y), suc(Z), opAppend(opAppend(cons(W, V), U), T), nil, ?) -> true
+189. prop_append_cons(cons(zero, X), suc(Y), opAppend(opAppend(opAppend(cons(Z, W), V), U), T), nil, ?) -> true
+190. prop_append_cons(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), zero, cons(U, T), nil, ?) -> true
+191. prop_append_cons(opAppend(cons(suc(X), Y), Z), zero, opAppend(opAppend(cons(W, V), U), T), nil, ?) -> true
+192. prop_append_cons(cons(suc(X), Y), zero, opAppend(opAppend(opAppend(cons(Z, W), V), U), T), nil, ?) -> true
+193. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), zero, opAppend(cons(V, U), T), nil, ?) -> true
+194. implies(opAnd(eqNat(X, Y), false), implies(eqList_Nat(Z, W), opAnd(eqNat(X, Y), eqList_Nat(cons(V, Z), W)))) -> prop_append_cons(cons(X, cons(V, nil)), Y, nil, Z, W)
+195. prop_append_cons(cons(zero, cons(X, nil)), zero, nil, Y, Z) -> true
+196. prop_append_cons(cons(zero, cons(X, nil)), suc(Y), nil, Z, W) -> true
+197. prop_append_cons(cons(suc(X), cons(Y, nil)), zero, nil, Z, W) -> true
+198. implies(opAnd(eqNat(X, Y), false), implies(eqList_Nat(Z, nil), opAnd(eqNat(X, Y), false))) -> prop_append_cons(cons(X, cons(?, nil)), Y, nil, Z, nil)
+199. prop_append_cons(cons(X, cons(Y, nil)), Z, nil, W, nil) ~> prop_append_cons(cons(X, cons(?, nil)), Z, nil, W, nil)
+200. prop_append_cons(cons(suc(X), cons(Y, nil)), suc(Z), nil, W, V) -> prop_append_cons(cons(X, cons(Y, nil)), Z, nil, W, V)
+201. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), V), U), zero, nil, nil, nil) -> true
+202. opAppend(cons(X, cons(Y, cons(Z, cons(W, cons(V, cons(U, nil)))))), T) -> cons(X, cons(Y, cons(Z, cons(W, cons(V, cons(U, T))))))
+203. prop_append_cons(cons(zero, nil), zero, nil, opAppend(opAppend(cons(zero, X), Y), Z), cons(suc(W), V)) -> true
+204. prop_append_cons(cons(zero, nil), zero, nil, opAppend(cons(zero, X), Y), opAppend(cons(suc(Z), W), V)) -> true
+205. prop_append_cons(cons(zero, nil), zero, nil, cons(zero, X), opAppend(opAppend(cons(suc(Y), Z), W), V)) -> true
+206. prop_append_cons(cons(zero, nil), zero, nil, opAppend(opAppend(cons(suc(X), Y), Z), W), cons(zero, V)) -> true
+207. prop_append_cons(cons(zero, nil), zero, nil, opAppend(cons(suc(X), Y), Z), opAppend(cons(zero, W), V)) -> true
+208. prop_append_cons(cons(zero, nil), zero, nil, cons(suc(X), Y), opAppend(opAppend(cons(zero, Z), W), V)) -> true
+209. prop_append_cons(cons(X, cons(Y, nil)), Z, opAppend(cons(W, cons(V, U)), T), nil, ?) -> implies(opAnd(eqNat(X, Z), opAnd(eqNat(Y, W), false)), true)
+210. prop_append_cons(opAppend(cons(X, cons(Y, cons(Z, W))), V), U, cons(T, nil), nil, ?) -> implies(opAnd(eqNat(X, U), opAnd(eqNat(Y, T), false)), true)
+211. prop_append_cons(cons(X, nil), Y, opAppend(opAppend(opAppend(cons(Z, W), V), U), T), nil, ?) -> implies(opAnd(eqNat(X, Y), false), true)
+212. prop_append_cons(cons(zero, nil), zero, nil, opAppend(cons(X, cons(Y, Z)), W), cons(V, nil)) -> prop_append_cons(cons(X, cons(?, ?)), V, nil, nil, nil)
+213. prop_append_cons(cons(zero, nil), zero, nil, cons(X, nil), opAppend(cons(Y, cons(Z, W)), V)) -> prop_append_cons(cons(X, cons(?, ?)), Y, nil, nil, nil)
+214. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), V), suc(U), nil, nil, nil) -> true
+215. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), U), zero, nil, nil, nil) -> true
+216. implies(opAnd(eqNat(X, Y), true), implies(opAnd(eqNat(Z, W), eqList_Nat(V, U)), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), eqList_Nat(V, U))))) -> prop_append_cons(cons(X, nil), Y, nil, cons(Z, V), cons(W, U))
+217. prop_append_cons(cons(X, nil), Y, nil, cons(zero, Z), cons(zero, W)) -> prop_append_cons(cons(X, nil), Y, nil, Z, W)
+218. prop_append_cons(cons(X, nil), Y, nil, cons(zero, Z), cons(suc(W), V)) -> implies(opAnd(eqNat(X, Y), true), true)
+219. prop_append_cons(cons(X, nil), Y, nil, cons(suc(Z), W), cons(zero, V)) -> implies(opAnd(eqNat(X, Y), true), true)
+220. prop_append_cons(cons(X, nil), Y, nil, cons(suc(Z), W), cons(suc(V), U)) -> prop_append_cons(cons(X, nil), Y, nil, cons(Z, W), cons(V, U))
+221. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(zero, Z), W), cons(zero, V)) -> prop_append_cons(cons(X, nil), Y, nil, opAppend(Z, W), V)
+222. prop_append_cons(cons(X, nil), Y, nil, cons(zero, Z), opAppend(cons(zero, W), V)) -> prop_append_cons(cons(X, nil), Y, nil, Z, opAppend(W, V))
+223. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(zero, Z), W), cons(suc(V), U)) -> implies(opAnd(eqNat(X, Y), true), true)
+224. prop_append_cons(cons(X, nil), Y, nil, cons(zero, Z), opAppend(cons(suc(W), V), U)) -> implies(opAnd(eqNat(X, Y), true), true)
+225. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(suc(Z), W), V), cons(zero, U)) -> implies(opAnd(eqNat(X, Y), true), true)
+226. prop_append_cons(cons(X, nil), Y, nil, cons(suc(Z), W), opAppend(cons(zero, V), U)) -> implies(opAnd(eqNat(X, Y), true), true)
+227. implies(opAnd(eqNat(X, Y), true), implies(opAnd(eqNat(Z, W), true), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), true)))) -> prop_append_cons(cons(X, nil), Y, nil, cons(Z, nil), cons(W, nil))
+228. implies(opAnd(eqNat(X, Y), true), implies(opAnd(eqNat(Z, W), false), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), false)))) -> prop_append_cons(cons(X, nil), Y, nil, cons(Z, nil), cons(W, cons(?, ?)))
+229. prop_append_cons(cons(X, nil), Y, nil, cons(Z, nil), cons(W, cons(V, U))) ~> prop_append_cons(cons(X, nil), Y, nil, cons(Z, nil), cons(W, cons(?, ?)))
+230. prop_append_cons(cons(X, nil), Y, nil, cons(Z, cons(W, V)), cons(U, nil)) -> prop_append_cons(cons(X, nil), Y, nil, cons(Z, nil), cons(U, cons(?, ?)))
+231. prop_append_cons(cons(X, nil), Y, nil, cons(Z, nil), opAppend(cons(W, cons(V, U)), T)) -> prop_append_cons(cons(X, nil), Y, nil, cons(Z, nil), cons(W, cons(?, ?)))
+232. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(Z, cons(W, V)), U), cons(T, nil)) -> prop_append_cons(cons(X, nil), Y, nil, cons(Z, nil), cons(T, cons(?, ?)))
+233. implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), eqList_Nat(V, U))), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), eqList_Nat(V, U)))) -> prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(Z, V)), cons(Y, cons(W, U)))
+234. prop_append_cons(cons(X, nil), Y, nil, opAppend(opAppend(cons(zero, Z), W), V), cons(suc(U), T)) -> implies(opAnd(eqNat(X, Y), true), true)
+235. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(zero, Z), W), opAppend(cons(suc(V), U), T)) -> implies(opAnd(eqNat(X, Y), true), true)
+236. prop_append_cons(cons(X, nil), Y, nil, cons(zero, Z), opAppend(opAppend(cons(suc(W), V), U), T)) -> implies(opAnd(eqNat(X, Y), true), true)
+237. prop_append_cons(cons(X, nil), Y, nil, opAppend(opAppend(cons(suc(Z), W), V), U), cons(zero, T)) -> implies(opAnd(eqNat(X, Y), true), true)
+238. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(suc(Z), W), V), opAppend(cons(zero, U), T)) -> implies(opAnd(eqNat(X, Y), true), true)
+239. prop_append_cons(cons(X, nil), Y, nil, cons(suc(Z), W), opAppend(opAppend(cons(zero, V), U), T)) -> implies(opAnd(eqNat(X, Y), true), true)
+240. implies(opAnd(eqNat(X, Y), eqList_Nat(nil, Z)), implies(eqList_Nat(W, opAppend(Z, V)), opAnd(eqNat(X, Y), eqList_Nat(W, V)))) -> prop_append_cons(cons(X, nil), Y, Z, W, V)
+241. prop_append_cons(cons(zero, nil), suc(X), Y, Z, W) -> true
+242. prop_append_cons(cons(suc(X), nil), zero, Y, Z, W) -> true
+243. prop_append_cons(cons(suc(X), nil), suc(Y), Z, W, V) -> prop_append_cons(cons(X, nil), Y, Z, W, V)
+244. implies(eqList_Nat(nil, X), implies(eqList_Nat(Y, opAppend(X, Z)), eqList_Nat(Y, Z))) -> prop_append_cons(cons(zero, nil), zero, X, Y, Z)
+245. prop_append_cons(cons(zero, nil), zero, cons(X, Y), Z, W) -> true
+246. prop_append_cons(cons(zero, nil), zero, opAppend(cons(X, Y), Z), W, V) -> true
+247. implies(eqList_Nat(nil, X), implies(eqList_Nat(nil, opAppend(X, nil)), true)) -> prop_append_cons(cons(zero, nil), zero, X, nil, nil)
+248. prop_append_cons(cons(zero, nil), zero, opAppend(opAppend(cons(X, Y), Z), W), V, U) -> true
+249. implies(eqList_Nat(nil, X), implies(eqList_Nat(nil, opAppend(X, cons(Y, Z))), false)) -> prop_append_cons(cons(zero, nil), zero, X, nil, cons(Y, Z))
+250. implies(eqList_Nat(nil, X), implies(eqList_Nat(cons(Y, Z), opAppend(X, nil)), false)) -> prop_append_cons(cons(zero, nil), zero, X, cons(Y, Z), nil)
+251. prop_append_cons(cons(zero, nil), zero, opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U, T) -> true
+252. implies(eqList_Nat(nil, X), implies(eqList_Nat(nil, opAppend(X, opAppend(cons(Y, Z), W))), false)) -> prop_append_cons(cons(zero, nil), zero, X, nil, opAppend(cons(Y, Z), W))
+253. implies(eqList_Nat(nil, X), implies(eqList_Nat(opAppend(cons(Y, Z), W), opAppend(X, nil)), false)) -> prop_append_cons(cons(zero, nil), zero, X, opAppend(cons(Y, Z), W), nil)
+254. prop_append_cons(cons(zero, nil), zero, opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T, S) -> true
+255. implies(opAnd(eqNat(X, Y), eqList_Nat(nil, Z)), implies(eqList_Nat(nil, opAppend(Z, nil)), opAnd(eqNat(X, Y), true))) -> prop_append_cons(cons(X, nil), Y, Z, nil, nil)
+256. implies(opAnd(eqNat(X, Y), false), implies(eqList_Nat(Z, cons(W, V)), opAnd(eqNat(X, Y), eqList_Nat(Z, V)))) -> prop_append_cons(cons(X, nil), Y, cons(W, nil), Z, V)
+257. implies(opAnd(eqNat(X, Y), false), implies(opAnd(eqNat(Z, W), eqList_Nat(V, nil)), opAnd(eqNat(X, Y), false))) -> prop_append_cons(cons(X, nil), Y, cons(W, nil), cons(Z, V), nil)
+258. prop_append_cons(cons(X, nil), Y, cons(zero, nil), cons(zero, Z), nil) -> prop_append_cons(cons(X, cons(?, nil)), Y, nil, Z, nil)
+259. prop_append_cons(cons(X, nil), Y, cons(suc(Z), nil), cons(zero, W), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+260. prop_append_cons(cons(X, nil), Y, cons(zero, nil), cons(suc(Z), W), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+261. implies(opAnd(eqNat(X, Y), false), implies(opAnd(eqNat(Z, W), true), opAnd(eqNat(X, Y), false))) -> prop_append_cons(cons(X, nil), Y, cons(W, nil), cons(Z, nil), nil)
+262. prop_append_cons(cons(X, nil), Y, cons(suc(Z), nil), cons(suc(W), V), nil) -> prop_append_cons(cons(X, nil), Y, cons(Z, nil), cons(W, V), nil)
+263. implies(opAnd(eqNat(X, Y), false), implies(opAnd(eqNat(Z, W), false), opAnd(eqNat(X, Y), false))) -> prop_append_cons(cons(X, nil), Y, cons(W, nil), cons(Z, cons(?, ?)), nil)
+264. prop_append_cons(cons(X, nil), Y, cons(Z, nil), cons(W, cons(V, U)), nil) ~> prop_append_cons(cons(X, nil), Y, cons(Z, nil), cons(W, cons(?, ?)), nil)
+265. prop_append_cons(cons(X, nil), Y, cons(suc(Z), nil), opAppend(cons(zero, W), V), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+266. prop_append_cons(cons(X, nil), Y, cons(zero, nil), opAppend(cons(suc(Z), W), V), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+267. prop_append_cons(cons(X, nil), Y, cons(zero, nil), opAppend(cons(zero, Z), W), nil) -> prop_append_cons(cons(X, cons(?, nil)), Y, nil, opAppend(Z, W), nil)
+268. prop_append_cons(cons(X, nil), Y, cons(Z, nil), opAppend(cons(W, cons(V, U)), T), nil) -> prop_append_cons(cons(X, nil), Y, cons(Z, nil), cons(W, cons(?, ?)), nil)
+269. implies(opAnd(eqNat(X, Y), eqList_Nat(Z, nil)), implies(eqList_Nat(W, V), opAnd(eqNat(X, Y), eqList_Nat(opAppend(Z, W), V)))) -> prop_append_cons(cons(X, Z), Y, nil, W, V)
+270. prop_append_cons(cons(zero, X), suc(Y), nil, Z, W) -> true
+271. prop_append_cons(cons(suc(X), Y), zero, nil, Z, W) -> true
+272. prop_append_cons(opAppend(cons(zero, X), Y), suc(Z), nil, W, V) -> true
+273. prop_append_cons(opAppend(cons(suc(X), Y), Z), zero, nil, W, V) -> true
+274. prop_append_cons(cons(suc(X), Y), suc(Z), nil, W, V) -> prop_append_cons(cons(X, Y), Z, nil, W, V)
+275. prop_append_cons(cons(X, cons(?, nil)), Y, nil, Z, nil) -> prop_append_cons(cons(X, cons(?, ?)), Y, nil, Z, nil)
+276. prop_append_cons(cons(X, cons(Y, Z)), W, nil, V, nil) ~> prop_append_cons(cons(X, cons(?, ?)), W, nil, V, nil)
+277. prop_append_cons(cons(zero, cons(?, ?)), zero, nil, X, nil) -> true
+278. prop_append_cons(opAppend(opAppend(cons(zero, X), Y), Z), suc(W), nil, V, U) -> true
+279. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), zero, nil, V, U) -> true
+280. prop_append_cons(opAppend(cons(X, cons(Y, Z)), W), V, nil, U, nil) -> prop_append_cons(cons(X, cons(?, ?)), V, nil, U, nil)
+281. prop_append_cons(opAppend(cons(suc(X), Y), Z), suc(W), nil, V, U) -> prop_append_cons(opAppend(cons(X, Y), Z), W, nil, V, U)
+282. implies(eqList_Nat(X, nil), implies(eqList_Nat(Y, Z), eqList_Nat(opAppend(X, Y), Z))) -> prop_append_cons(cons(zero, X), zero, nil, Y, Z)
+283. prop_append_cons(cons(zero, cons(X, Y)), zero, nil, Z, W) -> true
+284. prop_append_cons(opAppend(cons(zero, cons(X, Y)), Z), zero, nil, W, V) -> true
+285. prop_append_cons(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), zero, nil, V, U) -> true
+286. prop_append_cons(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), suc(V), nil, U, T) -> true
+287. prop_append_cons(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), zero, nil, U, T) -> true
+288. prop_append_cons(opAppend(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), V), zero, nil, U, T) -> true
+289. prop_append_cons(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U, nil, T, nil) -> prop_append_cons(cons(X, cons(?, ?)), U, nil, T, nil)
+290. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), suc(V), nil, U, T) -> prop_append_cons(opAppend(opAppend(cons(X, Y), Z), W), V, nil, U, T)
+291. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), V), U), zero, nil, T, S) -> true
+292. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), V), suc(U), nil, T, S) -> true
+293. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), U), zero, nil, T, S) -> true
+294. prop_append_cons(opAppend(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U), T, nil, S, nil) -> prop_append_cons(cons(X, cons(?, ?)), T, nil, S, nil)
+295. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(suc(Z), W), V), cons(suc(U), T)) -> prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(Z, W), V), cons(U, T))
+296. prop_append_cons(cons(X, nil), Y, nil, cons(suc(Z), W), opAppend(cons(suc(V), U), T)) -> prop_append_cons(cons(X, nil), Y, nil, cons(Z, W), opAppend(cons(V, U), T))
+297. prop_append_cons(cons(X, nil), Y, nil, opAppend(opAppend(cons(zero, Z), W), V), cons(zero, U)) -> prop_append_cons(cons(X, nil), Y, nil, opAppend(opAppend(Z, W), V), U)
+298. prop_append_cons(cons(X, nil), Y, nil, opAppend(cons(zero, Z), W), opAppend(cons(zero, V), U)) -> prop_append_cons(cons(X, nil), Y, nil, opAppend(Z, W), opAppend(V, U))
+299. prop_append_cons(cons(X, nil), Y, nil, cons(zero, Z), opAppend(opAppend(cons(zero, W), V), U)) -> prop_append_cons(cons(X, nil), Y, nil, Z, opAppend(opAppend(W, V), U))
+300. prop_append_cons(cons(X, nil), Y, opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S), nil, nil) -> implies(opAnd(eqNat(X, Y), false), true)
+301. implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), true)), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), true))) -> prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(Z, nil)), cons(Y, cons(W, nil)))
+302. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(zero, nil)), cons(Y, cons(zero, nil))) -> prop_append_cons(cons(X, nil), Y, nil, nil, nil)
+303. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(zero, nil)), cons(Y, cons(suc(Z), nil))) -> prop_append_cons(cons(X, cons(?, ?)), Y, nil, nil, nil)
+304. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(suc(Y), nil)), cons(Z, cons(zero, nil))) -> prop_append_cons(cons(X, cons(?, ?)), Z, nil, nil, nil)
+305. prop_append_cons(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), suc(U), nil, T, S) -> prop_append_cons(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U, nil, T, S)
+306. prop_append_cons(opAppend(cons(X, cons(zero, Y)), Z), W, opAppend(cons(suc(V), U), T), nil, ?) -> implies(opAnd(eqNat(X, W), false), true)
+307. prop_append_cons(cons(X, cons(zero, Y)), Z, opAppend(opAppend(cons(suc(W), V), U), T), nil, ?) -> implies(opAnd(eqNat(X, Z), false), true)
+308. prop_append_cons(opAppend(opAppend(cons(X, cons(zero, Y)), Z), W), V, cons(suc(U), T), nil, ?) -> implies(opAnd(eqNat(X, V), false), true)
+309. prop_append_cons(opAppend(opAppend(cons(X, cons(suc(Y), Z)), W), V), U, cons(zero, T), nil, ?) -> implies(opAnd(eqNat(X, U), false), true)
+310. prop_append_cons(opAppend(cons(X, cons(suc(Y), Z)), W), V, opAppend(cons(zero, U), T), nil, ?) -> implies(opAnd(eqNat(X, V), false), true)
+311. prop_append_cons(cons(X, cons(suc(Y), Z)), W, opAppend(opAppend(cons(zero, V), U), T), nil, ?) -> implies(opAnd(eqNat(X, W), false), true)
+312. prop_append_cons(cons(suc(X), Y), suc(Z), opAppend(opAppend(cons(W, V), U), T), nil, ?) -> prop_append_cons(cons(X, Y), Z, opAppend(opAppend(cons(W, V), U), T), nil, ?)
+313. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), suc(V), cons(U, T), nil, ?) -> prop_append_cons(opAppend(opAppend(cons(X, Y), Z), W), V, cons(U, T), nil, ?)
+314. prop_append_cons(opAppend(cons(suc(X), Y), Z), suc(W), opAppend(cons(V, U), T), nil, ?) -> prop_append_cons(opAppend(cons(X, Y), Z), W, opAppend(cons(V, U), T), nil, ?)
+315. prop_append_cons(opAppend(cons(X, cons(suc(Y), Z)), W), V, cons(suc(U), T), nil, ?) -> prop_append_cons(opAppend(cons(X, cons(Y, Z)), W), V, cons(U, T), nil, ?)
+316. prop_append_cons(cons(X, cons(suc(Y), Z)), W, opAppend(cons(suc(V), U), T), nil, ?) -> prop_append_cons(cons(X, cons(Y, Z)), W, opAppend(cons(V, U), T), nil, ?)
+317. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(zero, Y)), cons(Z, cons(zero, W))) -> prop_append_cons(cons(zero, nil), zero, nil, cons(X, Y), cons(Z, W))
+318. prop_append_cons(cons(X, nil), Y, cons(suc(Z), nil), opAppend(opAppend(cons(zero, W), V), U), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+319. prop_append_cons(cons(X, nil), Y, cons(zero, nil), opAppend(opAppend(cons(suc(Z), W), V), U), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+320. prop_append_cons(X, Y, nil, nil, opAppend(opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S), X2)) -> implies(eqList_Nat(X, cons(Y, nil)), true)
+321. prop_append_cons(X, Y, nil, opAppend(opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S), X2), nil) -> implies(eqList_Nat(X, cons(Y, nil)), true)
+322. prop_append_cons(cons(X, nil), Y, opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S), nil, X2) -> implies(opAnd(eqNat(X, Y), false), true)
+323. prop_append_cons(cons(X, nil), Y, cons(suc(Z), nil), opAppend(cons(suc(W), V), U), nil) -> prop_append_cons(cons(X, nil), Y, cons(Z, nil), opAppend(cons(W, V), U), nil)
+324. eqList_Nat(nil, opAppend(opAppend(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), X2)) -> false
+325. eqList_Nat(opAppend(opAppend(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), X2), nil) -> false
+326. implies(eqList_Nat(nil, X), implies(eqList_Nat(nil, opAppend(X, opAppend(opAppend(cons(Y, Z), W), V))), false)) -> prop_append_cons(cons(zero, nil), zero, X, nil, opAppend(opAppend(cons(Y, Z), W), V))
+327. implies(eqList_Nat(nil, X), implies(eqList_Nat(opAppend(opAppend(cons(Y, Z), W), V), opAppend(X, nil)), false)) -> prop_append_cons(cons(zero, nil), zero, X, opAppend(opAppend(cons(Y, Z), W), V), nil)
+328. prop_append_cons(X, Y, opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S), nil, X2) ~> prop_append_cons(X, Y, opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S), nil, ?)
+329. equals(implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), opAnd(eqNat(V, U), eqList_Nat(T, S)))), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), opAnd(eqNat(V, U), eqList_Nat(T, S))))), false) -> false
+330. equals(implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), opAnd(eqNat(V, U), true))), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), opAnd(eqNat(V, U), true)))), false) -> false
+331. equals(implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), opAnd(eqNat(V, U), false))), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), opAnd(eqNat(V, U), false)))), false) -> false
+332. implies(opAnd(eqNat(X, Y), false), implies(eqList_Nat(Z, opAppend(cons(W, V), U)), opAnd(eqNat(X, Y), eqList_Nat(Z, U)))) -> prop_append_cons(cons(X, nil), Y, cons(W, V), Z, U)
+333. implies(opAnd(eqNat(X, Y), false), implies(opAnd(eqNat(Z, W), eqList_Nat(V, opAppend(U, nil))), opAnd(eqNat(X, Y), false))) -> prop_append_cons(cons(X, nil), Y, cons(W, U), cons(Z, V), nil)
+334. prop_append_cons(cons(X, nil), Y, cons(zero, Z), cons(suc(W), V), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+335. prop_append_cons(cons(X, nil), Y, cons(suc(Z), W), cons(zero, V), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+336. implies(opAnd(eqNat(X, Y), false), implies(eqList_Nat(Z, opAppend(W, nil)), opAnd(eqNat(X, Y), false))) -> prop_append_cons(cons(X, nil), Y, cons(zero, W), cons(zero, Z), nil)
+337. prop_append_cons(cons(X, nil), Y, cons(zero, cons(Z, W)), cons(zero, nil), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+338. prop_append_cons(cons(X, nil), Y, cons(suc(Z), W), cons(suc(V), U), nil) -> prop_append_cons(cons(X, nil), Y, cons(Z, W), cons(V, U), nil)
+339. prop_append_cons(cons(X, nil), Y, opAppend(cons(zero, Z), W), cons(suc(V), U), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+340. prop_append_cons(cons(X, nil), Y, cons(zero, Z), opAppend(cons(suc(W), V), U), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+341. prop_append_cons(cons(X, nil), Y, opAppend(cons(suc(Z), W), V), cons(zero, U), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+342. prop_append_cons(cons(X, nil), Y, cons(suc(Z), W), opAppend(cons(zero, V), U), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+343. prop_append_cons(cons(X, nil), Y, cons(Z, cons(W, V)), cons(U, nil), nil) -> prop_append_cons(cons(X, nil), Y, cons(Z, nil), cons(U, cons(?, ?)), nil)
+344. implies(opAnd(eqNat(X, Y), false), implies(eqList_Nat(Z, cons(W, nil)), opAnd(eqNat(X, Y), false))) -> prop_append_cons(cons(X, nil), Y, cons(zero, cons(W, nil)), cons(zero, Z), nil)
+345. prop_append_cons(cons(X, nil), Y, opAppend(cons(zero, cons(Z, W)), V), cons(zero, nil), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+346. prop_append_cons(cons(X, nil), Y, opAppend(cons(Z, cons(W, V)), U), cons(T, nil), nil) -> prop_append_cons(cons(X, nil), Y, cons(Z, nil), cons(T, cons(?, ?)), nil)
+347. prop_append_cons(cons(X, nil), Y, cons(zero, cons(Z, W)), cons(zero, cons(V, U)), nil) -> prop_append_cons(cons(X, nil), Y, cons(Z, W), cons(V, U), nil)
+348. prop_append_cons(cons(X, nil), Y, opAppend(opAppend(cons(zero, Z), W), V), cons(suc(U), T), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+349. prop_append_cons(cons(X, nil), Y, opAppend(cons(zero, Z), W), opAppend(cons(suc(V), U), T), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+350. prop_append_cons(cons(X, nil), Y, cons(zero, Z), opAppend(opAppend(cons(suc(W), V), U), T), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+351. prop_append_cons(cons(X, nil), Y, opAppend(opAppend(cons(suc(Z), W), V), U), cons(zero, T), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+352. prop_append_cons(cons(X, nil), Y, opAppend(cons(suc(Z), W), V), opAppend(cons(zero, U), T), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+353. prop_append_cons(cons(X, nil), Y, cons(suc(Z), W), opAppend(opAppend(cons(zero, V), U), T), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+354. prop_append_cons(cons(X, nil), Y, opAppend(cons(suc(Z), W), V), cons(suc(U), T), nil) -> prop_append_cons(cons(X, nil), Y, opAppend(cons(Z, W), V), cons(U, T), nil)
+355. prop_append_cons(cons(X, nil), Y, cons(suc(Z), W), opAppend(cons(suc(V), U), T), nil) -> prop_append_cons(cons(X, nil), Y, cons(Z, W), opAppend(cons(V, U), T), nil)
+356. implies(opAnd(eqNat(X, Y), false), implies(eqList_Nat(Z, W), opAnd(eqNat(X, Y), eqList_Nat(opAppend(cons(V, U), Z), W)))) -> prop_append_cons(cons(X, cons(V, U)), Y, nil, Z, W)
+357. prop_append_cons(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), zero, cons(V, U), nil, ?) -> implies(eqList_Nat(opAppend(opAppend(opAppend(X, Y), Z), W), cons(V, U)), true)
+358. prop_append_cons(opAppend(opAppend(cons(zero, X), Y), Z), zero, opAppend(cons(W, V), U), nil, ?) -> implies(eqList_Nat(opAppend(opAppend(X, Y), Z), opAppend(cons(W, V), U)), true)
+359. prop_append_cons(opAppend(cons(zero, X), Y), zero, opAppend(opAppend(cons(Z, W), V), U), nil, ?) -> implies(eqList_Nat(opAppend(X, Y), opAppend(opAppend(cons(Z, W), V), U)), true)
+360. prop_append_cons(cons(zero, X), zero, opAppend(opAppend(opAppend(cons(Y, Z), W), V), U), nil, ?) -> implies(eqList_Nat(X, opAppend(opAppend(opAppend(cons(Y, Z), W), V), U)), true)
+361. prop_append_cons(opAppend(cons(X, cons(zero, Y)), Z), W, opAppend(cons(zero, V), U), nil, ?) -> implies(opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(V, U))), true)
+362. prop_append_cons(cons(X, cons(zero, Y)), Z, opAppend(opAppend(cons(zero, W), V), U), nil, ?) -> implies(opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(W, V), U))), true)
+363. prop_append_cons(opAppend(opAppend(cons(X, cons(zero, Y)), Z), W), V, cons(zero, U), nil, ?) -> implies(opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), U)), true)
+364. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(zero, Y)), cons(Z, cons(suc(W), V))) -> prop_append_cons(cons(X, cons(?, ?)), Z, nil, nil, nil)
+365. prop_append_cons(cons(zero, nil), zero, nil, cons(X, cons(suc(Y), Z)), cons(W, cons(zero, V))) -> prop_append_cons(cons(X, cons(?, ?)), W, nil, nil, nil)
+366. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U), T), S, nil, nil, nil) -> prop_append_cons(cons(X, cons(?, ?)), S, nil, nil, nil)
+367. implies(opAnd(eqNat(X, Y), false), prop_append_cons(cons(X, cons(?, ?)), Y, nil, nil, nil)) -> prop_append_cons(cons(X, nil), Y, cons(Y, nil), cons(X, cons(?, ?)), nil)
+368. prop_append_cons(cons(X, nil), Y, opAppend(opAppend(cons(zero, cons(Z, W)), V), U), cons(zero, nil), nil) -> implies(opAnd(eqNat(X, Y), false), true)
+369. implies(opAnd(eqNat(X, Y), false), implies(eqList_Nat(Z, cons(W, cons(V, nil))), opAnd(eqNat(X, Y), false))) -> prop_append_cons(cons(X, nil), Y, cons(zero, cons(W, cons(V, nil))), cons(zero, Z), nil)
+370. implies(opAnd(eqNat(X, Y), false), implies(opAnd(eqNat(Z, W), eqList_Nat(V, cons(U, nil))), opAnd(eqNat(X, Y), false))) -> prop_append_cons(cons(X, nil), Y, cons(W, cons(U, nil)), cons(Z, V), nil)
+371. prop_append_cons(cons(X, cons(Y, nil)), Z, opAppend(opAppend(cons(W, cons(V, U)), T), S), nil, ?) -> implies(opAnd(eqNat(X, Z), opAnd(eqNat(Y, W), false)), true)
+372. prop_append_cons(opAppend(opAppend(cons(X, cons(Y, cons(Z, W))), V), U), T, cons(S, nil), nil, ?) -> implies(opAnd(eqNat(X, T), opAnd(eqNat(Y, S), false)), true)
+373. prop_append_cons(opAppend(opAppend(opAppend(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), V), U), T), zero, nil, S, X2) -> true
+374. prop_append_cons(opAppend(opAppend(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), V), U), suc(T), nil, S, X2) -> true
+375. prop_append_cons(opAppend(opAppend(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), U), T), zero, nil, S, X2) -> true
+376. implies(opAnd(eqNat(X, Y), eqList_Nat(nil, Z)), implies(eqList_Nat(nil, opAppend(Z, cons(W, V))), opAnd(eqNat(X, Y), false))) -> prop_append_cons(cons(X, nil), Y, Z, nil, cons(W, V))
+377. implies(opAnd(eqNat(X, Y), eqList_Nat(nil, Z)), implies(eqList_Nat(cons(W, V), opAppend(Z, nil)), opAnd(eqNat(X, Y), false))) -> prop_append_cons(cons(X, nil), Y, Z, cons(W, V), nil)
+378. prop_append_cons(cons(zero, nil), zero, opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S, X2) -> true
+379. implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), opAnd(eqNat(V, U), eqList_Nat(T, S)))), true) -> prop_append_cons(cons(X, cons(Z, cons(V, T))), Y, cons(W, cons(U, S)), nil, ?)
+380. prop_append_cons(cons(X, cons(Y, cons(zero, Z))), W, cons(V, cons(zero, U)), nil, ?) -> prop_append_cons(cons(X, cons(Y, Z)), W, cons(V, U), nil, ?)
+381. prop_append_cons(cons(X, cons(Y, cons(zero, Z))), W, cons(V, cons(suc(U), T)), nil, ?) -> implies(opAnd(eqNat(X, W), opAnd(eqNat(Y, V), false)), true)
+382. prop_append_cons(cons(X, cons(Y, cons(suc(Z), W))), V, cons(U, cons(zero, T)), nil, ?) -> implies(opAnd(eqNat(X, V), opAnd(eqNat(Y, U), false)), true)
+383. prop_append_cons(cons(X, cons(Y, cons(Z, nil))), W, cons(V, cons(U, nil)), nil, ?) -> implies(opAnd(eqNat(X, W), opAnd(eqNat(Y, V), opAnd(eqNat(Z, U), true))), true)
+384. equals(implies(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), opAnd(eqNat(V, U), true))), true), false) -> false
+385. prop_append_cons(cons(zero, nil), zero, nil, opAppend(opAppend(cons(X, cons(Y, Z)), W), V), cons(U, nil)) -> prop_append_cons(cons(X, cons(?, ?)), U, nil, nil, nil)
+386. prop_append_cons(cons(zero, nil), zero, nil, cons(X, nil), opAppend(opAppend(cons(Y, cons(Z, W)), V), U)) -> prop_append_cons(cons(X, cons(?, ?)), Y, nil, nil, nil)
+387. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), V), suc(U), cons(T, S), nil, ?) -> true
+388. prop_append_cons(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), suc(V), opAppend(cons(U, T), S), nil, ?) -> true
+389. prop_append_cons(opAppend(opAppend(cons(zero, X), Y), Z), suc(W), opAppend(opAppend(cons(V, U), T), S), nil, ?) -> true
+390. prop_append_cons(opAppend(cons(zero, X), Y), suc(Z), opAppend(opAppend(opAppend(cons(W, V), U), T), S), nil, ?) -> true
+391. prop_append_cons(cons(zero, X), suc(Y), opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S), nil, ?) -> true
+392. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), U), zero, cons(T, S), nil, ?) -> true
+393. prop_append_cons(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), zero, opAppend(cons(U, T), S), nil, ?) -> true
+394. prop_append_cons(opAppend(cons(suc(X), Y), Z), zero, opAppend(opAppend(opAppend(cons(W, V), U), T), S), nil, ?) -> true
+395. prop_append_cons(cons(suc(X), Y), zero, opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S), nil, ?) -> true
+396. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U), T), S, nil, X2, nil) -> prop_append_cons(cons(X, cons(?, ?)), S, nil, X2, nil)
+397. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), zero, opAppend(opAppend(cons(V, U), T), S), nil, ?) -> true
+398. prop_append_cons(cons(X, nil), Y, cons(zero, nil), opAppend(opAppend(cons(zero, Z), W), V), nil) -> prop_append_cons(cons(X, cons(?, ?)), Y, nil, opAppend(opAppend(Z, W), V), nil)
+399. eqList_Nat(cons(X, Y), opAppend(opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S), X2)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(opAppend(opAppend(opAppend(W, V), U), T), S), X2)))
+400. eqList_Nat(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), cons(S, X2)) -> opAnd(eqNat(X, S), eqList_Nat(opAppend(opAppend(opAppend(opAppend(opAppend(Y, Z), W), V), U), T), X2))
+401. eqList_Nat(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), opAppend(cons(T, S), X2)) -> opAnd(eqNat(X, T), eqList_Nat(opAppend(opAppend(opAppend(opAppend(Y, Z), W), V), U), opAppend(S, X2)))
+402. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), opAppend(opAppend(opAppend(cons(V, U), T), S), X2)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), opAppend(opAppend(opAppend(U, T), S), X2)))
+403. eqList_Nat(opAppend(cons(X, Y), Z), opAppend(opAppend(opAppend(opAppend(cons(W, V), U), T), S), X2)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(opAppend(opAppend(opAppend(V, U), T), S), X2)))
+404. eqList_Nat(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), opAppend(opAppend(cons(U, T), S), X2)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(opAppend(opAppend(Y, Z), W), V), opAppend(opAppend(T, S), X2)))
+405. implies(opAnd(eqNat(X, Y), false), implies(eqList_Nat(Z, cons(W, cons(V, U))), opAnd(eqNat(X, Y), eqList_Nat(Z, U)))) -> prop_append_cons(cons(X, nil), Y, cons(W, cons(V, nil)), Z, U)
+406. implies(opAnd(eqNat(X, Y), false), implies(eqList_Nat(Z, W), opAnd(eqNat(X, Y), eqList_Nat(cons(V, cons(U, Z)), W)))) -> prop_append_cons(cons(X, cons(V, cons(U, nil))), Y, nil, Z, W)
+407. prop_append_cons(cons(X, nil), Y, opAppend(cons(zero, cons(Z, W)), V), cons(zero, cons(U, T)), nil) -> prop_append_cons(cons(X, nil), Y, opAppend(cons(Z, W), V), cons(U, T), nil)
+408. implies(opAnd(eqNat(X, Y), eqList_Nat(Z, W)), implies(eqList_Nat(V, opAppend(W, U)), opAnd(eqNat(X, Y), eqList_Nat(opAppend(Z, V), U)))) -> prop_append_cons(cons(X, Z), Y, W, V, U)
+409. prop_append_cons(cons(zero, X), suc(Y), Z, W, V) -> true
+410. prop_append_cons(cons(suc(X), Y), zero, Z, W, V) -> true
+411. prop_append_cons(opAppend(cons(zero, X), Y), suc(Z), W, V, U) -> true
+412. prop_append_cons(opAppend(cons(suc(X), Y), Z), zero, W, V, U) -> true
+413. prop_append_cons(cons(suc(X), Y), suc(Z), W, V, U) -> prop_append_cons(cons(X, Y), Z, W, V, U)
+414. prop_append_cons(opAppend(opAppend(cons(zero, X), Y), Z), suc(W), V, U, T) -> true
+415. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), zero, V, U, T) -> true
+416. prop_append_cons(opAppend(cons(suc(X), Y), Z), suc(W), V, U, T) -> prop_append_cons(opAppend(cons(X, Y), Z), W, V, U, T)
+417. prop_append_cons(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), suc(V), U, T, S) -> true
+418. prop_append_cons(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), zero, U, T, S) -> true
+419. implies(eqList_Nat(X, Y), implies(eqList_Nat(Z, opAppend(Y, W)), eqList_Nat(opAppend(X, Z), W))) -> prop_append_cons(cons(zero, X), zero, Y, Z, W)
+420. implies(eqList_Nat(cons(X, Y), Z), implies(eqList_Nat(W, opAppend(Z, nil)), false)) -> prop_append_cons(cons(zero, cons(X, Y)), zero, Z, W, nil)
+421. prop_append_cons(opAppend(opAppend(cons(suc(X), Y), Z), W), suc(V), U, T, S) -> prop_append_cons(opAppend(opAppend(cons(X, Y), Z), W), V, U, T, S)
+422. implies(eqList_Nat(opAppend(cons(X, Y), Z), W), implies(eqList_Nat(V, opAppend(W, nil)), false)) -> prop_append_cons(opAppend(cons(zero, cons(X, Y)), Z), zero, W, V, nil)
+423. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), V), suc(U), T, S, X2) -> true
+424. prop_append_cons(opAppend(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), U), zero, T, S, X2) -> true
+425. implies(opAnd(eqNat(X, Y), eqList_Nat(Z, nil)), implies(eqList_Nat(W, cons(Y, nil)), false)) -> prop_append_cons(cons(zero, cons(X, Z)), zero, cons(Y, nil), W, nil)
+426. prop_append_cons(cons(zero, cons(zero, X)), zero, cons(suc(Y), nil), Z, nil) -> true
+427. prop_append_cons(cons(zero, cons(suc(X), Y)), zero, cons(zero, nil), Z, nil) -> true
+428. prop_append_cons(cons(zero, cons(zero, X)), zero, cons(zero, nil), Y, nil) -> implies(eqList_Nat(X, nil), implies(eqList_Nat(Y, cons(zero, nil)), false))
+429. equals(implies(eqList_Nat(X, nil), implies(eqList_Nat(Y, cons(zero, nil)), false)), false) -> false
+430. equals(implies(eqList_Nat(X, cons(zero, nil)), false), false) -> false
+431. equals(implies(opAnd(eqNat(X, zero), eqList_Nat(Y, nil)), false), false) -> false
+432. equals(implies(eqList_Nat(X, nil), false), false) -> false
+433. false -> true
 
 The conjecture is true! Here is a proof.
 
-Axiom 1 (implies_2): implies(true, X) = X.
-Axiom 2 (opAnd_2): opAnd(true, X) = X.
+Axiom 1 (opAnd_2): opAnd(true, X) = X.
+Axiom 2 (implies_2): implies(true, X) = X.
 Axiom 3 (opAppend_1): opAppend(nil, X) = X.
 Axiom 4 (eqNat_1): eqNat(zero, zero) = true.
 Axiom 5 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
-Axiom 6 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
-Axiom 7 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+Axiom 6 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+Axiom 7 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
 Axiom 8 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
-Axiom 9 (prop_append_cons_1): prop_append_cons(X, Y, Z, W, V) = implies(opAnd(eqList_Nat(X, cons(Y, Z)), eqList_Nat(W, opAppend(Z, V))), eqList_Nat(opAppend(X, W), cons(Y, V))).
+Axiom 9 (prop_append_cons_1): prop_append_cons(X, Y, Z, W, V) = implies(eqList_Nat(X, cons(Y, Z)), implies(eqList_Nat(W, opAppend(Z, V)), eqList_Nat(opAppend(X, W), cons(Y, V)))).
 
 Goal 1 (prop_append_cons): prop_append_cons(X, Y, Z, W, V) = false.
 The goal is true when:
@@ -652,48 +475,48 @@ The goal is true when:
 Proof:
   prop_append_cons(cons(zero, cons(zero, nil)), zero, cons(zero, nil), cons(zero, nil), nil)
 = { by axiom 9 (prop_append_cons_1) }
-  implies(opAnd(eqList_Nat(cons(zero, cons(zero, nil)), cons(zero, cons(zero, nil))), eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil))), eqList_Nat(opAppend(cons(zero, cons(zero, nil)), cons(zero, nil)), cons(zero, nil)))
-= { by axiom 7 (opAppend_2) }
-  implies(opAnd(eqList_Nat(cons(zero, cons(zero, nil)), cons(zero, cons(zero, nil))), eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil))), eqList_Nat(cons(zero, opAppend(cons(zero, nil), cons(zero, nil))), cons(zero, nil)))
+  implies(eqList_Nat(cons(zero, cons(zero, nil)), cons(zero, cons(zero, nil))), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), eqList_Nat(opAppend(cons(zero, cons(zero, nil)), cons(zero, nil)), cons(zero, nil))))
+= { by axiom 6 (opAppend_2) }
+  implies(eqList_Nat(cons(zero, cons(zero, nil)), cons(zero, cons(zero, nil))), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), eqList_Nat(cons(zero, opAppend(cons(zero, nil), cons(zero, nil))), cons(zero, nil))))
 = { by axiom 8 (eqList_Nat_4) }
-  implies(opAnd(eqList_Nat(cons(zero, cons(zero, nil)), cons(zero, cons(zero, nil))), eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil))), opAnd(eqNat(zero, zero), eqList_Nat(opAppend(cons(zero, nil), cons(zero, nil)), nil)))
+  implies(eqList_Nat(cons(zero, cons(zero, nil)), cons(zero, cons(zero, nil))), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), opAnd(eqNat(zero, zero), eqList_Nat(opAppend(cons(zero, nil), cons(zero, nil)), nil))))
 = { by axiom 8 (eqList_Nat_4) }
-  implies(opAnd(opAnd(eqNat(zero, zero), eqList_Nat(cons(zero, nil), cons(zero, nil))), eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil))), opAnd(eqNat(zero, zero), eqList_Nat(opAppend(cons(zero, nil), cons(zero, nil)), nil)))
+  implies(opAnd(eqNat(zero, zero), eqList_Nat(cons(zero, nil), cons(zero, nil))), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), opAnd(eqNat(zero, zero), eqList_Nat(opAppend(cons(zero, nil), cons(zero, nil)), nil))))
 = { by axiom 4 (eqNat_1) }
-  implies(opAnd(opAnd(true, eqList_Nat(cons(zero, nil), cons(zero, nil))), eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil))), opAnd(eqNat(zero, zero), eqList_Nat(opAppend(cons(zero, nil), cons(zero, nil)), nil)))
-= { by axiom 2 (opAnd_2) }
-  implies(opAnd(eqList_Nat(cons(zero, nil), cons(zero, nil)), eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil))), opAnd(eqNat(zero, zero), eqList_Nat(opAppend(cons(zero, nil), cons(zero, nil)), nil)))
+  implies(opAnd(true, eqList_Nat(cons(zero, nil), cons(zero, nil))), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), opAnd(eqNat(zero, zero), eqList_Nat(opAppend(cons(zero, nil), cons(zero, nil)), nil))))
+= { by axiom 1 (opAnd_2) }
+  implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), opAnd(eqNat(zero, zero), eqList_Nat(opAppend(cons(zero, nil), cons(zero, nil)), nil))))
 = { by axiom 4 (eqNat_1) }
-  implies(opAnd(eqList_Nat(cons(zero, nil), cons(zero, nil)), eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil))), opAnd(true, eqList_Nat(opAppend(cons(zero, nil), cons(zero, nil)), nil)))
-= { by axiom 2 (opAnd_2) }
-  implies(opAnd(eqList_Nat(cons(zero, nil), cons(zero, nil)), eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil))), eqList_Nat(opAppend(cons(zero, nil), cons(zero, nil)), nil))
-= { by axiom 7 (opAppend_2) }
-  implies(opAnd(eqList_Nat(cons(zero, nil), cons(zero, nil)), eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil))), eqList_Nat(cons(zero, opAppend(nil, cons(zero, nil))), nil))
-= { by axiom 6 (eqList_Nat_3) }
-  implies(opAnd(eqList_Nat(cons(zero, nil), cons(zero, nil)), eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil))), false)
-= { by axiom 7 (opAppend_2) }
-  implies(opAnd(eqList_Nat(cons(zero, nil), cons(zero, nil)), eqList_Nat(cons(zero, nil), cons(zero, opAppend(nil, nil)))), false)
+  implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), opAnd(true, eqList_Nat(opAppend(cons(zero, nil), cons(zero, nil)), nil))))
+= { by axiom 1 (opAnd_2) }
+  implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), eqList_Nat(opAppend(cons(zero, nil), cons(zero, nil)), nil)))
+= { by axiom 6 (opAppend_2) }
+  implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), eqList_Nat(cons(zero, opAppend(nil, cons(zero, nil))), nil)))
+= { by axiom 7 (eqList_Nat_3) }
+  implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), implies(eqList_Nat(cons(zero, nil), opAppend(cons(zero, nil), nil)), false))
+= { by axiom 6 (opAppend_2) }
+  implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), implies(eqList_Nat(cons(zero, nil), cons(zero, opAppend(nil, nil))), false))
 = { by axiom 3 (opAppend_1) }
-  implies(opAnd(eqList_Nat(cons(zero, nil), cons(zero, nil)), eqList_Nat(cons(zero, nil), cons(zero, nil))), false)
+  implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), false))
 = { by axiom 8 (eqList_Nat_4) }
-  implies(opAnd(opAnd(eqNat(zero, zero), eqList_Nat(nil, nil)), eqList_Nat(cons(zero, nil), cons(zero, nil))), false)
+  implies(opAnd(eqNat(zero, zero), eqList_Nat(nil, nil)), implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), false))
 = { by axiom 4 (eqNat_1) }
-  implies(opAnd(opAnd(true, eqList_Nat(nil, nil)), eqList_Nat(cons(zero, nil), cons(zero, nil))), false)
-= { by axiom 2 (opAnd_2) }
-  implies(opAnd(eqList_Nat(nil, nil), eqList_Nat(cons(zero, nil), cons(zero, nil))), false)
+  implies(opAnd(true, eqList_Nat(nil, nil)), implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), false))
+= { by axiom 1 (opAnd_2) }
+  implies(eqList_Nat(nil, nil), implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), false))
 = { by axiom 5 (eqList_Nat_1) }
-  implies(opAnd(true, eqList_Nat(cons(zero, nil), cons(zero, nil))), false)
-= { by axiom 2 (opAnd_2) }
+  implies(true, implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), false))
+= { by axiom 2 (implies_2) }
   implies(eqList_Nat(cons(zero, nil), cons(zero, nil)), false)
 = { by axiom 8 (eqList_Nat_4) }
   implies(opAnd(eqNat(zero, zero), eqList_Nat(nil, nil)), false)
 = { by axiom 4 (eqNat_1) }
   implies(opAnd(true, eqList_Nat(nil, nil)), false)
-= { by axiom 2 (opAnd_2) }
+= { by axiom 1 (opAnd_2) }
   implies(eqList_Nat(nil, nil), false)
 = { by axiom 5 (eqList_Nat_1) }
   implies(true, false)
-= { by axiom 1 (implies_2) }
+= { by axiom 2 (implies_2) }
   false
 
 RESULT: Theorem (the conjecture is true).

@@ -4,14 +4,11 @@
 % of the property to False, i.e. a counterexample.
 
 
-% prop_occurs_del1 :: Nat -> [Nat] -> Bool
-fof(prop_occurs_del1_1, axiom, ![A, Xs]: prop_occurs_del1(A, Xs) = eqNat(suc(occurs(A, del1(A, Xs))), occurs(A, Xs))).
-
-% == :: Nat -> Nat -> Bool   (eqNat)
-fof(eqNat_1, axiom, eqNat(zero, zero) = true).
-fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
-fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
-fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
+% del1 :: Nat -> [Nat] -> [Nat]
+fof(del1_1, axiom, ![A]: del1(A, nil) = nil).
+fof(del1_2, axiom, ![X, A, Xs]: del1_case1(X, A, Xs, false) = cons(X, del1(A, Xs))).
+fof(del1_3, axiom, ![X, A, Xs]: del1_case1(X, A, Xs, true) = Xs).
+fof(del1_4, axiom, ![A, X, Xs]: del1(A, cons(X, Xs)) = del1_case1(X, A, Xs, eqNat(X, A))).
 
 % occurs :: Nat -> [Nat] -> Nat
 fof(occurs_1, axiom, ![A]: occurs(A, nil) = zero).
@@ -19,11 +16,14 @@ fof(occurs_2, axiom, ![A, Xs]: occurs_case1(A, Xs, false) = occurs(A, Xs)).
 fof(occurs_3, axiom, ![A, Xs]: occurs_case1(A, Xs, true) = suc(occurs(A, Xs))).
 fof(occurs_4, axiom, ![A, X, Xs]: occurs(A, cons(X, Xs)) = occurs_case1(A, Xs, eqNat(X, A))).
 
-% del1 :: Nat -> [Nat] -> [Nat]
-fof(del1_1, axiom, ![A]: del1(A, nil) = nil).
-fof(del1_2, axiom, ![X, A, Xs]: del1_case1(X, A, Xs, false) = cons(X, del1(A, Xs))).
-fof(del1_3, axiom, ![X, A, Xs]: del1_case1(X, A, Xs, true) = Xs).
-fof(del1_4, axiom, ![A, X, Xs]: del1(A, cons(X, Xs)) = del1_case1(X, A, Xs, eqNat(X, A))).
+% == :: Nat -> Nat -> Bool   (eqNat)
+fof(eqNat_1, axiom, eqNat(zero, zero) = true).
+fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
+fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
+fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
+
+% prop_occurs_del1 :: Nat -> [Nat] -> Bool
+fof(prop_occurs_del1_1, axiom, ![A, Xs]: prop_occurs_del1(A, Xs) = eqNat(suc(occurs(A, del1(A, Xs))), occurs(A, Xs))).
 
 % the property: find arguments for which it evaluates to False
 fof(prop_occurs_del1, conjecture, ?[A, Xs]: prop_occurs_del1(A, Xs) = false).

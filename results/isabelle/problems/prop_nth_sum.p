@@ -4,12 +4,26 @@
 % of the property to False, i.e. a counterexample.
 
 
-% prop_nth_sum :: [Nat] -> Nat -> Bool
-fof(prop_nth_sum_1, axiom, ![Ns, K]: prop_nth_sum(Ns, K) = implies(ltNat(opIndex(Ns, K), length(Ns)), leNat(K, sum_Nat(Ns)))).
+% + :: Nat -> Nat -> Nat   (plusNat)
+fof(plusNat_1, axiom, ![N]: plusNat(zero, N) = N).
+fof(plusNat_2, axiom, ![M, N]: plusNat(suc(M), N) = suc(plusNat(M, N))).
 
-% ==> :: Bool -> Bool -> Bool
-fof(implies_1, axiom, ![P]: implies(false, P) = true).
-fof(implies_2, axiom, ![P]: implies(true, P) = P).
+% sum :: [Nat] -> Nat   (sum_Nat)
+fof(sum_Nat_1, axiom, sum_Nat(nil) = zero).
+fof(sum_Nat_2, axiom, ![X, Xs]: sum_Nat(cons(X, Xs)) = plusNat(X, sum_Nat(Xs))).
+
+% <= :: Nat -> Nat -> Bool   (leNat)
+fof(leNat_1, axiom, ![X1]: leNat(zero, X1) = true).
+fof(leNat_2, axiom, ![M]: leNat(suc(M), zero) = false).
+fof(leNat_3, axiom, ![M, N]: leNat(suc(M), suc(N)) = leNat(M, N)).
+
+% length :: [t435] -> Nat
+fof(length_1, axiom, length(nil) = zero).
+fof(length_2, axiom, ![Y, Xs]: length(cons(Y, Xs)) = suc(length(Xs))).
+
+% !! :: [t1909] -> Nat -> t1909
+fof(opIndex_1, axiom, ![X, Xs]: opIndex(cons(X, Xs), zero) = X).
+fof(opIndex_2, axiom, ![X, Xs, N]: opIndex(cons(X, Xs), suc(N)) = opIndex(Xs, N)).
 
 % < :: Nat -> Nat -> Bool   (ltNat)
 fof(ltNat_1, axiom, ltNat(zero, zero) = false).
@@ -17,26 +31,12 @@ fof(ltNat_2, axiom, ![Y]: ltNat(zero, suc(Y)) = true).
 fof(ltNat_3, axiom, ![M]: ltNat(suc(M), zero) = false).
 fof(ltNat_4, axiom, ![M, N]: ltNat(suc(M), suc(N)) = ltNat(M, N)).
 
-% !! :: [t1909] -> Nat -> t1909
-fof(opIndex_1, axiom, ![X, Xs]: opIndex(cons(X, Xs), zero) = X).
-fof(opIndex_2, axiom, ![X, Xs, N]: opIndex(cons(X, Xs), suc(N)) = opIndex(Xs, N)).
+% ==> :: Bool -> Bool -> Bool
+fof(implies_1, axiom, ![P]: implies(false, P) = true).
+fof(implies_2, axiom, ![P]: implies(true, P) = P).
 
-% length :: [t435] -> Nat
-fof(length_1, axiom, length(nil) = zero).
-fof(length_2, axiom, ![Y, Xs]: length(cons(Y, Xs)) = suc(length(Xs))).
-
-% <= :: Nat -> Nat -> Bool   (leNat)
-fof(leNat_1, axiom, ![X1]: leNat(zero, X1) = true).
-fof(leNat_2, axiom, ![M]: leNat(suc(M), zero) = false).
-fof(leNat_3, axiom, ![M, N]: leNat(suc(M), suc(N)) = leNat(M, N)).
-
-% sum :: [Nat] -> Nat   (sum_Nat)
-fof(sum_Nat_1, axiom, sum_Nat(nil) = zero).
-fof(sum_Nat_2, axiom, ![X, Xs]: sum_Nat(cons(X, Xs)) = plusNat(X, sum_Nat(Xs))).
-
-% + :: Nat -> Nat -> Nat   (plusNat)
-fof(plusNat_1, axiom, ![N]: plusNat(zero, N) = N).
-fof(plusNat_2, axiom, ![M, N]: plusNat(suc(M), N) = suc(plusNat(M, N))).
+% prop_nth_sum :: [Nat] -> Nat -> Bool
+fof(prop_nth_sum_1, axiom, ![Ns, K]: prop_nth_sum(Ns, K) = implies(ltNat(opIndex(Ns, K), length(Ns)), leNat(K, sum_Nat(Ns)))).
 
 % the property: find arguments for which it evaluates to False
 fof(prop_nth_sum, conjecture, ?[Ns, K]: prop_nth_sum(Ns, K) = false).

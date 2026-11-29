@@ -4,14 +4,11 @@
 % of the property to False, i.e. a counterexample.
 
 
-% prop_occurs_replace :: Nat -> Nat -> [Nat] -> Bool
-fof(prop_occurs_replace_1, axiom, ![A, B, Xs]: prop_occurs_replace(A, B, Xs) = eqNat(occurs(A, Xs), occurs(B, replace(A, B, Xs)))).
-
-% == :: Nat -> Nat -> Bool   (eqNat)
-fof(eqNat_1, axiom, eqNat(zero, zero) = true).
-fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
-fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
-fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
+% replace :: Nat -> Nat -> [Nat] -> [Nat]
+fof(replace_1, axiom, ![A, B]: replace(A, B, nil) = nil).
+fof(replace_2, axiom, ![X, A, B, Xs]: replace_case1(X, A, B, Xs, false) = cons(X, replace(A, B, Xs))).
+fof(replace_3, axiom, ![X, A, B, Xs]: replace_case1(X, A, B, Xs, true) = cons(B, replace(A, B, Xs))).
+fof(replace_4, axiom, ![A, B, X, Xs]: replace(A, B, cons(X, Xs)) = replace_case1(X, A, B, Xs, eqNat(X, A))).
 
 % occurs :: Nat -> [Nat] -> Nat
 fof(occurs_1, axiom, ![A]: occurs(A, nil) = zero).
@@ -19,11 +16,14 @@ fof(occurs_2, axiom, ![A, Xs]: occurs_case1(A, Xs, false) = occurs(A, Xs)).
 fof(occurs_3, axiom, ![A, Xs]: occurs_case1(A, Xs, true) = suc(occurs(A, Xs))).
 fof(occurs_4, axiom, ![A, X, Xs]: occurs(A, cons(X, Xs)) = occurs_case1(A, Xs, eqNat(X, A))).
 
-% replace :: Nat -> Nat -> [Nat] -> [Nat]
-fof(replace_1, axiom, ![A, B]: replace(A, B, nil) = nil).
-fof(replace_2, axiom, ![X, A, B, Xs]: replace_case1(X, A, B, Xs, false) = cons(X, replace(A, B, Xs))).
-fof(replace_3, axiom, ![X, A, B, Xs]: replace_case1(X, A, B, Xs, true) = cons(B, replace(A, B, Xs))).
-fof(replace_4, axiom, ![A, B, X, Xs]: replace(A, B, cons(X, Xs)) = replace_case1(X, A, B, Xs, eqNat(X, A))).
+% == :: Nat -> Nat -> Bool   (eqNat)
+fof(eqNat_1, axiom, eqNat(zero, zero) = true).
+fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
+fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
+fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
+
+% prop_occurs_replace :: Nat -> Nat -> [Nat] -> Bool
+fof(prop_occurs_replace_1, axiom, ![A, B, Xs]: prop_occurs_replace(A, B, Xs) = eqNat(occurs(A, Xs), occurs(B, replace(A, B, Xs)))).
 
 % the property: find arguments for which it evaluates to False
 fof(prop_occurs_replace, conjecture, ?[A, B, Xs]: prop_occurs_replace(A, B, Xs) = false).

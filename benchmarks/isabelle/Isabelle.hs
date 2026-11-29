@@ -4,7 +4,8 @@
 -- Conventions
 --   * Isabelle's type variable 'a and the numeric types nat/int become Nat
 --     (Int is kept abstract by hs2fol).
---   * Isabelle's  A ==> B  /  A --> B  become QuickCheck's  A ==> B.
+--   * Isabelle's  A ==> B  /  A --> B  become QuickCheck's  A ==> B; several
+--     assumptions  [| A; B |] ==> C  /  A ==> B ==> C  become  A ==> B ==> C.
 --   * Each property is annotated with
 --       -- @expect counterexample | none
 --     taken from the theory's  quickcheck[..., expect = ...]  annotations
@@ -242,7 +243,7 @@ prop_hd_last xs x = [] /= xs ==> head xs === last (x : xs)
 -- @isabelle assumes "!!i. [| i < n; i < length xs |] ==> P (xs ! i)" "n < length xs ==> ~ P (xs ! n)" shows "drop n xs = takeWhile P xs"
 prop_drop_takeWhile :: (Nat -> Bool) -> Nat -> [Nat] -> Property
 prop_drop_takeWhile p n xs =
-  (all p (take n xs) && (not (n < length xs) || not (p (xs !! n)))) ==> drop n xs === takeWhile p xs
+  all p (take n xs) ==> (not (n < length xs) || not (p (xs !! n))) ==> drop n xs === takeWhile p xs
 
 -- @expect counterexample
 -- @isabelle i < length (List.transpose (List.transpose xs)) ==> xs ! i = map (%xs. xs ! i) [ys<-xs. i < length ys]
@@ -263,7 +264,7 @@ prop_nth_sum ns k = ns !! k < length ns ==> k <= sum ns
 -- @expect counterexample
 -- @isabelle [| ys = x # xs1; zs = xs1 @ xs |] ==> ys @ zs = x # xs
 prop_append_cons :: [Nat] -> Nat -> [Nat] -> [Nat] -> [Nat] -> Property
-prop_append_cons ys x xs1 zs xs = (ys == x : xs1 && zs == xs1 ++ xs) ==> ys ++ zs === x : xs
+prop_append_cons ys x xs1 zs xs = ys == x : xs1 ==> zs == xs1 ++ xs ==> ys ++ zs === x : xs
 
 -- @expect counterexample
 -- @isabelle i < length xs ==> take (Suc i) xs = [] @ xs ! i # take i xs
@@ -279,13 +280,13 @@ prop_take_suc2 i xs = i < length xs ==> take (Suc i) xs === (xs !! i : xs) ++ ta
 -- @isabelle [| sorted (rev (map length xs)); i < length xs |] ==> xs ! i = map (%ys. ys ! i) [ys<-remdups xs. i < length ys]
 prop_sorted_remdups :: [[Nat]] -> Nat -> Property
 prop_sorted_remdups xs i =
-  (sorted (reverse (map length xs)) && i < length xs) ==> xs !! i === map (\ys -> ys !! i) [ys | ys <- remdupsL xs, i < length ys]
+  sorted (reverse (map length xs)) ==> i < length xs ==> xs !! i === map (\ys -> ys !! i) [ys | ys <- remdupsL xs, i < length ys]
 
 -- @expect counterexample
 -- @isabelle [| sorted (rev (map length xs)); i < length xs |] ==> xs ! i = map (%ys. ys ! i) [ys<-List.transpose xs. length ys \<in> {..<i}]
 prop_sorted_transpose :: [[Nat]] -> Nat -> Property
 prop_sorted_transpose xs i =
-  (sorted (reverse (map length xs)) && i < length xs) ==> xs !! i === map (\ys -> ys !! i) [ys | ys <- transpose xs, length ys < i]
+  sorted (reverse (map length xs)) ==> i < length xs ==> xs !! i === map (\ys -> ys !! i) [ys | ys <- transpose xs, length ys < i]
 
 -- @expect counterexample
 -- @isabelle (ys = zs) = (xs @ ys = splice xs zs)
@@ -334,7 +335,7 @@ prop_mset_plus_minus n m = isPerm (mdiff (n ++ m) n) n
 -- @expect counterexample
 -- @isabelle (x :: nat) > 0 ==> y > 0 ==> z > 0 ==> x * x + y * y \<noteq> z * z
 prop_pythagoras :: Nat -> Nat -> Nat -> Property
-prop_pythagoras x y z = (x > 0 && y > 0 && z > 0) ==> x * x + y * y /= z * z
+prop_pythagoras x y z = x > 0 ==> y > 0 ==> z > 0 ==> x * x + y * y /= z * z
 
 ------------------------------------------------------------------------
 -- Abstract types: Dlist (distinct lists)
@@ -360,7 +361,7 @@ prop_record_point r r' = xpos r == xpos r' ==> r === r'
 -- @expect counterexample
 -- @isabelle xpos r = xpos r' ==> ypos r = ypos r' ==> (r :: cpoint) = r'
 prop_record_cpoint :: CPoint -> CPoint -> Property
-prop_record_cpoint r r' = (cxpos r == cxpos r' && cypos r == cypos r') ==> r === r'
+prop_record_cpoint r r' = cxpos r == cxpos r' ==> cypos r == cypos r' ==> r === r'
 
 ------------------------------------------------------------------------
 -- Locales

@@ -249,7 +249,7 @@ translateProp untypedFuns modName srcFile tbl datas mfuns root = evalStateT run 
           as <- zipWithM (\v t -> wrapVal 0 t (FVar v)) vs argTys
           builderLoop
           return as
-      items <- gets (reverse . gsItems)
+      items <- gets (reorder . reverse . gsItems)
       info <- gets gsInfo
       tys <- gets gsTypes
       let meta = Meta { metaProp = root, metaModule = modName, metaSource = srcFile
@@ -535,6 +535,27 @@ translateProp untypedFuns modName srcFile tbl datas mfuns root = evalStateT run 
       TFun a b -> t : funTys a ++ funTys b
       TCon _ ts -> concatMap funTys ts
       _ -> []
+
+-- | Output order: function builders first, then the definitions in reverse
+-- order of discovery (so callees tend to come before their callers), and
+-- the property's own definition last, just before the conjecture.
+-- (Saturation provers are sensitive to input order: Vampire, for one,
+-- solves prop_pythagoras in 16 s with this order and times out with the
+-- property's definition first.)
+reorder :: [Item] -> [Item]
+reorder items = concat (builders ++ reverse defs ++ take 1 groups)
+  where
+    groups = splitGroups items
+    rest = drop 1 groups
+    isBuilder (IComment c : _) = any (`isPrefix` c) ["typed function codes", "untyped function builders"]
+    isBuilder _ = False
+    builders = filter isBuilder rest
+    defs = filter (not . isBuilder) rest
+    isPrefix a b = take (length a) b == a
+    splitGroups [] = []
+    splitGroups (x : xs) = let (g, r) = break isComment xs in (x : g) : splitGroups r
+    isComment (IComment _) = True
+    isComment _ = False
 
 ------------------------------------------------------------------------
 -- Rendering

@@ -13,6 +13,7 @@ import argparse
 import concurrent.futures as cf
 import json
 import os
+import random
 import re
 import subprocess
 import sys
@@ -48,8 +49,22 @@ def expectations(src):
     return exp, isa
 
 
-def run_one(prop, prover, problem, outdir, timeout):
-    out_path = os.path.join(outdir, "outputs", "%s.%s.out" % (prop, prover))
+def shuffled(problem, outdir, prop, k):
+    """Copy of the problem with the axioms in a random order (seed k);
+    the conjecture stays last."""
+    lines = open(problem).read().splitlines()
+    ax = [l for l in lines if l.startswith("fof(") and ", axiom," in l]
+    rest = [l for l in lines if not (l.startswith("fof(") and ", axiom," in l)]
+    random.Random(k).shuffle(ax)
+    path = os.path.join(outdir, "problems", "shuffled", "%s.s%d.p" % (prop, k))
+    with open(path, "w") as f:
+        f.write("\n".join(ax + rest) + "\n")
+    return path
+
+
+def run_one(prop, prover, problem, outdir, timeout, order="default"):
+    tag = "" if order == "default" else "." + order
+    out_path = os.path.join(outdir, "outputs", "%s%s.%s.out" % (prop, tag, prover))
     cmd = PROVERS[prover](problem, timeout)
     t0 = time.time()
     try:
@@ -63,7 +78,7 @@ def run_one(prop, prover, problem, outdir, timeout):
     elapsed = time.time() - t0
     with open(out_path, "w") as f:
         f.write(out)
-    res = {"prop": prop, "prover": prover, "time": round(elapsed, 2), "timeout": timed_out}
+    res = {"prop": prop, "prover": prover, "order": order, "time": round(elapsed, 2), "timeout": timed_out}
     # map back to Haskell and verify
     c = subprocess.run([HS2FOL, "cex", problem, out_path, "--prover", prover],
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300)
@@ -87,10 +102,13 @@ def main():
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--only", default="")
     ap.add_argument("--provers", default="vampire,twee,E")
+    ap.add_argument("--shuffles", type=int, default=0,
+                    help="also run each falsifiable property on N random axiom orders")
     a = ap.parse_args()
 
     os.makedirs(os.path.join(a.outdir, "problems"), exist_ok=True)
     os.makedirs(os.path.join(a.outdir, "outputs"), exist_ok=True)
+    os.makedirs(os.path.join(a.outdir, "problems", "shuffled"), exist_ok=True)
     tr = subprocess.run([HS2FOL, "translate", a.bench, "-o", os.path.join(a.outdir, "problems")],
                         stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     sys.stderr.write(tr.stderr.decode())
@@ -100,20 +118,24 @@ def main():
         props = [p for p in props if p in a.only.split(",")]
     provers = a.provers.split(",")
 
-    jobs = [(p, pr) for p in props for pr in provers]
+    jobs = [(p, pr, os.path.join(a.outdir, "problems", p + ".p"), "default") for p in props for pr in provers]
+    for p in props:
+        if exp.get(p) == "counterexample":
+            for k in range(a.shuffles):
+                sp = shuffled(os.path.join(a.outdir, "problems", p + ".p"), a.outdir, p, k)
+                jobs += [(p, pr, sp, "s%d" % k) for pr in provers]
     results = []
     with cf.ThreadPoolExecutor(max_workers=a.jobs) as ex:
-        futs = {ex.submit(run_one, p, pr, os.path.join(a.outdir, "problems", p + ".p"),
-                          a.outdir, a.timeout): (p, pr) for p, pr in jobs}
+        futs = {ex.submit(run_one, p, pr, f, a.outdir, a.timeout, o): (p, pr) for p, pr, f, o in jobs}
         for fu in cf.as_completed(futs):
             r = fu.result()
             r["expect"] = exp.get(r["prop"])
             r["isabelle"] = isa.get(r["prop"])
             results.append(r)
-            print("%-28s %-8s %6.1fs  %-12s %s" % (r["prop"], r["prover"], r["time"],
+            print("%-28s %-8s %-7s %6.1fs  %-12s %s" % (r["prop"], r["prover"], r["order"], r["time"],
                   r["verified"] or "-", r["counterexample"] or r["no_answer"] or ""), flush=True)
 
-    results.sort(key=lambda r: (props.index(r["prop"]), provers.index(r["prover"])))
+    results.sort(key=lambda r: (props.index(r["prop"]), provers.index(r["prover"]), r["order"]))
     path = os.path.join(a.outdir, "provers.json")
     old = []
     if a.only and os.path.exists(path):

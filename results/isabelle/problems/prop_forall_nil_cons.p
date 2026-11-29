@@ -4,12 +4,15 @@
 % of the property to False, i.e. a counterexample.
 
 
-% prop_forall_nil_cons :: [Nat] -> Nat -> [Nat] -> Bool
-fof(prop_forall_nil_cons_1, axiom, ![Ys, Y, Xs]: prop_forall_nil_cons(Ys, Y, Xs) = implies(eqList_Nat(Ys, nil), implies(eqList_Nat(Xs, nil), eqList_Nat(Xs, cons(Y, Ys))))).
+% == :: Nat -> Nat -> Bool   (eqNat)
+fof(eqNat_1, axiom, eqNat(zero, zero) = true).
+fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
+fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
+fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
 
-% ==> :: Bool -> Bool -> Bool
-fof(implies_1, axiom, ![P]: implies(false, P) = true).
-fof(implies_2, axiom, ![P]: implies(true, P) = P).
+% && :: Bool -> Bool -> Bool
+fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
+fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
 
 % == :: [Nat] -> [Nat] -> Bool   (eqList_Nat)
 fof(eqList_Nat_1, axiom, eqList_Nat(nil, nil) = true).
@@ -17,15 +20,12 @@ fof(eqList_Nat_2, axiom, ![Y, Y1]: eqList_Nat(nil, cons(Y, Y1)) = false).
 fof(eqList_Nat_3, axiom, ![X, Xs]: eqList_Nat(cons(X, Xs), nil) = false).
 fof(eqList_Nat_4, axiom, ![X, Xs, Y, Ys]: eqList_Nat(cons(X, Xs), cons(Y, Ys)) = opAnd(eqNat(X, Y), eqList_Nat(Xs, Ys))).
 
-% && :: Bool -> Bool -> Bool
-fof(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
-fof(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
+% ==> :: Bool -> Bool -> Bool
+fof(implies_1, axiom, ![P]: implies(false, P) = true).
+fof(implies_2, axiom, ![P]: implies(true, P) = P).
 
-% == :: Nat -> Nat -> Bool   (eqNat)
-fof(eqNat_1, axiom, eqNat(zero, zero) = true).
-fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
-fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
-fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
+% prop_forall_nil_cons :: [Nat] -> Nat -> [Nat] -> Bool
+fof(prop_forall_nil_cons_1, axiom, ![Ys, Y, Xs]: prop_forall_nil_cons(Ys, Y, Xs) = implies(eqList_Nat(Ys, nil), implies(eqList_Nat(Xs, nil), eqList_Nat(Xs, cons(Y, Ys))))).
 
 % the property: find arguments for which it evaluates to False
 fof(prop_forall_nil_cons, conjecture, ?[Ys, Y, Xs]: prop_forall_nil_cons(Ys, Y, Xs) = false).
