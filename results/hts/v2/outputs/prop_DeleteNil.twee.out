@@ -1,0 +1,203 @@
+Here is the input problem:
+  Axiom 1 (join_1): join(leaf, X) = X.
+  Axiom 2 (delete_Nat_1): delete_Nat(X, leaf) = leaf.
+  Axiom 3 (opAnd_2): opAnd(true, X) = X.
+  Axiom 4 (opAnd_1): opAnd(false, X) = false.
+  Axiom 5 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 6 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 7 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 8 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 9 (ltNat_1): ltNat(zero, zero) = false.
+  Axiom 10 (ltNat_2): ltNat(zero, suc(X)) = true.
+  Axiom 11 (ltNat_3): ltNat(suc(X), zero) = false.
+  Axiom 12 (ltNat_4): ltNat(suc(X), suc(Y)) = ltNat(X, Y).
+  Axiom 13 (eqBST_Nat_Nat_1): eqBST_Nat_Nat(leaf, leaf) = true.
+  Axiom 14 (prop_DeleteNil_1): prop_DeleteNil(X) = eqBST_Nat_Nat(delete_Nat(X, leaf), leaf).
+  Axiom 15 (delete_Nat_4): delete_Nat_case2(X, Y, Z, W, V, false) = join(X, V).
+  Axiom 16 (join_2): join(branch(X, Y, Z, W), leaf) = branch(X, Y, Z, W).
+  Axiom 17 (eqBST_Nat_Nat_2): eqBST_Nat_Nat(leaf, branch(X, Y, Z, W)) = false.
+  Axiom 18 (eqBST_Nat_Nat_3): eqBST_Nat_Nat(branch(X, Y, Z, W), leaf) = false.
+  Axiom 19 (delete_Nat_3): delete_Nat_case2(X, Y, Z, W, V, true) = branch(X, Y, Z, delete_Nat(W, V)).
+  Axiom 20 (delete_Nat_2): delete_Nat_case1(X, Y, Z, W, V, true) = branch(delete_Nat(X, Y), Z, W, V).
+  Axiom 21 (delete_Nat_6): delete_Nat(X, branch(Y, Z, W, V)) = delete_Nat_case1(X, Y, Z, W, V, ltNat(X, Z)).
+  Axiom 22 (delete_Nat_5): delete_Nat_case1(X, Y, Z, W, V, false) = delete_Nat_case2(Y, Z, W, X, V, ltNat(Z, X)).
+  Axiom 23 (join_3): join(branch(X, Y, Z, W), branch(V, U, T, S)) = branch(X, Y, Z, branch(join(W, V), U, T, S)).
+  Axiom 24 (eqBST_Nat_Nat_4): eqBST_Nat_Nat(branch(X, Y, Z, W), branch(V, U, T, S)) = opAnd(eqBST_Nat_Nat(X, V), opAnd(eqNat(Y, U), opAnd(eqNat(Z, T), eqBST_Nat_Nat(W, S)))).
+  Axiom 25 (reflexivity): equals(X, X) = true.
+  Axiom 26 (prop_DeleteNil): equals(prop_DeleteNil(X), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. join(leaf, X) -> X
+2. delete_Nat(X, leaf) -> leaf
+3. opAnd(true, X) -> X
+4. opAnd(false, X) -> false
+5. eqNat(zero, zero) -> true
+6. eqNat(zero, suc(X)) -> false
+7. eqNat(suc(X), zero) -> false
+8. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+9. ltNat(zero, zero) -> false
+10. ltNat(zero, suc(X)) -> true
+11. ltNat(suc(X), zero) -> false
+12. ltNat(suc(X), suc(Y)) -> ltNat(X, Y)
+13. eqBST_Nat_Nat(leaf, leaf) -> true
+14. prop_DeleteNil(X) -> true
+15. delete_Nat_case2(X, Y, Z, W, V, false) -> join(X, V)
+16. join(branch(X, Y, Z, W), leaf) -> branch(X, Y, Z, W)
+17. eqBST_Nat_Nat(leaf, branch(X, Y, Z, W)) -> false
+18. eqBST_Nat_Nat(branch(X, Y, Z, W), leaf) -> false
+19. branch(X, Y, Z, delete_Nat(W, V)) -> delete_Nat_case2(X, Y, Z, W, V, true)
+20. branch(delete_Nat(X, Y), Z, W, V) -> delete_Nat_case1(X, Y, Z, W, V, true)
+21. delete_Nat_case1(X, Y, Z, W, V, ltNat(X, Z)) -> delete_Nat(X, branch(Y, Z, W, V))
+22. delete_Nat_case2(X, Y, Z, W, V, ltNat(Y, W)) -> delete_Nat_case1(W, X, Y, Z, V, false)
+23. branch(X, Y, Z, branch(join(W, V), U, T, S)) -> join(branch(X, Y, Z, W), branch(V, U, T, S))
+24. opAnd(eqBST_Nat_Nat(X, Y), opAnd(eqNat(Z, W), opAnd(eqNat(V, U), eqBST_Nat_Nat(T, S)))) -> eqBST_Nat_Nat(branch(X, Z, V, T), branch(Y, W, U, S))
+25. equals(X, X) -> true
+26. equals(true, false) -> false
+27. delete_Nat_case1(zero, X, zero, Y, Z, false) -> join(X, Z)
+28. delete_Nat_case2(X, Y, Z, W, leaf, true) -> branch(X, Y, Z, leaf)
+29. delete_Nat_case1(X, leaf, Y, Z, W, true) -> branch(leaf, Y, Z, W)
+30. delete_Nat_case1(zero, X, suc(Y), Z, W, false) -> join(X, W)
+31. delete_Nat(zero, branch(X, zero, Y, Z)) -> join(X, Z)
+32. eqBST_Nat_Nat(leaf, delete_Nat_case2(X, Y, Z, W, V, true)) -> false
+33. eqBST_Nat_Nat(delete_Nat_case2(X, Y, Z, W, V, true), leaf) -> false
+34. eqBST_Nat_Nat(leaf, delete_Nat_case1(X, Y, Z, W, V, true)) -> false
+35. eqBST_Nat_Nat(delete_Nat_case1(X, Y, Z, W, V, true), leaf) -> false
+36. delete_Nat(zero, branch(X, suc(Y), Z, W)) -> delete_Nat_case1(zero, X, suc(Y), Z, W, true)
+37. delete_Nat(suc(X), branch(Y, zero, Z, W)) -> delete_Nat_case1(suc(X), Y, zero, Z, W, false)
+38. delete_Nat_case2(X, zero, Y, suc(Z), W, true) -> delete_Nat_case1(suc(Z), X, zero, Y, W, false)
+39. delete_Nat_case1(suc(X), Y, zero, Z, leaf, false) -> branch(Y, zero, Z, leaf)
+40. join(delete_Nat_case2(X, Y, Z, W, V, true), leaf) -> delete_Nat_case2(X, Y, Z, W, V, true)
+41. join(delete_Nat_case1(X, Y, Z, W, V, true), leaf) -> delete_Nat_case1(X, Y, Z, W, V, true)
+42. delete_Nat(zero, delete_Nat_case2(X, zero, Y, Z, W, true)) -> join(X, delete_Nat(Z, W))
+43. delete_Nat(zero, delete_Nat_case1(X, Y, zero, Z, W, true)) -> join(delete_Nat(X, Y), W)
+44. delete_Nat_case2(delete_Nat(X, Y), Z, W, V, U, true) -> delete_Nat_case1(X, Y, Z, W, delete_Nat(V, U), true)
+45. eqBST_Nat_Nat(leaf, delete_Nat_case1(suc(X), Y, zero, Z, W, false)) -> false
+46. eqBST_Nat_Nat(delete_Nat_case1(suc(X), Y, zero, Z, W, false), leaf) -> false
+47. join(delete_Nat_case1(suc(X), Y, zero, Z, W, false), leaf) -> delete_Nat_case1(suc(X), Y, zero, Z, W, false)
+48. delete_Nat(zero, delete_Nat_case1(suc(X), Y, zero, Z, W, false)) -> join(Y, delete_Nat(suc(X), W))
+49. join(branch(X, Y, Z, leaf), branch(W, V, U, T)) -> branch(X, Y, Z, branch(W, V, U, T))
+50. delete_Nat_case1(suc(X), Y, suc(Z), W, V, ltNat(X, Z)) -> delete_Nat(suc(X), branch(Y, suc(Z), W, V))
+51. delete_Nat(suc(zero), branch(X, suc(zero), Y, Z)) -> delete_Nat_case1(suc(zero), X, suc(zero), Y, Z, false)
+52. delete_Nat_case2(X, suc(Y), Z, suc(W), V, ltNat(Y, W)) -> delete_Nat_case1(suc(W), X, suc(Y), Z, V, false)
+53. delete_Nat_case1(suc(zero), X, suc(zero), Y, Z, false) -> join(X, Z)
+54. delete_Nat_case1(suc(zero), X, suc(suc(Y)), Z, W, false) -> join(X, W)
+55. eqBST_Nat_Nat(leaf, join(branch(X, Y, Z, W), branch(V, U, T, S))) -> false
+56. eqBST_Nat_Nat(join(branch(X, Y, Z, W), branch(V, U, T, S)), leaf) -> false
+57. delete_Nat(zero, delete_Nat_case2(X, suc(Y), Z, W, V, true)) -> delete_Nat_case1(zero, X, suc(Y), Z, delete_Nat(W, V), true)
+58. delete_Nat(zero, delete_Nat_case1(X, Y, suc(Z), W, V, true)) -> delete_Nat_case1(zero, delete_Nat(X, Y), suc(Z), W, V, true)
+59. delete_Nat(suc(X), delete_Nat_case2(Y, zero, Z, W, V, true)) -> delete_Nat_case1(suc(X), Y, zero, Z, delete_Nat(W, V), false)
+60. delete_Nat(suc(X), delete_Nat_case1(Y, Z, zero, W, V, true)) -> delete_Nat_case1(suc(X), delete_Nat(Y, Z), zero, W, V, false)
+61. delete_Nat_case1(X, Y, zero, Z, delete_Nat(suc(W), V), true) = delete_Nat_case1(suc(W), delete_Nat(X, Y), zero, Z, V, false)
+62. eqBST_Nat_Nat(branch(X, zero, Y, Z), branch(W, suc(V), U, T)) -> opAnd(eqBST_Nat_Nat(X, W), false)
+63. eqBST_Nat_Nat(branch(X, suc(Y), Z, W), branch(V, zero, U, T)) -> opAnd(eqBST_Nat_Nat(X, V), false)
+64. delete_Nat_case2(X, Y, Z, zero, branch(W, zero, V, U), true) -> branch(X, Y, Z, join(W, U))
+65. delete_Nat_case1(zero, branch(X, zero, Y, Z), W, V, U, true) -> branch(join(X, Z), W, V, U)
+66. delete_Nat(suc(zero), branch(X, suc(suc(Y)), Z, W)) -> delete_Nat_case1(suc(zero), X, suc(suc(Y)), Z, W, true)
+67. delete_Nat(suc(suc(X)), branch(Y, suc(zero), Z, W)) -> delete_Nat_case1(suc(suc(X)), Y, suc(zero), Z, W, false)
+68. delete_Nat_case2(X, suc(zero), Y, suc(suc(Z)), W, true) -> delete_Nat_case1(suc(suc(Z)), X, suc(zero), Y, W, false)
+69. delete_Nat_case1(suc(suc(X)), Y, suc(zero), Z, leaf, false) -> branch(Y, suc(zero), Z, leaf)
+70. eqBST_Nat_Nat(branch(X, zero, Y, Z), branch(W, zero, V, U)) -> opAnd(eqBST_Nat_Nat(X, W), opAnd(eqNat(Y, V), eqBST_Nat_Nat(Z, U)))
+71. eqBST_Nat_Nat(branch(X, Y, zero, Z), branch(W, V, zero, U)) -> opAnd(eqBST_Nat_Nat(X, W), opAnd(eqNat(Y, V), eqBST_Nat_Nat(Z, U)))
+
+... [2961 lines omitted by hs2fol: run without an answer] ...
+
+2927. eqBST_Nat_Nat(leaf, join(delete_Nat_case1(suc(X), Y, zero, Z, W, false), delete_Nat_case1(suc(suc(suc(suc(V)))), U, suc(suc(suc(zero))), T, S, false))) -> false
+2928. eqBST_Nat_Nat(join(delete_Nat_case1(suc(X), Y, zero, Z, W, false), delete_Nat_case1(suc(suc(suc(suc(V)))), U, suc(suc(suc(zero))), T, S, false)), leaf) -> false
+2929. eqBST_Nat_Nat(branch(join(delete_Nat_case1(suc(X), Y, zero, Z, W, false), delete_Nat_case1(V, U, T, S, X2, true)), Y2, Z2, W2), branch(leaf, V2, U2, T2)) -> false
+2930. eqBST_Nat_Nat(join(branch(leaf, X, Y, Z), branch(W, V, U, T)), delete_Nat_case1(suc(S), delete_Nat_case2(X2, zero, Y2, Z2, W2, true), V2, U2, T2, true)) -> false
+2931. eqBST_Nat_Nat(join(branch(leaf, X, Y, Z), branch(W, V, U, T)), delete_Nat_case1(zero, delete_Nat_case1(S, X2, suc(Y2), Z2, W2, true), V2, U2, T2, true)) -> false
+2932. eqBST_Nat_Nat(delete_Nat_case1(suc(X), leaf, zero, Y, Z, false), join(branch(delete_Nat_case2(W, V, U, T, S, true), X2, Y2, Z2), branch(W2, V2, U2, T2))) -> false
+2933. eqBST_Nat_Nat(delete_Nat_case1(suc(X), leaf, zero, Y, Z, false), join(branch(delete_Nat_case1(W, V, U, T, S, true), X2, Y2, Z2), branch(W2, V2, U2, T2))) -> false
+2934. eqBST_Nat_Nat(delete_Nat_case2(leaf, X, Y, Z, W, true), delete_Nat_case1(suc(V), join(branch(U, T, S, X2), branch(Y2, Z2, W2, V2)), zero, U2, T2, false)) -> false
+2935. eqBST_Nat_Nat(join(branch(leaf, X, Y, Z), branch(W, V, U, T)), delete_Nat_case1(suc(S), delete_Nat_case2(X2, Y2, Z2, W2, V2, true), zero, U2, T2, false)) -> false
+2936. eqBST_Nat_Nat(join(branch(leaf, X, Y, Z), branch(W, V, U, T)), delete_Nat_case1(suc(S), delete_Nat_case1(X2, Y2, Z2, W2, V2, true), zero, U2, T2, false)) -> false
+2937. eqBST_Nat_Nat(delete_Nat_case1(suc(X), join(branch(Y, Z, W, V), branch(U, T, S, X2)), zero, Y2, Z2, false), delete_Nat_case2(leaf, W2, V2, U2, T2, true)) -> false
+2938. eqBST_Nat_Nat(leaf, join(delete_Nat_case1(suc(suc(suc(X))), Y, suc(suc(zero)), Z, W, false), delete_Nat_case1(suc(suc(suc(V))), U, suc(suc(zero)), T, S, false))) -> false
+2939. eqBST_Nat_Nat(join(delete_Nat_case1(suc(suc(suc(X))), Y, suc(suc(zero)), Z, W, false), delete_Nat_case1(suc(suc(suc(V))), U, suc(suc(zero)), T, S, false)), leaf) -> false
+2940. delete_Nat_case1(suc(suc(suc(zero))), X, suc(zero), Y, join(branch(Z, zero, W, V), branch(U, suc(suc(suc(zero))), T, S)), false) -> branch(X, suc(zero), Y, branch(Z, zero, W, join(join(V, U), S)))
+2941. delete_Nat_case1(suc(suc(suc(zero))), X, zero, Y, join(branch(Z, suc(zero), W, V), branch(U, suc(suc(suc(zero))), T, S)), false) -> branch(X, zero, Y, branch(Z, suc(zero), W, join(join(V, U), S)))
+2942. delete_Nat_case1(suc(suc(suc(zero))), X, suc(zero), Y, join(branch(Z, suc(zero), W, V), branch(U, suc(suc(suc(zero))), T, S)), false) -> branch(X, suc(zero), Y, branch(Z, suc(zero), W, join(join(V, U), S)))
+2943. eqBST_Nat_Nat(delete_Nat_case1(X, Y, Z, W, leaf, true), delete_Nat_case1(suc(suc(V)), U, zero, T, branch(S, suc(zero), X2, Y2), false)) -> opAnd(eqBST_Nat_Nat(delete_Nat(X, Y), U), opAnd(eqNat(Z, zero), opAnd(eqNat(W, T), false)))
+2944. eqBST_Nat_Nat(delete_Nat_case1(suc(suc(X)), Y, zero, Z, branch(W, suc(zero), V, U), false), delete_Nat_case1(T, S, X2, Y2, leaf, true)) -> opAnd(eqBST_Nat_Nat(Y, delete_Nat(T, S)), opAnd(eqNat(zero, X2), opAnd(eqNat(Z, Y2), false)))
+2945. eqBST_Nat_Nat(delete_Nat_case1(suc(X), join(delete_Nat_case2(Y, zero, Z, W, V, true), branch(U, T, S, X2)), Y2, Z2, W2, true), branch(leaf, V2, U2, T2)) -> false
+2946. eqBST_Nat_Nat(delete_Nat_case1(suc(X), join(branch(Y, zero, Z, W), delete_Nat_case1(V, U, T, S, X2, true)), Y2, Z2, W2, true), branch(leaf, V2, U2, T2)) -> false
+2947. eqBST_Nat_Nat(delete_Nat_case1(zero, join(delete_Nat_case2(X, suc(Y), Z, W, V, true), branch(U, T, S, X2)), Y2, Z2, W2, true), branch(leaf, V2, U2, T2)) -> false
+2948. eqBST_Nat_Nat(delete_Nat_case1(zero, join(branch(X, suc(Y), Z, W), delete_Nat_case1(V, U, T, S, X2, true)), Y2, Z2, W2, true), branch(leaf, V2, U2, T2)) -> false
+2949. eqBST_Nat_Nat(delete_Nat_case2(join(delete_Nat_case1(suc(X), Y, zero, Z, W, false), branch(V, U, T, S)), X2, Y2, Z2, W2, true), branch(leaf, V2, U2, T2)) -> false
+2950. eqBST_Nat_Nat(branch(join(delete_Nat_case1(suc(X), Y, zero, Z, W, false), branch(V, U, T, S)), X2, Y2, Z2), delete_Nat_case2(leaf, W2, V2, U2, T2, true)) -> false
+2951. eqBST_Nat_Nat(join(delete_Nat_case2(leaf, X, Y, Z, W, true), branch(V, U, T, S)), delete_Nat_case1(suc(X2), branch(Y2, zero, Z2, W2), V2, U2, T2, true)) -> false
+2952. eqBST_Nat_Nat(join(branch(leaf, X, Y, Z), delete_Nat_case1(W, V, U, T, S, true)), delete_Nat_case1(suc(X2), branch(Y2, zero, Z2, W2), V2, U2, T2, true)) -> false
+2953. eqBST_Nat_Nat(branch(leaf, X, Y, Z), delete_Nat_case1(zero, join(delete_Nat_case2(W, suc(V), U, T, S, true), branch(X2, Y2, Z2, W2)), V2, U2, T2, true)) -> false
+2954. eqBST_Nat_Nat(branch(leaf, X, Y, Z), delete_Nat_case1(zero, join(branch(W, suc(V), U, T), delete_Nat_case1(S, X2, Y2, Z2, W2, true)), V2, U2, T2, true)) -> false
+2955. eqBST_Nat_Nat(delete_Nat_case1(suc(X), leaf, zero, Y, Z, false), join(delete_Nat_case2(branch(W, V, U, T), S, X2, Y2, Z2, true), branch(W2, V2, U2, T2))) -> false
+2956. eqBST_Nat_Nat(delete_Nat_case1(suc(X), leaf, zero, Y, Z, false), join(branch(branch(W, V, U, T), S, X2, Y2), delete_Nat_case1(Z2, W2, V2, U2, T2, true))) -> false
+2957. eqBST_Nat_Nat(join(delete_Nat_case2(leaf, X, Y, Z, W, true), branch(V, U, T, S)), delete_Nat_case1(suc(X2), branch(Y2, Z2, W2, V2), zero, U2, T2, false)) -> false
+2958. eqBST_Nat_Nat(join(branch(leaf, X, Y, Z), delete_Nat_case1(W, V, U, T, S, true)), delete_Nat_case1(suc(X2), branch(Y2, Z2, W2, V2), zero, U2, T2, false)) -> false
+2959. eqBST_Nat_Nat(branch(leaf, X, Y, Z), delete_Nat_case1(suc(W), join(delete_Nat_case2(V, U, T, S, X2, true), branch(Y2, Z2, W2, V2)), zero, U2, T2, false)) -> false
+2960. eqBST_Nat_Nat(branch(leaf, X, Y, Z), delete_Nat_case1(suc(W), join(branch(V, U, T, S), delete_Nat_case1(X2, Y2, Z2, W2, V2, true)), zero, U2, T2, false)) -> false
+2961. eqBST_Nat_Nat(delete_Nat_case1(suc(X), join(delete_Nat_case2(Y, Z, W, V, U, true), branch(T, S, X2, Y2)), zero, Z2, W2, false), branch(leaf, V2, U2, T2)) -> false
+2962. eqBST_Nat_Nat(delete_Nat_case1(suc(X), join(branch(Y, Z, W, V), delete_Nat_case1(U, T, S, X2, Y2, true)), zero, Z2, W2, false), branch(leaf, V2, U2, T2)) -> false
+2963. eqBST_Nat_Nat(delete_Nat_case2(X, Y, zero, Z, W, true), join(delete_Nat_case2(V, U, suc(T), S, X2, true), delete_Nat_case1(Y2, Z2, W2, V2, U2, true))) -> opAnd(eqBST_Nat_Nat(X, V), opAnd(eqNat(Y, U), false))
+2964. eqBST_Nat_Nat(join(delete_Nat_case2(X, Y, zero, Z, W, true), delete_Nat_case1(V, U, T, S, X2, true)), delete_Nat_case2(Y2, Z2, suc(W2), V2, U2, true)) -> opAnd(eqBST_Nat_Nat(X, Y2), opAnd(eqNat(Y, Z2), false))
+2965. eqBST_Nat_Nat(join(delete_Nat_case2(X, Y, suc(Z), W, V, true), delete_Nat_case1(U, T, S, X2, Y2, true)), delete_Nat_case2(Z2, W2, zero, V2, U2, true)) -> opAnd(eqBST_Nat_Nat(X, Z2), opAnd(eqNat(Y, W2), false))
+2966. eqBST_Nat_Nat(delete_Nat_case2(leaf, X, Y, Z, W, true), join(delete_Nat_case1(suc(V), branch(U, T, S, X2), zero, Y2, Z2, false), branch(W2, V2, U2, T2))) -> false
+2967. eqBST_Nat_Nat(branch(leaf, X, Y, Z), join(delete_Nat_case1(suc(W), delete_Nat_case2(V, U, T, S, X2, true), zero, Y2, Z2, false), branch(W2, V2, U2, T2))) -> false
+2968. eqBST_Nat_Nat(branch(leaf, X, Y, Z), join(delete_Nat_case1(suc(W), delete_Nat_case1(V, U, T, S, X2, true), zero, Y2, Z2, false), branch(W2, V2, U2, T2))) -> false
+2969. eqBST_Nat_Nat(branch(leaf, X, Y, Z), join(delete_Nat_case1(suc(W), branch(V, U, T, S), zero, X2, Y2, false), delete_Nat_case1(Z2, W2, V2, U2, T2, true))) -> false
+2970. eqBST_Nat_Nat(join(delete_Nat_case1(suc(X), branch(Y, Z, W, V), zero, U, T, false), branch(S, X2, Y2, Z2)), delete_Nat_case2(leaf, W2, V2, U2, T2, true)) -> false
+2971. eqBST_Nat_Nat(join(delete_Nat_case1(suc(X), branch(Y, Z, W, V), zero, U, T, false), delete_Nat_case1(S, X2, Y2, Z2, W2, true)), branch(leaf, V2, U2, T2)) -> false
+2972. eqBST_Nat_Nat(delete_Nat_case1(suc(X), leaf, zero, Y, Z, false), branch(join(delete_Nat_case2(W, V, U, T, S, true), branch(X2, Y2, Z2, W2)), V2, U2, T2)) -> false
+2973. eqBST_Nat_Nat(join(delete_Nat_case1(suc(X), leaf, zero, Y, Z, false), delete_Nat_case1(W, V, U, T, S, true)), branch(branch(X2, Y2, Z2, W2), V2, U2, T2)) -> false
+2974. delete_Nat_case1(suc(suc(suc(suc(suc(zero))))), branch(X, suc(zero), Y, branch(Z, suc(suc(suc(suc(suc(zero))))), W, V)), U, T, S, true) -> branch(branch(X, suc(zero), Y, join(Z, V)), U, T, S)
+2975. delete_Nat_case2(X, Y, Z, suc(suc(suc(suc(suc(zero))))), branch(W, suc(zero), V, branch(U, suc(suc(suc(suc(suc(zero))))), T, S)), true) -> branch(X, Y, Z, branch(W, suc(zero), V, join(U, S)))
+2976. delete_Nat_case1(suc(suc(suc(zero))), delete_Nat_case1(suc(zero), X, zero, Y, branch(Z, suc(suc(suc(zero))), W, V), false), U, T, S, true) -> branch(branch(X, zero, Y, join(delete_Nat(suc(zero), Z), V)), U, T, S)
+2977. delete_Nat_case1(suc(suc(suc(suc(zero)))), X, suc(zero), Y, delete_Nat_case1(Z, W, zero, V, branch(U, suc(suc(suc(suc(zero)))), T, S), true), false) -> branch(X, suc(zero), Y, delete_Nat_case1(Z, W, zero, V, join(U, S), true))
+2978. delete_Nat_case1(suc(suc(zero)), branch(delete_Nat_case2(X, suc(suc(zero)), Y, Z, W, true), suc(suc(suc(zero))), V, leaf), U, T, S, true) -> branch(branch(join(X, delete_Nat(Z, W)), suc(suc(suc(zero))), V, leaf), U, T, S)
+2979. delete_Nat_case1(suc(suc(zero)), branch(delete_Nat_case1(X, Y, suc(suc(zero)), Z, W, true), suc(suc(suc(zero))), V, leaf), U, T, S, true) -> branch(branch(join(delete_Nat(X, Y), W), suc(suc(suc(zero))), V, leaf), U, T, S)
+  (simplifying rules with respect to one another...)
+  (delete rule 1191)
+  (delete rule 1192)
+  (delete rule 1196)
+  (delete rule 1197)
+  (delete rule 1734)
+  (delete rule 1738)
+  (delete rule 1739)
+  (delete rule 2181)
+  (delete rule 2196)
+  (delete rule 2197)
+  (delete rule 2198)
+  (delete rule 2199)
+  (delete rule 2263)
+  (delete rule 2266)
+  (delete rule 2267)
+  (delete rule 2275)
+  (delete rule 2278)
+  (delete rule 2279)
+  (delete rule 2397)
+  (delete rule 2516)
+  (delete rule 2517)
+  (delete rule 2518)
+  (delete rule 2519)
+  (delete rule 2520)
+  (delete rule 2521)
+  (delete rule 2609)
+  (delete rule 2610)
+  (delete rule 2611)
+  (delete rule 2612)
+  (delete rule 2778)
+  (delete rule 2779)
+  (delete rule 2782)
+  (delete rule 2785)
+  (delete rule 2786)
+  (delete rule 2789)
+  (delete rule 2863)
+  (delete rule 2865)
+  (delete rule 2866)
+  (delete rule 2873)
+  (delete rule 2874)
+  (delete rule 2877)
+  (delete rule 2879)
+  (delete rule 2880)
+  (delete rule 2889)
+  (delete rule 2891)
+2980. delete_Nat_case1(suc(suc(X)), delete_Nat_case2(Y, zero, Z, zero, branch(W, suc(zero), V, leaf), true), U, T, S, true) -> branch(delete_Nat_case2(Y, zero, Z, zero, branch(W, suc(zero), V, leaf), true), U, T, S)

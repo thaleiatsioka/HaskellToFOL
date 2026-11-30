@@ -1,0 +1,203 @@
+Here is the input problem:
+  Axiom 1 (toList_1): toList(leaf) = nil.
+  Axiom 2 (valid_Nat_1): valid_Nat(leaf) = true.
+  Axiom 3 (implies_2): implies(true, X) = X.
+  Axiom 4 (implies_1): implies(false, X) = true.
+  Axiom 5 (map_1): map(X, nil) = nil.
+  Axiom 6 (eqMaybe_Nat_1): eqMaybe_Nat(nothing, nothing) = true.
+  Axiom 7 (join_1): join(leaf, X) = X.
+  Axiom 8 (delete_Nat_1): delete_Nat(X, leaf) = leaf.
+  Axiom 9 (find_Nat_1): find_Nat(X, leaf) = nothing.
+  Axiom 10 (fst_pa0_1): app(fst_pa0, X) = fst(X).
+  Axiom 11 (all_1): all(X, nil) = true.
+  Axiom 12 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 13 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 14 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 15 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 16 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 17 (opAnd_2): opAnd(true, X) = X.
+  Axiom 18 (opAnd_1): opAnd(false, X) = false.
+  Axiom 19 (ltNat_1): ltNat(zero, zero) = false.
+  Axiom 20 (ltNat_2): ltNat(zero, suc(X)) = true.
+  Axiom 21 (ltNat_3): ltNat(suc(X), zero) = false.
+  Axiom 22 (ltNat_4): ltNat(suc(X), suc(Y)) = ltNat(X, Y).
+  Axiom 23 (fst_1): fst(pair(X, Y)) = X.
+  Axiom 24 (keys_1): keys(X) = map(fst_pa0, toList(X)).
+  Axiom 25 (eqMaybe_Nat_2): eqMaybe_Nat(nothing, just(X)) = false.
+  Axiom 26 (eqMaybe_Nat_3): eqMaybe_Nat(just(X), nothing) = false.
+  Axiom 27 (lam1_1): app(lam1(X), Y) = ltNat(Y, X).
+  Axiom 28 (lam2_1): app(lam2(X), Y) = ltNat(X, Y).
+  Axiom 29 (find_Nat_3): find_Nat_case2(X, Y, Z, true) = find_Nat(X, Y).
+  Axiom 30 (find_Nat_4): find_Nat_case2(X, Y, Z, false) = just(Z).
+  Axiom 31 (eqMaybe_Nat_4): eqMaybe_Nat(just(X), just(Y)) = eqNat(X, Y).
+  Axiom 32 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 33 (delete_Nat_4): delete_Nat_case2(X, Y, Z, W, V, false) = join(X, V).
+  Axiom 34 (find_Nat_2): find_Nat_case1(X, Y, Z, W, V, true) = find_Nat(X, Y).
+  Axiom 35 (find_Nat_5): find_Nat_case1(X, Y, Z, W, V, false) = find_Nat_case2(X, W, V, ltNat(Z, X)).
+  Axiom 36 (join_2): join(branch(X, Y, Z, W), leaf) = branch(X, Y, Z, W).
+  Axiom 37 (map_2): map(X, cons(Y, Z)) = cons(app(X, Y), map(X, Z)).
+  Axiom 38 (all_2): all(X, cons(Y, Z)) = opAnd(app(X, Y), all(X, Z)).
+  Axiom 39 (delete_Nat_3): delete_Nat_case2(X, Y, Z, W, V, true) = branch(X, Y, Z, delete_Nat(W, V)).
+  Axiom 40 (delete_Nat_2): delete_Nat_case1(X, Y, Z, W, V, true) = branch(delete_Nat(X, Y), Z, W, V).
+  Axiom 41 (delete_Nat_6): delete_Nat(X, branch(Y, Z, W, V)) = delete_Nat_case1(X, Y, Z, W, V, ltNat(X, Z)).
+  Axiom 42 (delete_Nat_5): delete_Nat_case1(X, Y, Z, W, V, false) = delete_Nat_case2(Y, Z, W, X, V, ltNat(Z, X)).
+  Axiom 43 (find_Nat_6): find_Nat(X, branch(Y, Z, W, V)) = find_Nat_case1(X, Y, Z, V, W, ltNat(X, Z)).
+  Axiom 44 (prop_FindPostAbsent_1): prop_FindPostAbsent(X, Y) = implies(valid_Nat(Y), eqMaybe_Nat(find_Nat(X, delete_Nat(X, Y)), nothing)).
+  Axiom 45 (toList_2): toList(branch(X, Y, Z, W)) = opAppend(toList(X), opAppend(cons(pair(Y, Z), nil), toList(W))).
+  Axiom 46 (join_3): join(branch(X, Y, Z, W), branch(V, U, T, S)) = branch(X, Y, Z, branch(join(W, V), U, T, S)).
+  Axiom 47 (valid_Nat_2): valid_Nat(branch(X, Y, Z, W)) = opAnd(valid_Nat(X), opAnd(valid_Nat(W), opAnd(all(lam1(Y), keys(X)), all(lam2(Y), keys(W))))).
+  Axiom 48 (reflexivity): equals(X, X) = true.
+  Axiom 49 (prop_FindPostAbsent): equals(prop_FindPostAbsent(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. toList(leaf) -> nil
+2. valid_Nat(leaf) -> true
+3. implies(true, X) -> X
+4. implies(false, X) -> true
+5. map(X, nil) -> nil
+6. eqMaybe_Nat(nothing, nothing) -> true
+7. join(leaf, X) -> X
+8. delete_Nat(X, leaf) -> leaf
+9. find_Nat(X, leaf) -> nothing
+10. app(fst_pa0, X) -> fst(X)
+11. all(X, nil) -> true
+12. opAppend(nil, X) -> X
+13. eqNat(zero, zero) -> true
+14. eqNat(zero, suc(X)) -> false
+15. eqNat(suc(X), zero) -> false
+16. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+17. opAnd(true, X) -> X
+18. opAnd(false, X) -> false
+19. ltNat(zero, zero) -> false
+20. ltNat(zero, suc(X)) -> true
+21. ltNat(suc(X), zero) -> false
+22. ltNat(suc(X), suc(Y)) -> ltNat(X, Y)
+23. fst(pair(X, Y)) -> X
+24. map(fst_pa0, toList(X)) -> keys(X)
+25. eqMaybe_Nat(nothing, just(X)) -> false
+26. eqMaybe_Nat(just(X), nothing) -> false
+27. app(lam1(X), Y) -> ltNat(Y, X)
+28. app(lam2(X), Y) -> ltNat(X, Y)
+29. find_Nat_case2(X, Y, Z, true) -> find_Nat(X, Y)
+30. find_Nat_case2(X, Y, Z, false) -> just(Z)
+31. eqMaybe_Nat(just(X), just(Y)) -> eqNat(X, Y)
+32. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+33. delete_Nat_case2(X, Y, Z, W, V, false) -> join(X, V)
+34. find_Nat_case1(X, Y, Z, W, V, true) -> find_Nat(X, Y)
+35. find_Nat_case2(X, Y, Z, ltNat(W, X)) -> find_Nat_case1(X, ?, W, Y, Z, false)
+36. find_Nat_case1(X, Y, Z, W, V, false) ~> find_Nat_case1(X, ?, Z, W, V, false)
+37. join(branch(X, Y, Z, W), leaf) -> branch(X, Y, Z, W)
+38. cons(app(X, Y), map(X, Z)) -> map(X, cons(Y, Z))
+39. opAnd(app(X, Y), all(X, Z)) -> all(X, cons(Y, Z))
+40. branch(X, Y, Z, delete_Nat(W, V)) -> delete_Nat_case2(X, Y, Z, W, V, true)
+41. branch(delete_Nat(X, Y), Z, W, V) -> delete_Nat_case1(X, Y, Z, W, V, true)
+42. delete_Nat_case1(X, Y, Z, W, V, ltNat(X, Z)) -> delete_Nat(X, branch(Y, Z, W, V))
+43. delete_Nat_case2(X, Y, Z, W, V, ltNat(Y, W)) -> delete_Nat_case1(W, X, Y, Z, V, false)
+44. find_Nat_case1(X, Y, Z, W, V, ltNat(X, Z)) -> find_Nat(X, branch(Y, Z, V, W))
+45. implies(valid_Nat(X), eqMaybe_Nat(find_Nat(Y, delete_Nat(Y, X)), nothing)) -> prop_FindPostAbsent(Y, X)
+46. opAppend(toList(X), opAppend(cons(pair(Y, Z), nil), toList(W))) -> toList(branch(X, Y, Z, W))
+47. branch(X, Y, Z, branch(join(W, V), U, T, S)) -> join(branch(X, Y, Z, W), branch(V, U, T, S))
+48. opAnd(valid_Nat(X), opAnd(valid_Nat(Y), opAnd(all(lam1(Z), keys(X)), all(lam2(Z), keys(Y))))) -> valid_Nat(branch(X, Z, ?, Y))
+
+... [3448 lines omitted by hs2fol: run without an answer] ...
+
+3189. opAppend(map(lam1(X), cons(Y, cons(Z, nil))), map(lam1(W), cons(Z, cons(Z, nil)))) = cons(ltNat(Y, X), map(lam2(Z), cons(X, cons(W, cons(W, nil)))))
+3190. opAppend(map(lam2(X), cons(Y, cons(Z, nil))), map(lam2(W), cons(Z, cons(Z, nil)))) = cons(ltNat(X, Y), map(lam1(Z), cons(X, cons(W, cons(W, nil)))))
+3191. branch(delete_Nat_case1(X, Y, suc(zero), Z, delete_Nat(suc(suc(W)), V), true), U, T, S) -> delete_Nat_case1(suc(suc(W)), delete_Nat_case1(X, Y, suc(zero), Z, V, true), U, T, S, true)
+3192. delete_Nat_case1(X, Y, zero, Z, delete_Nat_case1(suc(W), delete_Nat(V, U), zero, T, S, false), true) = delete_Nat_case1(suc(W), delete_Nat(X, Y), zero, Z, delete_Nat_case1(V, U, zero, T, S, true), false)
+3193. branch(X, Y, Z, delete_Nat_case1(W, V, suc(zero), U, delete_Nat(suc(suc(T)), S), true)) -> delete_Nat_case2(X, Y, Z, suc(suc(T)), delete_Nat_case1(W, V, suc(zero), U, S, true), true)
+3194. opAppend(cons(X, map(fst_pa0, map(lam1(Y), cons(Z, cons(W, nil))))), keys(V)) = cons(X, map(fst_pa0, cons(ltNat(Z, Y), cons(ltNat(W, Y), toList(V)))))
+3195. opAppend(cons(X, map(fst_pa0, map(lam2(Y), cons(Z, cons(W, nil))))), keys(V)) = cons(X, map(fst_pa0, cons(ltNat(Y, Z), cons(ltNat(Y, W), toList(V)))))
+3196. map(fst_pa0, opAppend(toList(delete_Nat_case1(suc(suc(X)), leaf, suc(zero), Y, Z, false)), W)) -> cons(suc(zero), map(fst_pa0, opAppend(toList(delete_Nat(suc(suc(X)), Z)), W)))
+3197. all(fst_pa0, opAppend(toList(delete_Nat_case1(suc(suc(X)), leaf, suc(zero), Y, Z, false)), W)) -> opAnd(suc(zero), all(fst_pa0, opAppend(toList(delete_Nat(suc(suc(X)), Z)), W)))
+3198. map(lam1(suc(suc(zero))), cons(suc(suc(zero)), cons(X, cons(zero, cons(zero, nil))))) -> cons(false, cons(ltNat(X, suc(suc(zero))), cons(true, cons(true, nil))))
+3199. map(lam1(suc(suc(zero))), cons(zero, cons(zero, cons(suc(suc(zero)), cons(X, nil))))) -> cons(true, cons(true, cons(false, cons(ltNat(X, suc(suc(zero))), nil))))
+3200. map(lam1(suc(suc(zero))), cons(suc(suc(zero)), cons(zero, cons(suc(suc(zero)), cons(X, nil))))) -> cons(false, cons(true, cons(false, cons(ltNat(X, suc(suc(zero))), nil))))
+3201. map(lam1(suc(suc(zero))), cons(zero, cons(suc(suc(zero)), cons(suc(suc(zero)), cons(X, nil))))) -> cons(true, cons(false, cons(false, cons(ltNat(X, suc(suc(zero))), nil))))
+3202. map(lam1(suc(suc(zero))), cons(suc(suc(zero)), cons(suc(suc(zero)), cons(suc(suc(zero)), cons(X, nil))))) -> cons(false, cons(false, cons(false, cons(ltNat(X, suc(suc(zero))), nil))))
+3203. map(lam1(zero), cons(zero, cons(zero, cons(zero, cons(X, cons(zero, nil)))))) -> cons(false, cons(false, cons(false, cons(ltNat(X, zero), cons(false, nil)))))
+3204. map(lam2(zero), cons(zero, cons(zero, cons(zero, cons(X, cons(zero, nil)))))) -> cons(false, cons(false, cons(false, cons(ltNat(zero, X), cons(false, nil)))))
+3205. map(lam2(suc(suc(zero))), cons(zero, cons(suc(suc(suc(?))), cons(X, nil)))) -> cons(false, cons(true, cons(ltNat(suc(suc(zero)), X), nil)))
+3206. map(lam2(suc(suc(zero))), cons(suc(suc(suc(?))), cons(suc(suc(suc(?))), cons(X, nil)))) -> cons(true, cons(true, cons(ltNat(suc(suc(zero)), X), nil)))
+3207. map(lam1(zero), cons(zero, cons(zero, cons(X, cons(zero, cons(zero, nil)))))) -> cons(false, cons(false, cons(ltNat(X, zero), cons(false, cons(false, nil)))))
+3208. map(lam2(zero), cons(zero, cons(zero, cons(X, cons(zero, cons(zero, nil)))))) -> cons(false, cons(false, cons(ltNat(zero, X), cons(false, cons(false, nil)))))
+3209. map(lam1(zero), cons(app(X, Y), cons(zero, map(X, cons(Y, nil))))) -> map(lam2(suc(app(X, Y))), cons(suc(zero), cons(zero, cons(suc(zero), nil))))
+3210. map(lam2(suc(X)), cons(zero, cons(suc(Y), cons(suc(Y), cons(suc(Y), nil))))) = cons(false, map(lam1(Y), cons(X, cons(X, cons(X, nil)))))
+3211. map(lam1(suc(X)), cons(zero, cons(Y, cons(Y, cons(suc(Y), nil))))) = cons(true, map(lam2(Y), cons(suc(X), cons(suc(X), cons(X, nil)))))
+3212. map(lam2(suc(X)), cons(zero, cons(Y, cons(Y, cons(suc(Y), nil))))) = cons(false, map(lam1(Y), cons(suc(X), cons(suc(X), cons(X, nil)))))
+3213. map(lam2(suc(X)), cons(zero, cons(Y, cons(suc(Y), cons(Y, nil))))) = cons(false, map(lam1(Y), cons(suc(X), cons(X, cons(suc(X), nil)))))
+3214. prop_FindPostAbsent(zero, branch(leaf, suc(suc(suc(zero))), ?, branch(leaf, suc(suc(suc(zero))), ?, X))) -> implies(opAnd(valid_Nat(branch(leaf, suc(suc(suc(zero))), ?, X)), false), true)
+3215. delete_Nat(suc(suc(suc(zero))), delete_Nat_case1(suc(suc(suc(suc(X)))), Y, suc(suc(suc(zero))), Z, W, false)) -> join(Y, delete_Nat(suc(suc(suc(suc(X)))), W))
+3216. map(lam1(suc(suc(suc(suc(zero))))), cons(suc(suc(suc(suc(zero)))), cons(zero, cons(X, nil)))) -> cons(false, cons(true, cons(ltNat(X, suc(suc(suc(suc(zero))))), nil)))
+3217. map(lam1(suc(suc(suc(suc(zero))))), cons(suc(suc(suc(suc(zero)))), cons(X, cons(zero, nil)))) -> cons(false, cons(ltNat(X, suc(suc(suc(suc(zero))))), cons(true, nil)))
+3218. cons(true, map(lam1(X), cons(Y, cons(Y, cons(Y, nil))))) -> map(lam1(suc(X)), cons(zero, cons(suc(Y), cons(suc(Y), cons(suc(Y), nil)))))
+3219. map(lam1(suc(X)), cons(zero, cons(suc(Y), cons(suc(Y), cons(suc(Y), nil))))) = cons(true, map(lam2(Y), cons(X, cons(X, cons(X, nil)))))
+3220. map(lam1(suc(suc(suc(suc(zero))))), cons(suc(suc(suc(suc(zero)))), cons(suc(suc(suc(suc(zero)))), cons(X, nil)))) -> cons(false, cons(false, cons(ltNat(X, suc(suc(suc(suc(zero))))), nil)))
+3221. map(lam1(suc(suc(suc(suc(zero))))), cons(zero, cons(suc(suc(suc(suc(zero)))), cons(X, nil)))) -> cons(true, cons(false, cons(ltNat(X, suc(suc(suc(suc(zero))))), nil)))
+3222. map(lam1(suc(suc(suc(suc(suc(zero)))))), cons(suc(suc(suc(suc(suc(zero))))), cons(suc(suc(suc(suc(suc(suc(zero)))))), X))) -> map(lam1(suc(suc(suc(suc(suc(zero)))))), cons(suc(suc(suc(suc(suc(zero))))), cons(suc(suc(suc(suc(suc(zero))))), X)))
+3223. cons(false, map(lam1(suc(suc(suc(suc(suc(zero)))))), cons(suc(suc(suc(suc(suc(zero))))), X))) -> map(lam1(suc(suc(suc(suc(suc(zero)))))), cons(suc(suc(suc(suc(suc(zero))))), cons(suc(suc(suc(suc(suc(zero))))), X)))
+3224. map(lam1(suc(suc(zero))), cons(zero, cons(X, cons(suc(suc(zero)), cons(suc(suc(zero)), nil))))) -> cons(true, cons(ltNat(X, suc(suc(zero))), cons(false, cons(false, nil))))
+3225. map(lam1(suc(suc(zero))), cons(suc(suc(zero)), cons(X, cons(suc(suc(zero)), cons(suc(suc(zero)), nil))))) -> cons(false, cons(ltNat(X, suc(suc(zero))), cons(false, cons(false, nil))))
+3226. map(lam1(suc(suc(zero))), cons(zero, cons(X, cons(suc(suc(zero)), cons(zero, nil))))) -> cons(true, cons(ltNat(X, suc(suc(zero))), cons(false, cons(true, nil))))
+3227. map(lam1(suc(suc(zero))), cons(suc(suc(zero)), cons(X, cons(suc(suc(zero)), cons(zero, nil))))) -> cons(false, cons(ltNat(X, suc(suc(zero))), cons(false, cons(true, nil))))
+3228. map(lam1(zero), cons(zero, cons(X, cons(zero, cons(zero, cons(zero, nil)))))) -> cons(false, cons(ltNat(X, zero), cons(false, cons(false, cons(false, nil)))))
+3229. map(lam2(zero), cons(zero, cons(X, cons(zero, cons(zero, cons(zero, nil)))))) -> cons(false, cons(ltNat(zero, X), cons(false, cons(false, cons(false, nil)))))
+3230. map(lam1(suc(suc(suc(suc(zero))))), cons(X, cons(suc(suc(suc(suc(zero)))), cons(suc(suc(suc(suc(zero)))), nil)))) -> cons(ltNat(X, suc(suc(suc(suc(zero))))), cons(false, cons(false, nil)))
+3231. map(lam1(suc(suc(suc(suc(zero))))), cons(X, cons(zero, cons(suc(suc(suc(suc(zero)))), nil)))) -> cons(ltNat(X, suc(suc(suc(suc(zero))))), cons(true, cons(false, nil)))
+3232. prop_FindPostAbsent(zero, branch(branch(leaf, suc(suc(suc(zero))), ?, X), suc(suc(suc(zero))), ?, leaf)) -> implies(opAnd(valid_Nat(branch(leaf, suc(suc(suc(zero))), ?, X)), false), true)
+3233. map(lam1(suc(suc(suc(suc(zero))))), cons(X, cons(suc(suc(suc(suc(zero)))), cons(zero, nil)))) -> cons(ltNat(X, suc(suc(suc(suc(zero))))), cons(false, cons(true, nil)))
+3234. all(lam1(suc(suc(suc(suc(zero))))), cons(X, cons(suc(suc(suc(suc(suc(zero))))), cons(suc(suc(suc(suc(zero)))), nil)))) -> opAnd(ltNat(X, suc(suc(suc(suc(zero))))), false)
+3235. all(lam2(suc(suc(suc(suc(zero))))), cons(X, cons(suc(suc(suc(suc(suc(zero))))), cons(suc(suc(suc(suc(zero)))), nil)))) -> opAnd(ltNat(suc(suc(suc(suc(zero)))), X), false)
+3236. map(fst_pa0, opAppend(toList(join(branch(leaf, X, Y, Z), branch(W, V, U, T))), S)) -> cons(X, map(fst_pa0, opAppend(toList(branch(join(Z, W), V, U, T)), S)))
+3237. all(fst_pa0, opAppend(toList(join(branch(leaf, X, Y, Z), branch(W, V, U, T))), S)) -> opAnd(X, all(fst_pa0, opAppend(toList(branch(join(Z, W), V, U, T)), S)))
+3238. all(fst_pa0, toList(join(delete_Nat_case2(leaf, X, Y, Z, W, true), branch(V, U, T, S)))) -> opAnd(X, all(fst_pa0, toList(branch(join(delete_Nat(Z, W), V), U, T, S))))
+3239. all(fst_pa0, toList(join(branch(leaf, X, Y, Z), delete_Nat_case1(W, V, U, T, S, true)))) -> opAnd(X, all(fst_pa0, toList(branch(join(Z, delete_Nat(W, V)), U, T, S))))
+3240. map(lam1(suc(suc(X))), opAppend(cons(Y, cons(Z, cons(suc(zero), W))), V)) -> map(lam1(suc(suc(X))), opAppend(cons(Y, cons(Z, cons(zero, W))), V))
+3241. map(lam1(suc(suc(X))), cons(Y, cons(Z, cons(W, cons(suc(zero), V))))) -> map(lam1(suc(suc(X))), cons(Y, cons(Z, cons(W, cons(zero, V)))))
+3242. map(lam2(suc(suc(X))), opAppend(cons(Y, cons(Z, cons(suc(zero), W))), V)) -> map(lam2(suc(suc(X))), opAppend(cons(Y, cons(Z, cons(zero, W))), V))
+3243. map(lam2(suc(suc(X))), cons(Y, cons(Z, cons(W, cons(suc(zero), V))))) -> map(lam2(suc(suc(X))), cons(Y, cons(Z, cons(W, cons(zero, V)))))
+3244. map(lam1(suc(X)), cons(zero, map(Y, map(Z, map(W, cons(V, nil)))))) -> cons(true, cons(ltNat(app(Y, app(Z, app(W, V))), suc(X)), nil))
+3245. map(lam2(suc(X)), cons(zero, map(Y, map(Z, map(W, cons(V, nil)))))) -> cons(false, cons(ltNat(suc(X), app(Y, app(Z, app(W, V)))), nil))
+3246. map(lam1(fst(ltNat(X, Y))), map(lam1(Z), cons(W, cons(W, nil)))) = map(lam2(ltNat(W, Z)), map(fst_pa0, map(lam1(Y), cons(X, cons(X, nil)))))
+3247. map(lam2(fst(ltNat(X, Y))), map(lam1(Z), cons(W, cons(W, nil)))) = map(lam1(ltNat(W, Z)), map(fst_pa0, map(lam1(Y), cons(X, cons(X, nil)))))
+3248. all(lam1(fst(ltNat(X, Y))), map(lam1(Z), cons(W, cons(W, nil)))) = all(lam2(ltNat(W, Z)), map(fst_pa0, map(lam1(Y), cons(X, cons(X, nil)))))
+3249. all(lam2(fst(ltNat(X, Y))), map(lam1(Z), cons(W, cons(W, nil)))) = all(lam1(ltNat(W, Z)), map(fst_pa0, map(lam1(Y), cons(X, cons(X, nil)))))
+3250. opAppend(map(lam1(suc(X)), cons(suc(Y), cons(Y, cons(Z, nil)))), W) = opAppend(map(lam2(Y), cons(X, cons(suc(X), nil))), cons(ltNat(Z, suc(X)), W))
+3251. opAppend(map(lam1(suc(X)), cons(Y, cons(suc(Y), cons(Z, nil)))), W) = opAppend(map(lam2(Y), cons(suc(X), cons(X, nil))), cons(ltNat(Z, suc(X)), W))
+3252. opAppend(map(lam2(suc(X)), cons(Y, cons(suc(Y), cons(Z, nil)))), W) = opAppend(map(lam1(Y), cons(suc(X), cons(X, nil))), cons(ltNat(suc(X), Z), W))
+3253. map(lam1(ltNat(X, Y)), map(fst_pa0, cons(Z, cons(Z, cons(Z, nil))))) = map(lam2(fst(Z)), map(lam1(Y), cons(X, cons(X, cons(X, nil)))))
+3254. map(lam2(ltNat(X, Y)), map(fst_pa0, cons(Z, cons(Z, cons(Z, nil))))) = map(lam1(fst(Z)), map(lam1(Y), cons(X, cons(X, cons(X, nil)))))
+3255. all(lam1(ltNat(X, Y)), map(fst_pa0, cons(Z, cons(Z, cons(Z, nil))))) = all(lam2(fst(Z)), map(lam1(Y), cons(X, cons(X, cons(X, nil)))))
+3256. all(lam2(ltNat(X, Y)), map(fst_pa0, cons(Z, cons(Z, cons(Z, nil))))) = all(lam1(fst(Z)), map(lam1(Y), cons(X, cons(X, cons(X, nil)))))
+3257. map(lam1(suc(suc(X))), opAppend(opAppend(opAppend(cons(suc(zero), Y), Z), W), V)) -> map(lam1(suc(suc(X))), opAppend(opAppend(opAppend(cons(zero, Y), Z), W), V))
+3258. map(lam1(suc(suc(X))), opAppend(opAppend(cons(Y, cons(suc(zero), Z)), W), V)) -> map(lam1(suc(suc(X))), opAppend(opAppend(cons(Y, cons(zero, Z)), W), V))
+3259. map(lam2(suc(suc(X))), opAppend(opAppend(opAppend(cons(suc(zero), Y), Z), W), V)) -> map(lam2(suc(suc(X))), opAppend(opAppend(opAppend(cons(zero, Y), Z), W), V))
+3260. map(lam2(suc(suc(X))), opAppend(opAppend(cons(Y, cons(suc(zero), Z)), W), V)) -> map(lam2(suc(suc(X))), opAppend(opAppend(cons(Y, cons(zero, Z)), W), V))
+3261. opAppend(cons(X, map(lam1(suc(Y)), cons(zero, cons(Z, cons(W, nil))))), V) = cons(X, cons(true, cons(ltNat(Z, suc(Y)), cons(ltNat(W, suc(Y)), V))))
+3262. opAppend(map(lam1(suc(X)), cons(zero, cons(Y, cons(Z, nil)))), opAppend(W, V)) = opAppend(cons(true, cons(ltNat(Y, suc(X)), cons(ltNat(Z, suc(X)), W))), V)
+3263. cons(true, cons(ltNat(X, suc(Y)), cons(ltNat(app(Z, W), suc(Y)), V))) = opAppend(map(lam1(suc(Y)), cons(zero, cons(X, map(Z, cons(W, nil))))), V)
+3264. opAppend(cons(X, map(lam2(suc(Y)), cons(zero, cons(Z, cons(W, nil))))), V) = cons(X, cons(false, cons(ltNat(suc(Y), Z), cons(ltNat(suc(Y), W), V))))
+3265. opAppend(map(lam2(suc(X)), cons(zero, cons(Y, cons(Z, nil)))), opAppend(W, V)) = opAppend(cons(false, cons(ltNat(suc(X), Y), cons(ltNat(suc(X), Z), W))), V)
+3266. cons(false, cons(ltNat(suc(X), Y), cons(ltNat(suc(X), app(Z, W)), V))) = opAppend(map(lam2(suc(X)), cons(zero, cons(Y, map(Z, cons(W, nil))))), V)
+3267. cons(X, map(fst_pa0, opAppend(map(Y, cons(Z, cons(W, nil))), toList(V)))) -> opAppend(cons(X, map(fst_pa0, map(Y, cons(Z, cons(W, nil))))), keys(V))
+3268. opAppend(map(fst_pa0, map(X, cons(Y, map(Z, cons(W, nil))))), keys(V)) -> map(fst_pa0, opAppend(map(X, cons(Y, map(Z, cons(W, nil)))), toList(V)))
+3269. opAppend(map(fst_pa0, map(X, map(Y, cons(Z, cons(W, nil))))), keys(V)) -> map(fst_pa0, opAppend(map(X, map(Y, cons(Z, cons(W, nil)))), toList(V)))
+3270. all(fst_pa0, cons(X, cons(Y, cons(Z, toList(branch(leaf, fst(W), ?, V)))))) -> all(fst_pa0, cons(X, cons(Y, cons(Z, cons(W, toList(V))))))
+3271. all(fst_pa0, cons(X, cons(Y, toList(delete_Nat_case2(leaf, fst(Z), ?, W, V, true))))) -> all(fst_pa0, cons(X, cons(Y, cons(Z, toList(delete_Nat(W, V))))))
+3272. opAppend(cons(X, map(lam1(suc(Y)), cons(Z, cons(zero, cons(W, nil))))), V) = cons(X, cons(ltNat(Z, suc(Y)), cons(true, cons(ltNat(W, suc(Y)), V))))
+3273. opAppend(map(lam1(suc(X)), cons(Y, cons(zero, cons(Z, nil)))), opAppend(W, V)) = opAppend(cons(ltNat(Y, suc(X)), cons(true, cons(ltNat(Z, suc(X)), W))), V)
+3274. cons(ltNat(X, suc(Y)), cons(true, cons(ltNat(app(Z, W), suc(Y)), V))) = opAppend(map(lam1(suc(Y)), cons(X, cons(zero, map(Z, cons(W, nil))))), V)
+3275. opAppend(cons(X, map(lam2(suc(Y)), cons(Z, cons(zero, cons(W, nil))))), V) = cons(X, cons(ltNat(suc(Y), Z), cons(false, cons(ltNat(suc(Y), W), V))))
+3276. opAppend(map(lam2(suc(X)), cons(Y, cons(zero, cons(Z, nil)))), opAppend(W, V)) = opAppend(cons(ltNat(suc(X), Y), cons(false, cons(ltNat(suc(X), Z), W))), V)
+3277. cons(ltNat(suc(X), Y), cons(false, cons(ltNat(suc(X), app(Z, W)), V))) = opAppend(map(lam2(suc(X)), cons(Y, cons(zero, map(Z, cons(W, nil))))), V)
+3278. opAppend(map(fst_pa0, opAppend(map(X, cons(Y, cons(Z, nil))), toList(W))), V) -> opAppend(map(fst_pa0, map(X, cons(Y, cons(Z, nil)))), opAppend(keys(W), V))
+3279. map(lam1(fst(X)), map(Y, map(lam2(Z), cons(W, cons(W, nil))))) = map(lam2(app(Y, ltNat(Z, W))), map(fst_pa0, cons(X, cons(X, nil))))
+3280. map(lam2(fst(X)), map(Y, map(lam2(Z), cons(W, cons(W, nil))))) = map(lam1(app(Y, ltNat(Z, W))), map(fst_pa0, cons(X, cons(X, nil))))
+3281. all(lam1(fst(X)), map(Y, map(lam2(Z), cons(W, cons(W, nil))))) = all(lam2(app(Y, ltNat(Z, W))), map(fst_pa0, cons(X, cons(X, nil))))
+3282. all(lam2(fst(X)), map(Y, map(lam2(Z), cons(W, cons(W, nil))))) = all(lam1(app(Y, ltNat(Z, W))), map(fst_pa0, cons(X, cons(X, nil))))
+3283. map(fst_pa0, opAppend(cons(X, cons(Y, toList(branch(leaf, fst(Z), ?, W)))), V)) -> map(fst_pa0, opAppend(cons(X, cons(Y, cons(Z, toList(W)))), V))
+3284. all(fst_pa0, opAppend(cons(X, cons(Y, toList(branch(leaf, fst(Z), ?, W)))), V)) -> all(fst_pa0, opAppend(cons(X, cons(Y, cons(Z, toList(W)))), V))
+3285. opAppend(map(lam1(X), cons(Y, cons(suc(Y), nil))), cons(ltNat(suc(Y), Z), W)) = opAppend(map(lam2(suc(Y)), cons(suc(X), cons(X, cons(Z, nil)))), W)
+3286. valid_Nat(branch(branch(leaf, zero, ?, branch(leaf, X, ?, leaf)), suc(Y), ?, leaf)) = opAnd(opAnd(ltNat(zero, X), true), opAnd(opAnd(ltNat(X, suc(Y)), true), true))
+3287. opAppend(map(fst_pa0, cons(X, map(Y, cons(Z, cons(W, nil))))), keys(V)) -> map(fst_pa0, opAppend(cons(X, map(Y, cons(Z, cons(W, nil)))), toList(V)))
+3288. map(lam1(suc(X)), cons(suc(Y), map(Z, cons(W, cons(W, nil))))) = cons(ltNat(Y, X), map(lam2(app(Z, W)), cons(suc(X), cons(suc(X), nil))))

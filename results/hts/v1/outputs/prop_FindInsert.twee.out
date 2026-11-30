@@ -1,0 +1,353 @@
+Here is the input problem:
+  Axiom 1 (toList_1): toList(leaf) = nil.
+  Axiom 2 (valid_Nat_1): valid_Nat(leaf) = true.
+  Axiom 3 (implies_2): implies(true, X) = X.
+  Axiom 4 (implies_1): implies(false, X) = true.
+  Axiom 5 (map_1): map(X, nil) = nil.
+  Axiom 6 (eqMaybe_Nat_1): eqMaybe_Nat(nothing, nothing) = true.
+  Axiom 7 (fst_pa0_1): app(fst_pa0, X) = fst(X).
+  Axiom 8 (all_1): all(X, nil) = true.
+  Axiom 9 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 10 (find_Nat_1): find_Nat(X, leaf) = nothing.
+  Axiom 11 (opAnd_2): opAnd(true, X) = X.
+  Axiom 12 (opAnd_1): opAnd(false, X) = false.
+  Axiom 13 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 14 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 15 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 16 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 17 (ltNat_1): ltNat(zero, zero) = false.
+  Axiom 18 (ltNat_2): ltNat(zero, suc(X)) = true.
+  Axiom 19 (ltNat_3): ltNat(suc(X), zero) = false.
+  Axiom 20 (ltNat_4): ltNat(suc(X), suc(Y)) = ltNat(X, Y).
+  Axiom 21 (fst_1): fst(pair(X, Y)) = X.
+  Axiom 22 (keys_1): keys(X) = map(fst_pa0, toList(X)).
+  Axiom 23 (eqMaybe_Nat_2): eqMaybe_Nat(nothing, just(X)) = false.
+  Axiom 24 (eqMaybe_Nat_3): eqMaybe_Nat(just(X), nothing) = false.
+  Axiom 25 (lam1_1): app(lam1(X), Y) = ltNat(Y, X).
+  Axiom 26 (lam2_1): app(lam2(X), Y) = ltNat(X, Y).
+  Axiom 27 (find_Nat_3): find_Nat_case2(X, Y, Z, true) = find_Nat(X, Y).
+  Axiom 28 (find_Nat_4): find_Nat_case2(X, Y, Z, false) = just(Z).
+  Axiom 29 (prop_FindInsert_2): prop_FindInsert_case2(X, Y, Z, true) = just(Z).
+  Axiom 30 (prop_FindInsert_1): prop_FindInsert_case2(X, Y, Z, false) = find_Nat(X, Y).
+  Axiom 31 (insert_1): insert(X, Y, Z) = branch(leaf, X, Y, leaf).
+  Axiom 32 (eqMaybe_Nat_4): eqMaybe_Nat(just(X), just(Y)) = eqNat(X, Y).
+  Axiom 33 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 34 (find_Nat_2): find_Nat_case1(X, Y, Z, W, V, true) = find_Nat(X, Y).
+  Axiom 35 (find_Nat_5): find_Nat_case1(X, Y, Z, W, V, false) = find_Nat_case2(X, W, V, ltNat(Z, X)).
+  Axiom 36 (prop_FindInsert_3): prop_FindInsert_case1(X, Y, Z, W) = prop_FindInsert_case2(X, Z, W, eqNat(X, Y)).
+  Axiom 37 (map_2): map(X, cons(Y, Z)) = cons(app(X, Y), map(X, Z)).
+  Axiom 38 (all_2): all(X, cons(Y, Z)) = opAnd(app(X, Y), all(X, Z)).
+  Axiom 39 (find_Nat_6): find_Nat(X, branch(Y, Z, W, V)) = find_Nat_case1(X, Y, Z, V, W, ltNat(X, Z)).
+  Axiom 40 (toList_2): toList(branch(X, Y, Z, W)) = opAppend(toList(X), opAppend(cons(pair(Y, Z), nil), toList(W))).
+  Axiom 41 (prop_FindInsert_4): prop_FindInsert(X, pair(Y, Z), W) = implies(valid_Nat(W), eqMaybe_Nat(find_Nat(X, insert(Y, Z, W)), prop_FindInsert_case1(X, Y, W, Z))).
+  Axiom 42 (valid_Nat_2): valid_Nat(branch(X, Y, Z, W)) = opAnd(valid_Nat(X), opAnd(valid_Nat(W), opAnd(all(lam1(Y), keys(X)), all(lam2(Y), keys(W))))).
+  Axiom 43 (reflexivity): equals(X, X) = true.
+  Axiom 44 (prop_FindInsert): equals(prop_FindInsert(X, Y, Z), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. toList(leaf) -> nil
+2. valid_Nat(leaf) -> true
+3. implies(true, X) -> X
+4. implies(false, X) -> true
+5. map(X, nil) -> nil
+6. eqMaybe_Nat(nothing, nothing) -> true
+7. app(fst_pa0, X) -> fst(X)
+8. all(X, nil) -> true
+9. opAppend(nil, X) -> X
+10. find_Nat(X, leaf) -> nothing
+11. opAnd(true, X) -> X
+12. opAnd(false, X) -> false
+13. eqNat(zero, zero) -> true
+14. eqNat(zero, suc(X)) -> false
+15. eqNat(suc(X), zero) -> false
+16. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+17. ltNat(zero, zero) -> false
+18. ltNat(zero, suc(X)) -> true
+19. ltNat(suc(X), zero) -> false
+20. ltNat(suc(X), suc(Y)) -> ltNat(X, Y)
+21. fst(pair(X, Y)) -> X
+22. map(fst_pa0, toList(X)) -> keys(X)
+23. eqMaybe_Nat(nothing, just(X)) -> false
+24. eqMaybe_Nat(just(X), nothing) -> false
+25. app(lam1(X), Y) -> ltNat(Y, X)
+26. app(lam2(X), Y) -> ltNat(X, Y)
+27. find_Nat_case2(X, Y, Z, true) -> find_Nat(X, Y)
+28. find_Nat_case2(X, Y, Z, false) -> just(Z)
+29. prop_FindInsert_case2(X, Y, Z, true) -> just(Z)
+30. prop_FindInsert_case2(X, Y, Z, false) -> find_Nat(X, Y)
+31. branch(leaf, X, Y, leaf) -> insert(X, Y, ?)
+32. insert(X, Y, Z) ~> insert(X, Y, ?)
+33. eqMaybe_Nat(just(X), just(Y)) -> eqNat(X, Y)
+34. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+35. find_Nat_case1(X, Y, Z, W, V, true) -> find_Nat(X, Y)
+36. find_Nat_case2(X, Y, Z, ltNat(W, X)) -> find_Nat_case1(X, ?, W, Y, Z, false)
+37. find_Nat_case1(X, Y, Z, W, V, false) ~> find_Nat_case1(X, ?, Z, W, V, false)
+38. prop_FindInsert_case2(X, Y, Z, eqNat(X, W)) -> prop_FindInsert_case1(X, W, Y, Z)
+39. cons(app(X, Y), map(X, Z)) -> map(X, cons(Y, Z))
+40. opAnd(app(X, Y), all(X, Z)) -> all(X, cons(Y, Z))
+41. find_Nat_case1(X, Y, Z, W, V, ltNat(X, Z)) -> find_Nat(X, branch(Y, Z, V, W))
+42. opAppend(toList(X), opAppend(cons(pair(Y, Z), nil), toList(W))) -> toList(branch(X, Y, Z, W))
+43. implies(valid_Nat(X), eqMaybe_Nat(find_Nat(Y, insert(Z, W, ?)), prop_FindInsert_case1(Y, Z, X, W))) -> prop_FindInsert(Y, pair(Z, W), X)
+44. opAnd(valid_Nat(X), opAnd(valid_Nat(Y), opAnd(all(lam1(Z), keys(X)), all(lam2(Z), keys(Y))))) -> valid_Nat(branch(X, Z, ?, Y))
+45. valid_Nat(branch(X, Y, Z, W)) ~> valid_Nat(branch(X, Y, ?, W))
+46. equals(X, X) -> true
+47. equals(prop_FindInsert(X, Y, Z), false) -> false
+48. keys(leaf) -> nil
+49. prop_FindInsert_case1(zero, zero, X, Y) -> just(Y)
+50. opAppend(cons(X, nil), Y) -> cons(X, Y)
+51. cons(app(X, Y), nil) -> map(X, cons(Y, nil))
+52. opAnd(app(X, Y), true) -> all(X, cons(Y, nil))
+53. valid_Nat(insert(X, Y, ?)) ~> valid_Nat(insert(X, ?, ?))
+54. prop_FindInsert_case1(zero, suc(X), Y, Z) -> find_Nat(zero, Y)
+55. map(fst_pa0, cons(X, nil)) -> cons(fst(X), nil)
+56. all(fst_pa0, cons(X, nil)) -> opAnd(fst(X), true)
+57. prop_FindInsert_case1(suc(X), zero, Y, Z) -> find_Nat(suc(X), Y)
+58. cons(fst(X), map(fst_pa0, Y)) -> map(fst_pa0, cons(X, Y))
+59. map(fst_pa0, cons(X, toList(Y))) -> cons(fst(X), keys(Y))
+60. opAnd(fst(X), all(fst_pa0, Y)) -> all(fst_pa0, cons(X, Y))
+61. find_Nat_case1(zero, ?, zero, X, Y, false) -> just(Y)
+62. map(lam1(X), cons(Y, nil)) -> cons(ltNat(Y, X), nil)
+63. map(lam2(X), cons(Y, nil)) -> cons(ltNat(X, Y), nil)
+64. all(lam1(X), cons(Y, nil)) -> opAnd(ltNat(Y, X), true)
+65. all(lam2(X), cons(Y, nil)) -> opAnd(ltNat(X, Y), true)
+66. find_Nat_case1(zero, ?, suc(X), Y, Z, false) -> just(Z)
+67. find_Nat(zero, branch(X, suc(Y), Z, W)) -> find_Nat(zero, X)
+68. find_Nat(zero, insert(suc(X), Y, ?)) -> nothing
+69. opAppend(cons(X, cons(Y, nil)), Z) -> cons(X, cons(Y, Z))
+70. opAppend(map(X, cons(Y, nil)), Z) -> cons(app(X, Y), Z)
+71. map(fst_pa0, cons(pair(X, Y), Z)) -> cons(X, map(fst_pa0, Z))
+72. all(fst_pa0, cons(pair(X, Y), Z)) -> opAnd(X, all(fst_pa0, Z))
+73. find_Nat(zero, branch(X, zero, Y, Z)) -> just(Y)
+74. find_Nat(zero, insert(zero, X, ?)) -> just(X)
+75. implies(valid_Nat(X), eqNat(Y, Y)) -> prop_FindInsert(zero, pair(zero, Y), X)
+76. prop_FindInsert(zero, pair(zero, X), leaf) = eqNat(X, X)
+77. equals(eqNat(X, X), false) -> false
+78. equals(true, false) -> false
+79. prop_FindInsert(zero, pair(zero, zero), X) -> implies(valid_Nat(X), true)
+80. equals(implies(valid_Nat(X), true), false) -> false
+81. find_Nat_case1(suc(X), ?, zero, Y, Z, false) -> find_Nat(suc(X), Y)
+82. cons(ltNat(X, Y), map(lam1(Y), Z)) -> map(lam1(Y), cons(X, Z))
+83. cons(false, map(lam1(zero), X)) -> map(lam1(zero), cons(zero, X))
+84. map(lam1(zero), cons(suc(X), Y)) -> map(lam1(zero), cons(zero, Y))
+85. cons(ltNat(X, Y), map(lam2(X), Z)) -> map(lam2(X), cons(Y, Z))
+86. cons(false, map(lam2(zero), X)) -> map(lam2(zero), cons(zero, X))
+87. cons(true, map(lam2(zero), X)) -> map(lam2(zero), cons(suc(?), X))
+88. map(lam2(zero), cons(suc(X), Y)) ~> map(lam2(zero), cons(suc(?), Y))
+89. opAnd(ltNat(X, Y), all(lam1(Y), Z)) -> all(lam1(Y), cons(X, Z))
+90. all(lam1(zero), cons(zero, X)) -> false
+91. all(lam1(zero), cons(suc(X), Y)) -> false
+92. all(lam1(suc(X)), cons(zero, Y)) -> all(lam1(suc(X)), Y)
+93. opAnd(ltNat(X, Y), all(lam2(X), Z)) -> all(lam2(X), cons(Y, Z))
+94. all(lam2(zero), cons(zero, X)) -> false
+95. all(lam2(suc(X)), cons(zero, Y)) -> false
+96. all(lam2(zero), cons(suc(X), Y)) -> all(lam2(zero), Y)
+97. cons(true, map(lam1(suc(X)), Y)) -> map(lam1(suc(X)), cons(zero, Y))
+98. cons(false, map(lam2(suc(X)), Y)) -> map(lam2(suc(X)), cons(zero, Y))
+99. prop_FindInsert_case2(suc(X), Y, Z, eqNat(X, W)) -> prop_FindInsert_case1(suc(X), suc(W), Y, Z)
+100. prop_FindInsert_case1(suc(zero), suc(zero), X, Y) -> just(Y)
+101. cons(pair(X, Y), toList(Z)) -> toList(branch(leaf, X, Y, Z))
+102. cons(pair(X, Y), nil) -> toList(insert(X, Y, ?))
+103. keys(insert(X, Y, ?)) -> cons(X, nil)
+104. keys(branch(leaf, X, Y, Z)) -> cons(X, keys(Z))
+105. all(fst_pa0, toList(insert(X, Y, ?))) -> opAnd(X, true)
+106. opAppend(toList(insert(X, Y, ?)), Z) -> cons(pair(X, Y), Z)
+107. all(lam1(zero), opAppend(cons(zero, X), Y)) -> false
+108. all(lam2(zero), opAppend(cons(zero, X), Y)) -> false
+109. prop_FindInsert_case1(suc(zero), suc(suc(X)), Y, Z) -> find_Nat(suc(zero), Y)
+110. map(fst_pa0, map(X, cons(Y, nil))) -> cons(fst(app(X, Y)), nil)
+111. all(fst_pa0, map(X, cons(Y, nil))) -> opAnd(fst(app(X, Y)), true)
+112. prop_FindInsert_case1(suc(suc(X)), suc(zero), Y, Z) -> find_Nat(suc(suc(X)), Y)
+113. cons(fst(X), cons(fst(Y), nil)) -> map(fst_pa0, cons(X, cons(Y, nil)))
+114. opAnd(fst(X), opAnd(fst(Y), true)) -> all(fst_pa0, cons(X, cons(Y, nil)))
+115. find_Nat(suc(X), branch(Y, zero, Z, W)) -> find_Nat(suc(X), W)
+116. find_Nat(suc(X), insert(zero, Y, ?)) -> nothing
+117. opAnd(valid_Nat(X), all(lam2(Y), keys(X))) -> valid_Nat(branch(leaf, Y, ?, X))
+118. valid_Nat(insert(X, ?, ?)) -> true
+119. eqNat(X, X) = prop_FindInsert(zero, pair(zero, suc(X)), leaf)
+120. prop_FindInsert(zero, pair(zero, suc(X)), Y) -> prop_FindInsert(zero, pair(zero, X), Y)
+121. all(lam1(zero), opAppend(cons(suc(X), Y), Z)) -> false
+122. all(lam2(suc(X)), opAppend(cons(zero, Y), Z)) -> false
+123. all(lam1(zero), cons(X, cons(zero, Y))) -> opAnd(ltNat(X, zero), false)
+124. all(lam2(zero), cons(X, cons(zero, Y))) -> opAnd(ltNat(zero, X), false)
+125. cons(fst(X), cons(fst(Y), keys(Z))) -> map(fst_pa0, cons(X, cons(Y, toList(Z))))
+126. all(fst_pa0, toList(branch(leaf, X, Y, Z))) -> opAnd(X, all(fst_pa0, toList(Z)))
+127. map(lam1(X), map(Y, cons(Z, nil))) -> cons(ltNat(app(Y, Z), X), nil)
+128. map(lam2(X), map(Y, cons(Z, nil))) -> cons(ltNat(X, app(Y, Z)), nil)
+129. all(lam1(X), map(Y, cons(Z, nil))) -> opAnd(ltNat(app(Y, Z), X), true)
+130. all(lam2(X), map(Y, cons(Z, nil))) -> opAnd(ltNat(X, app(Y, Z)), true)
+131. map(lam1(X), toList(insert(Y, Z, ?))) -> cons(ltNat(pair(Y, Z), X), nil)
+132. map(lam2(X), toList(insert(Y, Z, ?))) -> cons(ltNat(X, pair(Y, Z)), nil)
+133. all(lam1(X), toList(insert(Y, Z, ?))) -> opAnd(ltNat(pair(Y, Z), X), true)
+134. all(lam2(X), toList(insert(Y, Z, ?))) -> opAnd(ltNat(X, pair(Y, Z)), true)
+135. find_Nat_case2(suc(X), Y, Z, ltNat(W, X)) -> find_Nat_case1(suc(X), ?, suc(W), Y, Z, false)
+136. find_Nat_case1(suc(zero), ?, suc(zero), X, Y, false) -> just(Y)
+137. opAppend(toList(X), toList(branch(leaf, Y, Z, W))) -> toList(branch(X, Y, Z, W))
+138. opAppend(toList(X), toList(insert(Y, Z, ?))) -> toList(branch(X, Y, Z, leaf))
+139. implies(valid_Nat(X), eqMaybe_Nat(nothing, find_Nat(zero, X))) -> prop_FindInsert(zero, pair(suc(?), ?), X)
+140. prop_FindInsert(zero, pair(suc(X), Y), Z) ~> prop_FindInsert(zero, pair(suc(?), ?), Z)
+141. prop_FindInsert(zero, pair(suc(?), ?), leaf) -> true
+142. find_Nat_case1(suc(zero), ?, suc(suc(X)), Y, Z, false) -> just(Z)
+143. map(lam1(zero), cons(zero, cons(X, nil))) -> cons(false, cons(ltNat(X, zero), nil))
+144. map(lam2(zero), cons(zero, cons(X, nil))) -> cons(false, cons(ltNat(zero, X), nil))
+145. all(lam1(zero), cons(X, cons(suc(Y), Z))) -> opAnd(ltNat(X, zero), false)
+146. cons(ltNat(X, Y), map(lam1(suc(Y)), Z)) -> map(lam1(suc(Y)), cons(suc(X), Z))
+147. cons(false, map(lam1(suc(zero)), X)) -> map(lam1(suc(zero)), cons(suc(zero), X))
+148. cons(ltNat(X, Y), map(lam2(suc(X)), Z)) -> map(lam2(suc(X)), cons(suc(Y), Z))
+149. map(lam2(suc(zero)), cons(suc(zero), X)) -> map(lam2(suc(zero)), cons(zero, X))
+150. opAnd(ltNat(X, Y), all(lam1(suc(Y)), Z)) -> all(lam1(suc(Y)), cons(suc(X), Z))
+151. all(lam1(suc(zero)), cons(suc(zero), X)) -> false
+152. all(lam1(suc(zero)), cons(suc(suc(X)), Y)) -> false
+153. all(lam1(suc(zero)), opAppend(cons(suc(zero), X), Y)) -> false
+154. opAnd(ltNat(X, Y), all(lam2(suc(X)), Z)) -> all(lam2(suc(X)), cons(suc(Y), Z))
+155. all(lam2(suc(zero)), cons(suc(zero), X)) -> false
+156. all(lam2(suc(suc(X))), cons(suc(zero), Y)) -> false
+157. all(lam2(suc(zero)), opAppend(cons(suc(zero), X), Y)) -> false
+158. prop_FindInsert(zero, pair(zero, X), insert(?, ?, ?)) = eqNat(X, X)
+159. prop_FindInsert(zero, pair(zero, X), insert(Y, ?, ?)) ~> prop_FindInsert(zero, pair(zero, X), insert(?, ?, ?))
+160. all(lam2(suc(zero)), cons(suc(suc(X)), Y)) -> all(lam2(suc(zero)), Y)
+161. all(lam2(suc(X)), cons(Y, cons(zero, Z))) -> opAnd(ltNat(suc(X), Y), false)
+162. all(lam2(zero), opAppend(cons(suc(X), Y), Z)) -> all(lam2(zero), opAppend(Y, Z))
+163. all(lam2(zero), cons(X, cons(suc(Y), Z))) -> all(lam2(zero), cons(X, Z))
+164. prop_FindInsert_case2(suc(suc(X)), Y, Z, eqNat(X, W)) -> prop_FindInsert_case1(suc(suc(X)), suc(suc(W)), Y, Z)
+165. prop_FindInsert_case1(suc(suc(zero)), suc(suc(zero)), X, Y) -> just(Y)
+166. opAppend(cons(X, cons(Y, cons(Z, nil))), W) -> cons(X, cons(Y, cons(Z, W)))
+167. opAppend(cons(X, map(Y, cons(Z, nil))), W) -> cons(X, cons(app(Y, Z), W))
+168. opAppend(map(X, map(Y, cons(Z, nil))), W) -> cons(app(X, app(Y, Z)), W)
+169. opAppend(cons(X, toList(insert(Y, Z, ?))), W) -> cons(X, cons(pair(Y, Z), W))
+170. opAppend(map(X, toList(insert(Y, Z, ?))), W) -> cons(app(X, pair(Y, Z)), W)
+171. map(fst_pa0, opAppend(cons(pair(X, Y), Z), W)) -> cons(X, map(fst_pa0, opAppend(Z, W)))
+172. all(fst_pa0, opAppend(cons(pair(X, Y), Z), W)) -> opAnd(X, all(fst_pa0, opAppend(Z, W)))
+173. all(lam1(suc(suc(X))), cons(suc(zero), Y)) -> all(lam1(suc(suc(X))), Y)
+174. all(lam1(suc(X)), opAppend(cons(zero, Y), Z)) -> all(lam1(suc(X)), opAppend(Y, Z))
+175. all(lam1(suc(X)), cons(Y, cons(zero, Z))) -> all(lam1(suc(X)), cons(Y, Z))
+176. implies(valid_Nat(X), eqMaybe_Nat(nothing, find_Nat(suc(Y), X))) -> prop_FindInsert(suc(Y), pair(zero, ?), X)
+177. prop_FindInsert(suc(X), pair(zero, Y), Z) ~> prop_FindInsert(suc(X), pair(zero, ?), Z)
+178. prop_FindInsert(suc(X), pair(zero, ?), leaf) -> true
+179. find_Nat_case1(suc(suc(X)), ?, suc(zero), Y, Z, false) -> find_Nat(suc(suc(X)), Y)
+180. cons(ltNat(X, Y), cons(ltNat(Z, Y), nil)) -> map(lam1(Y), cons(X, cons(Z, nil)))
+181. map(lam1(zero), cons(X, cons(zero, nil))) -> cons(ltNat(X, zero), cons(false, nil))
+182. cons(ltNat(X, Y), cons(ltNat(X, Z), nil)) -> map(lam2(X), cons(Y, cons(Z, nil)))
+183. map(lam1(X), cons(Y, cons(Y, nil))) = map(lam2(Y), cons(X, cons(X, nil)))
+184. map(lam2(zero), cons(X, cons(zero, nil))) -> cons(ltNat(zero, X), cons(false, nil))
+185. opAnd(ltNat(X, Y), opAnd(ltNat(Z, Y), true)) -> all(lam1(Y), cons(X, cons(Z, nil)))
+186. opAnd(ltNat(X, Y), opAnd(ltNat(X, Z), true)) -> all(lam2(X), cons(Y, cons(Z, nil)))
+187. all(lam1(X), cons(Y, cons(Y, nil))) = all(lam2(Y), cons(X, cons(X, nil)))
+188. map(fst_pa0, cons(X, cons(pair(Y, Z), W))) -> cons(fst(X), cons(Y, map(fst_pa0, W)))
+189. all(fst_pa0, cons(X, cons(pair(Y, Z), W))) -> opAnd(fst(X), opAnd(Y, all(fst_pa0, W)))
+190. all(lam1(zero), opAppend(opAppend(cons(zero, X), Y), Z)) -> false
+191. all(lam2(zero), opAppend(opAppend(cons(zero, X), Y), Z)) -> false
+192. valid_Nat(branch(leaf, X, ?, insert(Y, ?, ?))) -> opAnd(ltNat(X, Y), true)
+193. map(lam1(suc(zero)), cons(suc(suc(X)), Y)) -> map(lam1(suc(zero)), cons(suc(zero), Y))
+194. cons(true, map(lam2(suc(zero)), X)) -> map(lam2(suc(zero)), cons(suc(suc(?)), X))
+195. map(lam2(suc(zero)), cons(suc(suc(X)), Y)) ~> map(lam2(suc(zero)), cons(suc(suc(?)), Y))
+196. prop_FindInsert(suc(X), pair(zero, ?), insert(zero, Y, ?)) -> true
+197. equals(implies(opAnd(ltNat(X, Y), true), true), false) -> false
+198. opAnd(valid_Nat(X), opAnd(all(lam1(Y), keys(X)), true)) -> valid_Nat(branch(X, Y, ?, leaf))
+199. valid_Nat(branch(insert(X, Y, ?), Z, ?, leaf)) -> opAnd(opAnd(ltNat(X, Z), true), true)
+200. map(lam1(zero), opAppend(cons(suc(X), Y), Z)) -> map(lam1(zero), opAppend(cons(zero, Y), Z))
+201. map(lam1(zero), cons(X, cons(suc(Y), Z))) -> map(lam1(zero), cons(X, cons(zero, Z)))
+202. all(fst_pa0, cons(X, toList(insert(Y, Z, ?)))) -> opAnd(fst(X), opAnd(Y, true))
+203. map(lam2(zero), cons(suc(?), cons(X, nil))) -> cons(true, cons(ltNat(zero, X), nil))
+204. prop_FindInsert(zero, pair(suc(?), ?), insert(zero, X, ?)) -> false
+205. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (toList_1): toList(leaf) = nil.
+Axiom 2 (valid_Nat_1): valid_Nat(leaf) = true.
+Axiom 3 (implies_2): implies(true, X) = X.
+Axiom 4 (map_1): map(X, nil) = nil.
+Axiom 5 (all_1): all(X, nil) = true.
+Axiom 6 (find_Nat_1): find_Nat(X, leaf) = nothing.
+Axiom 7 (opAnd_2): opAnd(true, X) = X.
+Axiom 8 (eqNat_2): eqNat(zero, suc(X)) = false.
+Axiom 9 (ltNat_1): ltNat(zero, zero) = false.
+Axiom 10 (ltNat_2): ltNat(zero, suc(X)) = true.
+Axiom 11 (keys_1): keys(X) = map(fst_pa0, toList(X)).
+Axiom 12 (eqMaybe_Nat_2): eqMaybe_Nat(nothing, just(X)) = false.
+Axiom 13 (find_Nat_4): find_Nat_case2(X, Y, Z, false) = just(Z).
+Axiom 14 (prop_FindInsert_1): prop_FindInsert_case2(X, Y, Z, false) = find_Nat(X, Y).
+Axiom 15 (insert_1): insert(X, Y, Z) = branch(leaf, X, Y, leaf).
+Axiom 16 (find_Nat_2): find_Nat_case1(X, Y, Z, W, V, true) = find_Nat(X, Y).
+Axiom 17 (find_Nat_5): find_Nat_case1(X, Y, Z, W, V, false) = find_Nat_case2(X, W, V, ltNat(Z, X)).
+Axiom 18 (prop_FindInsert_3): prop_FindInsert_case1(X, Y, Z, W) = prop_FindInsert_case2(X, Z, W, eqNat(X, Y)).
+Axiom 19 (find_Nat_6): find_Nat(X, branch(Y, Z, W, V)) = find_Nat_case1(X, Y, Z, V, W, ltNat(X, Z)).
+Axiom 20 (prop_FindInsert_4): prop_FindInsert(X, pair(Y, Z), W) = implies(valid_Nat(W), eqMaybe_Nat(find_Nat(X, insert(Y, Z, W)), prop_FindInsert_case1(X, Y, W, Z))).
+Axiom 21 (valid_Nat_2): valid_Nat(branch(X, Y, Z, W)) = opAnd(valid_Nat(X), opAnd(valid_Nat(W), opAnd(all(lam1(Y), keys(X)), all(lam2(Y), keys(W))))).
+
+Lemma 22: keys(leaf) = nil.
+Proof:
+  keys(leaf)
+= { by axiom 11 (keys_1) }
+  map(fst_pa0, toList(leaf))
+= { by axiom 1 (toList_1) }
+  map(fst_pa0, nil)
+= { by axiom 4 (map_1) }
+  nil
+
+Goal 1 (prop_FindInsert): prop_FindInsert(X, Y, Z) = false.
+The goal is true when:
+  X = zero
+  Y = pair(suc(W), Z)
+  Z = insert(zero, X, Y)
+
+Proof:
+  prop_FindInsert(zero, pair(suc(W), Z), insert(zero, X, Y))
+= { by axiom 20 (prop_FindInsert_4) }
+  implies(valid_Nat(insert(zero, X, Y)), eqMaybe_Nat(find_Nat(zero, insert(suc(W), Z, insert(zero, X, Y))), prop_FindInsert_case1(zero, suc(W), insert(zero, X, Y), Z)))
+= { by axiom 15 (insert_1) }
+  implies(valid_Nat(insert(zero, X, Y)), eqMaybe_Nat(find_Nat(zero, branch(leaf, suc(W), Z, leaf)), prop_FindInsert_case1(zero, suc(W), insert(zero, X, Y), Z)))
+= { by axiom 19 (find_Nat_6) }
+  implies(valid_Nat(insert(zero, X, Y)), eqMaybe_Nat(find_Nat_case1(zero, leaf, suc(W), leaf, Z, ltNat(zero, suc(W))), prop_FindInsert_case1(zero, suc(W), insert(zero, X, Y), Z)))
+= { by axiom 10 (ltNat_2) }
+  implies(valid_Nat(insert(zero, X, Y)), eqMaybe_Nat(find_Nat_case1(zero, leaf, suc(W), leaf, Z, true), prop_FindInsert_case1(zero, suc(W), insert(zero, X, Y), Z)))
+= { by axiom 16 (find_Nat_2) }
+  implies(valid_Nat(insert(zero, X, Y)), eqMaybe_Nat(find_Nat(zero, leaf), prop_FindInsert_case1(zero, suc(W), insert(zero, X, Y), Z)))
+= { by axiom 6 (find_Nat_1) }
+  implies(valid_Nat(insert(zero, X, Y)), eqMaybe_Nat(nothing, prop_FindInsert_case1(zero, suc(W), insert(zero, X, Y), Z)))
+= { by axiom 18 (prop_FindInsert_3) }
+  implies(valid_Nat(insert(zero, X, Y)), eqMaybe_Nat(nothing, prop_FindInsert_case2(zero, insert(zero, X, Y), Z, eqNat(zero, suc(W)))))
+= { by axiom 8 (eqNat_2) }
+  implies(valid_Nat(insert(zero, X, Y)), eqMaybe_Nat(nothing, prop_FindInsert_case2(zero, insert(zero, X, Y), Z, false)))
+= { by axiom 14 (prop_FindInsert_1) }
+  implies(valid_Nat(insert(zero, X, Y)), eqMaybe_Nat(nothing, find_Nat(zero, insert(zero, X, Y))))
+= { by axiom 15 (insert_1) }
+  implies(valid_Nat(insert(zero, X, Y)), eqMaybe_Nat(nothing, find_Nat(zero, branch(leaf, zero, X, leaf))))
+= { by axiom 19 (find_Nat_6) }
+  implies(valid_Nat(insert(zero, X, Y)), eqMaybe_Nat(nothing, find_Nat_case1(zero, leaf, zero, leaf, X, ltNat(zero, zero))))
+= { by axiom 9 (ltNat_1) }
+  implies(valid_Nat(insert(zero, X, Y)), eqMaybe_Nat(nothing, find_Nat_case1(zero, leaf, zero, leaf, X, false)))
+= { by axiom 17 (find_Nat_5) }
+  implies(valid_Nat(insert(zero, X, Y)), eqMaybe_Nat(nothing, find_Nat_case2(zero, leaf, X, ltNat(zero, zero))))
+= { by axiom 9 (ltNat_1) }
+  implies(valid_Nat(insert(zero, X, Y)), eqMaybe_Nat(nothing, find_Nat_case2(zero, leaf, X, false)))
+= { by axiom 13 (find_Nat_4) }
+  implies(valid_Nat(insert(zero, X, Y)), eqMaybe_Nat(nothing, just(X)))
+= { by axiom 15 (insert_1) }
+  implies(valid_Nat(branch(leaf, zero, X, leaf)), eqMaybe_Nat(nothing, just(X)))
+= { by axiom 21 (valid_Nat_2) }
+  implies(opAnd(valid_Nat(leaf), opAnd(valid_Nat(leaf), opAnd(all(lam1(zero), keys(leaf)), all(lam2(zero), keys(leaf))))), eqMaybe_Nat(nothing, just(X)))
+= { by lemma 22 }
+  implies(opAnd(valid_Nat(leaf), opAnd(valid_Nat(leaf), opAnd(all(lam1(zero), nil), all(lam2(zero), keys(leaf))))), eqMaybe_Nat(nothing, just(X)))
+= { by axiom 2 (valid_Nat_1) }
+  implies(opAnd(true, opAnd(valid_Nat(leaf), opAnd(all(lam1(zero), nil), all(lam2(zero), keys(leaf))))), eqMaybe_Nat(nothing, just(X)))
+= { by axiom 7 (opAnd_2) }
+  implies(opAnd(valid_Nat(leaf), opAnd(all(lam1(zero), nil), all(lam2(zero), keys(leaf)))), eqMaybe_Nat(nothing, just(X)))
+= { by axiom 5 (all_1) }
+  implies(opAnd(valid_Nat(leaf), opAnd(true, all(lam2(zero), keys(leaf)))), eqMaybe_Nat(nothing, just(X)))
+= { by axiom 7 (opAnd_2) }
+  implies(opAnd(valid_Nat(leaf), all(lam2(zero), keys(leaf))), eqMaybe_Nat(nothing, just(X)))
+= { by axiom 2 (valid_Nat_1) }
+  implies(opAnd(true, all(lam2(zero), keys(leaf))), eqMaybe_Nat(nothing, just(X)))
+= { by axiom 7 (opAnd_2) }
+  implies(all(lam2(zero), keys(leaf)), eqMaybe_Nat(nothing, just(X)))
+= { by lemma 22 }
+  implies(all(lam2(zero), nil), eqMaybe_Nat(nothing, just(X)))
+= { by axiom 5 (all_1) }
+  implies(true, eqMaybe_Nat(nothing, just(X)))
+= { by axiom 3 (implies_2) }
+  eqMaybe_Nat(nothing, just(X))
+= { by axiom 12 (eqMaybe_Nat_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

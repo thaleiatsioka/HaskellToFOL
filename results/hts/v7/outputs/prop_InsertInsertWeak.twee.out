@@ -1,0 +1,203 @@
+Here is the input problem:
+  Axiom 1 (not_2): not(true) = false.
+  Axiom 2 (not_1): not(false) = true.
+  Axiom 3 (valid_Nat_1): valid_Nat(leaf) = true.
+  Axiom 4 (toList_1): toList(leaf) = nil.
+  Axiom 5 (implies_2): implies(true, X) = X.
+  Axiom 6 (implies_1): implies(false, X) = true.
+  Axiom 7 (map_1): map(X, nil) = nil.
+  Axiom 8 (fst_pa0_1): app(fst_pa0, X) = fst(X).
+  Axiom 9 (all_1): all(X, nil) = true.
+  Axiom 10 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 11 (eqList_Pair_Nat_Nat_1): eqList_Pair_Nat_Nat(nil, nil) = true.
+  Axiom 12 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 13 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 14 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 15 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 16 (opAnd_2): opAnd(true, X) = X.
+  Axiom 17 (opAnd_1): opAnd(false, X) = false.
+  Axiom 18 (ltNat_1): ltNat(zero, zero) = false.
+  Axiom 19 (ltNat_2): ltNat(zero, suc(X)) = true.
+  Axiom 20 (ltNat_3): ltNat(suc(X), zero) = false.
+  Axiom 21 (ltNat_4): ltNat(suc(X), suc(Y)) = ltNat(X, Y).
+  Axiom 22 (fst_1): fst(pair(X, Y)) = X.
+  Axiom 23 (neqNat_1): neqNat(X, Y) = not(eqNat(X, Y)).
+  Axiom 24 (keys_1): keys(X) = map(fst_pa0, toList(X)).
+  Axiom 25 (lam1_1): app(lam1(X), Y) = ltNat(Y, X).
+  Axiom 26 (lam2_1): app(lam2(X), Y) = ltNat(X, Y).
+  Axiom 27 (eqList_Pair_Nat_Nat_2): eqList_Pair_Nat_Nat(nil, cons(X, Y)) = false.
+  Axiom 28 (opEqTildeEq_1): opEqTildeEq(X, Y) = eqList_Pair_Nat_Nat(toList(X), toList(Y)).
+  Axiom 29 (eqList_Pair_Nat_Nat_3): eqList_Pair_Nat_Nat(cons(X, Y), nil) = false.
+  Axiom 30 (insert_Nat_1): insert_Nat(X, Y, leaf) = branch(leaf, X, Y, leaf).
+  Axiom 31 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 32 (eqList_Pair_Nat_Nat_4): eqList_Pair_Nat_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqPair_Nat_Nat(X, Z), eqList_Pair_Nat_Nat(Y, W)).
+  Axiom 33 (all_2): all(X, cons(Y, Z)) = opAnd(app(X, Y), all(X, Z)).
+  Axiom 34 (eqPair_Nat_Nat_1): eqPair_Nat_Nat(pair(X, Y), pair(Z, W)) = opAnd(eqNat(X, Z), eqNat(Y, W)).
+  Axiom 35 (map_2): map(X, cons(Y, Z)) = cons(app(X, Y), map(X, Z)).
+  Axiom 36 (insert_Nat_4): insert_Nat_case2(X, Y, Z, W, V, U, false) = branch(X, Y, V, U).
+  Axiom 37 (insert_Nat_3): insert_Nat_case2(X, Y, Z, W, V, U, true) = branch(X, Y, Z, insert_Nat(W, V, U)).
+  Axiom 38 (insert_Nat_2): insert_Nat_case1(X, Y, Z, W, V, U, true) = branch(insert_Nat(X, Y, Z), W, V, U).
+  Axiom 39 (insert_Nat_6): insert_Nat(X, Y, branch(Z, W, V, U)) = insert_Nat_case1(X, Y, Z, W, V, U, ltNat(X, W)).
+  Axiom 40 (insert_Nat_5): insert_Nat_case1(X, Y, Z, W, V, U, false) = insert_Nat_case2(Z, W, V, X, Y, U, ltNat(W, X)).
+  Axiom 41 (toList_2): toList(branch(X, Y, Z, W)) = opAppend(toList(X), opAppend(cons(pair(Y, Z), nil), toList(W))).
+  Axiom 42 (valid_Nat_2): valid_Nat(branch(X, Y, Z, W)) = opAnd(valid_Nat(X), opAnd(valid_Nat(W), opAnd(all(lam1(Y), keys(X)), all(lam2(Y), keys(W))))).
+  Axiom 43 (prop_InsertInsertWeak_1): prop_InsertInsertWeak(pair(X, Y), pair(Z, W), V) = implies(valid_Nat(V), implies(neqNat(X, Z), opEqTildeEq(insert_Nat(X, Y, insert_Nat(Z, W, V)), insert_Nat(Z, W, insert_Nat(X, Y, V))))).
+  Axiom 44 (reflexivity): equals(X, X) = true.
+  Axiom 45 (prop_InsertInsertWeak): equals(prop_InsertInsertWeak(X, Y, Z), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. not(true) -> false
+2. not(false) -> true
+3. valid_Nat(leaf) -> true
+4. toList(leaf) -> nil
+5. implies(true, X) -> X
+6. implies(false, X) -> true
+7. map(X, nil) -> nil
+8. app(fst_pa0, X) -> fst(X)
+9. all(X, nil) -> true
+10. opAppend(nil, X) -> X
+11. eqList_Pair_Nat_Nat(nil, nil) -> true
+12. eqNat(zero, zero) -> true
+13. eqNat(zero, suc(X)) -> false
+14. eqNat(suc(X), zero) -> false
+15. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+16. opAnd(true, X) -> X
+17. opAnd(false, X) -> false
+18. ltNat(zero, zero) -> false
+19. ltNat(zero, suc(X)) -> true
+20. ltNat(suc(X), zero) -> false
+21. ltNat(suc(X), suc(Y)) -> ltNat(X, Y)
+22. fst(pair(X, Y)) -> X
+23. not(eqNat(X, Y)) -> neqNat(X, Y)
+24. map(fst_pa0, toList(X)) -> keys(X)
+25. app(lam1(X), Y) -> ltNat(Y, X)
+26. app(lam2(X), Y) -> ltNat(X, Y)
+27. eqList_Pair_Nat_Nat(nil, cons(X, Y)) -> false
+28. eqList_Pair_Nat_Nat(toList(X), toList(Y)) -> opEqTildeEq(X, Y)
+29. eqList_Pair_Nat_Nat(cons(X, Y), nil) -> false
+30. branch(leaf, X, Y, leaf) -> insert_Nat(X, Y, leaf)
+31. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+32. opAnd(eqPair_Nat_Nat(X, Y), eqList_Pair_Nat_Nat(Z, W)) -> eqList_Pair_Nat_Nat(cons(X, Z), cons(Y, W))
+33. opAnd(app(X, Y), all(X, Z)) -> all(X, cons(Y, Z))
+34. opAnd(eqNat(X, Y), eqNat(Z, W)) -> eqPair_Nat_Nat(pair(X, Z), pair(Y, W))
+35. cons(app(X, Y), map(X, Z)) -> map(X, cons(Y, Z))
+36. insert_Nat_case2(X, Y, Z, W, V, U, false) -> branch(X, Y, V, U)
+37. branch(X, Y, Z, insert_Nat(W, V, U)) -> insert_Nat_case2(X, Y, Z, W, V, U, true)
+38. branch(insert_Nat(X, Y, Z), W, V, U) -> insert_Nat_case1(X, Y, Z, W, V, U, true)
+39. insert_Nat_case1(X, Y, Z, W, V, U, ltNat(X, W)) -> insert_Nat(X, Y, branch(Z, W, V, U))
+40. insert_Nat_case2(X, Y, Z, W, V, U, ltNat(Y, W)) -> insert_Nat_case1(W, V, X, Y, Z, U, false)
+41. opAppend(toList(X), opAppend(cons(pair(Y, Z), nil), toList(W))) -> toList(branch(X, Y, Z, W))
+42. opAnd(valid_Nat(X), opAnd(valid_Nat(Y), opAnd(all(lam1(Z), keys(X)), all(lam2(Z), keys(Y))))) -> valid_Nat(branch(X, Z, ?, Y))
+43. valid_Nat(branch(X, Y, Z, W)) ~> valid_Nat(branch(X, Y, ?, W))
+44. implies(valid_Nat(X), implies(neqNat(Y, Z), opEqTildeEq(insert_Nat(Y, W, insert_Nat(Z, V, X)), insert_Nat(Z, V, insert_Nat(Y, W, X))))) -> prop_InsertInsertWeak(pair(Y, W), pair(Z, V), X)
+45. equals(X, X) -> true
+46. equals(prop_InsertInsertWeak(X, Y, Z), false) -> false
+47. keys(leaf) -> nil
+48. neqNat(zero, zero) -> false
+49. neqNat(zero, suc(X)) -> true
+50. neqNat(suc(X), zero) -> true
+51. eqList_Pair_Nat_Nat(nil, toList(X)) -> opEqTildeEq(leaf, X)
+52. opEqTildeEq(leaf, leaf) -> true
+
+... [3996 lines omitted by hs2fol: run without an answer] ...
+
+3767. all(lam2(X), cons(suc(suc(Y)), cons(suc(Y), cons(Y, nil)))) = all(lam1(suc(suc(Y))), cons(X, cons(suc(X), cons(suc(suc(X)), nil))))
+3768. map(lam2(X), cons(suc(suc(Y)), cons(suc(Y), cons(Y, nil)))) = map(lam1(suc(suc(Y))), cons(X, cons(suc(X), cons(suc(suc(X)), nil))))
+3769. insert_Nat_case1(suc(suc(suc(zero))), X, branch(Y, suc(suc(suc(zero))), Z, W), V, U, T, true) -> branch(branch(Y, suc(suc(suc(zero))), X, W), V, U, T)
+3770. all(fst_pa0, toList(insert_Nat_case1(suc(X), Y, insert_Nat(Z, W, leaf), zero, V, U, false))) -> opAnd(Z, opAnd(zero, all(fst_pa0, toList(insert_Nat(suc(X), Y, U)))))
+3771. eqList_Pair_Nat_Nat(cons(X, nil), map(Y, cons(Z, toList(insert_Nat_case2(leaf, W, V, U, T, S, true))))) -> opAnd(eqPair_Nat_Nat(X, app(Y, Z)), false)
+3772. eqList_Pair_Nat_Nat(cons(X, nil), map(Y, cons(Z, toList(insert_Nat_case1(W, V, leaf, U, T, S, true))))) -> opAnd(eqPair_Nat_Nat(X, app(Y, Z)), false)
+3773. eqList_Pair_Nat_Nat(map(X, cons(Y, toList(insert_Nat_case2(leaf, Z, W, V, U, T, true)))), cons(S, nil)) -> opAnd(eqPair_Nat_Nat(app(X, Y), S), false)
+3774. eqList_Pair_Nat_Nat(map(X, cons(Y, nil)), opAppend(opAppend(opAppend(cons(Z, cons(W, V)), U), T), S)) -> opAnd(eqPair_Nat_Nat(app(X, Y), Z), false)
+3775. eqList_Pair_Nat_Nat(toList(insert_Nat(X, Y, leaf)), opAppend(opAppend(opAppend(cons(Z, cons(W, V)), U), T), S)) -> opAnd(eqPair_Nat_Nat(pair(X, Y), Z), false)
+3776. eqList_Pair_Nat_Nat(map(X, cons(Y, nil)), opAppend(opAppend(cons(Z, map(W, cons(V, U))), T), S)) -> opAnd(eqPair_Nat_Nat(app(X, Y), Z), false)
+3777. eqList_Pair_Nat_Nat(toList(insert_Nat(X, Y, leaf)), opAppend(opAppend(cons(Z, map(W, cons(V, U))), T), S)) -> opAnd(eqPair_Nat_Nat(pair(X, Y), Z), false)
+3778. eqList_Pair_Nat_Nat(map(X, cons(Y, nil)), opAppend(cons(Z, map(W, opAppend(cons(V, U), T))), S)) -> opAnd(eqPair_Nat_Nat(app(X, Y), Z), false)
+3779. eqList_Pair_Nat_Nat(toList(insert_Nat(X, Y, leaf)), opAppend(cons(Z, map(W, opAppend(cons(V, U), T))), S)) -> opAnd(eqPair_Nat_Nat(pair(X, Y), Z), false)
+3780. eqList_Pair_Nat_Nat(map(X, cons(Y, nil)), opAppend(cons(Z, map(W, map(V, cons(U, T)))), S)) -> opAnd(eqPair_Nat_Nat(app(X, Y), Z), false)
+3781. eqList_Pair_Nat_Nat(toList(insert_Nat(X, Y, leaf)), opAppend(cons(Z, map(W, map(V, cons(U, T)))), S)) -> opAnd(eqPair_Nat_Nat(pair(X, Y), Z), false)
+3782. eqList_Pair_Nat_Nat(map(X, cons(Y, nil)), cons(Z, map(W, opAppend(opAppend(cons(V, U), T), S)))) -> opAnd(eqPair_Nat_Nat(app(X, Y), Z), false)
+3783. eqList_Pair_Nat_Nat(toList(insert_Nat(X, Y, leaf)), cons(Z, map(W, opAppend(opAppend(cons(V, U), T), S)))) -> opAnd(eqPair_Nat_Nat(pair(X, Y), Z), false)
+3784. eqList_Pair_Nat_Nat(map(X, cons(Y, nil)), cons(Z, map(W, opAppend(map(V, cons(U, T)), S)))) -> opAnd(eqPair_Nat_Nat(app(X, Y), Z), false)
+3785. eqList_Pair_Nat_Nat(toList(insert_Nat(X, Y, leaf)), cons(Z, map(W, opAppend(map(V, cons(U, T)), S)))) -> opAnd(eqPair_Nat_Nat(pair(X, Y), Z), false)
+3786. eqList_Pair_Nat_Nat(map(X, cons(Y, nil)), cons(Z, map(W, map(V, opAppend(cons(U, T), S))))) -> opAnd(eqPair_Nat_Nat(app(X, Y), Z), false)
+3787. eqList_Pair_Nat_Nat(toList(insert_Nat(X, Y, leaf)), cons(Z, map(W, map(V, opAppend(cons(U, T), S))))) -> opAnd(eqPair_Nat_Nat(pair(X, Y), Z), false)
+3788. eqList_Pair_Nat_Nat(map(X, cons(Y, nil)), cons(Z, map(W, map(V, map(U, cons(T, S)))))) -> opAnd(eqPair_Nat_Nat(app(X, Y), Z), false)
+3789. eqList_Pair_Nat_Nat(toList(insert_Nat(X, Y, leaf)), cons(Z, map(W, map(V, map(U, cons(T, S)))))) -> opAnd(eqPair_Nat_Nat(pair(X, Y), Z), false)
+3790. eqList_Pair_Nat_Nat(opAppend(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U), map(T, cons(S, nil))) -> opAnd(eqPair_Nat_Nat(X, app(T, S)), false)
+3791. eqList_Pair_Nat_Nat(opAppend(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U), toList(insert_Nat(T, S, leaf))) -> opAnd(eqPair_Nat_Nat(X, pair(T, S)), false)
+3792. eqList_Pair_Nat_Nat(opAppend(opAppend(cons(X, map(Y, cons(Z, W))), V), U), map(T, cons(S, nil))) -> opAnd(eqPair_Nat_Nat(X, app(T, S)), false)
+3793. eqList_Pair_Nat_Nat(opAppend(opAppend(cons(X, map(Y, cons(Z, W))), V), U), toList(insert_Nat(T, S, leaf))) -> opAnd(eqPair_Nat_Nat(X, pair(T, S)), false)
+3794. eqList_Pair_Nat_Nat(opAppend(cons(X, map(Y, opAppend(cons(Z, W), V))), U), map(T, cons(S, nil))) -> opAnd(eqPair_Nat_Nat(X, app(T, S)), false)
+3795. eqList_Pair_Nat_Nat(opAppend(cons(X, map(Y, opAppend(cons(Z, W), V))), U), toList(insert_Nat(T, S, leaf))) -> opAnd(eqPair_Nat_Nat(X, pair(T, S)), false)
+3796. eqList_Pair_Nat_Nat(opAppend(cons(X, map(Y, map(Z, cons(W, V)))), U), map(T, cons(S, nil))) -> opAnd(eqPair_Nat_Nat(X, app(T, S)), false)
+3797. eqList_Pair_Nat_Nat(opAppend(cons(X, map(Y, map(Z, cons(W, V)))), U), toList(insert_Nat(T, S, leaf))) -> opAnd(eqPair_Nat_Nat(X, pair(T, S)), false)
+3798. eqList_Pair_Nat_Nat(cons(X, map(Y, opAppend(opAppend(cons(Z, W), V), U))), map(T, cons(S, nil))) -> opAnd(eqPair_Nat_Nat(X, app(T, S)), false)
+3799. eqList_Pair_Nat_Nat(cons(X, map(Y, opAppend(opAppend(cons(Z, W), V), U))), toList(insert_Nat(T, S, leaf))) -> opAnd(eqPair_Nat_Nat(X, pair(T, S)), false)
+3800. eqList_Pair_Nat_Nat(cons(X, map(Y, opAppend(map(Z, cons(W, V)), U))), map(T, cons(S, nil))) -> opAnd(eqPair_Nat_Nat(X, app(T, S)), false)
+3801. eqList_Pair_Nat_Nat(cons(X, map(Y, opAppend(map(Z, cons(W, V)), U))), toList(insert_Nat(T, S, leaf))) -> opAnd(eqPair_Nat_Nat(X, pair(T, S)), false)
+3802. eqList_Pair_Nat_Nat(cons(X, map(Y, map(Z, opAppend(cons(W, V), U)))), map(T, cons(S, nil))) -> opAnd(eqPair_Nat_Nat(X, app(T, S)), false)
+3803. eqList_Pair_Nat_Nat(cons(X, map(Y, map(Z, opAppend(cons(W, V), U)))), toList(insert_Nat(T, S, leaf))) -> opAnd(eqPair_Nat_Nat(X, pair(T, S)), false)
+3804. eqList_Pair_Nat_Nat(cons(X, nil), opAppend(opAppend(toList(insert_Nat_case1(Y, Z, leaf, W, V, U, true)), T), S)) -> opAnd(eqPair_Nat_Nat(X, pair(Y, Z)), false)
+3805. eqList_Pair_Nat_Nat(opAppend(opAppend(toList(insert_Nat_case1(X, Y, leaf, Z, W, V, true)), U), T), cons(S, nil)) -> opAnd(eqPair_Nat_Nat(pair(X, Y), S), false)
+3806. opAnd(eqPair_Nat_Nat(X, pair(Y, Z)), opAnd(eqPair_Nat_Nat(W, pair(V, U)), opEqTildeEq(leaf, T))) -> eqList_Pair_Nat_Nat(cons(X, cons(W, nil)), toList(insert_Nat_case1(Y, Z, leaf, V, U, T, true)))
+3807. opAnd(eqPair_Nat_Nat(pair(X, Y), Z), opAnd(eqPair_Nat_Nat(pair(W, V), U), opEqTildeEq(T, leaf))) -> eqList_Pair_Nat_Nat(toList(insert_Nat_case1(X, Y, leaf, W, V, T, true)), cons(Z, cons(U, nil)))
+3808. eqList_Pair_Nat_Nat(cons(X, nil), map(Y, map(Z, map(fst_pa0, cons(W, cons(V, U)))))) -> opAnd(eqPair_Nat_Nat(X, app(Y, app(Z, fst(W)))), false)
+3809. eqList_Pair_Nat_Nat(map(X, map(Y, map(fst_pa0, cons(Z, cons(W, V))))), cons(U, nil)) -> opAnd(eqPair_Nat_Nat(app(X, app(Y, fst(Z))), U), false)
+3810. map(lam2(zero), cons(suc(?), map(lam2(X), cons(Y, cons(Y, nil))))) -> map(lam1(suc(ltNat(X, Y))), cons(zero, cons(suc(zero), cons(suc(zero), nil))))
+3811. eqList_Pair_Nat_Nat(map(X, cons(Y, toList(insert_Nat_case1(Z, W, leaf, V, U, T, true)))), cons(S, nil)) -> opAnd(eqPair_Nat_Nat(app(X, Y), S), false)
+3812. eqList_Pair_Nat_Nat(cons(X, map(Y, map(Z, map(W, cons(V, U))))), map(T, cons(S, nil))) -> opAnd(eqPair_Nat_Nat(X, app(T, S)), false)
+3813. eqList_Pair_Nat_Nat(cons(X, map(Y, map(Z, map(W, cons(V, U))))), toList(insert_Nat(T, S, leaf))) -> opAnd(eqPair_Nat_Nat(X, pair(T, S)), false)
+3814. opAppend(cons(X, cons(Y, cons(Z, cons(W, cons(V, cons(U, nil)))))), T) -> cons(X, cons(Y, cons(Z, cons(W, cons(V, cons(U, T))))))
+3815. opAppend(cons(X, cons(Y, cons(Z, cons(W, map(V, cons(U, nil)))))), T) -> cons(X, cons(Y, cons(Z, cons(W, cons(app(V, U), T)))))
+3816. opAppend(cons(X, cons(Y, cons(Z, cons(W, toList(insert_Nat(V, U, leaf)))))), T) -> cons(X, cons(Y, cons(Z, cons(W, cons(pair(V, U), T)))))
+3817. opAppend(cons(X, cons(Y, cons(Z, map(W, map(V, cons(U, nil)))))), T) -> cons(X, cons(Y, cons(Z, cons(app(W, app(V, U)), T))))
+3818. opAppend(cons(X, cons(Y, cons(Z, map(W, toList(insert_Nat(V, U, leaf)))))), T) -> cons(X, cons(Y, cons(Z, cons(app(W, pair(V, U)), T))))
+3819. opAppend(cons(X, cons(Y, toList(insert_Nat_case1(Z, W, leaf, V, U, leaf, true)))), T) -> cons(X, cons(Y, cons(pair(Z, W), cons(pair(V, U), T))))
+3820. opAppend(cons(X, cons(Y, map(Z, map(W, map(V, cons(U, nil)))))), T) -> cons(X, cons(Y, cons(app(Z, app(W, app(V, U))), T)))
+3821. opAppend(cons(X, cons(Y, map(Z, map(W, toList(insert_Nat(V, U, leaf)))))), T) -> cons(X, cons(Y, cons(app(Z, app(W, pair(V, U))), T)))
+3822. opAppend(toList(insert_Nat_case1(X, Y, leaf, Z, W, insert_Nat(V, U, leaf), true)), T) -> cons(pair(X, Y), cons(pair(Z, W), cons(pair(V, U), T)))
+3823. opAppend(cons(X, map(Y, map(Z, map(W, map(V, cons(U, nil)))))), T) -> cons(X, cons(app(Y, app(Z, app(W, app(V, U)))), T))
+3824. opAppend(cons(X, map(Y, map(Z, map(W, toList(insert_Nat(V, U, leaf)))))), T) -> cons(X, cons(app(Y, app(Z, app(W, pair(V, U)))), T))
+3825. opAppend(map(X, map(Y, map(Z, map(W, map(V, cons(U, nil)))))), T) -> cons(app(X, app(Y, app(Z, app(W, app(V, U))))), T)
+3826. opAppend(map(X, map(Y, map(Z, map(W, toList(insert_Nat(V, U, leaf)))))), T) -> cons(app(X, app(Y, app(Z, app(W, pair(V, U))))), T)
+3827. cons(true, cons(ltNat(X, Y), cons(ltNat(Z, Y), W))) = opAppend(map(lam1(suc(Y)), cons(zero, cons(suc(X), cons(suc(Z), nil)))), W)
+3828. cons(false, cons(ltNat(X, Y), cons(ltNat(X, Z), W))) = opAppend(map(lam2(suc(X)), cons(zero, cons(suc(Y), cons(suc(Z), nil)))), W)
+3829. keys(insert_Nat_case1(suc(suc(X)), Y, insert_Nat(Z, W, leaf), suc(zero), V, U, false)) -> cons(Z, cons(suc(zero), keys(insert_Nat(suc(suc(X)), Y, U))))
+3830. insert_Nat_case2(X, Y, Z, suc(suc(suc(zero))), W, branch(V, suc(suc(suc(zero))), U, T), true) -> branch(X, Y, Z, branch(V, suc(suc(suc(zero))), W, T))
+3831. insert_Nat_case1(suc(suc(suc(zero))), X, Y, zero, Z, branch(W, suc(suc(suc(zero))), V, U), false) -> branch(Y, zero, Z, branch(W, suc(suc(suc(zero))), X, U))
+3832. insert_Nat_case1(suc(suc(suc(zero))), X, Y, zero, Z, insert_Nat(suc(suc(suc(zero))), W, leaf), false) -> insert_Nat_case1(suc(suc(suc(zero))), X, Y, zero, Z, leaf, false)
+3833. insert_Nat(suc(suc(suc(zero))), X, insert_Nat(suc(suc(suc(zero))), Y, insert_Nat(zero, Z, leaf))) -> insert_Nat(suc(suc(suc(zero))), X, insert_Nat(zero, Z, leaf))
+3834. prop_InsertInsertWeak(pair(suc(suc(suc(zero))), X), pair(suc(suc(suc(zero))), Y), insert_Nat(zero, Z, leaf)) -> true
+3835. insert_Nat_case1(suc(suc(suc(zero))), X, Y, suc(zero), Z, branch(W, suc(suc(suc(zero))), V, U), false) -> branch(Y, suc(zero), Z, branch(W, suc(suc(suc(zero))), X, U))
+3836. insert_Nat_case1(suc(suc(suc(zero))), X, Y, suc(zero), Z, insert_Nat(suc(suc(suc(zero))), W, leaf), false) -> insert_Nat_case1(suc(suc(suc(zero))), X, Y, suc(zero), Z, leaf, false)
+3837. insert_Nat_case1(suc(suc(suc(zero))), X, Y, suc(suc(zero)), Z, branch(W, suc(suc(suc(zero))), V, U), false) -> branch(Y, suc(suc(zero)), Z, branch(W, suc(suc(suc(zero))), X, U))
+3838. insert_Nat_case1(suc(suc(suc(zero))), X, Y, suc(suc(zero)), Z, insert_Nat(suc(suc(suc(zero))), W, leaf), false) -> insert_Nat_case1(suc(suc(suc(zero))), X, Y, suc(suc(zero)), Z, leaf, false)
+3839. opEqTildeEq(insert_Nat(suc(suc(zero)), X, insert_Nat(suc(suc(suc(zero))), Y, leaf)), insert_Nat(suc(suc(zero)), X, insert_Nat(suc(suc(suc(zero))), Y, leaf))) -> prop_InsertInsertWeak(pair(suc(suc(suc(zero))), Y), pair(suc(suc(zero)), X), insert_Nat(suc(suc(suc(zero))), ?, leaf))
+3840. prop_InsertInsertWeak(pair(suc(suc(suc(zero))), X), pair(suc(suc(zero)), Y), insert_Nat(suc(suc(suc(zero))), Z, leaf)) ~> prop_InsertInsertWeak(pair(suc(suc(suc(zero))), X), pair(suc(suc(zero)), Y), insert_Nat(suc(suc(suc(zero))), ?, leaf))
+3841. prop_InsertInsertWeak(pair(suc(suc(zero)), X), pair(suc(suc(suc(zero))), Y), insert_Nat(suc(suc(suc(zero))), ?, leaf)) = prop_InsertInsertWeak(pair(suc(suc(suc(zero))), Y), pair(suc(suc(zero)), X), insert_Nat(suc(suc(suc(zero))), ?, leaf))
+3842. prop_InsertInsertWeak(pair(suc(suc(zero)), X), pair(suc(suc(suc(zero))), Y), insert_Nat(suc(suc(suc(zero))), Z, leaf)) ~> prop_InsertInsertWeak(pair(suc(suc(zero)), X), pair(suc(suc(suc(zero))), Y), insert_Nat(suc(suc(suc(zero))), ?, leaf))
+3843. opEqTildeEq(branch(leaf, X, zero, Y), insert_Nat_case1(Z, suc(W), leaf, V, U, T, true)) -> opAnd(opAnd(eqNat(X, Z), false), opEqTildeEq(Y, branch(leaf, V, U, T)))
+3844. eqList_Pair_Nat_Nat(cons(pair(X, zero), Y), toList(insert_Nat_case2(leaf, Z, suc(W), V, U, T, true))) -> opAnd(opAnd(eqNat(X, Z), false), eqList_Pair_Nat_Nat(Y, toList(insert_Nat(V, U, T))))
+3845. eqList_Pair_Nat_Nat(cons(pair(X, suc(Y)), Z), toList(insert_Nat_case2(leaf, W, zero, V, U, T, true))) -> opAnd(opAnd(eqNat(X, W), false), eqList_Pair_Nat_Nat(Z, toList(insert_Nat(V, U, T))))
+3846. all(fst_pa0, opAppend(opAppend(toList(insert_Nat_case2(leaf, X, Y, Z, W, V, true)), U), T)) -> opAnd(X, all(fst_pa0, opAppend(opAppend(toList(insert_Nat(Z, W, V)), U), T)))
+3847. map(fst_pa0, opAppend(opAppend(toList(insert_Nat_case2(leaf, X, Y, Z, W, V, true)), U), T)) -> cons(X, map(fst_pa0, opAppend(opAppend(toList(insert_Nat(Z, W, V)), U), T)))
+3848. opAppend(map(X, cons(Y, cons(Z, nil))), opAppend(cons(app(X, W), V), U)) -> opAppend(map(X, cons(Y, cons(Z, cons(W, nil)))), opAppend(V, U))
+3849. eqList_Pair_Nat_Nat(opAppend(opAppend(cons(pair(X, zero), Y), Z), W), cons(pair(V, suc(U)), T)) -> opAnd(opAnd(eqNat(X, V), false), eqList_Pair_Nat_Nat(opAppend(opAppend(Y, Z), W), T))
+3850. eqList_Pair_Nat_Nat(opAppend(cons(pair(X, zero), Y), Z), opAppend(cons(pair(W, suc(V)), U), T)) -> opAnd(opAnd(eqNat(X, W), false), eqList_Pair_Nat_Nat(opAppend(Y, Z), opAppend(U, T)))
+3851. eqList_Pair_Nat_Nat(cons(pair(X, zero), Y), opAppend(opAppend(cons(pair(Z, suc(W)), V), U), T)) -> opAnd(opAnd(eqNat(X, Z), false), eqList_Pair_Nat_Nat(Y, opAppend(opAppend(V, U), T)))
+3852. eqList_Pair_Nat_Nat(cons(pair(X, suc(Y)), Z), opAppend(opAppend(cons(pair(W, zero), V), U), T)) -> opAnd(opAnd(eqNat(X, W), false), eqList_Pair_Nat_Nat(Z, opAppend(opAppend(V, U), T)))
+3853. all(fst_pa0, opAppend(opAppend(opAppend(opAppend(cons(pair(X, Y), Z), W), V), U), T)) -> opAnd(X, all(fst_pa0, opAppend(opAppend(opAppend(opAppend(Z, W), V), U), T)))
+3854. map(fst_pa0, opAppend(opAppend(opAppend(opAppend(cons(pair(X, Y), Z), W), V), U), T)) -> cons(X, map(fst_pa0, opAppend(opAppend(opAppend(opAppend(Z, W), V), U), T)))
+3855. opAppend(map(X, cons(Y, cons(Z, nil))), opAppend(opAppend(map(X, W), V), U)) -> opAppend(opAppend(map(X, cons(Y, cons(Z, W))), V), U)
+3856. eqList_Pair_Nat_Nat(opAppend(opAppend(cons(pair(X, suc(Y)), Z), W), V), cons(pair(U, zero), T)) -> opAnd(opAnd(eqNat(X, U), false), eqList_Pair_Nat_Nat(opAppend(opAppend(Z, W), V), T))
+3857. opAppend(cons(X, map(Y, cons(Z, toList(insert_Nat(W, V, leaf))))), map(Y, U)) -> cons(X, map(Y, cons(Z, cons(pair(W, V), U))))
+3858. opAppend(map(X, cons(Y, map(Z, toList(insert_Nat(W, V, leaf))))), map(X, U)) -> map(X, cons(Y, cons(app(Z, pair(W, V)), U)))
+3859. opAppend(map(X, cons(Y, cons(Z, toList(insert_Nat(W, V, leaf))))), map(X, U)) -> map(X, cons(Y, cons(Z, cons(pair(W, V), U))))
+3860. cons(ltNat(ltNat(X, Y), Z), cons(ltNat(ltNat(W, suc(Y)), Z), V)) -> opAppend(map(lam1(Z), map(lam1(suc(Y)), cons(suc(X), cons(W, nil)))), V)
+3861. cons(ltNat(ltNat(X, Y), Z), cons(ltNat(ltNat(suc(X), W), Z), V)) -> opAppend(map(lam1(Z), map(lam2(suc(X)), cons(suc(Y), cons(W, nil)))), V)
+3862. cons(ltNat(X, ltNat(Y, Z)), cons(ltNat(X, ltNat(W, suc(Z))), V)) -> opAppend(map(lam2(X), map(lam1(suc(Z)), cons(suc(Y), cons(W, nil)))), V)
+3863. cons(ltNat(X, ltNat(Y, Z)), cons(ltNat(X, ltNat(suc(Y), W)), V)) -> opAppend(map(lam2(X), map(lam2(suc(Y)), cons(suc(Z), cons(W, nil)))), V)
+3864. opAnd(ltNat(ltNat(X, Y), zero), opAnd(ltNat(ltNat(Z, Y), zero), false)) = all(lam1(zero), opAppend(map(lam1(Y), cons(X, cons(Z, nil))), cons(zero, ?)))
+3865. opAnd(ltNat(ltNat(X, Y), zero), opAnd(ltNat(ltNat(X, Z), zero), false)) = all(lam1(zero), opAppend(map(lam2(X), cons(Y, cons(Z, nil))), cons(zero, ?)))
+3866. opAnd(ltNat(zero, ltNat(X, Y)), opAnd(ltNat(zero, ltNat(Z, Y)), false)) = all(lam2(zero), opAppend(map(lam1(Y), cons(X, cons(Z, nil))), cons(zero, ?)))

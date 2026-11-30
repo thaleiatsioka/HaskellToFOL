@@ -1,0 +1,203 @@
+Here is the input problem:
+  Axiom 1 (toList_1): toList(leaf) = nil.
+  Axiom 2 (valid_Nat_1): valid_Nat(leaf) = true.
+  Axiom 3 (opOrElse_1): opOrElse(nothing, X) = X.
+  Axiom 4 (implies_2): implies(true, X) = X.
+  Axiom 5 (implies_1): implies(false, X) = true.
+  Axiom 6 (map_1): map(X, nil) = nil.
+  Axiom 7 (eqMaybe_Nat_1): eqMaybe_Nat(nothing, nothing) = true.
+  Axiom 8 (above_Nat_1): above_Nat(X, leaf) = leaf.
+  Axiom 9 (below_Nat_1): below_Nat(X, leaf) = leaf.
+  Axiom 10 (fst_pa0_1): app(fst_pa0, X) = fst(X).
+  Axiom 11 (all_1): all(X, nil) = true.
+  Axiom 12 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 13 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 14 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 15 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 16 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 17 (leNat_1): leNat(zero, X) = true.
+  Axiom 18 (leNat_2): leNat(suc(X), zero) = false.
+  Axiom 19 (leNat_3): leNat(suc(X), suc(Y)) = leNat(X, Y).
+  Axiom 20 (opAnd_2): opAnd(true, X) = X.
+  Axiom 21 (opAnd_1): opAnd(false, X) = false.
+  Axiom 22 (union_Nat_1): union_Nat(leaf, X) = X.
+  Axiom 23 (find_Nat_1): find_Nat(X, leaf) = nothing.
+  Axiom 24 (ltNat_1): ltNat(zero, zero) = false.
+  Axiom 25 (ltNat_2): ltNat(zero, suc(X)) = true.
+  Axiom 26 (ltNat_3): ltNat(suc(X), zero) = false.
+  Axiom 27 (ltNat_4): ltNat(suc(X), suc(Y)) = ltNat(X, Y).
+  Axiom 28 (fst_1): fst(pair(X, Y)) = X.
+  Axiom 29 (opOrElse_2): opOrElse(just(X), Y) = just(X).
+  Axiom 30 (keys_1): keys(X) = map(fst_pa0, toList(X)).
+  Axiom 31 (eqMaybe_Nat_2): eqMaybe_Nat(nothing, just(X)) = false.
+  Axiom 32 (eqMaybe_Nat_3): eqMaybe_Nat(just(X), nothing) = false.
+  Axiom 33 (lam1_1): app(lam1(X), Y) = ltNat(Y, X).
+  Axiom 34 (lam2_1): app(lam2(X), Y) = ltNat(X, Y).
+  Axiom 35 (find_Nat_3): find_Nat_case2(X, Y, Z, true) = find_Nat(X, Y).
+  Axiom 36 (find_Nat_4): find_Nat_case2(X, Y, Z, false) = just(Z).
+  Axiom 37 (eqMaybe_Nat_4): eqMaybe_Nat(just(X), just(Y)) = eqNat(X, Y).
+  Axiom 38 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 39 (above_Nat_2): above_Nat_case1(X, Y, Z, W, V, true) = above_Nat(X, Y).
+  Axiom 40 (below_Nat_2): below_Nat_case1(X, Y, Z, W, V, true) = below_Nat(X, Y).
+  Axiom 41 (find_Nat_2): find_Nat_case1(X, Y, Z, W, V, true) = find_Nat(X, Y).
+  Axiom 42 (find_Nat_5): find_Nat_case1(X, Y, Z, W, V, false) = find_Nat_case2(X, W, V, ltNat(Z, X)).
+  Axiom 43 (map_2): map(X, cons(Y, Z)) = cons(app(X, Y), map(X, Z)).
+  Axiom 44 (all_2): all(X, cons(Y, Z)) = opAnd(app(X, Y), all(X, Z)).
+  Axiom 45 (union_Nat_2): union_Nat(branch(X, Y, Z, W), leaf) = branch(X, Y, Z, W).
+  Axiom 46 (below_Nat_3): below_Nat_case1(X, Y, Z, W, V, false) = branch(Y, Z, W, below_Nat(X, V)).
+  Axiom 47 (above_Nat_3): above_Nat_case1(X, Y, Z, W, V, false) = branch(above_Nat(X, Z), W, V, Y).
+  Axiom 48 (above_Nat_4): above_Nat(X, branch(Y, Z, W, V)) = above_Nat_case1(X, V, Y, Z, W, leNat(Z, X)).
+  Axiom 49 (below_Nat_4): below_Nat(X, branch(Y, Z, W, V)) = below_Nat_case1(X, Y, Z, W, V, leNat(X, Z)).
+  Axiom 50 (find_Nat_6): find_Nat(X, branch(Y, Z, W, V)) = find_Nat_case1(X, Y, Z, V, W, ltNat(X, Z)).
+  Axiom 51 (toList_2): toList(branch(X, Y, Z, W)) = opAppend(toList(X), opAppend(cons(pair(Y, Z), nil), toList(W))).
+  Axiom 52 (valid_Nat_2): valid_Nat(branch(X, Y, Z, W)) = opAnd(valid_Nat(X), opAnd(valid_Nat(W), opAnd(all(lam1(Y), keys(X)), all(lam2(Y), keys(W))))).
+  Axiom 53 (prop_FindUnion_1): prop_FindUnion(X, Y, Z) = implies(valid_Nat(Y), implies(valid_Nat(Z), eqMaybe_Nat(find_Nat(X, union_Nat(Y, Z)), opOrElse(find_Nat(X, Y), find_Nat(X, Z))))).
+  Axiom 54 (union_Nat_3): union_Nat(branch(X, Y, Z, W), branch(V, U, T, S)) = branch(union_Nat(X, below_Nat(Y, branch(V, U, T, S))), Y, Z, union_Nat(W, above_Nat(Y, branch(V, U, T, S)))).
+  Axiom 55 (reflexivity): equals(X, X) = true.
+  Axiom 56 (prop_FindUnion): equals(prop_FindUnion(X, Y, Z), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. toList(leaf) -> nil
+2. valid_Nat(leaf) -> true
+3. opOrElse(nothing, X) -> X
+4. implies(true, X) -> X
+5. implies(false, X) -> true
+6. map(X, nil) -> nil
+7. eqMaybe_Nat(nothing, nothing) -> true
+8. above_Nat(X, leaf) -> leaf
+9. below_Nat(X, leaf) -> leaf
+10. app(fst_pa0, X) -> fst(X)
+11. all(X, nil) -> true
+12. opAppend(nil, X) -> X
+13. eqNat(zero, zero) -> true
+14. eqNat(zero, suc(X)) -> false
+15. eqNat(suc(X), zero) -> false
+16. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+17. leNat(zero, X) -> true
+18. leNat(suc(X), zero) -> false
+19. leNat(suc(X), suc(Y)) -> leNat(X, Y)
+20. opAnd(true, X) -> X
+21. opAnd(false, X) -> false
+22. union_Nat(leaf, X) -> X
+23. find_Nat(X, leaf) -> nothing
+24. ltNat(zero, zero) -> false
+25. ltNat(zero, suc(X)) -> true
+26. ltNat(suc(X), zero) -> false
+27. ltNat(suc(X), suc(Y)) -> ltNat(X, Y)
+28. fst(pair(X, Y)) -> X
+29. opOrElse(just(X), Y) -> just(X)
+30. map(fst_pa0, toList(X)) -> keys(X)
+31. eqMaybe_Nat(nothing, just(X)) -> false
+32. eqMaybe_Nat(just(X), nothing) -> false
+33. app(lam1(X), Y) -> ltNat(Y, X)
+34. app(lam2(X), Y) -> ltNat(X, Y)
+35. find_Nat_case2(X, Y, Z, true) -> find_Nat(X, Y)
+36. find_Nat_case2(X, Y, Z, false) -> just(Z)
+37. eqMaybe_Nat(just(X), just(Y)) -> eqNat(X, Y)
+38. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+39. above_Nat_case1(X, Y, Z, W, V, true) -> above_Nat(X, Y)
+40. below_Nat_case1(X, Y, Z, W, V, true) -> below_Nat(X, Y)
+41. find_Nat_case1(X, Y, Z, W, V, true) -> find_Nat(X, Y)
+
+... [3740 lines omitted by hs2fol: run without an answer] ...
+
+3420. prop_FindUnion(zero, leaf, branch(X, zero, Y, branch(Z, suc(zero), suc(suc(Y)), W))) = prop_FindUnion(suc(zero), leaf, branch(X, zero, ?, branch(Z, suc(zero), suc(suc(Y)), W)))
+3421. prop_FindUnion(suc(zero), leaf, branch(X, suc(zero), Y, branch(Z, suc(suc(zero)), suc(Y), W))) = prop_FindUnion(suc(suc(zero)), leaf, branch(X, suc(zero), ?, branch(Z, suc(suc(zero)), suc(Y), W)))
+3422. prop_FindUnion(suc(zero), leaf, branch(below_Nat_case1(X, leaf, Y, Z, W, false), suc(zero), V, leaf)) ~> prop_FindUnion(suc(zero), leaf, branch(below_Nat_case1(X, leaf, Y, ?, W, false), suc(zero), V, leaf))
+3423. map(lam2(zero), cons(X, cons(X, cons(X, cons(suc(?), nil))))) = opAppend(map(lam1(X), cons(zero, cons(zero, cons(zero, nil)))), cons(true, nil))
+3424. prop_FindUnion(suc(zero), leaf, union_Nat(branch(X, zero, ?, leaf), branch(Y, suc(zero), Z, W))) = prop_FindUnion(zero, leaf, union_Nat(branch(X, zero, Z, leaf), branch(Y, suc(zero), Z, W)))
+3425. prop_FindUnion(zero, leaf, union_Nat(branch(X, zero, Y, leaf), branch(Z, suc(zero), Y, W))) = prop_FindUnion(suc(zero), union_Nat(branch(X, zero, ?, leaf), branch(Z, suc(zero), Y, W)), leaf)
+3426. prop_FindUnion(suc(suc(zero)), leaf, branch(branch(X, zero, suc(Y), Z), suc(suc(zero)), Y, W)) -> prop_FindUnion(zero, leaf, branch(branch(X, zero, suc(Y), Z), suc(suc(zero)), ?, W))
+3427. branch(below_Nat(suc(X), branch(Y, suc(zero), Z, W)), suc(X), V, union_Nat(U, above_Nat(suc(X), W))) -> union_Nat(branch(leaf, suc(X), V, U), branch(Y, suc(zero), Z, W))
+3428. branch(below_Nat(suc(zero), X), suc(zero), Y, union_Nat(Z, above_Nat(suc(zero), W))) -> union_Nat(branch(leaf, suc(zero), Y, Z), branch(X, suc(zero), ?, W))
+3429. union_Nat(branch(leaf, suc(zero), X, Y), branch(Z, suc(zero), W, V)) ~> union_Nat(branch(leaf, suc(zero), X, Y), branch(Z, suc(zero), ?, V))
+3430. union_Nat(branch(leaf, suc(zero), X, Y), branch(Z, suc(zero), ?, leaf)) -> branch(below_Nat(suc(zero), Z), suc(zero), X, union_Nat(Y, leaf))
+3431. union_Nat(branch(leaf, suc(zero), X, Y), branch(leaf, suc(zero), ?, Z)) -> branch(leaf, suc(zero), X, union_Nat(Y, above_Nat(suc(zero), Z)))
+3432. union_Nat(below_Nat_case1(X, leaf, suc(zero), Y, Z, false), branch(W, suc(zero), V, U)) ~> union_Nat(below_Nat_case1(X, leaf, suc(zero), Y, Z, false), branch(W, suc(zero), ?, U))
+3433. union_Nat(branch(leaf, suc(zero), X, Y), below_Nat_case1(Z, W, suc(zero), V, U, false)) ~> union_Nat(branch(leaf, suc(zero), X, Y), below_Nat_case1(Z, W, suc(zero), ?, U, false))
+3434. union_Nat(branch(leaf, suc(zero), X, Y), above_Nat_case1(Z, W, V, suc(zero), U, false)) ~> union_Nat(branch(leaf, suc(zero), X, Y), above_Nat_case1(Z, W, V, suc(zero), ?, false))
+3435. above_Nat(zero, union_Nat(branch(leaf, suc(zero), X, Y), branch(Z, suc(zero), ?, W))) -> above_Nat_case1(zero, union_Nat(Y, above_Nat(suc(zero), W)), below_Nat(suc(zero), Z), suc(zero), X, false)
+3436. union_Nat(below_Nat_case1(X, leaf, suc(zero), Y, Z, false), branch(W, suc(zero), ?, leaf)) -> branch(below_Nat(suc(zero), W), suc(zero), Y, union_Nat(below_Nat(X, Z), leaf))
+3437. union_Nat(branch(leaf, suc(zero), X, Y), above_Nat_case1(Z, leaf, W, suc(zero), ?, false)) -> branch(below_Nat(suc(zero), above_Nat(Z, W)), suc(zero), X, union_Nat(Y, leaf))
+3438. union_Nat(below_Nat_case1(X, leaf, suc(zero), Y, Z, false), branch(leaf, suc(zero), ?, W)) -> branch(leaf, suc(zero), Y, union_Nat(below_Nat(X, Z), above_Nat(suc(zero), W)))
+3439. union_Nat(branch(leaf, suc(zero), X, Y), below_Nat_case1(Z, leaf, suc(zero), ?, W, false)) -> branch(leaf, suc(zero), X, union_Nat(Y, above_Nat(suc(zero), below_Nat(Z, W))))
+3440. branch(below_Nat(suc(X), branch(Y, suc(zero), Z, leaf)), suc(X), W, union_Nat(V, leaf)) -> union_Nat(branch(leaf, suc(X), W, V), branch(Y, suc(zero), Z, leaf))
+3441. branch(branch(X, suc(zero), Y, leaf), suc(suc(Z)), W, union_Nat(V, leaf)) -> union_Nat(branch(leaf, suc(suc(Z)), W, V), branch(X, suc(zero), Y, leaf))
+3442. above_Nat(suc(zero), union_Nat(branch(leaf, suc(suc(X)), Y, Z), branch(W, suc(zero), V, leaf))) -> branch(leaf, suc(suc(X)), Y, union_Nat(Z, leaf))
+3443. find_Nat(suc(suc(zero)), union_Nat(branch(leaf, suc(suc(suc(X))), Y, Z), branch(W, suc(zero), V, leaf))) -> nothing
+3444. keys(union_Nat(branch(leaf, suc(suc(X)), Y, Z), branch(leaf, suc(zero), W, leaf))) -> cons(suc(zero), cons(suc(suc(X)), keys(union_Nat(Z, leaf))))
+3445. below_Nat(suc(suc(zero)), union_Nat(branch(leaf, suc(suc(X)), Y, Z), branch(W, suc(zero), V, leaf))) -> branch(W, suc(zero), V, leaf)
+3446. union_Nat(branch(leaf, suc(zero), X, Y), branch(branch(Z, W, V, U), suc(zero), ?, branch(Z, W, V, U))) -> union_Nat(branch(leaf, suc(zero), X, Y), branch(Z, W, V, U))
+3447. union_Nat(branch(leaf, suc(zero), X, Y), branch(branch(Z, zero, W, V), suc(zero), ?, V)) -> union_Nat(branch(leaf, suc(zero), X, Y), branch(Z, zero, W, V))
+3448. union_Nat(branch(leaf, suc(zero), X, Y), branch(branch(Z, suc(zero), W, V), suc(zero), ?, V)) -> union_Nat(branch(leaf, suc(zero), X, Y), branch(Z, suc(zero), ?, V))
+3449. above_Nat(suc(suc(X)), union_Nat(branch(leaf, suc(suc(zero)), Y, Z), branch(W, suc(zero), V, leaf))) -> above_Nat(suc(suc(X)), union_Nat(Z, leaf))
+3450. union_Nat(branch(leaf, suc(zero), X, Y), branch(Z, suc(zero), ?, branch(W, zero, V, U))) -> union_Nat(branch(leaf, suc(zero), X, Y), branch(Z, suc(zero), ?, U))
+3451. union_Nat(branch(leaf, suc(zero), X, Y), branch(Z, suc(zero), ?, branch(W, suc(zero), V, U))) -> union_Nat(branch(leaf, suc(zero), X, Y), branch(Z, suc(zero), ?, U))
+3452. union_Nat(branch(leaf, suc(zero), X, Y), branch(Z, suc(zero), ?, branch(Z, suc(W), V, U))) -> union_Nat(branch(leaf, suc(zero), X, Y), branch(Z, suc(W), V, U))
+3453. branch(leaf, suc(zero), X, union_Nat(Y, above_Nat(suc(zero), branch(leaf, suc(Z), W, V)))) -> union_Nat(branch(leaf, suc(zero), X, Y), branch(leaf, suc(Z), W, V))
+3454. branch(leaf, suc(zero), X, union_Nat(Y, branch(leaf, suc(suc(Z)), W, V))) -> union_Nat(branch(leaf, suc(zero), X, Y), branch(leaf, suc(suc(Z)), W, V))
+3455. cons(suc(zero), keys(union_Nat(X, above_Nat(suc(zero), branch(leaf, suc(Y), Z, W))))) -> keys(union_Nat(branch(leaf, suc(zero), ?, X), branch(leaf, suc(Y), Z, W)))
+3456. keys(union_Nat(branch(leaf, suc(zero), X, Y), branch(leaf, suc(Z), W, V))) ~> keys(union_Nat(branch(leaf, suc(zero), ?, Y), branch(leaf, suc(Z), W, V)))
+3457. branch(union_Nat(X, below_Nat(suc(Y), branch(Z, suc(zero), W, V))), suc(Y), U, above_Nat(suc(Y), V)) -> union_Nat(branch(X, suc(Y), U, leaf), branch(Z, suc(zero), W, V))
+3458. branch(union_Nat(X, below_Nat(suc(zero), Y)), suc(zero), Z, above_Nat(suc(zero), W)) -> union_Nat(branch(X, suc(zero), Z, leaf), branch(Y, suc(zero), ?, W))
+3459. union_Nat(branch(X, suc(zero), Y, leaf), branch(Z, suc(zero), W, V)) ~> union_Nat(branch(X, suc(zero), Y, leaf), branch(Z, suc(zero), ?, V))
+3460. union_Nat(branch(X, suc(zero), Y, leaf), branch(Z, suc(zero), ?, leaf)) -> branch(union_Nat(X, below_Nat(suc(zero), Z)), suc(zero), Y, leaf)
+3461. union_Nat(branch(X, suc(zero), Y, leaf), branch(leaf, suc(zero), ?, Z)) -> branch(union_Nat(X, leaf), suc(zero), Y, above_Nat(suc(zero), Z))
+3462. union_Nat(above_Nat_case1(X, leaf, Y, suc(zero), Z, false), branch(W, suc(zero), V, U)) ~> union_Nat(above_Nat_case1(X, leaf, Y, suc(zero), Z, false), branch(W, suc(zero), ?, U))
+3463. union_Nat(branch(X, suc(zero), Y, leaf), below_Nat_case1(Z, W, suc(zero), V, U, false)) ~> union_Nat(branch(X, suc(zero), Y, leaf), below_Nat_case1(Z, W, suc(zero), ?, U, false))
+3464. union_Nat(branch(X, suc(zero), Y, leaf), above_Nat_case1(Z, W, V, suc(zero), U, false)) ~> union_Nat(branch(X, suc(zero), Y, leaf), above_Nat_case1(Z, W, V, suc(zero), ?, false))
+3465. above_Nat(zero, union_Nat(branch(X, suc(zero), Y, leaf), branch(Z, suc(zero), ?, W))) -> above_Nat_case1(zero, above_Nat(suc(zero), W), union_Nat(X, below_Nat(suc(zero), Z)), suc(zero), Y, false)
+3466. union_Nat(above_Nat_case1(X, leaf, Y, suc(zero), Z, false), branch(W, suc(zero), ?, leaf)) -> branch(union_Nat(above_Nat(X, Y), below_Nat(suc(zero), W)), suc(zero), Z, leaf)
+3467. union_Nat(branch(X, suc(zero), Y, leaf), above_Nat_case1(Z, leaf, W, suc(zero), ?, false)) -> branch(union_Nat(X, below_Nat(suc(zero), above_Nat(Z, W))), suc(zero), Y, leaf)
+3468. union_Nat(branch(X, suc(zero), Y, leaf), below_Nat_case1(Z, leaf, suc(zero), ?, W, false)) -> branch(union_Nat(X, leaf), suc(zero), Y, above_Nat(suc(zero), below_Nat(Z, W)))
+3469. union_Nat(above_Nat_case1(X, leaf, Y, suc(zero), Z, false), branch(leaf, suc(zero), ?, W)) -> branch(union_Nat(above_Nat(X, Y), leaf), suc(zero), Z, above_Nat(suc(zero), W))
+3470. branch(union_Nat(X, below_Nat(suc(Y), branch(Z, suc(zero), W, leaf))), suc(Y), V, leaf) -> union_Nat(branch(X, suc(Y), V, leaf), branch(Z, suc(zero), W, leaf))
+3471. above_Nat(suc(suc(X)), union_Nat(branch(Y, suc(suc(zero)), Z, leaf), branch(W, suc(zero), V, leaf))) -> leaf
+3472. branch(union_Nat(X, branch(Y, suc(zero), Z, leaf)), suc(suc(W)), V, leaf) -> union_Nat(branch(X, suc(suc(W)), V, leaf), branch(Y, suc(zero), Z, leaf))
+3473. find_Nat(suc(suc(suc(X))), union_Nat(branch(Y, suc(suc(zero)), Z, leaf), branch(W, suc(zero), V, leaf))) -> nothing
+3474. above_Nat(suc(suc(X)), union_Nat(branch(Y, suc(suc(zero)), Z, leaf), branch(W, suc(zero), V, U))) -> above_Nat(suc(suc(X)), above_Nat(suc(suc(zero)), U))
+3475. union_Nat(branch(X, suc(zero), Y, leaf), branch(branch(Z, W, V, U), suc(zero), ?, branch(Z, W, V, U))) -> union_Nat(branch(X, suc(zero), Y, leaf), branch(Z, W, V, U))
+3476. union_Nat(branch(X, suc(zero), Y, leaf), branch(branch(Z, zero, W, V), suc(zero), ?, V)) -> union_Nat(branch(X, suc(zero), Y, leaf), branch(Z, zero, W, V))
+3477. union_Nat(branch(X, suc(zero), Y, leaf), branch(branch(Z, suc(zero), W, V), suc(zero), ?, V)) -> union_Nat(branch(X, suc(zero), Y, leaf), branch(Z, suc(zero), ?, V))
+3478. union_Nat(branch(X, suc(zero), Y, leaf), branch(Z, suc(zero), ?, branch(W, zero, V, U))) -> union_Nat(branch(X, suc(zero), Y, leaf), branch(Z, suc(zero), ?, U))
+3479. union_Nat(branch(X, suc(zero), Y, leaf), branch(Z, suc(zero), ?, branch(W, suc(zero), V, U))) -> union_Nat(branch(X, suc(zero), Y, leaf), branch(Z, suc(zero), ?, U))
+3480. union_Nat(branch(X, suc(zero), Y, leaf), branch(Z, suc(zero), ?, branch(Z, suc(W), V, U))) -> union_Nat(branch(X, suc(zero), Y, leaf), branch(Z, suc(W), V, U))
+3481. branch(union_Nat(X, leaf), suc(zero), Y, above_Nat(suc(zero), branch(leaf, suc(Z), W, V))) -> union_Nat(branch(X, suc(zero), Y, leaf), branch(leaf, suc(Z), W, V))
+3482. branch(union_Nat(X, leaf), suc(zero), Y, branch(leaf, suc(suc(Z)), W, V)) -> union_Nat(branch(X, suc(zero), Y, leaf), branch(leaf, suc(suc(Z)), W, V))
+3483. implies(valid_Nat(branch(X, suc(suc(Y)), ?, Z)), eqMaybe_Nat(find_Nat(suc(zero), X), opOrElse(find_Nat(suc(zero), X), nothing))) -> prop_FindUnion(suc(zero), branch(X, suc(suc(Y)), ?, Z), leaf)
+3484. prop_FindUnion(suc(zero), branch(X, suc(suc(Y)), Z, W), leaf) ~> prop_FindUnion(suc(zero), branch(X, suc(suc(Y)), ?, W), leaf)
+3485. prop_FindUnion(suc(zero), branch(leaf, suc(suc(X)), ?, Y), leaf) -> prop_FindUnion(zero, leaf, branch(leaf, suc(suc(X)), ?, Y))
+3486. prop_FindUnion(suc(zero), below_Nat_case1(X, Y, suc(suc(Z)), W, V, false), leaf) ~> prop_FindUnion(suc(zero), below_Nat_case1(X, Y, suc(suc(Z)), ?, V, false), leaf)
+3487. prop_FindUnion(suc(zero), above_Nat_case1(X, Y, Z, suc(suc(W)), V, false), leaf) ~> prop_FindUnion(suc(zero), above_Nat_case1(X, Y, Z, suc(suc(W)), ?, false), leaf)
+3488. prop_FindUnion(suc(zero), below_Nat_case1(X, leaf, suc(suc(Y)), ?, Z, false), leaf) -> prop_FindUnion(zero, leaf, below_Nat_case1(X, leaf, suc(suc(Y)), ?, Z, false))
+3489. prop_FindUnion(suc(zero), branch(branch(leaf, zero, ?, leaf), suc(suc(X)), ?, Y), leaf) -> prop_FindUnion(zero, leaf, branch(leaf, suc(suc(X)), ?, Y))
+3490. implies(valid_Nat(branch(X, suc(zero), ?, Y)), eqMaybe_Nat(find_Nat(suc(suc(Z)), Y), opOrElse(find_Nat(suc(suc(Z)), Y), nothing))) -> prop_FindUnion(suc(suc(Z)), branch(X, suc(zero), ?, Y), leaf)
+3491. prop_FindUnion(suc(suc(X)), branch(Y, suc(zero), Z, W), leaf) ~> prop_FindUnion(suc(suc(X)), branch(Y, suc(zero), ?, W), leaf)
+3492. prop_FindUnion(suc(suc(X)), branch(Y, suc(zero), ?, leaf), leaf) -> prop_FindUnion(suc(zero), leaf, branch(Y, suc(zero), zero, leaf))
+3493. prop_FindUnion(suc(suc(X)), below_Nat_case1(Y, Z, suc(zero), W, V, false), leaf) ~> prop_FindUnion(suc(suc(X)), below_Nat_case1(Y, Z, suc(zero), ?, V, false), leaf)
+3494. prop_FindUnion(suc(suc(X)), above_Nat_case1(Y, Z, W, suc(zero), V, false), leaf) ~> prop_FindUnion(suc(suc(X)), above_Nat_case1(Y, Z, W, suc(zero), ?, false), leaf)
+3495. prop_FindUnion(suc(suc(X)), above_Nat_case1(Y, leaf, Z, suc(zero), ?, false), leaf) -> prop_FindUnion(suc(zero), leaf, above_Nat_case1(Y, leaf, Z, suc(zero), zero, false))
+3496. prop_FindUnion(suc(suc(zero)), branch(X, suc(zero), ?, branch(Y, suc(suc(zero)), Z, W)), leaf) = prop_FindUnion(suc(zero), leaf, branch(X, suc(zero), Z, branch(Y, suc(suc(zero)), Z, W)))
+3497. prop_FindUnion(suc(suc(zero)), branch(X, suc(zero), ?, branch(Y, suc(suc(zero)), Z, W)), leaf) -> prop_FindUnion(suc(suc(zero)), leaf, branch(X, suc(zero), ?, branch(Y, suc(suc(zero)), Z, W)))
+3498. prop_FindUnion(suc(suc(X)), branch(branch(leaf, zero, ?, leaf), suc(zero), ?, Y), leaf) -> prop_FindUnion(suc(suc(X)), branch(leaf, suc(zero), ?, Y), leaf)
+3499. prop_FindUnion(suc(suc(suc(zero))), branch(X, suc(zero), ?, branch(Y, suc(suc(suc(zero))), Z, W)), leaf) = prop_FindUnion(suc(zero), leaf, branch(X, suc(zero), Z, branch(Y, suc(suc(suc(zero))), Z, W)))
+3500. map(lam1(suc(suc(suc(X)))), cons(Y, cons(Z, cons(suc(suc(zero)), W)))) -> map(lam1(suc(suc(suc(X)))), cons(Y, cons(Z, cons(zero, W))))
+3501. map(lam2(suc(suc(suc(X)))), cons(Y, cons(Z, cons(suc(suc(zero)), W)))) -> map(lam2(suc(suc(suc(X)))), cons(Y, cons(Z, cons(zero, W))))
+3502. opAppend(cons(X, map(lam2(zero), cons(Y, cons(Z, cons(suc(?), nil))))), W) -> cons(X, cons(ltNat(zero, Y), cons(ltNat(zero, Z), cons(true, W))))
+3503. map(lam2(zero), cons(suc(?), map(X, map(Y, map(Z, cons(W, nil)))))) -> cons(true, cons(ltNat(zero, app(X, app(Y, app(Z, W)))), nil))
+3504. opAppend(map(X, map(Y, cons(Z, cons(W, nil)))), opAppend(map(X, V), U)) -> opAppend(map(X, opAppend(map(Y, cons(Z, cons(W, nil))), V)), U)
+3505. opAppend(cons(X, map(Y, map(Z, cons(W, cons(V, nil))))), map(Y, U)) -> cons(X, map(Y, opAppend(map(Z, cons(W, cons(V, nil))), U)))
+3506. opAppend(map(X, cons(Y, map(Z, cons(W, cons(V, nil))))), map(X, U)) -> map(X, opAppend(cons(Y, map(Z, cons(W, cons(V, nil)))), U))
+3507. opAppend(cons(X, map(fst_pa0, map(fst_pa0, map(fst_pa0, cons(Y, cons(Z, nil)))))), W) -> cons(X, cons(fst(fst(fst(Y))), cons(fst(fst(fst(Z))), W)))
+3508. opAppend(map(X, map(Y, cons(Z, map(W, cons(V, nil))))), map(X, U)) -> map(X, opAppend(map(Y, cons(Z, map(W, cons(V, nil)))), U))
+3509. opAppend(map(X, map(Y, map(Z, cons(W, cons(V, nil))))), map(X, U)) -> map(X, opAppend(map(Y, map(Z, cons(W, cons(V, nil)))), U))
+3510. opAppend(cons(X, map(lam2(zero), cons(suc(?), cons(Y, cons(Z, nil))))), W) -> cons(X, cons(true, cons(ltNat(zero, Y), cons(ltNat(zero, Z), W))))
+3511. opAppend(map(lam2(zero), cons(suc(?), cons(X, map(Y, cons(Z, nil))))), W) -> cons(true, cons(ltNat(zero, X), cons(ltNat(zero, app(Y, Z)), W)))
+3512. map(lam1(suc(suc(suc(X)))), opAppend(opAppend(cons(suc(suc(zero)), Y), Z), W)) -> map(lam1(suc(suc(suc(X)))), opAppend(opAppend(cons(zero, Y), Z), W))
+3513. map(lam1(suc(suc(suc(X)))), opAppend(cons(Y, cons(suc(suc(zero)), Z)), W)) -> map(lam1(suc(suc(suc(X)))), opAppend(cons(Y, cons(zero, Z)), W))
+3514. map(lam2(suc(suc(suc(X)))), opAppend(opAppend(cons(suc(suc(zero)), Y), Z), W)) -> map(lam2(suc(suc(suc(X)))), opAppend(opAppend(cons(zero, Y), Z), W))
+3515. map(lam2(suc(suc(suc(X)))), opAppend(cons(Y, cons(suc(suc(zero)), Z)), W)) -> map(lam2(suc(suc(suc(X)))), opAppend(cons(Y, cons(zero, Z)), W))
+3516. opAppend(map(lam2(zero), cons(X, cons(suc(?), map(Y, cons(Z, nil))))), W) -> cons(ltNat(zero, X), cons(true, cons(ltNat(zero, app(Y, Z)), W)))
+3517. map(lam1(fst(fst(X))), map(lam2(Y), cons(Z, cons(Z, nil)))) = map(lam2(ltNat(Y, Z)), map(fst_pa0, map(fst_pa0, cons(X, cons(X, nil)))))
+3518. map(lam2(fst(fst(X))), map(lam2(Y), cons(Z, cons(Z, nil)))) = map(lam1(ltNat(Y, Z)), map(fst_pa0, map(fst_pa0, cons(X, cons(X, nil)))))
+3519. all(lam1(fst(fst(X))), map(lam2(Y), cons(Z, cons(Z, nil)))) = all(lam2(ltNat(Y, Z)), map(fst_pa0, map(fst_pa0, cons(X, cons(X, nil)))))

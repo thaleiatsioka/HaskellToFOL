@@ -71,7 +71,7 @@ opTable :: M.Map String String
 opTable = M.fromList
   [ ("++", "opAppend"), (".", "opCompose"), ("!!", "opIndex"), ("&&", "opAnd")
   , ("||", "opOr"), ("==>", "implies"), ("===", "opEqEqEq"), ("$", "opApply")
-  , ("<>", "opDiamond"), ("\\\\", "opDiff") ]
+  , ("<>", "opDiamond"), ("<|>", "opOrElse"), ("\\\\", "opDiff") ]
 
 charName :: Char -> String
 charName c = fromMaybe "Sym" (lookup c
@@ -111,7 +111,7 @@ conPref c = case c of
     | otherwise -> "op" ++ concatMap (\x -> if isAlphaNum x then [x] else charName x) c
 
 varPref :: Name -> String
-varPref x = case concatMap (\c -> if isAlphaNum c then [c] else if c == '\'' then "_p" else "_") (baseName x) of
+varPref x = case concatMap (\c -> if isAlphaNum c then [c] else if c == '\'' then "_p" else "_") (dropWhile (== '_') (baseName x)) of
   (c : cs) | isDigit c -> 'X' : c : cs
            | otherwise -> toUpper c : cs
   [] -> "X"

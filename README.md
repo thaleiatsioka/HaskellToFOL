@@ -20,8 +20,11 @@ HS2FOL-CEX: prop_hd_last ([1, 0]) (0)
 HS2FOL-VERIFY: VERIFIED (the property evaluates to False)
 ```
 
-Results on the Isabelle Quickcheck examples, compared with QuickCheck, are in
-[`results/REPORT.md`](results/REPORT.md).
+Benchmark results, compared with QuickCheck:
+
+* the Isabelle Quickcheck examples: [`results/REPORT.md`](results/REPORT.md)
+* the binary search trees of Hughes, "How to Specify It!" (44 properties ×
+  correct implementation + 8 bugs): [`results/HTS_REPORT.md`](results/HTS_REPORT.md)
 
 ## Building
 
@@ -173,8 +176,10 @@ The problem file carries the metadata needed for this in a
 | `prelude/Prelude.hs` | the hs2fol Prelude (embedded in the binary; mirrors GHC's semantics) |
 | `lib/Nat.hs` | Peano naturals used instead of `Int` |
 | `benchmarks/isabelle/` | Isabelle examples in Haskell (`Isabelle.hs`) and the QuickCheck baselines (`QC.hs`) |
+| `benchmarks/hts/` | "How to Specify It!": `v0`–`v8/BST.hs` (correct + 8 bugs), `Spec.hs` (properties), `QC.hs`, `paper_mttf.json` (the paper's measurements) |
 | `scripts/run_provers.py` | run all provers on all properties, map back and verify |
 | `scripts/report.py` | build `results/REPORT.md` |
+| `scripts/hts_run.py`, `scripts/hts_report.py` | run / report the "How to Specify It!" suite |
 | `results/isabelle/` | generated problems, raw prover outputs, JSON results |
 
 ## Reproducing the benchmark results
@@ -186,6 +191,13 @@ cd benchmarks/isabelle && ghc -O1 -outputdir /tmp/qc -o /tmp/qc/QC QC.hs && cd -
 /tmp/qc/QC 100 100   > results/isabelle/quickcheck_100.jsonl
 /tmp/qc/QC 20 10000  > results/isabelle/quickcheck_10000.jsonl
 python3 scripts/report.py benchmarks/isabelle/Isabelle.hs results/isabelle > results/REPORT.md
+
+# "How to Specify It!" (QuickCheck binaries per variant, then the provers)
+for i in 0 1 2 3 4 5 6 7 8; do (cd benchmarks/hts/v$i && ghc -O1 -i. -outputdir /tmp/hq$i -o /tmp/hq/QC$i QC.hs); done
+for i in 0 1 2 3 4 5 6 7 8; do /tmp/hq/QC$i v$i 100 100 >> results/hts/quickcheck_100.jsonl; done
+python3 scripts/hts_run.py results/hts --short 10 --long 60 --qc results/hts/quickcheck_100.jsonl
+# (10,000-test QuickCheck runs: QC$i v$i 20 10000 PROP ... for the pairs of interest)
+python3 scripts/hts_report.py results/hts > results/HTS_REPORT.md
 ```
 
 ## Limitations

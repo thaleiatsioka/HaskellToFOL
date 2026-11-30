@@ -1,0 +1,203 @@
+Here is the input problem:
+  Axiom 1 (not_2): not(true) = false.
+  Axiom 2 (not_1): not(false) = true.
+  Axiom 3 (valid_Nat_1): valid_Nat(leaf) = true.
+  Axiom 4 (toList_1): toList(leaf) = nil.
+  Axiom 5 (implies_2): implies(true, X) = X.
+  Axiom 6 (implies_1): implies(false, X) = true.
+  Axiom 7 (map_1): map(X, nil) = nil.
+  Axiom 8 (filter_1): filter(X, nil) = nil.
+  Axiom 9 (all_1): all(X, nil) = true.
+  Axiom 10 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 11 (union_1): union(leaf, X) = X.
+  Axiom 12 (delete_Nat_1): delete_Nat(X, leaf) = leaf.
+  Axiom 13 (eqList_Pair_Nat_Nat_1): eqList_Pair_Nat_Nat(nil, nil) = true.
+  Axiom 14 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 15 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 16 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 17 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 18 (opAnd_2): opAnd(true, X) = X.
+  Axiom 19 (opAnd_1): opAnd(false, X) = false.
+  Axiom 20 (ltNat_1): ltNat(zero, zero) = false.
+  Axiom 21 (ltNat_2): ltNat(zero, suc(X)) = true.
+  Axiom 22 (ltNat_3): ltNat(suc(X), zero) = false.
+  Axiom 23 (ltNat_4): ltNat(suc(X), suc(Y)) = ltNat(X, Y).
+  Axiom 24 (fst_pa0_1): app(fst_pa0, X) = fst(X).
+  Axiom 25 (fst_1): fst(pair(X, Y)) = X.
+  Axiom 26 (neqNat_1): neqNat(X, Y) = not(eqNat(X, Y)).
+  Axiom 27 (keys_1): keys(X) = map(fst_pa0, toList(X)).
+  Axiom 28 (lam3_1): app(lam3(X), Y) = neqNat(Y, X).
+  Axiom 29 (filter_pa1_1): app(filter_pa1(X), Y) = filter(X, Y).
+  Axiom 30 (lam1_1): app(lam1(X), Y) = ltNat(Y, X).
+  Axiom 31 (lam2_1): app(lam2(X), Y) = ltNat(X, Y).
+  Axiom 32 (deleteKey_Nat_1): deleteKey_Nat(X) = filter_pa1(opCompose_pa2(lam3(X), fst_pa0)).
+  Axiom 33 (filter_2): filter_case1(X, Y, Z, false) = filter(X, Y).
+  Axiom 34 (eqList_Pair_Nat_Nat_2): eqList_Pair_Nat_Nat(nil, cons(X, Y)) = false.
+  Axiom 35 (eqList_Pair_Nat_Nat_3): eqList_Pair_Nat_Nat(cons(X, Y), nil) = false.
+  Axiom 36 (filter_3): filter_case1(X, Y, Z, true) = cons(Z, filter(X, Y)).
+  Axiom 37 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 38 (opCompose_1): opCompose(X, Y, Z) = app(X, app(Y, Z)).
+  Axiom 39 (opCompose_pa2_1): app(opCompose_pa2(X, Y), Z) = opCompose(X, Y, Z).
+  Axiom 40 (filter_4): filter(X, cons(Y, Z)) = filter_case1(X, Z, Y, app(X, Y)).
+  Axiom 41 (delete_Nat_4): delete_Nat_case2(X, Y, Z, W, V, false) = union(X, V).
+  Axiom 42 (union_2): union(branch(X, Y, Z, W), leaf) = branch(X, Y, Z, W).
+  Axiom 43 (eqList_Pair_Nat_Nat_4): eqList_Pair_Nat_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqPair_Nat_Nat(X, Z), eqList_Pair_Nat_Nat(Y, W)).
+  Axiom 44 (eqPair_Nat_Nat_1): eqPair_Nat_Nat(pair(X, Y), pair(Z, W)) = opAnd(eqNat(X, Z), eqNat(Y, W)).
+  Axiom 45 (all_2): all(X, cons(Y, Z)) = opAnd(app(X, Y), all(X, Z)).
+  Axiom 46 (delete_Nat_3): delete_Nat_case2(X, Y, Z, W, V, true) = branch(X, Y, Z, delete_Nat(W, V)).
+  Axiom 47 (delete_Nat_2): delete_Nat_case1(X, Y, Z, W, V, true) = branch(delete_Nat(X, Y), Z, W, V).
+  Axiom 48 (map_2): map(X, cons(Y, Z)) = cons(app(X, Y), map(X, Z)).
+  Axiom 49 (delete_Nat_6): delete_Nat(X, branch(Y, Z, W, V)) = delete_Nat_case1(X, Y, Z, W, V, ltNat(X, Z)).
+  Axiom 50 (delete_Nat_5): delete_Nat_case1(X, Y, Z, W, V, false) = delete_Nat_case2(Y, Z, W, X, V, ltNat(Z, X)).
+  Axiom 51 (toList_2): toList(branch(X, Y, Z, W)) = opAppend(toList(X), opAppend(cons(pair(Y, Z), nil), toList(W))).
+  Axiom 52 (union_3): union(branch(X, Y, Z, W), branch(V, U, T, S)) = branch(X, Y, Z, branch(union(W, V), U, T, S)).
+  Axiom 53 (prop_DeleteModel_1): prop_DeleteModel(X, Y) = implies(valid_Nat(Y), eqList_Pair_Nat_Nat(toList(delete_Nat(X, Y)), app(deleteKey_Nat(X), toList(Y)))).
+  Axiom 54 (valid_Nat_2): valid_Nat(branch(X, Y, Z, W)) = opAnd(valid_Nat(X), opAnd(valid_Nat(W), opAnd(all(lam1(Y), keys(X)), all(lam2(Y), keys(W))))).
+  Axiom 55 (reflexivity): equals(X, X) = true.
+  Axiom 56 (prop_DeleteModel): equals(prop_DeleteModel(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. not(true) -> false
+2. not(false) -> true
+3. valid_Nat(leaf) -> true
+4. toList(leaf) -> nil
+5. implies(true, X) -> X
+6. implies(false, X) -> true
+7. map(X, nil) -> nil
+8. filter(X, nil) -> nil
+9. all(X, nil) -> true
+10. opAppend(nil, X) -> X
+11. union(leaf, X) -> X
+12. delete_Nat(X, leaf) -> leaf
+13. eqList_Pair_Nat_Nat(nil, nil) -> true
+14. eqNat(zero, zero) -> true
+15. eqNat(zero, suc(X)) -> false
+16. eqNat(suc(X), zero) -> false
+17. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+18. opAnd(true, X) -> X
+19. opAnd(false, X) -> false
+20. ltNat(zero, zero) -> false
+21. ltNat(zero, suc(X)) -> true
+22. ltNat(suc(X), zero) -> false
+23. ltNat(suc(X), suc(Y)) -> ltNat(X, Y)
+24. app(fst_pa0, X) -> fst(X)
+25. fst(pair(X, Y)) -> X
+26. not(eqNat(X, Y)) -> neqNat(X, Y)
+27. map(fst_pa0, toList(X)) -> keys(X)
+28. app(lam3(X), Y) -> neqNat(Y, X)
+29. app(filter_pa1(X), Y) -> filter(X, Y)
+30. app(lam1(X), Y) -> ltNat(Y, X)
+31. app(lam2(X), Y) -> ltNat(X, Y)
+32. filter_pa1(opCompose_pa2(lam3(X), fst_pa0)) -> deleteKey_Nat(X)
+33. filter_case1(X, Y, Z, false) -> filter(X, Y)
+34. eqList_Pair_Nat_Nat(nil, cons(X, Y)) -> false
+35. eqList_Pair_Nat_Nat(cons(X, Y), nil) -> false
+36. cons(X, filter(Y, Z)) -> filter_case1(Y, Z, X, true)
+37. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+38. app(X, app(Y, Z)) -> opCompose(X, Y, Z)
+39. app(opCompose_pa2(X, Y), Z) -> opCompose(X, Y, Z)
+40. filter_case1(X, Y, Z, app(X, Z)) -> filter(X, cons(Z, Y))
+41. delete_Nat_case2(X, Y, Z, W, V, false) -> union(X, V)
+
+... [3855 lines omitted by hs2fol: run without an answer] ...
+
+3780. map(lam1(suc(zero)), cons(suc(zero), cons(suc(X), cons(suc(X), nil)))) -> map(lam1(zero), cons(zero, cons(X, cons(X, nil))))
+3781. map(lam2(suc(X)), cons(zero, cons(suc(zero), cons(suc(zero), nil)))) = map(lam1(zero), cons(zero, cons(X, cons(X, nil))))
+3782. opAppend(map(deleteKey_Nat(X), cons(Y, cons(Z, cons(nil, nil)))), W) -> opAppend(map(deleteKey_Nat(X), cons(Y, cons(Z, nil))), cons(nil, W))
+3783. cons(app(deleteKey_Nat(X), Y), cons(nil, cons(app(deleteKey_Nat(X), Z), W))) -> opAppend(map(deleteKey_Nat(X), cons(Y, cons(nil, cons(Z, nil)))), W)
+3784. opAnd(nil, all(opCompose_pa2(opCompose_pa2(deleteKey_Nat(X), filter_pa1(Y)), filter_pa1(Z)), W)) -> all(opCompose_pa2(opCompose_pa2(deleteKey_Nat(X), filter_pa1(Y)), filter_pa1(Z)), cons(nil, W))
+3785. opAnd(nil, all(opCompose_pa2(opCompose_pa2(filter_pa1(X), deleteKey_Nat(Y)), filter_pa1(Z)), W)) -> all(opCompose_pa2(opCompose_pa2(filter_pa1(X), deleteKey_Nat(Y)), filter_pa1(Z)), cons(nil, W))
+3786. cons(nil, map(opCompose_pa2(opCompose_pa2(deleteKey_Nat(X), filter_pa1(Y)), filter_pa1(Z)), W)) -> map(opCompose_pa2(opCompose_pa2(deleteKey_Nat(X), filter_pa1(Y)), filter_pa1(Z)), cons(nil, W))
+3787. cons(nil, map(opCompose_pa2(opCompose_pa2(filter_pa1(X), deleteKey_Nat(Y)), filter_pa1(Z)), W)) -> map(opCompose_pa2(opCompose_pa2(filter_pa1(X), deleteKey_Nat(Y)), filter_pa1(Z)), cons(nil, W))
+3788. filter(opCompose_pa2(opCompose_pa2(deleteKey_Nat(X), filter_pa1(Y)), filter_pa1(Z)), cons(nil, W)) -> filter_case1(opCompose_pa2(opCompose_pa2(deleteKey_Nat(X), filter_pa1(Y)), filter_pa1(Z)), W, nil, nil)
+3789. filter(opCompose_pa2(opCompose_pa2(filter_pa1(X), deleteKey_Nat(Y)), filter_pa1(Z)), cons(nil, W)) -> filter_case1(opCompose_pa2(opCompose_pa2(filter_pa1(X), deleteKey_Nat(Y)), filter_pa1(Z)), W, nil, nil)
+3790. all(lam1(zero), filter_case1(lam3(suc(suc(X))), cons(suc(zero), Y), Z, true)) -> opAnd(ltNat(Z, zero), false)
+3791. all(lam1(zero), filter_case1(lam1(suc(suc(X))), cons(suc(zero), Y), Z, true)) -> opAnd(ltNat(Z, zero), false)
+3792. opAppend(map(lam2(X), cons(zero, cons(zero, nil))), cons(false, nil)) = map(lam1(zero), cons(X, cons(X, cons(zero, nil))))
+3793. map(lam2(zero), cons(X, cons(X, cons(zero, nil)))) = opAppend(map(lam1(X), cons(zero, cons(zero, nil))), cons(false, nil))
+3794. cons(opCompose(X, lam1(Y), Z), cons(opCompose(X, lam2(Z), W), V)) -> opAppend(map(X, map(lam2(Z), cons(Y, cons(W, nil)))), V)
+3795. cons(opCompose(X, lam2(Y), Z), cons(opCompose(X, lam1(Z), W), V)) -> opAppend(map(X, map(lam1(Z), cons(Y, cons(W, nil)))), V)
+3796. cons(opCompose(X, lam2(Y), Z), cons(opCompose(X, lam1(W), Y), V)) -> opAppend(map(X, map(lam2(Y), cons(Z, cons(W, nil)))), V)
+3797. cons(opCompose(X, lam1(Y), Z), cons(opCompose(X, lam2(W), Y), V)) -> opAppend(map(X, map(lam1(Y), cons(Z, cons(W, nil)))), V)
+3798. all(opCompose_pa2(lam3(zero), fst_pa0), opAppend(opAppend(cons(pair(zero, ?), X), Y), Z)) -> false
+3799. all(opCompose_pa2(lam1(zero), fst_pa0), opAppend(opAppend(cons(pair(zero, ?), X), Y), Z)) -> false
+3800. all(opCompose_pa2(lam1(zero), fst_pa0), toList(delete_Nat_case2(leaf, suc(X), ?, Y, Z, true))) -> false
+3801. all(opCompose_pa2(lam2(zero), fst_pa0), opAppend(opAppend(cons(pair(zero, ?), X), Y), Z)) -> false
+3802. cons(neqNat(X, Y), cons(neqNat(Z, Y), cons(neqNat(W, Y), V))) -> opAppend(map(lam3(Y), cons(X, cons(Z, cons(W, nil)))), V)
+3803. cons(filter(X, Y), cons(filter(X, Z), cons(filter(X, W), V))) -> opAppend(map(filter_pa1(X), cons(Y, cons(Z, cons(W, nil)))), V)
+3804. cons(ltNat(X, Y), cons(ltNat(Z, Y), cons(ltNat(W, Y), V))) -> opAppend(map(lam1(Y), cons(X, cons(Z, cons(W, nil)))), V)
+3805. cons(ltNat(X, Y), cons(ltNat(X, Z), cons(ltNat(X, W), V))) -> opAppend(map(lam2(X), cons(Y, cons(Z, cons(W, nil)))), V)
+3806. all(opCompose_pa2(lam1(zero), fst_pa0), opAppend(toList(branch(leaf, suc(X), ?, Y)), Z)) -> false
+3807. eqList_Pair_Nat_Nat(nil, opCompose(deleteKey_Nat(zero), deleteKey_Nat(zero), toList(branch(leaf, suc(X), Y, Z)))) -> false
+3808. eqList_Pair_Nat_Nat(opCompose(deleteKey_Nat(zero), deleteKey_Nat(zero), toList(branch(leaf, suc(X), Y, Z))), nil) -> false
+3809. opAnd(eqPair_Nat_Nat(app(X, Y), Z), opAnd(eqPair_Nat_Nat(app(X, W), V), true)) -> eqList_Pair_Nat_Nat(map(X, cons(Y, cons(W, nil))), cons(Z, cons(V, nil)))
+3810. opAnd(eqPair_Nat_Nat(X, app(Y, Z)), opAnd(eqPair_Nat_Nat(W, app(Y, V)), true)) -> eqList_Pair_Nat_Nat(cons(X, cons(W, nil)), map(Y, cons(Z, cons(V, nil))))
+3811. ltNat(opCompose(X, Y, opCompose(Z, W, opCompose(V, lam2(U), T))), S) -> opCompose(lam1(S), X, opCompose(Y, Z, opCompose(W, V, ltNat(U, T))))
+3812. filter(X, opCompose(Y, Z, opCompose(W, V, opCompose(U, lam2(T), S)))) -> opCompose(filter_pa1(X), Y, opCompose(Z, W, opCompose(V, U, ltNat(T, S))))
+3813. ltNat(X, opCompose(Y, Z, opCompose(W, V, opCompose(U, lam2(T), S)))) -> opCompose(lam2(X), Y, opCompose(Z, W, opCompose(V, U, ltNat(T, S))))
+3814. filter_case1(filter_pa1(lam3(suc(X))), Y, cons(zero, Z), filter_case1(lam3(suc(X)), Z, zero, true)) -> filter(filter_pa1(lam3(suc(X))), cons(cons(zero, Z), Y))
+3815. filter_case1(filter_pa1(lam3(suc(X))), Y, cons(zero, nil), cons(zero, nil)) -> filter(filter_pa1(lam3(suc(X))), cons(cons(zero, nil), Y))
+3816. filter_case1(filter_pa1(lam3(suc(X))), Y, cons(zero, cons(zero, nil)), cons(zero, cons(zero, nil))) -> filter(filter_pa1(lam3(suc(X))), cons(cons(zero, cons(zero, nil)), Y))
+3817. filter_case1(filter_pa1(lam3(zero)), X, cons(suc(Y), Z), filter_case1(lam3(zero), Z, suc(Y), true)) -> filter(filter_pa1(lam3(zero)), cons(cons(suc(Y), Z), X))
+3818. filter_case1(filter_pa1(lam3(zero)), X, cons(suc(Y), nil), cons(suc(Y), nil)) -> filter(filter_pa1(lam3(zero)), cons(cons(suc(Y), nil), X))
+3819. filter_case1(filter_pa1(lam1(suc(X))), Y, cons(zero, Z), filter_case1(lam1(suc(X)), Z, zero, true)) -> filter(filter_pa1(lam1(suc(X))), cons(cons(zero, Z), Y))
+3820. filter_case1(filter_pa1(lam1(suc(X))), Y, cons(zero, nil), cons(zero, nil)) -> filter(filter_pa1(lam1(suc(X))), cons(cons(zero, nil), Y))
+3821. filter_case1(filter_pa1(lam1(suc(X))), Y, cons(zero, cons(zero, nil)), cons(zero, cons(zero, nil))) -> filter(filter_pa1(lam1(suc(X))), cons(cons(zero, cons(zero, nil)), Y))
+3822. filter_case1(filter_pa1(lam2(zero)), X, cons(suc(Y), Z), filter_case1(lam2(zero), Z, suc(Y), true)) -> filter(filter_pa1(lam2(zero)), cons(cons(suc(Y), Z), X))
+3823. filter_case1(filter_pa1(lam2(zero)), X, cons(suc(Y), nil), cons(suc(Y), nil)) -> filter(filter_pa1(lam2(zero)), cons(cons(suc(Y), nil), X))
+3824. map(lam2(suc(zero)), cons(suc(suc(?)), cons(zero, cons(X, nil)))) -> cons(true, cons(false, cons(ltNat(suc(zero), X), nil)))
+3825. all(opCompose_pa2(lam3(zero), fst_pa0), opAppend(filter_case1(X, Y, pair(zero, ?), true), Z)) -> false
+3826. all(opCompose_pa2(lam1(zero), fst_pa0), opAppend(filter_case1(X, Y, pair(zero, ?), true), Z)) -> false
+3827. all(opCompose_pa2(lam2(zero), fst_pa0), opAppend(filter_case1(X, Y, pair(zero, ?), true), Z)) -> false
+3828. all(opCompose_pa2(lam2(suc(X)), fst_pa0), toList(delete_Nat_case2(leaf, zero, ?, Y, Z, true))) -> false
+3829. opCompose(X, deleteKey_Nat(zero), toList(delete_Nat_case2(leaf, zero, Y, Z, W, true))) -> opCompose(X, deleteKey_Nat(zero), toList(delete_Nat(Z, W)))
+3830. opCompose(X, deleteKey_Nat(zero), opAppend(toList(branch(leaf, zero, Y, Z)), W)) -> opCompose(X, deleteKey_Nat(zero), opAppend(toList(Z), W))
+3831. all(opCompose_pa2(lam2(suc(X)), fst_pa0), opAppend(toList(branch(leaf, zero, ?, Y)), Z)) -> false
+3832. delete_Nat(zero, union(branch(X, zero, Y, Z), delete_Nat_case2(W, V, U, T, S, true))) -> union(X, delete_Nat_case2(union(Z, W), V, U, T, S, true))
+3833. opCompose(lam2(opCompose(X, fst_pa0, Y)), Z, filter_case1(filter_pa1(W), V, nil, nil)) = opCompose(lam1(opCompose(Z, filter_pa1(filter_pa1(W)), cons(nil, V))), X, fst(Y))
+3834. opCompose(lam1(opCompose(X, fst_pa0, Y)), Z, filter_case1(filter_pa1(W), V, nil, nil)) = opCompose(lam2(opCompose(Z, filter_pa1(filter_pa1(W)), cons(nil, V))), X, fst(Y))
+3835. opCompose(lam2(opCompose(X, filter_pa1(lam3(suc(Y))), cons(zero, Z))), W, V) = opCompose(lam1(app(W, V)), X, filter_case1(lam3(suc(Y)), Z, zero, true))
+3836. opCompose(lam2(opCompose(X, filter_pa1(lam3(zero)), cons(suc(Y), Z))), W, V) = opCompose(lam1(app(W, V)), X, filter_case1(lam3(zero), Z, suc(Y), true))
+3837. opCompose(lam2(opCompose(X, filter_pa1(lam1(suc(Y))), cons(zero, Z))), W, V) = opCompose(lam1(app(W, V)), X, filter_case1(lam1(suc(Y)), Z, zero, true))
+3838. opCompose(lam2(opCompose(X, filter_pa1(lam2(zero)), cons(suc(Y), Z))), W, V) = opCompose(lam1(app(W, V)), X, filter_case1(lam2(zero), Z, suc(Y), true))
+3839. opCompose(lam1(opCompose(X, filter_pa1(lam3(suc(Y))), cons(zero, Z))), W, V) = opCompose(lam2(app(W, V)), X, filter_case1(lam3(suc(Y)), Z, zero, true))
+3840. opCompose(lam1(opCompose(X, filter_pa1(lam3(zero)), cons(suc(Y), Z))), W, V) = opCompose(lam2(app(W, V)), X, filter_case1(lam3(zero), Z, suc(Y), true))
+3841. opCompose(lam1(opCompose(X, filter_pa1(lam1(suc(Y))), cons(zero, Z))), W, V) = opCompose(lam2(app(W, V)), X, filter_case1(lam1(suc(Y)), Z, zero, true))
+3842. opCompose(lam1(opCompose(X, filter_pa1(lam2(zero)), cons(suc(Y), Z))), W, V) = opCompose(lam2(app(W, V)), X, filter_case1(lam2(zero), Z, suc(Y), true))
+3843. opAppend(cons(X, cons(Y, map(fst_pa0, cons(Z, cons(W, nil))))), V) -> cons(X, cons(Y, cons(fst(Z), cons(fst(W), V))))
+3844. filter_case1(lam2(suc(X)), opAppend(filter_case1(Y, Z, zero, true), W), V, true) -> filter_case1(lam2(suc(X)), opAppend(filter(Y, Z), W), V, true)
+3845. filter_case1(lam2(suc(X)), opAppend(opAppend(cons(zero, Y), Z), W), V, true) -> filter_case1(lam2(suc(X)), opAppend(opAppend(Y, Z), W), V, true)
+3846. opCompose(X, filter_pa1(lam2(suc(Y))), opAppend(filter_case1(Z, W, zero, true), V)) -> opCompose(X, filter_pa1(lam2(suc(Y))), opAppend(filter(Z, W), V))
+3847. filter(lam2(suc(X)), opAppend(opAppend(filter_case1(Y, Z, zero, true), W), V)) -> filter(lam2(suc(X)), opAppend(opAppend(filter(Y, Z), W), V))
+3848. filter(lam2(suc(X)), opAppend(opAppend(opAppend(cons(zero, Y), Z), W), V)) -> filter(lam2(suc(X)), opAppend(opAppend(opAppend(Y, Z), W), V))
+3849. opCompose(X, filter_pa1(lam2(suc(Y))), opAppend(opAppend(cons(zero, Z), W), V)) -> opCompose(X, filter_pa1(lam2(suc(Y))), opAppend(opAppend(Z, W), V))
+3850. all(lam3(suc(X)), opAppend(cons(Y, filter_case1(Z, W, zero, true)), V)) -> all(lam3(suc(X)), opAppend(filter_case1(Z, W, Y, true), V))
+3851. all(lam3(suc(X)), opAppend(opAppend(filter_case1(Y, Z, zero, true), W), V)) -> all(lam3(suc(X)), opAppend(opAppend(filter(Y, Z), W), V))
+3852. all(lam3(suc(X)), opAppend(opAppend(opAppend(cons(zero, Y), Z), W), V)) -> all(lam3(suc(X)), opAppend(opAppend(opAppend(Y, Z), W), V))
+3853. all(lam3(suc(X)), opAppend(opAppend(cons(Y, cons(zero, Z)), W), V)) -> all(lam3(suc(X)), opAppend(opAppend(cons(Y, Z), W), V))
+3854. all(lam3(suc(X)), opAppend(cons(Y, cons(Z, cons(zero, W))), V)) -> all(lam3(suc(X)), opAppend(cons(Y, cons(Z, W)), V))
+3855. all(lam3(suc(X)), cons(Y, cons(Z, filter_case1(W, V, zero, true)))) -> all(lam3(suc(X)), cons(Y, filter_case1(W, V, Z, true)))
+3856. all(lam3(suc(X)), cons(Y, cons(Z, cons(W, cons(zero, V))))) -> all(lam3(suc(X)), cons(Y, cons(Z, cons(W, V))))
+3857. all(lam1(suc(X)), opAppend(cons(Y, filter_case1(Z, W, zero, true)), V)) -> all(lam1(suc(X)), opAppend(filter_case1(Z, W, Y, true), V))
+3858. all(lam1(suc(X)), opAppend(opAppend(filter_case1(Y, Z, zero, true), W), V)) -> all(lam1(suc(X)), opAppend(opAppend(filter(Y, Z), W), V))
+3859. all(lam1(suc(X)), opAppend(opAppend(opAppend(cons(zero, Y), Z), W), V)) -> all(lam1(suc(X)), opAppend(opAppend(opAppend(Y, Z), W), V))
+3860. all(lam1(suc(X)), opAppend(opAppend(cons(Y, cons(zero, Z)), W), V)) -> all(lam1(suc(X)), opAppend(opAppend(cons(Y, Z), W), V))
+3861. all(lam1(suc(X)), opAppend(cons(Y, cons(Z, cons(zero, W))), V)) -> all(lam1(suc(X)), opAppend(cons(Y, cons(Z, W)), V))
+3862. all(lam1(suc(X)), cons(Y, cons(Z, filter_case1(W, V, zero, true)))) -> all(lam1(suc(X)), cons(Y, filter_case1(W, V, Z, true)))
+3863. all(lam1(suc(X)), cons(Y, cons(Z, cons(W, cons(zero, V))))) -> all(lam1(suc(X)), cons(Y, cons(Z, cons(W, V))))
+3864. filter_case1(opCompose_pa2(lam1(zero), fst_pa0), cons(pair(suc(X), Y), Z), W, true) -> filter_case1(opCompose_pa2(lam1(zero), fst_pa0), Z, W, true)
+3865. filter(opCompose_pa2(lam1(zero), fst_pa0), opAppend(cons(pair(suc(X), Y), Z), W)) -> filter(opCompose_pa2(lam1(zero), fst_pa0), opAppend(Z, W))
+3866. filter_case1(opCompose_pa2(X, lam1(suc(Y))), Z, suc(W), opCompose(X, lam2(W), Y)) -> filter(opCompose_pa2(X, lam1(suc(Y))), cons(suc(W), Z))
+3867. filter_case1(opCompose_pa2(X, lam2(suc(Y))), Z, suc(W), opCompose(X, lam2(Y), W)) -> filter(opCompose_pa2(X, lam2(suc(Y))), cons(suc(W), Z))
+3868. all(lam1(suc(zero)), cons(X, cons(Y, cons(suc(suc(Z)), W)))) -> opAnd(ltNat(X, suc(zero)), opAnd(ltNat(Y, suc(zero)), false))
+3869. filter(opCompose_pa2(lam1(zero), fst_pa0), filter_case1(X, Y, pair(suc(Z), W), true)) -> filter(opCompose_pa2(lam1(zero), fst_pa0), filter(X, Y))
+3870. opCompose(X, filter_pa1(opCompose_pa2(lam1(zero), fst_pa0)), cons(pair(suc(Y), Z), W)) -> opCompose(X, filter_pa1(opCompose_pa2(lam1(zero), fst_pa0)), W)
+3871. opAppend(cons(X, map(Y, cons(Z, map(W, cons(V, nil))))), nil) -> cons(X, map(Y, cons(Z, map(W, cons(V, nil)))))
+3872. opAppend(map(X, cons(app(Y, Z), cons(neqNat(W, V), nil))), U) = cons(opCompose(X, Y, Z), cons(opCompose(X, lam3(V), W), U))
+3873. opAppend(map(X, cons(app(Y, Z), cons(filter(W, V), nil))), U) = cons(opCompose(X, Y, Z), cons(opCompose(X, filter_pa1(W), V), U))
+3874. opAppend(map(X, cons(app(Y, Z), cons(ltNat(W, V), nil))), U) = cons(opCompose(X, Y, Z), cons(opCompose(X, lam1(V), W), U))
+3875. all(lam1(zero), opAppend(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), U)) -> false
+3876. map(lam3(zero), cons(suc(?), cons(zero, map(X, cons(Y, nil))))) -> cons(true, cons(false, cons(neqNat(app(X, Y), zero), nil)))
+3877. map(lam2(zero), cons(suc(?), cons(zero, map(X, cons(Y, nil))))) -> cons(true, cons(false, cons(opCompose(lam2(zero), X, Y), nil)))
+3878. cons(neqNat(X, suc(zero)), cons(neqNat(Y, suc(zero)), cons(false, nil))) -> map(lam3(suc(zero)), cons(X, cons(Y, cons(suc(zero), nil))))
+3879. cons(ltNat(X, suc(zero)), cons(ltNat(Y, suc(zero)), cons(false, nil))) -> map(lam1(suc(zero)), cons(X, cons(Y, cons(suc(zero), nil))))

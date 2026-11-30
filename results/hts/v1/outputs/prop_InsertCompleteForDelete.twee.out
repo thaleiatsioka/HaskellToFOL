@@ -1,0 +1,203 @@
+Here is the input problem:
+  Axiom 1 (insertions_1): insertions(leaf) = nil.
+  Axiom 2 (toList_1): toList(leaf) = nil.
+  Axiom 3 (valid_Nat_1): valid_Nat(leaf) = true.
+  Axiom 4 (implies_2): implies(true, X) = X.
+  Axiom 5 (implies_1): implies(false, X) = true.
+  Axiom 6 (map_1): map(X, nil) = nil.
+  Axiom 7 (join_1): join(leaf, X) = X.
+  Axiom 8 (all_1): all(X, nil) = true.
+  Axiom 9 (delete_Nat_1): delete_Nat(X, leaf) = leaf.
+  Axiom 10 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 11 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 12 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 13 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 14 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 15 (eqBST_Nat_Nat_1): eqBST_Nat_Nat(leaf, leaf) = true.
+  Axiom 16 (ltNat_1): ltNat(zero, zero) = false.
+  Axiom 17 (ltNat_2): ltNat(zero, suc(X)) = true.
+  Axiom 18 (ltNat_3): ltNat(suc(X), zero) = false.
+  Axiom 19 (ltNat_4): ltNat(suc(X), suc(Y)) = ltNat(X, Y).
+  Axiom 20 (opAnd_2): opAnd(true, X) = X.
+  Axiom 21 (opAnd_1): opAnd(false, X) = false.
+  Axiom 22 (fst_pa0_1): app(fst_pa0, X) = fst(X).
+  Axiom 23 (insert_pa0_1): app(insert_pa0, X) = insert_pa1(X).
+  Axiom 24 (fst_1): fst(pair(X, Y)) = X.
+  Axiom 25 (foldl_1): foldl(X, Y, nil) = Y.
+  Axiom 26 (keys_1): keys(X) = map(fst_pa0, toList(X)).
+  Axiom 27 (lam1_1): app(lam1(X), Y) = ltNat(Y, X).
+  Axiom 28 (lam2_1): app(lam2(X), Y) = ltNat(X, Y).
+  Axiom 29 (insert_pa1_1): app(insert_pa1(X), Y) = insert_pa2(X, Y).
+  Axiom 30 (uncurry_pa1_1): app(uncurry_pa1(X), Y) = uncurry(X, Y).
+  Axiom 31 (flip_pa1_1): app(flip_pa1(X), Y) = flip_pa2(X, Y).
+  Axiom 32 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 33 (insert_pa2_1): app(insert_pa2(X, Y), Z) = insert(X, Y, Z).
+  Axiom 34 (flip_pa2_1): app(flip_pa2(X, Y), Z) = flip(X, Y, Z).
+  Axiom 35 (flip_1): flip(X, Y, Z) = app(app(X, Z), Y).
+  Axiom 36 (uncurry_1): uncurry(X, pair(Y, Z)) = app(app(X, Y), Z).
+  Axiom 37 (insert_1): insert(X, Y, Z) = branch(leaf, X, Y, leaf).
+  Axiom 38 (delete_Nat_4): delete_Nat_case2(X, Y, Z, W, V, false) = join(X, V).
+  Axiom 39 (join_2): join(branch(X, Y, Z, W), leaf) = branch(X, Y, Z, W).
+  Axiom 40 (eqBST_Nat_Nat_2): eqBST_Nat_Nat(leaf, branch(X, Y, Z, W)) = false.
+  Axiom 41 (eqBST_Nat_Nat_3): eqBST_Nat_Nat(branch(X, Y, Z, W), leaf) = false.
+  Axiom 42 (map_2): map(X, cons(Y, Z)) = cons(app(X, Y), map(X, Z)).
+  Axiom 43 (all_2): all(X, cons(Y, Z)) = opAnd(app(X, Y), all(X, Z)).
+  Axiom 44 (delete_Nat_3): delete_Nat_case2(X, Y, Z, W, V, true) = branch(X, Y, Z, delete_Nat(W, V)).
+  Axiom 45 (delete_Nat_2): delete_Nat_case1(X, Y, Z, W, V, true) = branch(delete_Nat(X, Y), Z, W, V).
+  Axiom 46 (foldl_2): foldl(X, Y, cons(Z, W)) = foldl(X, app(app(X, Y), Z), W).
+  Axiom 47 (delete_Nat_6): delete_Nat(X, branch(Y, Z, W, V)) = delete_Nat_case1(X, Y, Z, W, V, ltNat(X, Z)).
+  Axiom 48 (delete_Nat_5): delete_Nat_case1(X, Y, Z, W, V, false) = delete_Nat_case2(Y, Z, W, X, V, ltNat(Z, X)).
+  Axiom 49 (insertions_2): insertions(branch(X, Y, Z, W)) = cons(pair(Y, Z), opAppend(insertions(X), insertions(W))).
+  Axiom 50 (toList_2): toList(branch(X, Y, Z, W)) = opAppend(toList(X), opAppend(cons(pair(Y, Z), nil), toList(W))).
+  Axiom 51 (join_3): join(branch(X, Y, Z, W), branch(V, U, T, S)) = branch(X, Y, Z, branch(join(W, V), U, T, S)).
+  Axiom 52 (eqBST_Nat_Nat_4): eqBST_Nat_Nat(branch(X, Y, Z, W), branch(V, U, T, S)) = opAnd(eqBST_Nat_Nat(X, V), opAnd(eqNat(Y, U), opAnd(eqNat(Z, T), eqBST_Nat_Nat(W, S)))).
+  Axiom 53 (prop_InsertCompleteForDelete_1): prop_InsertCompleteForDelete(X, Y) = implies(valid_Nat(Y), eqBST_Nat_Nat(delete_Nat(X, Y), foldl(flip_pa1(uncurry_pa1(insert_pa0)), leaf, insertions(delete_Nat(X, Y))))).
+  Axiom 54 (valid_Nat_2): valid_Nat(branch(X, Y, Z, W)) = opAnd(valid_Nat(X), opAnd(valid_Nat(W), opAnd(all(lam1(Y), keys(X)), all(lam2(Y), keys(W))))).
+  Axiom 55 (reflexivity): equals(X, X) = true.
+  Axiom 56 (prop_InsertCompleteForDelete): equals(prop_InsertCompleteForDelete(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. insertions(leaf) -> nil
+2. toList(leaf) -> nil
+3. valid_Nat(leaf) -> true
+4. implies(true, X) -> X
+5. implies(false, X) -> true
+6. map(X, nil) -> nil
+7. join(leaf, X) -> X
+8. all(X, nil) -> true
+9. delete_Nat(X, leaf) -> leaf
+10. opAppend(nil, X) -> X
+11. eqNat(zero, zero) -> true
+12. eqNat(zero, suc(X)) -> false
+13. eqNat(suc(X), zero) -> false
+14. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+15. eqBST_Nat_Nat(leaf, leaf) -> true
+16. ltNat(zero, zero) -> false
+17. ltNat(zero, suc(X)) -> true
+18. ltNat(suc(X), zero) -> false
+19. ltNat(suc(X), suc(Y)) -> ltNat(X, Y)
+20. opAnd(true, X) -> X
+21. opAnd(false, X) -> false
+22. app(fst_pa0, X) -> fst(X)
+23. app(insert_pa0, X) -> insert_pa1(X)
+24. fst(pair(X, Y)) -> X
+25. foldl(X, Y, nil) -> Y
+26. map(fst_pa0, toList(X)) -> keys(X)
+27. app(lam1(X), Y) -> ltNat(Y, X)
+28. app(lam2(X), Y) -> ltNat(X, Y)
+29. app(insert_pa1(X), Y) -> insert_pa2(X, Y)
+30. app(uncurry_pa1(X), Y) -> uncurry(X, Y)
+31. app(flip_pa1(X), Y) -> flip_pa2(X, Y)
+32. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+33. app(insert_pa2(X, Y), Z) -> insert(X, Y, Z)
+34. app(flip_pa2(X, Y), Z) -> flip(X, Y, Z)
+35. app(app(X, Y), Z) -> flip(X, Z, Y)
+36. uncurry(X, pair(Y, Z)) -> flip(X, Z, Y)
+37. branch(leaf, X, Y, leaf) -> insert(X, Y, ?)
+38. insert(X, Y, Z) ~> insert(X, Y, ?)
+39. delete_Nat_case2(X, Y, Z, W, V, false) -> join(X, V)
+40. join(branch(X, Y, Z, W), leaf) -> branch(X, Y, Z, W)
+41. eqBST_Nat_Nat(leaf, branch(X, Y, Z, W)) -> false
+
+... [8287 lines omitted by hs2fol: run without an answer] ...
+
+7738. foldl(uncurry_pa1(insert_pa0), pair(X, Y), map(Z, opAppend(cons(W, V), U))) -> foldl(uncurry_pa1(insert_pa0), insert(X, Y, ?), map(Z, opAppend(V, U)))
+7739. foldl(uncurry_pa1(insert_pa0), pair(X, Y), map(Z, map(W, cons(V, U)))) -> foldl(uncurry_pa1(insert_pa0), insert(X, Y, ?), map(Z, map(W, U)))
+7740. flip(X, flip(lam1(Y), app(Z, W), V), flip(X, U, T)) = foldl(X, T, cons(U, map(ltNat(V, Y), map(Z, cons(W, nil)))))
+7741. flip(X, flip(lam1(Y), pair(Z, W), V), flip(X, U, T)) = foldl(X, T, cons(U, map(ltNat(V, Y), insertions(insert(Z, W, ?)))))
+7742. flip(X, flip(uncurry_pa1(Y), app(Z, W), V), flip(X, U, T)) = foldl(X, T, cons(U, map(uncurry(Y, V), map(Z, cons(W, nil)))))
+7743. flip(X, flip(uncurry_pa1(Y), pair(Z, W), V), flip(X, U, T)) = foldl(X, T, cons(U, map(uncurry(Y, V), insertions(insert(Z, W, ?)))))
+7744. foldl(uncurry_pa1(flip_pa1(flip_pa1(lam1(X)))), flip(ltNat(Y, X), Z, W), V) -> foldl(uncurry_pa1(flip_pa1(flip_pa1(lam1(X)))), pair(Y, W), cons(Z, V))
+7745. foldl(uncurry_pa1(flip_pa1(flip_pa1(lam1(zero)))), pair(zero, X), cons(Y, Z)) -> foldl(uncurry_pa1(flip_pa1(flip_pa1(lam1(zero)))), flip(false, Y, X), Z)
+7746. foldl(uncurry_pa1(flip_pa1(flip_pa1(uncurry_pa1(X)))), flip(uncurry(X, Y), Z, W), V) -> foldl(uncurry_pa1(flip_pa1(flip_pa1(uncurry_pa1(X)))), pair(Y, W), cons(Z, V))
+7747. foldl(uncurry_pa1(flip_pa1(flip_pa1(flip_pa1(X)))), flip(flip_pa2(X, Y), Z, W), V) -> foldl(uncurry_pa1(flip_pa1(flip_pa1(flip_pa1(X)))), pair(Y, W), cons(Z, V))
+7748. foldl(uncurry_pa1(flip_pa1(flip_pa1(flip_pa1(insert_pa0)))), pair(X, Y), cons(Z, W)) -> foldl(uncurry_pa1(flip_pa1(flip_pa1(flip_pa1(insert_pa0)))), insert(Y, X, ?), W)
+7749. foldl(uncurry_pa1(flip_pa1(flip_pa1(flip_pa1(fst_pa0)))), flip(fst(X), Y, Z), W) -> foldl(uncurry_pa1(flip_pa1(flip_pa1(flip_pa1(fst_pa0)))), pair(Z, X), cons(Y, W))
+7750. foldl(uncurry_pa1(flip_pa1(flip_pa1(lam2(X)))), flip(ltNat(X, Y), Z, W), V) -> foldl(uncurry_pa1(flip_pa1(flip_pa1(lam2(X)))), pair(Y, W), cons(Z, V))
+7751. foldl(uncurry_pa1(flip_pa1(flip_pa1(lam2(zero)))), pair(zero, X), cons(Y, Z)) -> foldl(uncurry_pa1(flip_pa1(flip_pa1(lam2(zero)))), flip(false, Y, X), Z)
+7752. foldl(flip_pa2(flip_pa1(fst_pa0), pair(flip_pa1(X), Y)), flip(X, Z, W), V) -> foldl(flip_pa2(flip_pa1(fst_pa0), pair(flip_pa1(X), Y)), Z, cons(W, V))
+7753. foldl(flip_pa2(flip_pa1(fst_pa0), pair(flip_pa1(insert_pa0), X)), insert_pa2(Y, Z), W) -> foldl(flip_pa2(flip_pa1(fst_pa0), pair(flip_pa1(insert_pa0), X)), Z, cons(Y, W))
+7754. eqBST_Nat_Nat(insert(X, Y, ?), delete_Nat_case1(suc(Z), branch(W, V, U, T), zero, S, X2, false)) -> false
+7755. eqBST_Nat_Nat(delete_Nat_case1(suc(X), branch(Y, Z, W, V), zero, U, T, false), insert(S, X2, ?)) -> false
+7756. foldl(flip_pa2(flip_pa2(lam1(zero), X), Y), suc(Z), cons(W, V)) -> foldl(flip_pa2(flip_pa2(lam1(zero), X), Y), zero, cons(W, V))
+7757. foldl(flip_pa2(flip_pa2(lam2(zero), X), Y), flip(flip_pa2(true, Y), Z, X), W) -> foldl(flip_pa2(flip_pa2(lam2(zero), X), Y), suc(?), cons(Z, W))
+7758. foldl(flip_pa2(flip_pa2(lam2(zero), X), Y), suc(Z), cons(W, V)) ~> foldl(flip_pa2(flip_pa2(lam2(zero), X), Y), suc(?), cons(W, V))
+7759. foldl(insert_pa2(X, Y), Z, insertions(delete_Nat_case2(W, V, U, T, S, true))) ~> foldl(insert_pa2(X, Y), ?, insertions(delete_Nat_case2(W, V, U, T, S, true)))
+7760. foldl(insert_pa2(X, Y), Z, insertions(delete_Nat_case1(W, V, U, T, S, true))) ~> foldl(insert_pa2(X, Y), ?, insertions(delete_Nat_case1(W, V, U, T, S, true)))
+7761. foldl(flip_pa1(flip_pa1(flip_pa1(uncurry_pa1(X)))), flip(app(X, Y), Z, W), V) -> foldl(flip_pa1(flip_pa1(flip_pa1(uncurry_pa1(X)))), Z, cons(pair(Y, W), V))
+7762. foldl(flip_pa1(flip_pa1(uncurry_pa1(flip_pa1(X)))), flip(app(X, Y), Z, W), V) -> foldl(flip_pa1(flip_pa1(uncurry_pa1(flip_pa1(X)))), pair(W, Y), cons(Z, V))
+  (3096197 queued critical pairs)
+7763. foldl(flip_pa1(uncurry_pa1(flip_pa1(flip_pa1(X)))), flip(app(X, Y), Z, W), V) -> foldl(flip_pa1(uncurry_pa1(flip_pa1(flip_pa1(X)))), Z, cons(pair(Y, W), V))
+7764. foldl(lam2(suc(suc(suc(zero)))), suc(suc(suc(zero))), opAppend(cons(X, Y), Z)) -> foldl(lam2(suc(suc(suc(zero)))), zero, opAppend(cons(X, Y), Z))
+7765. foldl(lam2(suc(suc(suc(zero)))), suc(suc(suc(zero))), map(X, cons(Y, Z))) -> foldl(lam2(suc(suc(suc(zero)))), zero, map(X, cons(Y, Z)))
+7766. map(flip_pa2(lam1(X), pair(Y, Z)), cons(W, cons(W, nil))) = map(ltNat(W, X), insertions(branch(leaf, Y, Z, insert(Y, Z, ?))))
+7767. map(flip_pa2(lam2(X), pair(Y, Z)), cons(W, cons(W, nil))) = map(ltNat(X, W), insertions(branch(leaf, Y, Z, insert(Y, Z, ?))))
+7768. map(flip_pa2(uncurry_pa1(X), pair(Y, Z)), cons(W, cons(W, nil))) = map(uncurry(X, W), insertions(branch(leaf, Y, Z, insert(Y, Z, ?))))
+7769. all(flip_pa2(lam1(X), pair(Y, Z)), cons(W, cons(W, nil))) = all(ltNat(W, X), insertions(branch(leaf, Y, Z, insert(Y, Z, ?))))
+7770. all(flip_pa2(lam2(X), pair(Y, Z)), cons(W, cons(W, nil))) = all(ltNat(X, W), insertions(branch(leaf, Y, Z, insert(Y, Z, ?))))
+7771. all(flip_pa2(uncurry_pa1(X), pair(Y, Z)), cons(W, cons(W, nil))) = all(uncurry(X, W), insertions(branch(leaf, Y, Z, insert(Y, Z, ?))))
+7772. flip(ltNat(flip(false, app(X, Y), Z), zero), app(X, W), Z) = foldl(flip_pa2(lam1(zero), Z), zero, map(X, cons(Y, cons(W, nil))))
+7773. flip(ltNat(zero, flip(false, app(X, Y), Z)), app(X, W), Z) = foldl(flip_pa2(lam2(zero), Z), zero, map(X, cons(Y, cons(W, nil))))
+7774. join(delete_Nat_case1(X, Y, Z, W, V, true), delete_Nat_case2(U, T, S, X2, Y2, true)) -> delete_Nat_case1(X, Y, Z, W, delete_Nat_case2(join(V, U), T, S, X2, Y2, true), true)
+7775. join(delete_Nat_case1(X, Y, Z, W, V, true), delete_Nat_case1(U, T, S, X2, Y2, true)) -> delete_Nat_case1(X, Y, Z, W, branch(join(V, delete_Nat(U, T)), S, X2, Y2), true)
+7776. cons(flip(flip(fst_pa0, X, Y), Z, W), map(uncurry_pa1(uncurry_pa1(fst(Y))), V)) -> map(uncurry_pa1(uncurry_pa1(fst(Y))), cons(pair(pair(X, W), Z), V))
+7777. opAnd(flip(flip(fst_pa0, X, Y), Z, W), all(uncurry_pa1(uncurry_pa1(fst(Y))), V)) -> all(uncurry_pa1(uncurry_pa1(fst(Y))), cons(pair(pair(X, W), Z), V))
+7778. foldl(insert_pa2(X, Y), ?, cons(Z, map(W, map(V, cons(U, nil))))) -> flip(insert_pa2(X, Y), app(W, app(V, U)), ?)
+7779. foldl(insert_pa2(X, Y), ?, cons(Z, map(W, insertions(insert(V, U, ?))))) -> flip(insert_pa2(X, Y), app(W, pair(V, U)), ?)
+7780. cons(app(X, Y), map(flip_pa2(flip_pa2(fst_pa0, pair(X, Z)), Y), W)) -> map(flip_pa2(flip_pa2(fst_pa0, pair(X, Z)), Y), cons(pair(fst_pa0, ?), W))
+7781. cons(flip(fst(X), Y, Z), map(flip_pa2(flip_pa2(fst_pa0, X), Y), W)) -> map(flip_pa2(flip_pa2(fst_pa0, X), Y), cons(pair(flip_pa2(fst_pa0, Z), ?), W))
+7782. opAnd(app(X, Y), all(flip_pa2(flip_pa2(fst_pa0, pair(X, Z)), Y), W)) -> all(flip_pa2(flip_pa2(fst_pa0, pair(X, Z)), Y), cons(pair(fst_pa0, ?), W))
+7783. opAnd(flip(fst(X), Y, Z), all(flip_pa2(flip_pa2(fst_pa0, X), Y), W)) -> all(flip_pa2(flip_pa2(fst_pa0, X), Y), cons(pair(flip_pa2(fst_pa0, Z), ?), W))
+7784. opAppend(map(lam1(suc(zero)), cons(suc(zero), cons(X, cons(Y, nil)))), Z) -> cons(false, cons(ltNat(X, suc(zero)), cons(ltNat(Y, suc(zero)), Z)))
+7785. flip(X, flip(lam1(Y), Z, zero), flip(X, app(false, Z), W)) = foldl(X, W, map(flip_pa2(lam2(zero), Z), cons(zero, cons(Y, nil))))
+7786. flip(lam1(zero), app(false, X), app(false, app(false, X))) = foldl(lam1(zero), zero, map(flip_pa2(lam1(zero), X), cons(zero, cons(zero, nil))))
+7787. foldl(X, Y, map(flip_pa2(lam1(zero), Z), cons(W, cons(zero, nil)))) = flip(X, app(false, Z), flip(X, flip(lam1(zero), Z, W), Y))
+7788. foldl(lam1(zero), zero, map(flip_pa2(X, Y), cons(Z, cons(W, nil)))) = flip(lam1(zero), flip(X, Y, W), app(false, flip(X, Y, Z)))
+7789. foldl(lam1(zero), zero, map(app(X, Y), cons(Z, cons(W, nil)))) = flip(lam1(zero), flip(X, W, Y), app(false, flip(X, Z, Y)))
+7790. foldl(fst_pa0, ltNat(insert(X, Y, ?), Z), map(insert_pa2(X, Y), W)) -> foldl(fst_pa0, pair(lam1(Z), ?), map(insert_pa2(X, Y), cons(?, W)))
+7791. foldl(fst_pa0, ltNat(X, insert(Y, Z, ?)), map(insert_pa2(Y, Z), W)) -> foldl(fst_pa0, pair(lam2(X), ?), map(insert_pa2(Y, Z), cons(?, W)))
+7792. foldl(fst_pa0, insert_pa2(X, insert(Y, Z, ?)), map(insert_pa2(Y, Z), W)) -> foldl(fst_pa0, pair(insert_pa1(X), ?), map(insert_pa2(Y, Z), cons(?, W)))
+7793. foldl(fst_pa0, uncurry(X, insert(Y, Z, ?)), map(insert_pa2(Y, Z), W)) -> foldl(fst_pa0, pair(uncurry_pa1(X), ?), map(insert_pa2(Y, Z), cons(?, W)))
+7794. foldl(fst_pa0, flip_pa2(X, insert(Y, Z, ?)), map(insert_pa2(Y, Z), W)) -> foldl(fst_pa0, pair(flip_pa1(X), ?), map(insert_pa2(Y, Z), cons(?, W)))
+7795. foldl(flip_pa2(flip_pa2(lam1(zero), X), Y), zero, cons(Z, cons(W, nil))) = flip(flip(lam1(zero), X, flip(app(false, X), Z, Y)), W, Y)
+7796. flip(flip_pa2(ltNat(flip(flip_pa2(false, X), Y, Z), zero), X), W, Z) = foldl(flip_pa2(flip_pa2(lam1(zero), Z), X), zero, cons(Y, cons(W, nil)))
+7797. foldl(lam1(zero), zero, cons(X, map(fst_pa0, cons(Y, cons(Z, nil))))) -> flip(lam1(zero), fst(Z), flip(lam1(zero), fst(Y), app(false, X)))
+7798. foldl(lam2(zero), zero, cons(X, map(fst_pa0, cons(Y, cons(Z, nil))))) -> flip(lam2(zero), fst(Z), flip(lam2(zero), fst(Y), app(false, X)))
+7799. foldl(lam1(zero), zero, cons(X, map(insert_pa0, cons(Y, cons(Z, nil))))) -> flip(lam1(zero), insert_pa1(Z), flip(lam1(zero), insert_pa1(Y), app(false, X)))
+7800. foldl(lam2(zero), zero, cons(X, map(insert_pa0, cons(Y, cons(Z, nil))))) -> flip(lam2(zero), insert_pa1(Z), flip(lam2(zero), insert_pa1(Y), app(false, X)))
+7801. map(lam1(suc(zero)), cons(suc(zero), map(X, map(Y, cons(Z, nil))))) -> cons(false, cons(ltNat(app(X, app(Y, Z)), suc(zero)), nil))
+7802. map(lam1(suc(zero)), cons(suc(zero), map(X, insertions(insert(Y, Z, ?))))) -> cons(false, cons(ltNat(app(X, pair(Y, Z)), suc(zero)), nil))
+7803. map(uncurry_pa1(lam2(zero)), cons(pair(zero, X), map(Y, cons(Z, nil)))) -> cons(app(false, X), cons(uncurry(lam2(zero), app(Y, Z)), nil))
+7804. all(uncurry_pa1(lam2(zero)), cons(pair(zero, X), map(Y, cons(Z, nil)))) -> opAnd(app(false, X), opAnd(uncurry(lam2(zero), app(Y, Z)), true))
+7805. map(lam1(suc(X)), cons(zero, cons(zero, map(Y, cons(Z, nil))))) -> cons(true, cons(true, cons(ltNat(app(Y, Z), suc(X)), nil)))
+7806. map(lam2(suc(X)), cons(zero, cons(zero, map(Y, cons(Z, nil))))) -> cons(false, cons(false, cons(ltNat(suc(X), app(Y, Z)), nil)))
+7807. map(lam1(suc(X)), cons(zero, cons(zero, insertions(insert(Y, Z, ?))))) -> cons(true, cons(true, cons(ltNat(pair(Y, Z), suc(X)), nil)))
+7808. map(lam2(suc(X)), cons(zero, cons(zero, insertions(insert(Y, Z, ?))))) -> cons(false, cons(false, cons(ltNat(suc(X), pair(Y, Z)), nil)))
+7809. foldl(flip_pa1(lam2(suc(X))), Y, cons(zero, cons(zero, cons(Z, nil)))) -> flip(lam1(Z), app(false, app(false, Y)), suc(X))
+7810. foldl(flip_pa1(lam2(suc(X))), Y, cons(zero, cons(Z, cons(zero, nil)))) -> app(false, flip(lam1(Z), app(false, Y), suc(X)))
+7811. map(uncurry_pa1(flip_pa1(lam1(suc(X)))), cons(pair(Y, zero), cons(Z, nil))) -> cons(app(true, Y), cons(uncurry(flip_pa1(lam1(suc(X))), Z), nil))
+7812. all(uncurry_pa1(flip_pa1(lam1(suc(X)))), cons(pair(Y, zero), cons(Z, nil))) -> opAnd(app(true, Y), opAnd(uncurry(flip_pa1(lam1(suc(X))), Z), true))
+7813. map(flip_pa2(fst_pa0, suc(X)), opAppend(cons(pair(lam1(zero), ?), Y), Z)) -> cons(false, map(flip_pa2(fst_pa0, suc(X)), opAppend(Y, Z)))
+7814. map(flip_pa2(fst_pa0, suc(X)), opAppend(cons(pair(lam2(zero), ?), Y), Z)) -> cons(true, map(flip_pa2(fst_pa0, suc(X)), opAppend(Y, Z)))
+7815. map(insert_pa1(fst(fst(X))), cons(Y, cons(Y, nil))) = map(flip_pa2(insert_pa0, Y), map(fst_pa0, map(fst_pa0, cons(X, cons(X, nil)))))
+7816. map(insert_pa1(fst(insert_pa1(X))), cons(Y, cons(Y, nil))) = map(flip_pa2(insert_pa0, Y), map(fst_pa0, map(insert_pa0, cons(X, cons(X, nil)))))
+7817. map(insert_pa1(insert_pa1(fst(X))), cons(Y, cons(Y, nil))) = map(flip_pa2(insert_pa0, Y), map(insert_pa0, map(fst_pa0, cons(X, cons(X, nil)))))
+7818. map(insert_pa1(insert_pa1(insert_pa1(X))), cons(Y, cons(Y, nil))) = map(flip_pa2(insert_pa0, Y), map(insert_pa0, map(insert_pa0, cons(X, cons(X, nil)))))
+7819. all(insert_pa1(fst(fst(X))), cons(Y, cons(Y, nil))) = all(flip_pa2(insert_pa0, Y), map(fst_pa0, map(fst_pa0, cons(X, cons(X, nil)))))
+7820. all(insert_pa1(fst(insert_pa1(X))), cons(Y, cons(Y, nil))) = all(flip_pa2(insert_pa0, Y), map(fst_pa0, map(insert_pa0, cons(X, cons(X, nil)))))
+7821. all(insert_pa1(insert_pa1(fst(X))), cons(Y, cons(Y, nil))) = all(flip_pa2(insert_pa0, Y), map(insert_pa0, map(fst_pa0, cons(X, cons(X, nil)))))
+7822. all(insert_pa1(insert_pa1(insert_pa1(X))), cons(Y, cons(Y, nil))) = all(flip_pa2(insert_pa0, Y), map(insert_pa0, map(insert_pa0, cons(X, cons(X, nil)))))
+7823. all(fst_pa0, insertions(branch(branch(X, true, ?, Y), Z, ?, leaf))) -> all(fst_pa0, opAppend(insertions(branch(X, Z, ?, Y)), nil))
+7824. map(lam2(suc(X)), cons(Y, cons(suc(suc(suc(Y))), nil))) = map(lam1(suc(suc(Y))), cons(suc(suc(suc(X))), cons(X, nil)))
+7825. map(lam1(suc(X)), cons(Y, cons(suc(suc(suc(Y))), nil))) = map(lam2(suc(suc(Y))), cons(suc(suc(suc(X))), cons(X, nil)))
+7826. all(lam1(suc(suc(X))), cons(suc(suc(suc(Y))), cons(Y, nil))) = all(lam2(suc(Y)), cons(X, cons(suc(suc(suc(X))), nil)))
+7827. all(lam1(suc(X)), cons(Y, cons(suc(suc(suc(Y))), nil))) = all(lam2(suc(suc(Y))), cons(suc(suc(suc(X))), cons(X, nil)))
+7828. map(flip_pa2(flip_pa1(flip_pa1(fst_pa0)), X), insertions(branch(leaf, fst(Y), ?, Z))) -> map(flip_pa2(flip_pa1(flip_pa1(fst_pa0)), X), cons(Y, insertions(Z)))
+7829. map(flip_pa2(flip_pa1(flip_pa1(fst_pa0)), X), toList(branch(leaf, fst(Y), ?, Z))) -> map(flip_pa2(flip_pa1(flip_pa1(fst_pa0)), X), cons(Y, toList(Z)))
+7830. all(flip_pa2(flip_pa1(flip_pa1(fst_pa0)), X), insertions(branch(leaf, fst(Y), ?, Z))) -> all(flip_pa2(flip_pa1(flip_pa1(fst_pa0)), X), cons(Y, insertions(Z)))
+7831. all(flip_pa2(flip_pa1(flip_pa1(fst_pa0)), X), toList(branch(leaf, fst(Y), ?, Z))) -> all(flip_pa2(flip_pa1(flip_pa1(fst_pa0)), X), cons(Y, toList(Z)))
+7832. map(uncurry_pa1(lam1(suc(suc(X)))), insertions(branch(leaf, suc(zero), Y, Z))) -> map(uncurry_pa1(lam1(suc(suc(X)))), insertions(branch(leaf, zero, Y, Z)))
+7833. map(uncurry_pa1(lam1(suc(suc(X)))), toList(branch(leaf, suc(zero), Y, Z))) -> map(uncurry_pa1(lam1(suc(suc(X)))), toList(branch(leaf, zero, Y, Z)))
+7834. all(uncurry_pa1(lam1(suc(suc(X)))), insertions(branch(leaf, suc(zero), Y, Z))) -> all(uncurry_pa1(lam1(suc(suc(X)))), insertions(branch(leaf, zero, Y, Z)))
+7835. all(uncurry_pa1(lam1(suc(suc(X)))), toList(branch(leaf, suc(zero), Y, Z))) -> all(uncurry_pa1(lam1(suc(suc(X)))), toList(branch(leaf, zero, Y, Z)))
+7836. map(flip_pa2(insert_pa0, app(false, fst(X))), cons(Y, cons(Y, nil))) = map(insert_pa1(Y), map(false, map(fst_pa0, cons(X, cons(X, nil)))))

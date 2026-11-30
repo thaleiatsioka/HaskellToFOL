@@ -1,0 +1,62 @@
+-- BST6.hs from rjmh/how-to-specify-it (commit 4cb45ea), bug 6.
+-- Changes: module name, size returns Nat, the Arbitrary instance moved to QC.hs.
+
+module BST where
+
+import Prelude hiding (length)
+import Nat (Nat, length)
+
+data BST k v = Leaf | Branch (BST k v) k v (BST k v)
+  deriving (Eq, Show)
+
+valid :: Ord k => BST k v -> Bool
+valid Leaf = True
+valid (Branch l k _v r) =
+  valid l && valid r &&
+  all (<k) (keys l) && all (>k) (keys r)
+
+keys :: BST k v -> [k]
+keys t = map fst (toList t)
+
+nil :: BST k v
+nil = Leaf
+
+find :: Ord k => k -> BST k v -> Maybe v
+find _k Leaf = Nothing
+find k (Branch l k' v r)
+  | k < k'    = find k l
+  | k > k'    = find k r
+  | otherwise = Just v
+
+size :: BST k v -> Nat
+size t = length (keys t)
+
+insert :: Ord k => k -> v -> BST k v -> BST k v
+insert k v Leaf = Branch Leaf k v Leaf
+insert k v (Branch l k' v' r)
+  | k < k'    = Branch (insert k v l) k' v' r
+  | k > k'    = Branch l k' v' (insert k v r)
+  | otherwise = Branch l k' v r
+
+delete :: Ord k => k -> BST k v -> BST k v
+delete _k Leaf = Leaf
+delete k (Branch l k' v' r)
+  | k < k'    = Branch (delete k l) k' v' r
+  | k > k'    = Branch l k' v' (delete k r)
+  | otherwise = union l r
+
+union :: Ord k => BST k v -> BST k v -> BST k v
+union Leaf r = r
+union l Leaf = l
+union (Branch l k v r) (Branch l' k' v' r') =
+  Branch l k v (Branch (union r l') k' v' r')
+
+toList :: BST k v -> [(k, v)]
+toList Leaf = []
+toList (Branch l k v r) =
+  toList l ++ [(k,v)] ++ toList r
+
+insertions :: BST k v -> [(k, v)]
+insertions Leaf = []
+insertions (Branch l k v r) =
+  (k,v):insertions l++insertions r

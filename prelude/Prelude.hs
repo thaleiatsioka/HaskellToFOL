@@ -123,6 +123,12 @@ maybe :: b -> (a -> b) -> Maybe a -> b
 maybe d _ Nothing = d
 maybe _ f (Just x) = f x
 
+-- (<|>) from Control.Applicative, at type Maybe
+infixl 3 <|>
+(<|>) :: Maybe a -> Maybe a -> Maybe a
+Nothing <|> r = r
+Just x <|> _ = Just x
+
 fromMaybe :: a -> Maybe a -> a
 fromMaybe d Nothing = d
 fromMaybe _ (Just x) = x
