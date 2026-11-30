@@ -41,14 +41,12 @@ unification.  Here the precondition is a *recursive predicate* over the
 input (`valid t`), which random construction satisfies cheaply once the
 generator is right, but which the provers can only satisfy by search.
 
-**A pilot: the generator as part of the property.**  If a property takes a
-list of insertions instead of a tree (`t = foldr (uncurry insert) nil kvs`,
-exactly the paper's generator), no `valid` precondition is needed.  On
-`prop_FindUnion` for bug 7, which no prover solved in the precondition
-style, Twee then finds `k = 0`, `kvs = [(0,1),(1,0)]`, `kvs' = [(0,0)]` in
-19 s, and GHC verifies it.  Vampire and E still time out, and bug 8 is still
-not found.  This is a single problem, but it suggests that encoding generators
-instead of invariants may matter more for the provers than for QuickCheck.
+**The generator as part of the property.**  If every property takes lists
+of insertions instead of trees, with the tree built by the paper's generator
+(`t = foldr (uncurry insert) nil kvs`), no `valid` precondition is needed.
+The whole suite in this style is in `results/HTS_GEN_REPORT.md`.  It reaches
+some of the `union` bugs (any prover: bug 7 4 pairs, bug 8 2 pairs, instead
+of 1 and 0) and loses 5 slower pairs elsewhere.
 
 **The paper's own measurements.**  12 pairs fail in the paper but have no
 counterexample here.  The paper's generators insert with the variant's own

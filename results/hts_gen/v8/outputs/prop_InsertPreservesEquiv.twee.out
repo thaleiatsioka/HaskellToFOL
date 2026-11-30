@@ -1,0 +1,203 @@
+Here is the input problem:
+  Axiom 1 (toList_1): toList(leaf) = nil.
+  Axiom 2 (implies_2): implies(true, X) = X.
+  Axiom 3 (implies_1): implies(false, X) = true.
+  Axiom 4 (opAnd_2): opAnd(true, X) = X.
+  Axiom 5 (opAnd_1): opAnd(false, X) = false.
+  Axiom 6 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 7 (eqList_Pair_Nat_Nat_1): eqList_Pair_Nat_Nat(nil, nil) = true.
+  Axiom 8 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 9 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 10 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 11 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 12 (ltNat_1): ltNat(zero, zero) = false.
+  Axiom 13 (ltNat_2): ltNat(zero, suc(X)) = true.
+  Axiom 14 (ltNat_3): ltNat(suc(X), zero) = false.
+  Axiom 15 (ltNat_4): ltNat(suc(X), suc(Y)) = ltNat(X, Y).
+  Axiom 16 (genInsert_Nat_pa0_1): app(genInsert_Nat_pa0, X) = genInsert_Nat_pa1(X).
+  Axiom 17 (mk_Nat_1): mk_Nat = foldr_pa2(uncurry_pa1(genInsert_Nat_pa0), leaf).
+  Axiom 18 (foldr_1): foldr(X, Y, nil) = Y.
+  Axiom 19 (genInsert_Nat_pa1_1): app(genInsert_Nat_pa1(X), Y) = genInsert_Nat_pa2(X, Y).
+  Axiom 20 (uncurry_pa1_1): app(uncurry_pa1(X), Y) = uncurry(X, Y).
+  Axiom 21 (eqList_Pair_Nat_Nat_2): eqList_Pair_Nat_Nat(nil, cons(X, Y)) = false.
+  Axiom 22 (opEqTildeEq_1): opEqTildeEq(X, Y) = eqList_Pair_Nat_Nat(toList(X), toList(Y)).
+  Axiom 23 (eqList_Pair_Nat_Nat_3): eqList_Pair_Nat_Nat(cons(X, Y), nil) = false.
+  Axiom 24 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 25 (genInsert_Nat_1): genInsert_Nat(X, Y, leaf) = branch(leaf, X, Y, leaf).
+  Axiom 26 (insert_Nat_1): insert_Nat(X, Y, leaf) = branch(leaf, X, Y, leaf).
+  Axiom 27 (genInsert_Nat_pa2_1): app(genInsert_Nat_pa2(X, Y), Z) = genInsert_Nat(X, Y, Z).
+  Axiom 28 (foldr_pa2_1): app(foldr_pa2(X, Y), Z) = foldr(X, Y, Z).
+  Axiom 29 (uncurry_1): uncurry(X, pair(Y, Z)) = app(app(X, Y), Z).
+  Axiom 30 (eqPair_Nat_Nat_1): eqPair_Nat_Nat(pair(X, Y), pair(Z, W)) = opAnd(eqNat(X, Z), eqNat(Y, W)).
+  Axiom 31 (eqList_Pair_Nat_Nat_4): eqList_Pair_Nat_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqPair_Nat_Nat(X, Z), eqList_Pair_Nat_Nat(Y, W)).
+  Axiom 32 (genInsert_Nat_4): genInsert_Nat_case2(X, Y, Z, W, V, U, false) = branch(X, Y, V, U).
+  Axiom 33 (insert_Nat_4): insert_Nat_case2(X, Y, Z, W, V, U, false) = branch(X, Y, V, U).
+  Axiom 34 (genInsert_Nat_3): genInsert_Nat_case2(X, Y, Z, W, V, U, true) = branch(X, Y, Z, genInsert_Nat(W, V, U)).
+  Axiom 35 (insert_Nat_3): insert_Nat_case2(X, Y, Z, W, V, U, true) = branch(X, Y, Z, insert_Nat(W, V, U)).
+  Axiom 36 (genInsert_Nat_2): genInsert_Nat_case1(X, Y, Z, W, V, U, true) = branch(genInsert_Nat(X, Y, Z), W, V, U).
+  Axiom 37 (insert_Nat_2): insert_Nat_case1(X, Y, Z, W, V, U, true) = branch(insert_Nat(X, Y, Z), W, V, U).
+  Axiom 38 (foldr_2): foldr(X, Y, cons(Z, W)) = app(app(X, Z), foldr(X, Y, W)).
+  Axiom 39 (genInsert_Nat_6): genInsert_Nat(X, Y, branch(Z, W, V, U)) = genInsert_Nat_case1(X, Y, Z, W, V, U, ltNat(X, W)).
+  Axiom 40 (genInsert_Nat_5): genInsert_Nat_case1(X, Y, Z, W, V, U, false) = genInsert_Nat_case2(Z, W, V, X, Y, U, ltNat(W, X)).
+  Axiom 41 (insert_Nat_6): insert_Nat(X, Y, branch(Z, W, V, U)) = insert_Nat_case1(X, Y, Z, W, V, U, ltNat(X, W)).
+  Axiom 42 (insert_Nat_5): insert_Nat_case1(X, Y, Z, W, V, U, false) = insert_Nat_case2(Z, W, V, X, Y, U, ltNat(W, X)).
+  Axiom 43 (toList_2): toList(branch(X, Y, Z, W)) = opAppend(toList(X), opAppend(cons(pair(Y, Z), nil), toList(W))).
+  Axiom 44 (prop_InsertPreservesEquiv_1): prop_InsertPreservesEquiv(X, Y, Z, W) = implies(opEqTildeEq(app(mk_Nat, Z), app(mk_Nat, W)), opEqTildeEq(insert_Nat(X, Y, app(mk_Nat, Z)), insert_Nat(X, Y, app(mk_Nat, W)))).
+  Axiom 45 (reflexivity): equals(X, X) = true.
+  Axiom 46 (prop_InsertPreservesEquiv): equals(prop_InsertPreservesEquiv(X, Y, Z, W), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. toList(leaf) -> nil
+2. implies(true, X) -> X
+3. implies(false, X) -> true
+4. opAnd(true, X) -> X
+5. opAnd(false, X) -> false
+6. opAppend(nil, X) -> X
+7. eqList_Pair_Nat_Nat(nil, nil) -> true
+8. eqNat(zero, zero) -> true
+9. eqNat(zero, suc(X)) -> false
+10. eqNat(suc(X), zero) -> false
+11. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+12. ltNat(zero, zero) -> false
+13. ltNat(zero, suc(X)) -> true
+14. ltNat(suc(X), zero) -> false
+15. ltNat(suc(X), suc(Y)) -> ltNat(X, Y)
+16. app(genInsert_Nat_pa0, X) -> genInsert_Nat_pa1(X)
+17. foldr_pa2(uncurry_pa1(genInsert_Nat_pa0), leaf) -> mk_Nat
+18. foldr(X, Y, nil) -> Y
+19. app(genInsert_Nat_pa1(X), Y) -> genInsert_Nat_pa2(X, Y)
+20. app(uncurry_pa1(X), Y) -> uncurry(X, Y)
+21. eqList_Pair_Nat_Nat(nil, cons(X, Y)) -> false
+22. eqList_Pair_Nat_Nat(toList(X), toList(Y)) -> opEqTildeEq(X, Y)
+23. eqList_Pair_Nat_Nat(cons(X, Y), nil) -> false
+24. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+25. branch(leaf, X, Y, leaf) -> genInsert_Nat(X, Y, leaf)
+26. insert_Nat(X, Y, leaf) -> genInsert_Nat(X, Y, leaf)
+27. app(genInsert_Nat_pa2(X, Y), Z) -> genInsert_Nat(X, Y, Z)
+28. app(foldr_pa2(X, Y), Z) -> foldr(X, Y, Z)
+29. app(app(X, Y), Z) -> uncurry(X, pair(Y, Z))
+30. opAnd(eqNat(X, Y), eqNat(Z, W)) -> eqPair_Nat_Nat(pair(X, Z), pair(Y, W))
+31. eqList_Pair_Nat_Nat(cons(X, Y), cons(Z, W)) -> opAnd(eqPair_Nat_Nat(X, Z), eqList_Pair_Nat_Nat(Y, W))
+32. genInsert_Nat_case2(X, Y, Z, W, V, U, false) -> branch(X, Y, V, U)
+33. insert_Nat_case2(X, Y, Z, W, V, U, false) -> branch(X, Y, V, U)
+34. branch(X, Y, Z, genInsert_Nat(W, V, U)) -> genInsert_Nat_case2(X, Y, Z, W, V, U, true)
+35. branch(X, Y, Z, insert_Nat(W, V, U)) -> insert_Nat_case2(X, Y, Z, W, V, U, true)
+36. branch(genInsert_Nat(X, Y, Z), W, V, U) -> genInsert_Nat_case1(X, Y, Z, W, V, U, true)
+37. branch(insert_Nat(X, Y, Z), W, V, U) -> insert_Nat_case1(X, Y, Z, W, V, U, true)
+38. uncurry(X, pair(Y, foldr(X, Z, W))) -> foldr(X, Z, cons(Y, W))
+39. genInsert_Nat_case1(X, Y, Z, W, V, U, ltNat(X, W)) -> genInsert_Nat(X, Y, branch(Z, W, V, U))
+40. genInsert_Nat_case2(X, Y, Z, W, V, U, ltNat(Y, W)) -> genInsert_Nat_case1(W, V, X, Y, Z, U, false)
+41. insert_Nat_case1(X, Y, Z, W, V, U, ltNat(X, W)) -> insert_Nat(X, Y, branch(Z, W, V, U))
+42. insert_Nat_case2(X, Y, Z, W, V, U, ltNat(Y, W)) -> insert_Nat_case1(W, V, X, Y, Z, U, false)
+43. opAppend(toList(X), opAppend(cons(pair(Y, Z), nil), toList(W))) -> toList(branch(X, Y, Z, W))
+44. implies(opEqTildeEq(app(mk_Nat, X), app(mk_Nat, Y)), opEqTildeEq(insert_Nat(Z, W, app(mk_Nat, X)), insert_Nat(Z, W, app(mk_Nat, Y)))) -> prop_InsertPreservesEquiv(Z, W, X, Y)
+45. equals(X, X) -> true
+46. equals(prop_InsertPreservesEquiv(X, Y, Z, W), false) -> false
+47. eqList_Pair_Nat_Nat(nil, toList(X)) -> opEqTildeEq(leaf, X)
+48. opEqTildeEq(leaf, leaf) -> true
+49. eqList_Pair_Nat_Nat(toList(X), nil) -> opEqTildeEq(X, leaf)
+50. opAppend(cons(X, nil), Y) -> cons(X, Y)
+51. uncurry(genInsert_Nat_pa0, pair(X, Y)) -> genInsert_Nat_pa2(X, Y)
+
+... [2733 lines omitted by hs2fol: run without an answer] ...
+
+2615. uncurry(X, pair(foldr(foldr_pa2(Y, X), genInsert_Nat_pa1(Z), W), genInsert_Nat_pa2(Z, V))) = foldr(foldr_pa2(foldr_pa2(Y, X), genInsert_Nat_pa1(Z)), V, cons(cons(nil, W), cons(nil, nil)))
+2616. foldr(foldr_pa2(foldr_pa2(X, Y), genInsert_Nat_pa1(Z)), W, cons(cons(V, cons(nil, nil)), cons(nil, nil))) = uncurry(foldr(X, Y, V), pair(app(Y, genInsert_Nat_pa1(Z)), genInsert_Nat_pa2(Z, W)))
+2617. foldr(foldr_pa2(foldr_pa2(X, genInsert_Nat_pa1(Y)), Z), W, cons(cons(V, cons(nil, nil)), cons(nil, nil))) = uncurry(foldr(X, genInsert_Nat_pa1(Y), V), pair(genInsert_Nat_pa2(Y, Z), app(Z, W)))
+2618. foldr(foldr_pa2(foldr_pa2(X, Y), uncurry_pa1(Z)), W, cons(cons(nil, V), cons(nil, nil))) = uncurry(Y, pair(foldr(foldr_pa2(X, Y), uncurry_pa1(Z), V), uncurry(Z, W)))
+2619. foldr(foldr_pa2(foldr_pa2(X, uncurry_pa1(Y)), Z), W, cons(cons(V, cons(nil, nil)), cons(nil, nil))) = uncurry(foldr(X, uncurry_pa1(Y), V), pair(uncurry(Y, Z), app(Z, W)))
+2620. foldr(foldr_pa2(foldr_pa2(X, Y), uncurry_pa1(Z)), W, cons(cons(V, cons(nil, nil)), cons(nil, nil))) = uncurry(foldr(X, Y, V), pair(app(Y, uncurry_pa1(Z)), uncurry(Z, W)))
+2621. app(genInsert_Nat(zero, X, leaf), foldr(foldr_pa2(genInsert_Nat_pa1(zero), genInsert_Nat(zero, Y, leaf)), Z, W)) -> foldr(foldr_pa2(genInsert_Nat_pa1(zero), genInsert_Nat(zero, Y, leaf)), Z, cons(cons(X, nil), W))
+2622. foldr(foldr_pa2(genInsert_Nat_pa1(zero), genInsert_Nat(zero, X, leaf)), Y, cons(cons(X, nil), Z)) -> foldr(foldr_pa2(genInsert_Nat_pa1(zero), genInsert_Nat(zero, X, leaf)), Y, cons(nil, Z))
+2623. foldr(mk_Nat, foldr(uncurry_pa1(uncurry_pa1(genInsert_Nat_pa0)), X, Y), cons(Z, cons(cons(W, nil), nil))) -> uncurry(mk_Nat, pair(Z, foldr(uncurry_pa1(uncurry_pa1(genInsert_Nat_pa0)), X, cons(pair(W, leaf), Y))))
+2624. genInsert_Nat(X, Y, app(genInsert_Nat(Z, W, genInsert_Nat_pa2(X, Y)), V)) = foldr(foldr_pa2(genInsert_Nat_pa1(Z), genInsert_Nat_pa2(X, Y)), V, cons(nil, cons(cons(W, nil), nil)))
+2625. foldr(X, Y, app(genInsert_Nat(Z, W, foldr_pa2(X, Y)), V)) = foldr(foldr_pa2(genInsert_Nat_pa1(Z), foldr_pa2(X, Y)), V, cons(nil, cons(cons(W, nil), nil)))
+2626. foldr(foldr_pa2(genInsert_Nat_pa1(X), genInsert_Nat_pa2(Y, Z)), W, cons(cons(V, nil), cons(nil, nil))) = app(genInsert_Nat(X, V, genInsert_Nat_pa2(Y, Z)), genInsert_Nat(Y, Z, W))
+2627. foldr(foldr_pa2(genInsert_Nat_pa1(X), foldr_pa2(Y, Z)), W, cons(cons(V, nil), cons(nil, nil))) = app(genInsert_Nat(X, V, foldr_pa2(Y, Z)), foldr(Y, Z, W))
+2628. foldr(foldr_pa2(mk_Nat, X), Y, cons(nil, cons(nil, cons(cons(nil, nil), cons(nil, nil))))) = app(X, app(X, uncurry(leaf, pair(X, app(X, Y)))))
+2629. opAppend(toList(genInsert_Nat(suc(suc(zero)), X, genInsert_Nat(suc(suc(suc(Y))), Z, leaf))), W) -> cons(pair(suc(suc(zero)), X), cons(pair(suc(suc(suc(Y))), Z), W))
+2630. foldr(foldr_pa2(uncurry_pa1(X), Y), Z, cons(cons(W, nil), cons(cons(V, nil), nil))) = uncurry(uncurry(X, W), pair(Y, uncurry(uncurry(X, V), pair(Y, Z))))
+2631. toList(genInsert_Nat(suc(zero), X, genInsert_Nat(suc(suc(Y)), Z, genInsert_Nat(zero, W, leaf)))) -> toList(genInsert_Nat(zero, W, genInsert_Nat(suc(suc(Y)), Z, genInsert_Nat(suc(zero), X, leaf))))
+2632. opAppend(toList(app(foldr(foldr_pa2(X, genInsert_Nat_pa1(Y)), Z, cons(nil, W)), leaf)), nil) -> toList(app(foldr(foldr_pa2(X, genInsert_Nat_pa1(Y)), Z, cons(nil, W)), leaf))
+2633. foldr(mk_Nat, X, cons(nil, app(leaf, X))) = app(leaf, foldr(foldr_pa2(?, foldr_pa2(mk_Nat, X)), cons(nil, nil), cons(nil, cons(nil, nil))))
+2634. foldr(foldr_pa2(mk_Nat, genInsert_Nat_pa2(zero, X)), leaf, cons(cons(nil, nil), cons(nil, cons(nil, nil)))) = uncurry(leaf, pair(genInsert_Nat_pa2(zero, X), genInsert_Nat(zero, X, leaf)))
+2635. foldr(foldr_pa2(?, foldr_pa2(mk_Nat, X)), cons(nil, cons(nil, cons(nil, nil))), cons(nil, cons(nil, nil))) = foldr(mk_Nat, X, app(leaf, app(leaf, app(leaf, X))))
+2636. foldr(foldr_pa2(genInsert_Nat_pa0, X), leaf, cons(nil, cons(cons(zero, nil), cons(cons(zero, nil), nil)))) = app(X, genInsert_Nat(zero, X, leaf))
+2637. uncurry(foldr(X, Y, cons(Z, cons(W, nil))), pair(foldr(uncurry_pa1(X), V, U), T)) -> app(foldr(uncurry_pa1(X), V, cons(pair(Z, uncurry(X, pair(W, Y))), U)), T)
+2638. uncurry(foldr(foldr_pa2(X, Y), Z, cons(nil, W)), pair(uncurry(Y, pair(V, U)), T)) -> app(foldr(Y, U, cons(foldr(foldr_pa2(X, Y), Z, W), cons(V, nil))), T)
+2639. uncurry(app(mk_Nat, cons(X, Y)), pair(Z, foldr(foldr_pa2(uncurry(genInsert_Nat_pa0, X), Z), W, V))) -> foldr(foldr_pa2(uncurry(genInsert_Nat_pa0, X), Z), W, cons(cons(app(mk_Nat, Y), nil), V))
+2640. foldr(app(X, Y), foldr(foldr_pa2(X, Z), W, V), cons(U, cons(Z, nil))) = uncurry(app(X, Y), pair(U, foldr(foldr_pa2(X, Z), W, cons(cons(Y, nil), V))))
+2641. foldr(foldr_pa2(X, Y), Z, cons(cons(W, nil), cons(cons(W, nil), V))) = foldr(app(X, W), foldr(foldr_pa2(X, Y), Z, V), cons(Y, cons(Y, nil)))
+2642. foldr(foldr_pa2(X, Y), Z, cons(cons(W, nil), cons(cons(W, nil), cons(nil, nil)))) = foldr(app(X, W), app(Y, Z), cons(Y, cons(Y, nil)))
+2643. foldr(foldr_pa2(X, Y), Z, cons(cons(W, nil), cons(cons(W, nil), cons(V, nil)))) = foldr(app(X, W), app(foldr(X, Y, V), Z), cons(Y, cons(Y, nil)))
+2644. eqList_Pair_Nat_Nat(nil, opAppend(opAppend(toList(genInsert_Nat_case2(branch(leaf, X, Y, Z), W, V, U, T, S, true)), X2), Y2)) -> false
+2645. eqList_Pair_Nat_Nat(nil, opAppend(opAppend(toList(insert_Nat_case2(branch(leaf, X, Y, Z), W, V, U, T, S, true)), X2), Y2)) -> false
+2646. eqList_Pair_Nat_Nat(opAppend(opAppend(toList(genInsert_Nat_case2(branch(leaf, X, Y, Z), W, V, U, T, S, true)), X2), Y2), nil) -> false
+2647. eqList_Pair_Nat_Nat(opAppend(opAppend(toList(insert_Nat_case2(branch(leaf, X, Y, Z), W, V, U, T, S, true)), X2), Y2), nil) -> false
+2648. foldr(foldr_pa2(genInsert_Nat_pa0, X), Y, cons(cons(Z, nil), cons(toList(genInsert_Nat(W, V, leaf)), nil))) = genInsert_Nat(Z, X, genInsert_Nat(pair(W, V), X, Y))
+2649. foldr(foldr_pa2(leaf, X), Y, cons(cons(foldr(mk_Nat, Z, W), nil), cons(V, nil))) = uncurry(foldr(mk_Nat, Z, cons(nil, W)), pair(X, app(foldr(leaf, X, V), Y)))
+2650. app(foldr(leaf, X, Y), uncurry(foldr(mk_Nat, Z, cons(nil, W)), pair(X, V))) -> foldr(foldr_pa2(leaf, X), V, cons(Y, cons(cons(foldr(mk_Nat, Z, W), nil), nil)))
+2651. opAppend(cons(X, cons(Y, toList(Z))), toList(genInsert_Nat_case2(leaf, W, V, U, T, S, true))) -> cons(X, cons(Y, toList(genInsert_Nat_case2(Z, W, V, U, T, S, true))))
+2652. opAppend(cons(X, cons(Y, toList(Z))), toList(insert_Nat_case2(leaf, W, V, U, T, S, true))) -> cons(X, cons(Y, toList(insert_Nat_case2(Z, W, V, U, T, S, true))))
+2653. uncurry(mk_Nat, pair(cons(X, Y), foldr(uncurry_pa1(foldr_pa2(Z, uncurry(genInsert_Nat_pa0, X))), W, V))) = foldr(uncurry_pa1(foldr_pa2(Z, uncurry(genInsert_Nat_pa0, X))), W, cons(pair(nil, app(mk_Nat, Y)), V))
+2654. genInsert_Nat_pa2(app(foldr(X, genInsert_Nat_pa0, Y), Z), foldr(foldr_pa2(foldr_pa2(X, genInsert_Nat_pa0), Z), W, V)) -> foldr(foldr_pa2(foldr_pa2(X, genInsert_Nat_pa0), Z), W, cons(cons(nil, cons(Y, nil)), V))
+2655. uncurry(X, pair(uncurry(uncurry(Y, Z), pair(X, W)), V)) = app(foldr(foldr_pa2(uncurry_pa1(Y), X), W, cons(nil, cons(cons(Z, nil), nil))), V)
+2656. uncurry(app(uncurry(X, Y), Z), pair(app(Z, W), V)) = app(foldr(foldr_pa2(uncurry_pa1(X), Z), W, cons(cons(Y, nil), cons(nil, nil))), V)
+2657. app(foldr(foldr_pa2(X, genInsert_Nat_pa1(Y)), Z, cons(nil, cons(cons(W, nil), nil))), V) = genInsert_Nat(Y, uncurry(app(X, W), pair(genInsert_Nat_pa1(Y), Z)), V)
+2658. app(foldr(foldr_pa2(genInsert_Nat_pa0, genInsert_Nat_pa1(X)), Y, cons(nil, cons(cons(Z, W), nil))), V) = genInsert_Nat(X, genInsert_Nat(Z, foldr(genInsert_Nat_pa0, genInsert_Nat_pa1(X), W), Y), V)
+2659. app(mk_Nat, cons(X, cons(pair(Y, Z), cons(pair(Y, W), V)))) = app(uncurry(genInsert_Nat_pa0, X), foldr(genInsert_Nat_pa1(Y), app(mk_Nat, V), cons(Z, cons(W, nil))))
+2660. foldr(foldr_pa2(genInsert_Nat_pa0, X), Y, cons(toList(genInsert_Nat(Z, W, leaf)), cons(cons(V, nil), nil))) = genInsert_Nat(pair(Z, W), X, genInsert_Nat(V, X, Y))
+2661. foldr(foldr_pa2(genInsert_Nat_pa0, X), Y, cons(cons(Z, cons(W, nil)), cons(cons(V, nil), nil))) = genInsert_Nat(Z, genInsert_Nat_pa2(W, X), genInsert_Nat(V, X, Y))
+2662. foldr(X, Y, cons(Z, foldr(X, Y, W))) = uncurry(X, pair(Z, foldr(foldr_pa2(?, foldr_pa2(X, Y)), W, cons(nil, cons(nil, nil)))))
+2663. uncurry(X, pair(Y, foldr(foldr_pa2(?, foldr_pa2(X, Z)), nil, cons(nil, cons(nil, nil))))) = foldr(X, Z, cons(Y, Z))
+2664. foldr(genInsert_Nat_pa0, X, toList(app(foldr(foldr_pa2(Y, genInsert_Nat_pa1(Z)), W, cons(nil, V)), leaf))) = genInsert_Nat_pa2(pair(Z, foldr(foldr_pa2(Y, genInsert_Nat_pa1(Z)), W, V)), X)
+2665. foldr(genInsert_Nat_pa2(suc(suc(zero)), X), Y, cons(Z, cons(genInsert_Nat(suc(suc(zero)), W, leaf), nil))) -> foldr(genInsert_Nat_pa2(suc(suc(zero)), X), Y, cons(Z, cons(leaf, nil)))
+2666. foldr(uncurry_pa1(genInsert_Nat_pa1(suc(suc(zero)))), X, cons(pair(Y, genInsert_Nat(suc(suc(zero)), Z, leaf)), W)) -> foldr(uncurry_pa1(genInsert_Nat_pa1(suc(suc(zero)))), X, cons(pair(Y, leaf), W))
+2667. foldr(foldr_pa2(genInsert_Nat_pa2(X, Y), genInsert_Nat_pa1(Z)), W, cons(nil, cons(cons(V, nil), nil))) = genInsert_Nat_pa2(Z, uncurry(genInsert_Nat(X, Y, V), pair(genInsert_Nat_pa1(Z), W)))
+2668. foldr(foldr_pa2(foldr_pa2(X, Y), genInsert_Nat_pa1(Z)), W, cons(nil, cons(cons(V, nil), nil))) = genInsert_Nat_pa2(Z, uncurry(foldr(X, Y, V), pair(genInsert_Nat_pa1(Z), W)))
+2669. foldr(foldr_pa2(genInsert_Nat_pa2(X, Y), uncurry_pa1(Z)), W, cons(nil, cons(cons(V, nil), nil))) = uncurry(Z, uncurry(genInsert_Nat(X, Y, V), pair(uncurry_pa1(Z), W)))
+2670. foldr(foldr_pa2(foldr_pa2(X, Y), uncurry_pa1(Z)), W, cons(nil, cons(cons(V, nil), nil))) = uncurry(Z, uncurry(foldr(X, Y, V), pair(uncurry_pa1(Z), W)))
+2671. foldr(uncurry_pa1(foldr_pa2(X, foldr_pa2(Y, Z))), W, cons(pair(nil, nil), cons(V, nil))) = app(Z, app(uncurry(foldr_pa2(X, foldr_pa2(Y, Z)), V), W))
+2672. foldr(uncurry_pa1(genInsert_Nat_pa1(suc(zero))), X, toList(branch(leaf, Y, genInsert_Nat(suc(zero), Z, leaf), W))) -> foldr(uncurry_pa1(genInsert_Nat_pa1(suc(zero))), X, toList(branch(leaf, Y, leaf, W)))
+2673. foldr(foldr_pa2(genInsert_Nat_pa2(X, Y), genInsert_Nat_pa1(Z)), W, cons(cons(V, nil), cons(nil, nil))) = uncurry(genInsert_Nat(X, Y, V), pair(genInsert_Nat_pa1(Z), genInsert_Nat_pa2(Z, W)))
+2674. foldr(foldr_pa2(genInsert_Nat_pa2(X, Y), uncurry_pa1(Z)), W, cons(cons(V, nil), cons(nil, nil))) = uncurry(genInsert_Nat(X, Y, V), pair(uncurry_pa1(Z), uncurry(Z, W)))
+2675. foldr(foldr_pa2(foldr_pa2(X, Y), genInsert_Nat_pa1(Z)), W, cons(cons(V, nil), cons(nil, nil))) = uncurry(foldr(X, Y, V), pair(genInsert_Nat_pa1(Z), genInsert_Nat_pa2(Z, W)))
+2676. foldr(foldr_pa2(foldr_pa2(X, Y), uncurry_pa1(Z)), W, cons(cons(V, nil), cons(nil, nil))) = uncurry(foldr(X, Y, V), pair(uncurry_pa1(Z), uncurry(Z, W)))
+2677. opEqTildeEq(leaf, foldr(foldr_pa2(genInsert_Nat_pa0, genInsert_Nat_pa2(zero, X)), leaf, cons(nil, cons(cons(suc(Y), Z), nil)))) -> false
+2678. opEqTildeEq(foldr(foldr_pa2(genInsert_Nat_pa0, genInsert_Nat_pa2(zero, X)), leaf, cons(nil, cons(cons(suc(Y), Z), nil))), leaf) -> false
+2679. opEqTildeEq(leaf, foldr(foldr_pa2(genInsert_Nat_pa0, genInsert_Nat_pa2(suc(X), Y)), leaf, cons(cons(zero, Z), cons(nil, nil)))) -> false
+2680. opEqTildeEq(foldr(foldr_pa2(genInsert_Nat_pa0, genInsert_Nat_pa2(suc(X), Y)), leaf, cons(cons(zero, Z), cons(nil, nil))), leaf) -> false
+2681. foldr(foldr_pa2(mk_Nat, foldr_pa2(leaf, X)), Y, cons(nil, cons(cons(nil, nil), cons(nil, nil)))) = foldr(leaf, X, foldr(leaf, X, cons(foldr_pa2(leaf, X), Y)))
+2682. foldr(foldr_pa2(X, Y), Z, cons(cons(W, V), cons(cons(W, V), nil))) = foldr(app(X, W), Z, cons(foldr(X, Y, V), cons(foldr(X, Y, V), nil)))
+2683. foldr(foldr_pa2(genInsert_Nat_pa0, X), Y, cons(cons(Z, W), cons(cons(Z, W), nil))) = foldr(genInsert_Nat_pa1(Z), Y, cons(foldr(genInsert_Nat_pa0, X, W), cons(foldr(genInsert_Nat_pa0, X, W), nil)))
+2684. foldr(foldr_pa2(uncurry_pa1(X), Y), Z, cons(cons(W, V), cons(cons(W, V), nil))) = foldr(uncurry(X, W), Z, cons(foldr(uncurry_pa1(X), Y, V), cons(foldr(uncurry_pa1(X), Y, V), nil)))
+2685. foldr(app(X, Y), Z, cons(uncurry(X, pair(W, V)), cons(uncurry(X, pair(W, V)), nil))) -> foldr(foldr_pa2(?, foldr(X, V, cons(Y, cons(W, nil)))), Z, cons(nil, cons(nil, nil)))
+2686. foldr(foldr_pa2(foldr_pa2(?, genInsert_Nat_pa1(zero)), X), leaf, cons(cons(nil, nil), cons(cons(nil, nil), nil))) -> genInsert_Nat(zero, X, leaf)
+2687. app(genInsert_Nat(zero, X, Y), app(genInsert_Nat_case1(zero, X, Z, suc(W), V, U, true), T)) -> foldr(genInsert_Nat_pa2(zero, X), T, cons(Y, cons(branch(Z, suc(W), V, U), nil)))
+2688. app(genInsert_Nat(suc(X), Y, Z), app(genInsert_Nat_case1(suc(X), Y, W, zero, V, U, false), T)) -> foldr(genInsert_Nat_pa2(suc(X), Y), T, cons(Z, cons(branch(W, zero, V, U), nil)))
+2689. app(foldr(foldr_pa2(X, genInsert_Nat_pa1(Y)), Z, opAppend(cons(nil, cons(nil, W)), V)), U) = genInsert_Nat(Y, genInsert_Nat_pa2(Y, foldr(foldr_pa2(X, genInsert_Nat_pa1(Y)), Z, opAppend(W, V))), U)
+2690. uncurry(foldr(foldr_pa2(X, genInsert_Nat_pa1(Y)), Z, cons(nil, cons(nil, W))), pair(V, U)) = app(genInsert_Nat(Y, genInsert_Nat_pa2(Y, foldr(foldr_pa2(X, genInsert_Nat_pa1(Y)), Z, W)), V), U)
+2691. uncurry(genInsert_Nat(X, Y, Z), pair(app(foldr(genInsert_Nat_pa1(X), Z, W), V), U)) = app(foldr(foldr_pa2(genInsert_Nat_pa1(X), Z), V, cons(cons(Y, nil), cons(W, nil))), U)
+2692. app(genInsert_Nat_case1(zero, X, Y, suc(Z), W, V, true), app(genInsert_Nat(zero, X, U), T)) -> foldr(genInsert_Nat_pa2(zero, X), T, cons(branch(Y, suc(Z), W, V), cons(U, nil)))
+2693. app(genInsert_Nat_case1(suc(X), Y, Z, zero, W, V, false), app(genInsert_Nat(suc(X), Y, U), T)) -> foldr(genInsert_Nat_pa2(suc(X), Y), T, cons(branch(Z, zero, W, V), cons(U, nil)))
+2694. foldr(genInsert_Nat_pa1(X), foldr(foldr_pa2(Y, genInsert_Nat_pa2(X, Z)), W, V), cons(U, cons(Z, nil))) -> genInsert_Nat(X, U, foldr(foldr_pa2(Y, genInsert_Nat_pa2(X, Z)), W, cons(nil, V)))
+2695. app(foldr(uncurry_pa1(mk_Nat), X, cons(Y, cons(Z, toList(genInsert_Nat(nil, W, leaf))))), V) -> uncurry(uncurry(mk_Nat, Y), pair(app(uncurry(mk_Nat, Z), uncurry(leaf, pair(W, X))), V))
+2696. foldr(uncurry_pa1(mk_Nat), X, cons(pair(Y, Z), cons(W, toList(genInsert_Nat(nil, V, leaf))))) -> uncurry(app(mk_Nat, Y), pair(Z, app(uncurry(mk_Nat, W), uncurry(leaf, pair(V, X)))))
+2697. app(genInsert_Nat(zero, X, genInsert_Nat(suc(zero), Y, leaf)), foldr(genInsert_Nat_pa2(suc(zero), Y), Z, W)) -> foldr(genInsert_Nat_pa2(suc(zero), Y), Z, cons(genInsert_Nat(zero, X, genInsert_Nat(suc(zero), ?, leaf)), W))
+2698. foldr(genInsert_Nat_pa2(suc(zero), X), Y, cons(genInsert_Nat(zero, Z, genInsert_Nat(suc(zero), W, leaf)), V)) ~> foldr(genInsert_Nat_pa2(suc(zero), X), Y, cons(genInsert_Nat(zero, Z, genInsert_Nat(suc(zero), ?, leaf)), V))
+2699. foldr(genInsert_Nat_pa0, X, toList(genInsert_Nat_case1(suc(suc(Y)), Z, leaf, suc(zero), W, V, false))) -> genInsert_Nat_pa2(pair(suc(zero), W), foldr(genInsert_Nat_pa0, X, toList(genInsert_Nat(suc(suc(Y)), Z, V))))
+2700. foldr(genInsert_Nat_pa0, X, toList(insert_Nat_case1(suc(suc(Y)), Z, leaf, suc(zero), W, V, false))) -> genInsert_Nat_pa2(pair(suc(zero), W), foldr(genInsert_Nat_pa0, X, toList(insert_Nat(suc(suc(Y)), Z, V))))
+2701. genInsert_Nat_case1(suc(zero), X, Y, zero, Z, genInsert_Nat_case2(W, suc(zero), V, U, T, S, true), false) -> branch(Y, zero, Z, genInsert_Nat_case2(W, suc(zero), X, U, T, S, true))
+2702. genInsert_Nat_case1(suc(zero), X, Y, zero, Z, insert_Nat_case2(W, suc(zero), V, U, T, S, true), false) -> branch(Y, zero, Z, insert_Nat_case2(W, suc(zero), X, U, T, S, true))
+2703. genInsert_Nat_case1(suc(zero), X, Y, zero, Z, genInsert_Nat_case1(W, V, U, suc(zero), T, S, true), false) -> branch(Y, zero, Z, genInsert_Nat_case1(W, V, U, suc(zero), X, S, true))
+2704. genInsert_Nat_case1(suc(zero), X, Y, zero, Z, insert_Nat_case1(W, V, U, suc(zero), T, S, true), false) -> branch(Y, zero, Z, insert_Nat_case1(W, V, U, suc(zero), X, S, true))
+2705. insert_Nat_case1(suc(zero), X, Y, zero, Z, genInsert_Nat_case2(W, suc(zero), V, U, T, S, true), false) -> branch(Y, zero, Z, genInsert_Nat_case2(W, suc(zero), X, U, T, S, true))
+2706. insert_Nat_case1(suc(zero), X, Y, zero, Z, insert_Nat_case2(W, suc(zero), V, U, T, S, true), false) -> branch(Y, zero, Z, insert_Nat_case2(W, suc(zero), X, U, T, S, true))
+2707. insert_Nat_case1(suc(zero), X, Y, zero, Z, genInsert_Nat_case1(W, V, U, suc(zero), T, S, true), false) -> branch(Y, zero, Z, genInsert_Nat_case1(W, V, U, suc(zero), X, S, true))
+2708. insert_Nat_case1(suc(zero), X, Y, zero, Z, insert_Nat_case1(W, V, U, suc(zero), T, S, true), false) -> branch(Y, zero, Z, insert_Nat_case1(W, V, U, suc(zero), X, S, true))
+2709. uncurry(foldr(genInsert_Nat_pa1(X), Y, Z), pair(app(genInsert_Nat(X, W, Y), V), U)) = app(foldr(foldr_pa2(genInsert_Nat_pa1(X), Y), V, cons(Z, cons(cons(W, nil), nil))), U)
+2710. opEqTildeEq(genInsert_Nat_case1(suc(X), Y, leaf, zero, zero, Z, false), branch(leaf, W, zero, V)) -> opAnd(opAnd(eqNat(zero, W), true), opEqTildeEq(genInsert_Nat(suc(X), Y, Z), V))
+2711. opEqTildeEq(branch(leaf, X, zero, Y), genInsert_Nat_case1(suc(Z), W, leaf, zero, zero, V, false)) -> opAnd(opAnd(eqNat(X, zero), true), opEqTildeEq(Y, genInsert_Nat(suc(Z), W, V)))
+2712. opEqTildeEq(insert_Nat_case1(suc(X), Y, leaf, zero, zero, Z, false), branch(leaf, W, zero, V)) -> opAnd(opAnd(eqNat(zero, W), true), opEqTildeEq(insert_Nat(suc(X), Y, Z), V))
+2713. opEqTildeEq(branch(leaf, X, zero, Y), insert_Nat_case1(suc(Z), W, leaf, zero, zero, V, false)) -> opAnd(opAnd(eqNat(X, zero), true), opEqTildeEq(Y, insert_Nat(suc(Z), W, V)))
+2714. foldr(uncurry_pa1(uncurry_pa1(uncurry_pa1(mk_Nat))), X, cons(pair(pair(pair(nil, Y), Z), W), V)) -> uncurry(uncurry(leaf, pair(Y, Z)), pair(W, foldr(uncurry_pa1(uncurry_pa1(uncurry_pa1(mk_Nat))), X, V)))

@@ -25,6 +25,9 @@ ap.add_argument("--long", type=int, default=60)
 ap.add_argument("--jobs", type=int, default=2)
 ap.add_argument("--qc", default="")
 ap.add_argument("--variants", default="0,1,2,3,4,5,6,7,8")
+ap.add_argument("--spec", default="Spec.hs", help="property file in each variant directory (e.g. SpecGen.hs)")
+ap.add_argument("--no-paper", action="store_true",
+                help="do not treat the paper's failures as evidence of falsifiability for pass 2")
 ap.add_argument("--provers", default="vampire,twee,E",
                 help="run only these provers; results of the others are kept from OUTDIR/provers.json")
 a = ap.parse_args()
@@ -43,7 +46,7 @@ for v in variants:
     d = os.path.join(a.outdir, v)
     os.makedirs(os.path.join(d, "problems"), exist_ok=True)
     os.makedirs(os.path.join(d, "outputs"), exist_ok=True)
-    tr = subprocess.run([HS2FOL, "translate", os.path.join(ROOT, v, "Spec.hs"), "-o", os.path.join(d, "problems")],
+    tr = subprocess.run([HS2FOL, "translate", os.path.join(ROOT, v, a.spec), "-o", os.path.join(d, "problems")],
                         stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     sys.stderr.write(tr.stderr.decode())
     props[v] = [os.path.basename(p)[:-2] for p in tr.stdout.decode().split()]
@@ -75,7 +78,7 @@ for r in batch([(v, p, pv) for v in variants for p in props[v] for pv in RUN], a
 json.dump(list(res.values()), open(os.path.join(a.outdir, "provers.json"), "w"), indent=1)
 
 def falsifiable(v, p):
-    return (paper.get(p, {}).get(v, 0) or 0) > 0 or (v, p) in qc_fail or \
+    return (not a.no_paper and (paper.get(p, {}).get(v, 0) or 0) > 0) or (v, p) in qc_fail or \
         any(res.get((v, p, pv), {}).get("verified") == "VERIFIED" for pv in PROVERS)
 
 again = [(v, p, pv) for v in variants for p in props[v] for pv in RUN

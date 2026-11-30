@@ -8,13 +8,16 @@ optionally RESULTDIR/quickcheck_10000.jsonl, and benchmarks/hts/paper_mttf.json
 import json, os, sys
 
 rdir = sys.argv[1]
+baseline = sys.argv[sys.argv.index("--baseline") + 1] if "--baseline" in sys.argv else None
+title = sys.argv[sys.argv.index("--title") + 1] if "--title" in sys.argv else None
 HERE = os.path.dirname(os.path.abspath(__file__))
 paper = json.load(open(os.path.join(HERE, "..", "benchmarks", "hts", "paper_mttf.json")))
 provers = json.load(open(os.path.join(rdir, "provers.json")))
 qc = {}
 budgets = []
+qcdir = sys.argv[sys.argv.index("--qcdir") + 1] if "--qcdir" in sys.argv else rdir
 for b in (100, 10000):
-    f = os.path.join(rdir, "quickcheck_%d.jsonl" % b)
+    f = os.path.join(qcdir, "quickcheck_%d.jsonl" % b)
     if os.path.exists(f):
         budgets.append(b)
         for line in open(f):
@@ -70,7 +73,7 @@ wrong = [r for r in provers if r["counterexample"] and r["verified"] != "VERIFIE
 
 out = []
 w = out.append
-w("# hs2fol on the \"How to Specify It!\" benchmarks\n")
+w("# " + (title or "hs2fol on the \"How to Specify It!\" benchmarks") + "\n")
 w("John Hughes, *How to Specify It! A Guide to Writing Properties of Pure Functions* (TFP 2019): "
   "a binary search tree implementation with 8 bugs, and properties of five kinds (invariants, "
   "postconditions, metamorphic, preservation of equivalence, model-based).  Code and properties from "
@@ -108,9 +111,34 @@ w("Prover answers on pairs not known to be falsifiable (incl. all 44 for the cor
   "Answers that did not verify: %d.\n" % (
       sum(1 for (v, p, pv), r in res.items() if (v, p) not in F and r["counterexample"]), len(wrong)))
 
-disc = os.path.join(os.path.dirname(os.path.abspath(rdir)), "HTS_DISCUSSION.md")
+disc = os.path.join(os.path.dirname(os.path.abspath(rdir)), "HTS_GEN_DISCUSSION.md" if baseline else "HTS_DISCUSSION.md")
 if os.path.exists(disc):
     w(open(disc).read())
+
+if baseline:
+    base = {(r["variant"], r["prop"], r["prover"]): r for r in json.load(open(os.path.join(baseline, "provers.json")))}
+    def bfound(v, p, pv):
+        r = base.get((v, p, pv))
+        return r is not None and r["verified"] == "VERIFIED"
+    w("## Generator style vs precondition style\n")
+    w("Precondition style: `benchmarks/hts/Spec.hs` (`valid t ==>` on every tree), results in `results/hts`.  "
+      "Generator style: `benchmarks/hts/SpecGen.hs` (trees built from insertion lists), results here.  "
+      "Same provers, limits and falsifiable pairs.\n")
+    w("| version | falsifiable | " + " | ".join("%s (prec → gen)" % pv for pv in PV) + " | any prover (prec → gen) |")
+    w("|---|---|---|---|---|---|")
+    for v in VARIANTS[1:]:
+        fv = [p for p in props if (v, p) in F]
+        cells = ["%d → %d" % (sum(1 for p in fv if bfound(v, p, pv)), sum(1 for p in fv if found(v, p, pv))) for pv in PV]
+        anyb = sum(1 for p in fv if any(bfound(v, p, pv) for pv in PV))
+        w("| %s | %d | %s | %d → %d |" % (v, len(fv), " | ".join(cells), anyb, sum(1 for p in fv if anyp(v, p))))
+    tot = ["%d → %d" % (sum(1 for x in F if bfound(x[0], x[1], pv)), sum(1 for x in F if found(x[0], x[1], pv))) for pv in PV]
+    w("| total | %d | %s | %d → %d |" % (len(F), " | ".join(tot), sum(1 for x in F if any(bfound(x[0], x[1], pv) for pv in PV)),
+                                        sum(1 for x in F if anyp(*x))))
+    w("")
+    gained = [(v, p) for v, p in sorted(F) if anyp(v, p) and not any(bfound(v, p, pv) for pv in PV)]
+    lost = [(v, p) for v, p in sorted(F) if not anyp(v, p) and any(bfound(v, p, pv) for pv in PV)]
+    w("Found only in generator style (%d): %s.\n" % (len(gained), ", ".join("%s `%s`" % x for x in gained) or "none"))
+    w("Found only in precondition style (%d): %s.\n" % (len(lost), ", ".join("%s `%s`" % x for x in lost) or "none"))
 
 w("## Per bug\n")
 w("| version | bug | falsifiable | E | Vampire | Twee | any prover | QC basic 100 (≥50%) | QC custom 100 (≥50%) | paper |")

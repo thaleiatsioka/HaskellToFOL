@@ -24,7 +24,9 @@ Benchmark results, compared with QuickCheck:
 
 * the Isabelle Quickcheck examples: [`results/REPORT.md`](results/REPORT.md)
 * the binary search trees of Hughes, "How to Specify It!" (44 properties ×
-  correct implementation + 8 bugs): [`results/HTS_REPORT.md`](results/HTS_REPORT.md)
+  correct implementation + 8 bugs): [`results/HTS_REPORT.md`](results/HTS_REPORT.md),
+  and the same suite with trees built from insertion lists instead of
+  `valid t ==>` preconditions: [`results/HTS_GEN_REPORT.md`](results/HTS_GEN_REPORT.md)
 
 ## Building
 
@@ -176,7 +178,7 @@ The problem file carries the metadata needed for this in a
 | `prelude/Prelude.hs` | the hs2fol Prelude (embedded in the binary; mirrors GHC's semantics) |
 | `lib/Nat.hs` | Peano naturals used instead of `Int` |
 | `benchmarks/isabelle/` | Isabelle examples in Haskell (`Isabelle.hs`) and the QuickCheck baselines (`QC.hs`) |
-| `benchmarks/hts/` | "How to Specify It!": `v0`–`v8/BST.hs` (correct + 8 bugs), `Spec.hs` (properties), `QC.hs`, `paper_mttf.json` (the paper's measurements) |
+| `benchmarks/hts/` | "How to Specify It!": `v0`–`v8/BST.hs` (correct + 8 bugs), `Spec.hs` (properties with `valid` preconditions), `SpecGen.hs` + `Gen.hs` (generator style), `QC.hs`, `paper_mttf.json` (the paper's measurements) |
 | `scripts/run_provers.py` | run all provers on all properties, map back and verify |
 | `scripts/report.py` | build `results/REPORT.md` |
 | `scripts/hts_run.py`, `scripts/hts_report.py` | run / report the "How to Specify It!" suite |
@@ -198,6 +200,11 @@ for i in 0 1 2 3 4 5 6 7 8; do /tmp/hq/QC$i v$i 100 100 >> results/hts/quickchec
 python3 scripts/hts_run.py results/hts --short 10 --long 60 --qc results/hts/quickcheck_100.jsonl
 # (10,000-test QuickCheck runs: QC$i v$i 20 10000 PROP ... for the pairs of interest)
 python3 scripts/hts_report.py results/hts > results/HTS_REPORT.md
+# generator style
+python3 scripts/hts_run.py results/hts_gen --spec SpecGen.hs --no-paper --short 10 --long 60 \
+    --qc results/hts/quickcheck_100.jsonl,results/hts/quickcheck_10000.jsonl
+python3 scripts/hts_report.py results/hts_gen --baseline results/hts --qcdir results/hts \
+    --title 'hs2fol on "How to Specify It!", generator style' > results/HTS_GEN_REPORT.md
 ```
 
 ## Limitations
