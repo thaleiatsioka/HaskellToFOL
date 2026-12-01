@@ -1,0 +1,1557 @@
+Here is the input problem:
+  Axiom 1 (opAnd_2): opAnd(true, X) = X.
+  Axiom 2 (opAnd_1): opAnd(false, X) = false.
+  Axiom 3 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 4 (splice_1): splice(nil, X) = X.
+  Axiom 5 (eqBool_4): eqBool(true, true) = true.
+  Axiom 6 (eqBool_3): eqBool(true, false) = false.
+  Axiom 7 (eqBool_2): eqBool(false, true) = false.
+  Axiom 8 (eqBool_1): eqBool(false, false) = true.
+  Axiom 9 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 10 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 11 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 12 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 13 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
+  Axiom 14 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
+  Axiom 15 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
+  Axiom 16 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 17 (splice_2): splice(cons(X, Y), Z) = cons(X, splice(Z, Y)).
+  Axiom 18 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
+  Axiom 19 (prop_splice_1): prop_splice(X, Y, Z) = eqBool(eqList_Nat(Y, Z), eqList_Nat(opAppend(X, Y), splice(X, Z))).
+  Axiom 20 (reflexivity): equals(X, X) = true.
+  Axiom 21 (prop_splice): equals(prop_splice(X, Y, Z), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. opAnd(true, X) -> X
+2. opAnd(false, X) -> false
+3. opAppend(nil, X) -> X
+4. splice(nil, X) -> X
+5. eqBool(true, true) -> true
+6. eqBool(true, false) -> false
+7. eqBool(false, true) -> false
+8. eqBool(false, false) -> true
+9. eqNat(zero, zero) -> true
+10. eqNat(zero, suc(X)) -> false
+11. eqNat(suc(X), zero) -> false
+12. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+13. eqList_Nat(nil, nil) -> true
+14. eqList_Nat(nil, cons(X, Y)) -> false
+15. eqList_Nat(cons(X, Y), nil) -> false
+16. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+17. cons(X, splice(Y, Z)) -> splice(cons(X, Z), Y)
+18. eqList_Nat(cons(X, Y), cons(Z, W)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, W))
+19. eqBool(eqList_Nat(X, Y), eqList_Nat(opAppend(Z, X), splice(Z, Y))) -> prop_splice(Z, X, Y)
+20. equals(X, X) -> true
+21. equals(prop_splice(X, Y, Z), false) -> false
+22. opAppend(cons(X, nil), Y) -> cons(X, Y)
+23. splice(cons(X, Y), nil) -> cons(X, Y)
+24. eqBool(eqList_Nat(X, Y), eqList_Nat(X, Y)) -> prop_splice(nil, X, Y)
+25. prop_splice(nil, nil, nil) -> true
+26. equals(true, false) -> false
+27. prop_splice(nil, nil, cons(X, Y)) -> true
+28. prop_splice(nil, cons(X, Y), nil) -> true
+29. eqList_Nat(nil, opAppend(cons(X, Y), Z)) -> false
+30. eqList_Nat(opAppend(cons(X, Y), Z), nil) -> false
+31. eqList_Nat(nil, splice(cons(X, Y), Z)) -> false
+32. eqList_Nat(splice(cons(X, Y), Z), nil) -> false
+33. opAppend(cons(X, cons(Y, nil)), Z) -> cons(X, cons(Y, Z))
+34. splice(opAppend(cons(X, Y), Z), nil) -> opAppend(cons(X, Y), Z)
+35. splice(splice(cons(X, Y), Z), nil) -> splice(cons(X, Y), Z)
+36. splice(cons(X, nil), cons(Y, Z)) -> cons(X, cons(Y, Z))
+37. prop_splice(nil, nil, opAppend(cons(X, Y), Z)) -> true
+38. prop_splice(nil, opAppend(cons(X, Y), Z), nil) -> true
+39. prop_splice(nil, nil, splice(cons(X, Y), Z)) -> true
+40. prop_splice(nil, splice(cons(X, Y), Z), nil) -> true
+41. eqList_Nat(nil, opAppend(opAppend(cons(X, Y), Z), W)) -> false
+42. eqList_Nat(nil, opAppend(splice(cons(X, Y), Z), W)) -> false
+43. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), nil) -> false
+44. eqList_Nat(opAppend(splice(cons(X, Y), Z), W), nil) -> false
+45. eqList_Nat(nil, splice(opAppend(cons(X, Y), Z), W)) -> false
+46. eqList_Nat(nil, splice(splice(cons(X, Y), Z), W)) -> false
+47. eqList_Nat(splice(opAppend(cons(X, Y), Z), W), nil) -> false
+48. eqList_Nat(splice(splice(cons(X, Y), Z), W), nil) -> false
+49. eqBool(true, eqList_Nat(opAppend(X, nil), splice(X, nil))) -> prop_splice(X, nil, nil)
+50. eqBool(true, opAnd(eqNat(X, X), true)) -> prop_splice(cons(X, nil), nil, nil)
+51. prop_splice(cons(zero, nil), nil, nil) -> true
+52. prop_splice(cons(suc(X), nil), nil, nil) -> prop_splice(cons(X, nil), nil, nil)
+53. eqList_Nat(opAppend(cons(X, Y), Z), cons(W, V)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), V))
+54. eqList_Nat(cons(X, Y), opAppend(cons(Z, W), V)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(W, V)))
+55. eqList_Nat(splice(cons(X, Y), Z), cons(W, V)) -> opAnd(eqNat(X, W), eqList_Nat(splice(Z, Y), V))
+56. eqList_Nat(cons(X, Y), splice(cons(Z, W), V)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, splice(V, W)))
+57. eqBool(true, opAnd(eqNat(X, X), eqList_Nat(opAppend(Y, nil), Y))) -> prop_splice(cons(X, Y), nil, nil)
+58. prop_splice(cons(suc(X), Y), nil, nil) -> prop_splice(cons(X, Y), nil, nil)
+59. eqBool(true, eqList_Nat(opAppend(X, nil), X)) -> prop_splice(cons(zero, X), nil, nil)
+60. prop_splice(cons(zero, cons(X, Y)), nil, nil) -> prop_splice(cons(X, Y), nil, nil)
+61. prop_splice(nil, nil, opAppend(opAppend(cons(X, Y), Z), W)) -> true
+62. prop_splice(nil, nil, opAppend(splice(cons(X, Y), Z), W)) -> true
+63. prop_splice(nil, nil, splice(opAppend(cons(X, Y), Z), W)) -> true
+64. prop_splice(nil, nil, splice(splice(cons(X, Y), Z), W)) -> true
+65. prop_splice(nil, opAppend(opAppend(cons(X, Y), Z), W), nil) -> true
+66. prop_splice(nil, opAppend(splice(cons(X, Y), Z), W), nil) -> true
+67. prop_splice(nil, splice(opAppend(cons(X, Y), Z), W), nil) -> true
+68. prop_splice(nil, splice(splice(cons(X, Y), Z), W), nil) -> true
+69. eqBool(opAnd(eqNat(X, Y), eqList_Nat(Z, W)), opAnd(eqNat(X, Y), eqList_Nat(Z, W))) -> prop_splice(nil, cons(X, Z), cons(Y, W))
+70. prop_splice(nil, cons(zero, X), cons(zero, Y)) -> prop_splice(nil, X, Y)
+71. prop_splice(nil, cons(zero, X), cons(suc(Y), Z)) -> true
+72. prop_splice(nil, cons(suc(X), Y), cons(zero, Z)) -> true
+73. eqBool(opAnd(eqNat(X, Y), true), opAnd(eqNat(X, Y), true)) -> prop_splice(nil, cons(X, nil), cons(Y, nil))
+74. opAppend(cons(X, cons(Y, cons(Z, nil))), W) -> cons(X, cons(Y, cons(Z, W)))
+75. splice(opAppend(opAppend(cons(X, Y), Z), W), nil) -> opAppend(opAppend(cons(X, Y), Z), W)
+76. splice(opAppend(splice(cons(X, Y), Z), W), nil) -> opAppend(splice(cons(X, Y), Z), W)
+77. splice(cons(X, nil), opAppend(cons(Y, Z), W)) -> opAppend(cons(X, cons(Y, Z)), W)
+78. splice(splice(opAppend(cons(X, Y), Z), W), nil) -> splice(opAppend(cons(X, Y), Z), W)
+79. splice(splice(splice(cons(X, Y), Z), W), nil) -> splice(splice(cons(X, Y), Z), W)
+80. splice(cons(X, nil), splice(cons(Y, Z), W)) -> splice(cons(X, W), cons(Y, Z))
+81. splice(cons(X, cons(Y, Z)), cons(W, nil)) -> cons(X, cons(W, cons(Y, Z)))
+82. eqList_Nat(nil, opAppend(opAppend(opAppend(cons(X, Y), Z), W), V)) -> false
+83. eqList_Nat(nil, opAppend(opAppend(splice(cons(X, Y), Z), W), V)) -> false
+84. eqList_Nat(nil, opAppend(splice(opAppend(cons(X, Y), Z), W), V)) -> false
+85. eqList_Nat(nil, opAppend(splice(splice(cons(X, Y), Z), W), V)) -> false
+86. eqList_Nat(nil, splice(opAppend(opAppend(cons(X, Y), Z), W), V)) -> false
+87. eqList_Nat(nil, splice(opAppend(splice(cons(X, Y), Z), W), V)) -> false
+88. eqList_Nat(nil, splice(splice(opAppend(cons(X, Y), Z), W), V)) -> false
+89. eqList_Nat(nil, splice(splice(splice(cons(X, Y), Z), W), V)) -> false
+90. eqList_Nat(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), nil) -> false
+91. eqList_Nat(opAppend(opAppend(splice(cons(X, Y), Z), W), V), nil) -> false
+92. eqList_Nat(opAppend(splice(opAppend(cons(X, Y), Z), W), V), nil) -> false
+93. eqList_Nat(opAppend(splice(splice(cons(X, Y), Z), W), V), nil) -> false
+94. eqList_Nat(splice(opAppend(opAppend(cons(X, Y), Z), W), V), nil) -> false
+95. eqList_Nat(splice(opAppend(splice(cons(X, Y), Z), W), V), nil) -> false
+96. eqList_Nat(splice(splice(opAppend(cons(X, Y), Z), W), V), nil) -> false
+97. eqList_Nat(splice(splice(splice(cons(X, Y), Z), W), V), nil) -> false
+98. eqBool(false, eqList_Nat(opAppend(X, nil), splice(X, cons(Y, Z)))) -> prop_splice(X, nil, cons(Y, Z))
+99. prop_splice(cons(X, nil), nil, cons(?, ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+100. prop_splice(cons(X, nil), nil, cons(Y, Z)) ~> prop_splice(cons(X, nil), nil, cons(?, ?))
+101. equals(eqBool(false, opAnd(eqNat(X, X), false)), false) -> false
+102. prop_splice(cons(suc(X), nil), nil, cons(?, ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+103. eqBool(false, eqList_Nat(opAppend(X, cons(Y, Z)), splice(X, nil))) -> prop_splice(X, cons(Y, Z), nil)
+104. prop_splice(cons(X, nil), cons(?, ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+105. prop_splice(cons(X, nil), cons(Y, Z), nil) ~> prop_splice(cons(X, nil), cons(?, ?), nil)
+106. prop_splice(cons(X, nil), cons(?, ?), nil) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+107. prop_splice(opAppend(cons(suc(X), Y), Z), nil, nil) -> prop_splice(opAppend(cons(X, Y), Z), nil, nil)
+108. prop_splice(splice(cons(suc(X), Y), Z), nil, nil) -> prop_splice(splice(cons(X, Y), Z), nil, nil)
+109. eqBool(opAnd(eqNat(X, Y), false), opAnd(eqNat(X, Y), false)) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+110. prop_splice(nil, cons(X, nil), cons(Y, cons(Z, W))) ~> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+111. prop_splice(nil, cons(X, cons(Y, Z)), cons(W, nil)) -> prop_splice(nil, cons(X, nil), cons(W, cons(?, ?)))
+112. prop_splice(nil, opAppend(cons(zero, X), Y), cons(suc(Z), W)) -> true
+113. prop_splice(nil, cons(zero, X), opAppend(cons(suc(Y), Z), W)) -> true
+114. prop_splice(nil, splice(cons(zero, X), Y), cons(suc(Z), W)) -> true
+115. prop_splice(nil, cons(zero, X), splice(cons(suc(Y), Z), W)) -> true
+116. prop_splice(nil, opAppend(cons(suc(X), Y), Z), cons(zero, W)) -> true
+117. prop_splice(nil, cons(suc(X), Y), opAppend(cons(zero, Z), W)) -> true
+118. prop_splice(nil, splice(cons(suc(X), Y), Z), cons(zero, W)) -> true
+119. prop_splice(nil, cons(suc(X), Y), splice(cons(zero, Z), W)) -> true
+120. prop_splice(nil, cons(suc(X), Y), cons(suc(Z), W)) -> prop_splice(nil, cons(X, Y), cons(Z, W))
+121. eqBool(eqList_Nat(X, nil), opAnd(eqNat(Y, Y), eqList_Nat(opAppend(Z, X), Z))) -> prop_splice(cons(Y, Z), X, nil)
+122. prop_splice(cons(suc(X), Y), Z, nil) -> prop_splice(cons(X, Y), Z, nil)
+123. eqBool(eqList_Nat(X, nil), eqList_Nat(opAppend(Y, X), Y)) -> prop_splice(cons(zero, Y), X, nil)
+124. prop_splice(cons(zero, nil), X, nil) -> prop_splice(nil, X, nil)
+125. prop_splice(cons(zero, cons(X, Y)), Z, nil) -> prop_splice(cons(X, Y), Z, nil)
+126. eqBool(eqList_Nat(X, nil), opAnd(eqNat(Y, Y), eqList_Nat(X, nil))) -> prop_splice(cons(Y, nil), X, nil)
+127. prop_splice(opAppend(cons(suc(X), Y), Z), W, nil) -> prop_splice(opAppend(cons(X, Y), Z), W, nil)
+128. prop_splice(splice(cons(suc(X), Y), Z), W, nil) -> prop_splice(splice(cons(X, Y), Z), W, nil)
+129. eqBool(false, eqList_Nat(opAppend(X, cons(Y, Z)), X)) -> prop_splice(cons(zero, X), cons(Y, Z), nil)
+130. prop_splice(cons(suc(X), nil), nil, cons(?, ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+131. prop_splice(cons(X, nil), nil, opAppend(cons(Y, Z), W)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+132. prop_splice(cons(X, nil), nil, splice(cons(Y, Z), W)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+133. prop_splice(cons(X, nil), opAppend(cons(Y, Z), W), nil) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+134. prop_splice(cons(X, nil), splice(cons(Y, Z), W), nil) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+135. prop_splice(nil, opAppend(cons(zero, X), Y), cons(zero, Z)) -> prop_splice(nil, opAppend(X, Y), Z)
+136. prop_splice(nil, cons(zero, X), opAppend(cons(zero, Y), Z)) -> prop_splice(nil, X, opAppend(Y, Z))
+137. prop_splice(nil, splice(cons(zero, X), Y), cons(zero, Z)) -> prop_splice(nil, splice(Y, X), Z)
+138. prop_splice(nil, cons(zero, X), splice(cons(zero, Y), Z)) -> prop_splice(nil, X, splice(Z, Y))
+139. prop_splice(nil, nil, opAppend(opAppend(opAppend(cons(X, Y), Z), W), V)) -> true
+140. prop_splice(nil, nil, opAppend(opAppend(splice(cons(X, Y), Z), W), V)) -> true
+141. prop_splice(nil, nil, opAppend(splice(opAppend(cons(X, Y), Z), W), V)) -> true
+142. prop_splice(nil, nil, opAppend(splice(splice(cons(X, Y), Z), W), V)) -> true
+143. prop_splice(nil, nil, splice(opAppend(opAppend(cons(X, Y), Z), W), V)) -> true
+144. prop_splice(nil, nil, splice(opAppend(splice(cons(X, Y), Z), W), V)) -> true
+145. prop_splice(nil, nil, splice(splice(opAppend(cons(X, Y), Z), W), V)) -> true
+146. prop_splice(nil, nil, splice(splice(splice(cons(X, Y), Z), W), V)) -> true
+147. prop_splice(nil, opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), nil) -> true
+148. prop_splice(nil, opAppend(opAppend(splice(cons(X, Y), Z), W), V), nil) -> true
+149. prop_splice(nil, opAppend(splice(opAppend(cons(X, Y), Z), W), V), nil) -> true
+150. prop_splice(nil, opAppend(splice(splice(cons(X, Y), Z), W), V), nil) -> true
+151. prop_splice(nil, splice(opAppend(opAppend(cons(X, Y), Z), W), V), nil) -> true
+152. prop_splice(nil, splice(opAppend(splice(cons(X, Y), Z), W), V), nil) -> true
+153. prop_splice(nil, splice(splice(opAppend(cons(X, Y), Z), W), V), nil) -> true
+154. prop_splice(nil, splice(splice(splice(cons(X, Y), Z), W), V), nil) -> true
+155. eqBool(eqList_Nat(X, cons(Y, Z)), opAnd(eqNat(W, W), eqList_Nat(X, cons(Y, Z)))) -> prop_splice(cons(W, nil), X, cons(Y, Z))
+156. prop_splice(cons(zero, nil), X, cons(Y, Z)) -> prop_splice(nil, X, cons(Y, Z))
+157. prop_splice(cons(suc(X), nil), Y, cons(Z, W)) -> prop_splice(cons(X, nil), Y, cons(Z, W))
+158. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), cons(V, U)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), U))
+159. eqList_Nat(opAppend(cons(X, Y), Z), opAppend(cons(W, V), U)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(V, U)))
+160. eqList_Nat(opAppend(splice(cons(X, Y), Z), W), cons(V, U)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(splice(Z, Y), W), U))
+161. eqList_Nat(opAppend(cons(X, Y), Z), splice(cons(W, V), U)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), splice(U, V)))
+162. eqList_Nat(cons(X, Y), opAppend(opAppend(cons(Z, W), V), U)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(W, V), U)))
+163. eqList_Nat(splice(cons(X, Y), Z), opAppend(cons(W, V), U)) -> opAnd(eqNat(X, W), eqList_Nat(splice(Z, Y), opAppend(V, U)))
+164. eqList_Nat(cons(X, Y), opAppend(splice(cons(Z, W), V), U)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(splice(V, W), U)))
+165. eqList_Nat(splice(opAppend(cons(X, Y), Z), W), cons(V, U)) -> opAnd(eqNat(X, V), eqList_Nat(splice(W, opAppend(Y, Z)), U))
+166. eqList_Nat(splice(splice(cons(X, Y), Z), W), cons(V, U)) -> opAnd(eqNat(X, V), eqList_Nat(splice(W, splice(Z, Y)), U))
+167. eqList_Nat(splice(cons(X, Y), Z), splice(cons(W, V), U)) -> opAnd(eqNat(X, W), eqList_Nat(splice(Z, Y), splice(U, V)))
+168. eqList_Nat(cons(X, Y), splice(opAppend(cons(Z, W), V), U)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, splice(U, opAppend(W, V))))
+169. eqList_Nat(cons(X, Y), splice(splice(cons(Z, W), V), U)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, splice(U, splice(V, W))))
+170. prop_splice(cons(zero, nil), X, opAppend(cons(Y, Z), W)) -> prop_splice(nil, X, opAppend(cons(Y, Z), W))
+171. prop_splice(cons(zero, nil), X, splice(cons(Y, Z), W)) -> prop_splice(nil, X, splice(cons(Y, Z), W))
+172. prop_splice(opAppend(cons(zero, cons(X, Y)), Z), W, nil) -> prop_splice(opAppend(cons(X, Y), Z), W, nil)
+173. prop_splice(splice(cons(zero, X), cons(Y, Z)), W, nil) -> prop_splice(splice(cons(Y, Z), X), W, nil)
+174. eqBool(true, opAnd(eqNat(X, X), opAnd(eqNat(Y, Y), true))) -> prop_splice(cons(X, cons(Y, nil)), nil, nil)
+175. prop_splice(cons(X, cons(zero, nil)), nil, nil) -> prop_splice(cons(X, nil), nil, nil)
+176. prop_splice(cons(X, cons(suc(Y), nil)), nil, nil) -> prop_splice(cons(X, cons(Y, nil)), nil, nil)
+177. eqBool(false, opAnd(eqNat(X, X), opAnd(eqNat(Y, Z), false))) -> prop_splice(cons(X, cons(Y, nil)), nil, cons(Z, ?))
+178. prop_splice(cons(X, cons(Y, nil)), nil, cons(Z, W)) ~> prop_splice(cons(X, cons(Y, nil)), nil, cons(Z, ?))
+179. prop_splice(cons(zero, cons(X, nil)), nil, cons(Y, ?)) -> eqBool(false, opAnd(eqNat(X, Y), false))
+180. equals(eqBool(false, opAnd(eqNat(X, Y), false)), false) -> false
+181. prop_splice(cons(X, cons(zero, nil)), nil, cons(zero, ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+182. prop_splice(cons(X, cons(Y, nil)), cons(?, ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+183. prop_splice(cons(X, cons(Y, nil)), cons(Z, W), nil) ~> prop_splice(cons(X, cons(Y, nil)), cons(?, ?), nil)
+184. prop_splice(cons(zero, cons(X, nil)), nil, cons(X, ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+185. prop_splice(cons(X, cons(zero, nil)), nil, cons(zero, ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+186. splice(cons(X, nil), opAppend(opAppend(cons(Y, Z), W), V)) -> opAppend(opAppend(cons(X, cons(Y, Z)), W), V)
+187. splice(cons(X, nil), opAppend(splice(cons(Y, Z), W), V)) -> opAppend(splice(cons(X, W), cons(Y, Z)), V)
+188. splice(cons(X, nil), splice(opAppend(cons(Y, Z), W), V)) -> splice(cons(X, V), opAppend(cons(Y, Z), W))
+189. splice(cons(X, nil), splice(splice(cons(Y, Z), W), V)) -> splice(cons(X, V), splice(cons(Y, Z), W))
+190. splice(cons(X, cons(Y, nil)), cons(Z, cons(W, V))) -> cons(X, cons(Z, cons(Y, cons(W, V))))
+191. opAppend(cons(X, cons(Y, cons(Z, cons(W, nil)))), V) -> cons(X, cons(Y, cons(Z, cons(W, V))))
+192. splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), nil) -> opAppend(opAppend(opAppend(cons(X, Y), Z), W), V)
+193. splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), nil) -> opAppend(opAppend(splice(cons(X, Y), Z), W), V)
+194. splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), nil) -> opAppend(splice(opAppend(cons(X, Y), Z), W), V)
+195. splice(opAppend(splice(splice(cons(X, Y), Z), W), V), nil) -> opAppend(splice(splice(cons(X, Y), Z), W), V)
+196. splice(opAppend(cons(X, cons(Y, Z)), W), cons(V, nil)) -> opAppend(cons(X, cons(V, cons(Y, Z))), W)
+197. splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), nil) -> splice(opAppend(opAppend(cons(X, Y), Z), W), V)
+198. splice(splice(opAppend(splice(cons(X, Y), Z), W), V), nil) -> splice(opAppend(splice(cons(X, Y), Z), W), V)
+199. splice(splice(splice(opAppend(cons(X, Y), Z), W), V), nil) -> splice(splice(opAppend(cons(X, Y), Z), W), V)
+200. splice(splice(splice(splice(cons(X, Y), Z), W), V), nil) -> splice(splice(splice(cons(X, Y), Z), W), V)
+201. splice(splice(cons(X, Y), cons(Z, W)), cons(V, nil)) -> splice(cons(X, cons(Z, W)), cons(V, Y))
+202. eqList_Nat(nil, opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U)) -> false
+203. eqList_Nat(nil, opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U)) -> false
+204. eqList_Nat(nil, opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U)) -> false
+205. eqList_Nat(nil, opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U)) -> false
+206. eqList_Nat(nil, opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U)) -> false
+207. eqList_Nat(nil, opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U)) -> false
+208. eqList_Nat(nil, opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U)) -> false
+209. eqList_Nat(nil, opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U)) -> false
+210. eqList_Nat(nil, splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U)) -> false
+211. eqList_Nat(nil, splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U)) -> false
+212. eqList_Nat(nil, splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U)) -> false
+213. eqList_Nat(nil, splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U)) -> false
+214. eqList_Nat(nil, splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U)) -> false
+215. eqList_Nat(nil, splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U)) -> false
+216. eqList_Nat(nil, splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U)) -> false
+217. eqList_Nat(nil, splice(splice(splice(splice(cons(X, Y), Z), W), V), U)) -> false
+218. eqList_Nat(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), nil) -> false
+219. eqList_Nat(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), nil) -> false
+220. eqList_Nat(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), nil) -> false
+221. eqList_Nat(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), nil) -> false
+222. eqList_Nat(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), nil) -> false
+223. eqList_Nat(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), nil) -> false
+224. eqList_Nat(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), nil) -> false
+225. eqList_Nat(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), nil) -> false
+226. eqList_Nat(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), nil) -> false
+227. eqList_Nat(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), nil) -> false
+228. eqList_Nat(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), nil) -> false
+229. eqList_Nat(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), nil) -> false
+230. eqList_Nat(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), nil) -> false
+231. eqList_Nat(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), nil) -> false
+232. eqList_Nat(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), nil) -> false
+233. eqList_Nat(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), nil) -> false
+234. prop_splice(cons(X, cons(zero, nil)), nil, cons(suc(?), ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+235. prop_splice(cons(X, cons(zero, nil)), nil, cons(suc(Y), ?)) ~> prop_splice(cons(X, cons(zero, nil)), nil, cons(suc(?), ?))
+236. prop_splice(cons(X, cons(suc(?), nil)), nil, cons(zero, ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+237. prop_splice(cons(X, cons(suc(Y), nil)), nil, cons(zero, ?)) ~> prop_splice(cons(X, cons(suc(?), nil)), nil, cons(zero, ?))
+238. prop_splice(nil, cons(X, nil), opAppend(cons(Y, cons(Z, W)), V)) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+239. prop_splice(nil, cons(X, nil), splice(cons(Y, Z), cons(W, V))) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+240. prop_splice(nil, opAppend(cons(X, cons(Y, Z)), W), cons(V, nil)) -> prop_splice(nil, cons(X, nil), cons(V, cons(?, ?)))
+241. prop_splice(nil, splice(cons(X, Y), cons(Z, W)), cons(V, nil)) -> prop_splice(nil, cons(X, nil), cons(V, cons(?, ?)))
+242. eqBool(eqList_Nat(X, Y), opAnd(eqNat(Z, Z), eqList_Nat(X, splice(Y, nil)))) -> prop_splice(cons(Z, nil), X, Y)
+243. prop_splice(cons(suc(X), nil), Y, Z) -> prop_splice(cons(X, nil), Y, Z)
+244. eqBool(eqList_Nat(X, Y), eqList_Nat(X, splice(Y, nil))) -> prop_splice(cons(zero, nil), X, Y)
+245. prop_splice(cons(zero, nil), nil, opAppend(opAppend(cons(X, Y), Z), W)) -> true
+246. prop_splice(cons(zero, nil), nil, opAppend(splice(cons(X, Y), Z), W)) -> true
+247. prop_splice(cons(zero, nil), nil, splice(opAppend(cons(X, Y), Z), W)) -> true
+248. prop_splice(cons(zero, nil), nil, splice(splice(cons(X, Y), Z), W)) -> true
+249. prop_splice(cons(X, nil), nil, opAppend(opAppend(cons(?, ?), ?), ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+250. prop_splice(cons(X, nil), nil, opAppend(opAppend(cons(Y, Z), W), V)) ~> prop_splice(cons(X, nil), nil, opAppend(opAppend(cons(?, ?), ?), ?))
+251. prop_splice(cons(X, nil), nil, opAppend(splice(cons(?, ?), ?), ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+252. prop_splice(cons(X, nil), nil, opAppend(splice(cons(Y, Z), W), V)) ~> prop_splice(cons(X, nil), nil, opAppend(splice(cons(?, ?), ?), ?))
+253. prop_splice(cons(X, nil), opAppend(opAppend(cons(?, ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+254. prop_splice(cons(X, nil), opAppend(opAppend(cons(Y, Z), W), V), nil) ~> prop_splice(cons(X, nil), opAppend(opAppend(cons(?, ?), ?), ?), nil)
+255. prop_splice(cons(X, nil), opAppend(splice(cons(?, ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+256. prop_splice(cons(X, nil), opAppend(splice(cons(Y, Z), W), V), nil) ~> prop_splice(cons(X, nil), opAppend(splice(cons(?, ?), ?), ?), nil)
+257. prop_splice(cons(X, nil), nil, splice(opAppend(cons(?, ?), ?), ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+258. prop_splice(cons(X, nil), nil, splice(opAppend(cons(Y, Z), W), V)) ~> prop_splice(cons(X, nil), nil, splice(opAppend(cons(?, ?), ?), ?))
+259. prop_splice(cons(X, nil), nil, splice(splice(cons(?, ?), ?), ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+260. prop_splice(cons(X, nil), nil, splice(splice(cons(Y, Z), W), V)) ~> prop_splice(cons(X, nil), nil, splice(splice(cons(?, ?), ?), ?))
+261. prop_splice(cons(X, nil), splice(opAppend(cons(?, ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+262. prop_splice(cons(X, nil), splice(opAppend(cons(Y, Z), W), V), nil) ~> prop_splice(cons(X, nil), splice(opAppend(cons(?, ?), ?), ?), nil)
+263. prop_splice(cons(X, nil), splice(splice(cons(?, ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+264. prop_splice(cons(X, nil), splice(splice(cons(Y, Z), W), V), nil) ~> prop_splice(cons(X, nil), splice(splice(cons(?, ?), ?), ?), nil)
+265. eqBool(false, eqList_Nat(opAppend(X, opAppend(cons(Y, Z), W)), X)) -> prop_splice(cons(zero, X), opAppend(cons(Y, Z), W), nil)
+266. eqBool(false, eqList_Nat(opAppend(X, splice(cons(Y, Z), W)), X)) -> prop_splice(cons(zero, X), splice(cons(Y, Z), W), nil)
+267. prop_splice(cons(suc(X), cons(Y, nil)), nil, cons(Z, ?)) -> prop_splice(cons(X, cons(Y, nil)), nil, cons(Z, ?))
+268. prop_splice(cons(suc(X), cons(Y, nil)), nil, cons(Y, ?)) -> prop_splice(cons(X, cons(Y, nil)), cons(?, ?), nil)
+269. prop_splice(nil, opAppend(opAppend(cons(zero, X), Y), Z), cons(suc(W), V)) -> true
+270. prop_splice(nil, opAppend(cons(zero, X), Y), opAppend(cons(suc(Z), W), V)) -> true
+271. prop_splice(nil, opAppend(splice(cons(zero, X), Y), Z), cons(suc(W), V)) -> true
+272. prop_splice(nil, opAppend(cons(zero, X), Y), splice(cons(suc(Z), W), V)) -> true
+273. prop_splice(nil, cons(zero, X), opAppend(opAppend(cons(suc(Y), Z), W), V)) -> true
+274. prop_splice(nil, splice(cons(zero, X), Y), opAppend(cons(suc(Z), W), V)) -> true
+275. prop_splice(nil, cons(zero, X), opAppend(splice(cons(suc(Y), Z), W), V)) -> true
+276. prop_splice(nil, splice(opAppend(cons(zero, X), Y), Z), cons(suc(W), V)) -> true
+277. prop_splice(nil, splice(splice(cons(zero, X), Y), Z), cons(suc(W), V)) -> true
+278. prop_splice(nil, splice(cons(zero, X), Y), splice(cons(suc(Z), W), V)) -> true
+279. prop_splice(nil, cons(zero, X), splice(opAppend(cons(suc(Y), Z), W), V)) -> true
+280. prop_splice(nil, cons(zero, X), splice(splice(cons(suc(Y), Z), W), V)) -> true
+281. prop_splice(nil, opAppend(opAppend(cons(suc(X), Y), Z), W), cons(zero, V)) -> true
+282. prop_splice(nil, opAppend(cons(suc(X), Y), Z), opAppend(cons(zero, W), V)) -> true
+283. prop_splice(nil, opAppend(splice(cons(suc(X), Y), Z), W), cons(zero, V)) -> true
+284. prop_splice(nil, opAppend(cons(suc(X), Y), Z), splice(cons(zero, W), V)) -> true
+285. prop_splice(nil, cons(suc(X), Y), opAppend(opAppend(cons(zero, Z), W), V)) -> true
+286. prop_splice(nil, splice(cons(suc(X), Y), Z), opAppend(cons(zero, W), V)) -> true
+287. prop_splice(nil, cons(suc(X), Y), opAppend(splice(cons(zero, Z), W), V)) -> true
+288. prop_splice(nil, splice(opAppend(cons(suc(X), Y), Z), W), cons(zero, V)) -> true
+289. prop_splice(nil, splice(splice(cons(suc(X), Y), Z), W), cons(zero, V)) -> true
+290. prop_splice(nil, splice(cons(suc(X), Y), Z), splice(cons(zero, W), V)) -> true
+291. prop_splice(nil, cons(suc(X), Y), splice(opAppend(cons(zero, Z), W), V)) -> true
+292. prop_splice(nil, cons(suc(X), Y), splice(splice(cons(zero, Z), W), V)) -> true
+293. prop_splice(opAppend(opAppend(cons(suc(X), Y), Z), W), V, nil) -> prop_splice(opAppend(opAppend(cons(X, Y), Z), W), V, nil)
+294. prop_splice(opAppend(splice(cons(suc(X), Y), Z), W), V, nil) -> prop_splice(opAppend(splice(cons(X, Y), Z), W), V, nil)
+295. prop_splice(splice(opAppend(cons(suc(X), Y), Z), W), V, nil) -> prop_splice(splice(opAppend(cons(X, Y), Z), W), V, nil)
+296. prop_splice(splice(splice(cons(suc(X), Y), Z), W), V, nil) -> prop_splice(splice(splice(cons(X, Y), Z), W), V, nil)
+297. eqBool(false, eqList_Nat(opAppend(X, nil), splice(X, opAppend(cons(Y, Z), W)))) -> prop_splice(X, nil, opAppend(cons(Y, Z), W))
+298. eqBool(false, eqList_Nat(opAppend(X, opAppend(cons(Y, Z), W)), splice(X, nil))) -> prop_splice(X, opAppend(cons(Y, Z), W), nil)
+299. eqBool(false, eqList_Nat(opAppend(X, nil), splice(X, splice(cons(Y, Z), W)))) -> prop_splice(X, nil, splice(cons(Y, Z), W))
+300. eqBool(false, eqList_Nat(opAppend(X, splice(cons(Y, Z), W)), splice(X, nil))) -> prop_splice(X, splice(cons(Y, Z), W), nil)
+301. prop_splice(cons(X, cons(Y, nil)), nil, opAppend(cons(Z, W), V)) -> prop_splice(cons(X, cons(Y, nil)), nil, cons(Z, ?))
+302. prop_splice(cons(X, cons(Y, nil)), opAppend(cons(?, ?), ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+303. prop_splice(cons(X, cons(Y, nil)), opAppend(cons(Z, W), V), nil) ~> prop_splice(cons(X, cons(Y, nil)), opAppend(cons(?, ?), ?), nil)
+304. prop_splice(cons(X, cons(Y, nil)), nil, splice(cons(Z, W), V)) -> prop_splice(cons(X, cons(Y, nil)), nil, cons(Z, ?))
+305. prop_splice(cons(X, cons(Y, nil)), splice(cons(?, ?), ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+306. prop_splice(cons(X, cons(Y, nil)), splice(cons(Z, W), V), nil) ~> prop_splice(cons(X, cons(Y, nil)), splice(cons(?, ?), ?), nil)
+307. prop_splice(cons(X, nil), nil, opAppend(opAppend(cons(?, ?), ?), ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+308. prop_splice(cons(X, nil), nil, opAppend(splice(cons(?, ?), ?), ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+309. prop_splice(cons(X, nil), nil, splice(opAppend(cons(?, ?), ?), ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+310. prop_splice(cons(X, nil), nil, splice(splice(cons(?, ?), ?), ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+311. prop_splice(cons(X, nil), opAppend(opAppend(cons(?, ?), ?), ?), nil) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+312. prop_splice(cons(X, nil), opAppend(splice(cons(?, ?), ?), ?), nil) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+313. prop_splice(cons(X, nil), splice(opAppend(cons(?, ?), ?), ?), nil) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+314. prop_splice(cons(X, nil), splice(splice(cons(?, ?), ?), ?), nil) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+315. prop_splice(cons(X, cons(zero, nil)), nil, cons(suc(?), ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+316. prop_splice(cons(X, cons(suc(?), nil)), nil, cons(zero, ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+317. eqBool(false, opAnd(eqNat(X, X), eqList_Nat(opAppend(Y, cons(Z, W)), Y))) -> prop_splice(cons(X, Y), cons(Z, W), nil)
+318. prop_splice(cons(zero, nil), nil, opAppend(opAppend(opAppend(cons(X, Y), Z), W), V)) -> true
+319. prop_splice(cons(zero, nil), nil, opAppend(opAppend(splice(cons(X, Y), Z), W), V)) -> true
+320. prop_splice(cons(zero, nil), nil, opAppend(splice(opAppend(cons(X, Y), Z), W), V)) -> true
+321. prop_splice(cons(zero, nil), nil, opAppend(splice(splice(cons(X, Y), Z), W), V)) -> true
+322. prop_splice(cons(zero, nil), nil, splice(opAppend(opAppend(cons(X, Y), Z), W), V)) -> true
+323. prop_splice(cons(zero, nil), nil, splice(opAppend(splice(cons(X, Y), Z), W), V)) -> true
+324. prop_splice(cons(zero, nil), nil, splice(splice(opAppend(cons(X, Y), Z), W), V)) -> true
+325. prop_splice(cons(zero, nil), nil, splice(splice(splice(cons(X, Y), Z), W), V)) -> true
+326. prop_splice(nil, opAppend(cons(suc(X), Y), Z), cons(suc(W), V)) -> prop_splice(nil, opAppend(cons(X, Y), Z), cons(W, V))
+327. prop_splice(nil, cons(suc(X), Y), opAppend(cons(suc(Z), W), V)) -> prop_splice(nil, cons(X, Y), opAppend(cons(Z, W), V))
+328. prop_splice(nil, splice(cons(suc(X), Y), Z), cons(suc(W), V)) -> prop_splice(nil, splice(cons(X, Y), Z), cons(W, V))
+329. prop_splice(nil, cons(suc(X), Y), splice(cons(suc(Z), W), V)) -> prop_splice(nil, cons(X, Y), splice(cons(Z, W), V))
+330. prop_splice(cons(zero, nil), X, opAppend(opAppend(cons(Y, Z), W), V)) -> prop_splice(nil, X, opAppend(opAppend(cons(Y, Z), W), V))
+331. prop_splice(cons(zero, nil), X, opAppend(splice(cons(Y, Z), W), V)) -> prop_splice(nil, X, opAppend(splice(cons(Y, Z), W), V))
+332. prop_splice(cons(zero, nil), X, splice(opAppend(cons(Y, Z), W), V)) -> prop_splice(nil, X, splice(opAppend(cons(Y, Z), W), V))
+333. prop_splice(cons(zero, nil), X, splice(splice(cons(Y, Z), W), V)) -> prop_splice(nil, X, splice(splice(cons(Y, Z), W), V))
+334. eqBool(eqList_Nat(X, nil), opAnd(eqNat(Y, Y), opAnd(eqNat(Z, Z), eqList_Nat(X, nil)))) -> prop_splice(cons(Y, cons(Z, nil)), X, nil)
+335. prop_splice(cons(X, cons(zero, nil)), Y, nil) -> prop_splice(cons(X, nil), Y, nil)
+336. prop_splice(cons(X, cons(suc(Y), nil)), Z, nil) -> prop_splice(cons(X, cons(Y, nil)), Z, nil)
+337. prop_splice(cons(X, cons(suc(Y), nil)), nil, cons(suc(Y), ?)) -> prop_splice(cons(X, cons(Y, nil)), cons(?, ?), nil)
+338. prop_splice(cons(X, cons(Y, nil)), opAppend(cons(?, ?), ?), nil) -> prop_splice(cons(X, cons(Y, nil)), cons(?, ?), nil)
+339. prop_splice(cons(X, cons(Y, nil)), splice(cons(?, ?), ?), nil) -> prop_splice(cons(X, cons(Y, nil)), cons(?, ?), nil)
+340. prop_splice(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), nil, nil) -> prop_splice(opAppend(opAppend(cons(X, Y), Z), W), nil, nil)
+341. prop_splice(opAppend(splice(cons(zero, X), cons(Y, Z)), W), nil, nil) -> prop_splice(opAppend(splice(cons(Y, Z), X), W), nil, nil)
+342. prop_splice(splice(cons(zero, X), opAppend(cons(Y, Z), W)), nil, nil) -> prop_splice(splice(opAppend(cons(Y, Z), W), X), nil, nil)
+343. prop_splice(splice(cons(zero, X), splice(cons(Y, Z), W)), nil, nil) -> prop_splice(splice(splice(cons(Y, Z), W), X), nil, nil)
+344. prop_splice(nil, opAppend(opAppend(cons(zero, X), Y), Z), cons(zero, W)) -> prop_splice(nil, opAppend(opAppend(X, Y), Z), W)
+345. prop_splice(nil, opAppend(cons(zero, X), Y), opAppend(cons(zero, Z), W)) -> prop_splice(nil, opAppend(X, Y), opAppend(Z, W))
+346. prop_splice(nil, opAppend(splice(cons(zero, X), Y), Z), cons(zero, W)) -> prop_splice(nil, opAppend(splice(Y, X), Z), W)
+347. prop_splice(nil, opAppend(cons(zero, X), Y), splice(cons(zero, Z), W)) -> prop_splice(nil, opAppend(X, Y), splice(W, Z))
+348. prop_splice(nil, cons(zero, X), opAppend(opAppend(cons(zero, Y), Z), W)) -> prop_splice(nil, X, opAppend(opAppend(Y, Z), W))
+349. prop_splice(nil, splice(cons(zero, X), Y), opAppend(cons(zero, Z), W)) -> prop_splice(nil, splice(Y, X), opAppend(Z, W))
+350. prop_splice(nil, cons(zero, X), opAppend(splice(cons(zero, Y), Z), W)) -> prop_splice(nil, X, opAppend(splice(Z, Y), W))
+351. prop_splice(nil, splice(opAppend(cons(zero, X), Y), Z), cons(zero, W)) -> prop_splice(nil, splice(Z, opAppend(X, Y)), W)
+352. prop_splice(nil, splice(splice(cons(zero, X), Y), Z), cons(zero, W)) -> prop_splice(nil, splice(Z, splice(Y, X)), W)
+353. prop_splice(nil, splice(cons(zero, X), Y), splice(cons(zero, Z), W)) -> prop_splice(nil, splice(Y, X), splice(W, Z))
+354. prop_splice(nil, cons(zero, X), splice(opAppend(cons(zero, Y), Z), W)) -> prop_splice(nil, X, splice(W, opAppend(Y, Z)))
+355. prop_splice(nil, cons(zero, X), splice(splice(cons(zero, Y), Z), W)) -> prop_splice(nil, X, splice(W, splice(Z, Y)))
+356. prop_splice(nil, nil, opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U)) -> true
+357. prop_splice(nil, nil, opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U)) -> true
+358. prop_splice(nil, nil, opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U)) -> true
+359. prop_splice(nil, nil, opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U)) -> true
+360. prop_splice(nil, nil, opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U)) -> true
+361. prop_splice(nil, nil, opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U)) -> true
+362. prop_splice(nil, nil, opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U)) -> true
+363. prop_splice(nil, nil, opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U)) -> true
+364. prop_splice(nil, nil, splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U)) -> true
+365. prop_splice(nil, nil, splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U)) -> true
+366. prop_splice(nil, nil, splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U)) -> true
+367. prop_splice(nil, nil, splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U)) -> true
+368. prop_splice(nil, nil, splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U)) -> true
+369. prop_splice(nil, nil, splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U)) -> true
+370. prop_splice(nil, nil, splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U)) -> true
+371. prop_splice(nil, nil, splice(splice(splice(splice(cons(X, Y), Z), W), V), U)) -> true
+372. prop_splice(nil, opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), nil) -> true
+373. prop_splice(nil, opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), nil) -> true
+374. prop_splice(nil, opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), nil) -> true
+375. prop_splice(nil, opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), nil) -> true
+376. prop_splice(nil, opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), nil) -> true
+377. prop_splice(nil, opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), nil) -> true
+378. prop_splice(nil, opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), nil) -> true
+379. prop_splice(nil, opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), nil) -> true
+380. prop_splice(nil, splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), nil) -> true
+381. prop_splice(nil, splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), nil) -> true
+382. prop_splice(nil, splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), nil) -> true
+383. prop_splice(nil, splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), nil) -> true
+384. prop_splice(nil, splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), nil) -> true
+385. prop_splice(nil, splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), nil) -> true
+386. prop_splice(nil, splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), nil) -> true
+387. prop_splice(nil, splice(splice(splice(splice(cons(X, Y), Z), W), V), U), nil) -> true
+388. eqBool(opAnd(eqNat(X, Y), eqList_Nat(Z, W)), opAnd(eqNat(V, V), opAnd(eqNat(X, Y), eqList_Nat(Z, W)))) -> prop_splice(cons(V, nil), cons(X, Z), cons(Y, W))
+389. eqBool(eqList_Nat(X, Y), opAnd(eqNat(Z, Z), eqList_Nat(X, Y))) -> prop_splice(cons(Z, nil), cons(zero, X), cons(zero, Y))
+390. prop_splice(cons(X, nil), cons(zero, nil), cons(zero, nil)) -> prop_splice(cons(X, nil), nil, nil)
+391. prop_splice(cons(X, nil), cons(zero, Y), cons(zero, nil)) -> prop_splice(cons(X, nil), Y, nil)
+392. prop_splice(cons(X, nil), cons(zero, ?), cons(suc(?), ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+393. prop_splice(cons(X, nil), cons(zero, Y), cons(suc(Z), W)) ~> prop_splice(cons(X, nil), cons(zero, ?), cons(suc(?), ?))
+394. prop_splice(cons(X, nil), cons(suc(?), ?), cons(zero, ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+395. prop_splice(cons(X, nil), cons(suc(Y), Z), cons(zero, W)) ~> prop_splice(cons(X, nil), cons(suc(?), ?), cons(zero, ?))
+396. eqBool(opAnd(eqNat(X, Y), true), opAnd(eqNat(Z, Z), opAnd(eqNat(X, Y), true))) -> prop_splice(cons(Z, nil), cons(X, nil), cons(Y, nil))
+397. prop_splice(cons(X, nil), cons(zero, ?), cons(suc(?), ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+398. prop_splice(cons(X, nil), cons(suc(?), ?), cons(zero, ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+399. prop_splice(cons(X, nil), cons(suc(Y), Z), cons(suc(W), V)) -> prop_splice(cons(X, nil), cons(Y, Z), cons(W, V))
+400. prop_splice(cons(X, nil), cons(zero, nil), cons(zero, cons(?, ?))) = eqBool(false, opAnd(eqNat(X, X), false))
+401. prop_splice(cons(X, nil), cons(zero, nil), cons(zero, cons(Y, Z))) ~> prop_splice(cons(X, nil), cons(zero, nil), cons(zero, cons(?, ?)))
+402. prop_splice(cons(X, nil), cons(zero, Y), cons(zero, cons(Z, W))) -> prop_splice(cons(X, nil), Y, cons(Z, W))
+403. eqBool(opAnd(eqNat(X, Y), false), opAnd(eqNat(Z, Z), opAnd(eqNat(X, Y), false))) -> prop_splice(cons(Z, nil), cons(X, nil), cons(Y, cons(?, ?)))
+404. prop_splice(cons(X, nil), cons(Y, nil), cons(Z, cons(W, V))) ~> prop_splice(cons(X, nil), cons(Y, nil), cons(Z, cons(?, ?)))
+405. prop_splice(cons(X, nil), cons(Y, cons(Z, W)), cons(V, nil)) -> prop_splice(cons(X, nil), cons(Y, nil), cons(V, cons(?, ?)))
+406. prop_splice(cons(X, nil), cons(zero, Y), opAppend(cons(zero, cons(Z, W)), V)) -> prop_splice(cons(X, nil), Y, opAppend(cons(Z, W), V))
+407. prop_splice(cons(X, nil), cons(zero, Y), splice(cons(zero, Z), cons(W, V))) -> prop_splice(cons(X, nil), Y, splice(cons(W, V), Z))
+408. prop_splice(cons(X, cons(suc(Y), nil)), nil, cons(suc(Z), ?)) -> prop_splice(cons(X, cons(Y, nil)), nil, cons(Z, ?))
+409. prop_splice(nil, cons(X, nil), opAppend(opAppend(cons(Y, cons(Z, W)), V), U)) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+410. prop_splice(nil, cons(X, nil), opAppend(splice(cons(Y, Z), cons(W, V)), U)) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+411. prop_splice(nil, opAppend(opAppend(cons(X, cons(Y, Z)), W), V), cons(U, nil)) -> prop_splice(nil, cons(X, nil), cons(U, cons(?, ?)))
+412. prop_splice(nil, opAppend(splice(cons(X, Y), cons(Z, W)), V), cons(U, nil)) -> prop_splice(nil, cons(X, nil), cons(U, cons(?, ?)))
+413. prop_splice(nil, cons(X, nil), splice(cons(Y, Z), opAppend(cons(W, V), U))) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+414. prop_splice(nil, cons(X, nil), splice(cons(Y, Z), splice(cons(W, V), U))) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+415. prop_splice(nil, splice(cons(X, Y), opAppend(cons(Z, W), V)), cons(U, nil)) -> prop_splice(nil, cons(X, nil), cons(U, cons(?, ?)))
+416. prop_splice(nil, splice(cons(X, Y), splice(cons(Z, W), V)), cons(U, nil)) -> prop_splice(nil, cons(X, nil), cons(U, cons(?, ?)))
+417. eqBool(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), eqList_Nat(V, U))), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), eqList_Nat(V, U)))) -> prop_splice(nil, cons(X, cons(Z, V)), cons(Y, cons(W, U)))
+418. prop_splice(nil, cons(X, cons(zero, Y)), cons(Z, cons(zero, W))) -> prop_splice(nil, cons(X, Y), cons(Z, W))
+419. eqBool(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), true)), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), true))) -> prop_splice(nil, cons(X, cons(Z, nil)), cons(Y, cons(W, nil)))
+420. prop_splice(cons(X, nil), opAppend(cons(zero, Y), Z), cons(zero, nil)) -> prop_splice(cons(X, nil), opAppend(Y, Z), nil)
+421. prop_splice(cons(X, nil), splice(cons(zero, Y), Z), cons(zero, nil)) -> prop_splice(cons(X, nil), splice(Z, Y), nil)
+422. eqList_Nat(cons(X, Y), opAppend(opAppend(opAppend(cons(Z, W), V), U), T)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(opAppend(W, V), U), T)))
+423. eqList_Nat(cons(X, Y), opAppend(opAppend(splice(cons(Z, W), V), U), T)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(splice(V, W), U), T)))
+424. eqList_Nat(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), cons(U, T)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(opAppend(opAppend(Y, Z), W), V), T))
+425. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), opAppend(cons(V, U), T)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), opAppend(U, T)))
+426. eqList_Nat(opAppend(opAppend(splice(cons(X, Y), Z), W), V), cons(U, T)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(opAppend(splice(Z, Y), W), V), T))
+427. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), splice(cons(V, U), T)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), splice(T, U)))
+428. eqList_Nat(opAppend(cons(X, Y), Z), opAppend(opAppend(cons(W, V), U), T)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(opAppend(V, U), T)))
+429. eqList_Nat(opAppend(splice(cons(X, Y), Z), W), opAppend(cons(V, U), T)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(splice(Z, Y), W), opAppend(U, T)))
+430. eqList_Nat(opAppend(cons(X, Y), Z), opAppend(splice(cons(W, V), U), T)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(splice(U, V), T)))
+431. eqList_Nat(opAppend(splice(opAppend(cons(X, Y), Z), W), V), cons(U, T)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(splice(W, opAppend(Y, Z)), V), T))
+432. eqList_Nat(opAppend(splice(splice(cons(X, Y), Z), W), V), cons(U, T)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(splice(W, splice(Z, Y)), V), T))
+433. eqList_Nat(opAppend(splice(cons(X, Y), Z), W), splice(cons(V, U), T)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(splice(Z, Y), W), splice(T, U)))
+434. eqList_Nat(opAppend(cons(X, Y), Z), splice(opAppend(cons(W, V), U), T)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), splice(T, opAppend(V, U))))
+435. eqList_Nat(opAppend(cons(X, Y), Z), splice(splice(cons(W, V), U), T)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), splice(T, splice(U, V))))
+436. eqList_Nat(splice(cons(X, Y), Z), opAppend(opAppend(cons(W, V), U), T)) -> opAnd(eqNat(X, W), eqList_Nat(splice(Z, Y), opAppend(opAppend(V, U), T)))
+437. eqList_Nat(splice(opAppend(cons(X, Y), Z), W), opAppend(cons(V, U), T)) -> opAnd(eqNat(X, V), eqList_Nat(splice(W, opAppend(Y, Z)), opAppend(U, T)))
+438. eqList_Nat(splice(splice(cons(X, Y), Z), W), opAppend(cons(V, U), T)) -> opAnd(eqNat(X, V), eqList_Nat(splice(W, splice(Z, Y)), opAppend(U, T)))
+439. eqList_Nat(splice(cons(X, Y), Z), opAppend(splice(cons(W, V), U), T)) -> opAnd(eqNat(X, W), eqList_Nat(splice(Z, Y), opAppend(splice(U, V), T)))
+440. eqList_Nat(cons(X, Y), opAppend(splice(opAppend(cons(Z, W), V), U), T)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(splice(U, opAppend(W, V)), T)))
+441. eqList_Nat(cons(X, Y), opAppend(splice(splice(cons(Z, W), V), U), T)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(splice(U, splice(V, W)), T)))
+442. eqList_Nat(splice(opAppend(opAppend(cons(X, Y), Z), W), V), cons(U, T)) -> opAnd(eqNat(X, U), eqList_Nat(splice(V, opAppend(opAppend(Y, Z), W)), T))
+443. eqList_Nat(splice(opAppend(splice(cons(X, Y), Z), W), V), cons(U, T)) -> opAnd(eqNat(X, U), eqList_Nat(splice(V, opAppend(splice(Z, Y), W)), T))
+444. eqList_Nat(splice(opAppend(cons(X, Y), Z), W), splice(cons(V, U), T)) -> opAnd(eqNat(X, V), eqList_Nat(splice(W, opAppend(Y, Z)), splice(T, U)))
+445. eqList_Nat(splice(splice(opAppend(cons(X, Y), Z), W), V), cons(U, T)) -> opAnd(eqNat(X, U), eqList_Nat(splice(V, splice(W, opAppend(Y, Z))), T))
+446. eqList_Nat(splice(splice(splice(cons(X, Y), Z), W), V), cons(U, T)) -> opAnd(eqNat(X, U), eqList_Nat(splice(V, splice(W, splice(Z, Y))), T))
+447. eqList_Nat(splice(splice(cons(X, Y), Z), W), splice(cons(V, U), T)) -> opAnd(eqNat(X, V), eqList_Nat(splice(W, splice(Z, Y)), splice(T, U)))
+448. eqList_Nat(splice(cons(X, Y), Z), splice(opAppend(cons(W, V), U), T)) -> opAnd(eqNat(X, W), eqList_Nat(splice(Z, Y), splice(T, opAppend(V, U))))
+449. eqList_Nat(splice(cons(X, Y), Z), splice(splice(cons(W, V), U), T)) -> opAnd(eqNat(X, W), eqList_Nat(splice(Z, Y), splice(T, splice(U, V))))
+450. eqList_Nat(cons(X, Y), splice(opAppend(opAppend(cons(Z, W), V), U), T)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, splice(T, opAppend(opAppend(W, V), U))))
+451. eqList_Nat(cons(X, Y), splice(opAppend(splice(cons(Z, W), V), U), T)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, splice(T, opAppend(splice(V, W), U))))
+452. eqList_Nat(cons(X, Y), splice(splice(opAppend(cons(Z, W), V), U), T)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, splice(T, splice(U, opAppend(W, V)))))
+453. eqList_Nat(cons(X, Y), splice(splice(splice(cons(Z, W), V), U), T)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, splice(T, splice(U, splice(V, W)))))
+454. prop_splice(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), V, nil) -> prop_splice(opAppend(opAppend(cons(X, Y), Z), W), V, nil)
+455. prop_splice(opAppend(splice(cons(zero, X), cons(Y, Z)), W), V, nil) -> prop_splice(opAppend(splice(cons(Y, Z), X), W), V, nil)
+456. prop_splice(splice(opAppend(cons(zero, X), Y), cons(Z, W)), V, nil) -> prop_splice(splice(cons(Z, W), opAppend(X, Y)), V, nil)
+457. prop_splice(splice(cons(zero, X), opAppend(cons(Y, Z), W)), V, nil) -> prop_splice(splice(opAppend(cons(Y, Z), W), X), V, nil)
+458. prop_splice(splice(splice(cons(zero, X), Y), cons(Z, W)), V, nil) -> prop_splice(splice(cons(Z, W), splice(Y, X)), V, nil)
+459. prop_splice(splice(cons(zero, X), splice(cons(Y, Z), W)), V, nil) -> prop_splice(splice(splice(cons(Y, Z), W), X), V, nil)
+460. eqBool(eqList_Nat(X, Y), opAnd(eqNat(Z, Z), eqList_Nat(opAppend(W, X), splice(Y, W)))) -> prop_splice(cons(Z, W), X, Y)
+461. prop_splice(cons(suc(X), Y), Z, W) -> prop_splice(cons(X, Y), Z, W)
+462. prop_splice(opAppend(cons(suc(X), Y), Z), W, V) -> prop_splice(opAppend(cons(X, Y), Z), W, V)
+463. prop_splice(splice(cons(suc(X), Y), Z), W, V) -> prop_splice(splice(cons(X, Y), Z), W, V)
+464. eqBool(eqList_Nat(X, Y), eqList_Nat(opAppend(Z, X), splice(Y, Z))) -> prop_splice(cons(zero, Z), X, Y)
+465. prop_splice(cons(zero, X), Y, X) -> prop_splice(X, Y, X)
+466. prop_splice(opAppend(cons(zero, X), Y), Z, opAppend(X, Y)) -> prop_splice(opAppend(X, Y), Z, opAppend(X, Y))
+467. prop_splice(splice(cons(zero, X), Y), Z, splice(Y, X)) -> prop_splice(splice(Y, X), Z, splice(Y, X))
+468. eqBool(false, eqList_Nat(opAppend(X, nil), splice(cons(Y, Z), X))) -> prop_splice(cons(zero, X), nil, cons(Y, Z))
+469. prop_splice(opAppend(opAppend(cons(suc(X), Y), Z), W), V, U) -> prop_splice(opAppend(opAppend(cons(X, Y), Z), W), V, U)
+470. prop_splice(opAppend(splice(cons(suc(X), Y), Z), W), V, U) -> prop_splice(opAppend(splice(cons(X, Y), Z), W), V, U)
+471. prop_splice(splice(opAppend(cons(suc(X), Y), Z), W), V, U) -> prop_splice(splice(opAppend(cons(X, Y), Z), W), V, U)
+472. prop_splice(splice(splice(cons(suc(X), Y), Z), W), V, U) -> prop_splice(splice(splice(cons(X, Y), Z), W), V, U)
+473. eqBool(eqList_Nat(X, Y), eqList_Nat(cons(Z, X), splice(Y, cons(Z, nil)))) -> prop_splice(cons(zero, cons(Z, nil)), X, Y)
+474. prop_splice(nil, cons(X, cons(zero, Y)), cons(Z, cons(suc(W), V))) -> prop_splice(nil, cons(X, nil), cons(Z, cons(?, ?)))
+475. prop_splice(nil, cons(X, cons(suc(Y), Z)), cons(W, cons(zero, V))) -> prop_splice(nil, cons(X, nil), cons(W, cons(?, ?)))
+476. eqList_Nat(nil, opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+477. eqList_Nat(nil, opAppend(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T)) -> false
+478. eqList_Nat(nil, opAppend(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+479. eqList_Nat(nil, opAppend(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T)) -> false
+480. eqList_Nat(nil, opAppend(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+481. eqList_Nat(nil, opAppend(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T)) -> false
+482. eqList_Nat(nil, opAppend(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+483. eqList_Nat(nil, opAppend(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), T)) -> false
+484. eqList_Nat(nil, opAppend(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+485. eqList_Nat(nil, opAppend(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T)) -> false
+486. eqList_Nat(nil, opAppend(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+487. eqList_Nat(nil, opAppend(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T)) -> false
+488. eqList_Nat(nil, opAppend(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+489. eqList_Nat(nil, opAppend(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T)) -> false
+490. eqList_Nat(nil, opAppend(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+491. eqList_Nat(nil, opAppend(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), T)) -> false
+492. eqList_Nat(nil, splice(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+493. eqList_Nat(nil, splice(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T)) -> false
+494. eqList_Nat(nil, splice(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+495. eqList_Nat(nil, splice(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T)) -> false
+496. eqList_Nat(nil, splice(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+497. eqList_Nat(nil, splice(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T)) -> false
+498. eqList_Nat(nil, splice(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+499. eqList_Nat(nil, splice(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), T)) -> false
+500. eqList_Nat(nil, splice(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+501. eqList_Nat(nil, splice(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T)) -> false
+502. eqList_Nat(nil, splice(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+503. eqList_Nat(nil, splice(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T)) -> false
+504. eqList_Nat(nil, splice(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+505. eqList_Nat(nil, splice(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T)) -> false
+506. eqList_Nat(nil, splice(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T)) -> false
+507. eqList_Nat(nil, splice(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), T)) -> false
+508. eqList_Nat(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+509. eqList_Nat(opAppend(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), nil) -> false
+510. eqList_Nat(opAppend(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+511. eqList_Nat(opAppend(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), nil) -> false
+512. eqList_Nat(opAppend(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+513. eqList_Nat(opAppend(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), nil) -> false
+514. eqList_Nat(opAppend(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+515. eqList_Nat(opAppend(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), T), nil) -> false
+516. eqList_Nat(opAppend(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+517. eqList_Nat(opAppend(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), nil) -> false
+518. eqList_Nat(opAppend(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+519. eqList_Nat(opAppend(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), nil) -> false
+520. eqList_Nat(opAppend(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+521. eqList_Nat(opAppend(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), nil) -> false
+522. eqList_Nat(opAppend(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+523. eqList_Nat(opAppend(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), T), nil) -> false
+524. eqList_Nat(splice(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+525. eqList_Nat(splice(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), nil) -> false
+526. eqList_Nat(splice(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+527. eqList_Nat(splice(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), nil) -> false
+528. eqList_Nat(splice(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+529. eqList_Nat(splice(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), nil) -> false
+530. eqList_Nat(splice(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+531. eqList_Nat(splice(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), T), nil) -> false
+532. eqList_Nat(splice(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+533. eqList_Nat(splice(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), nil) -> false
+534. eqList_Nat(splice(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+535. eqList_Nat(splice(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), nil) -> false
+536. eqList_Nat(splice(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+537. eqList_Nat(splice(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), nil) -> false
+538. eqList_Nat(splice(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> false
+539. eqList_Nat(splice(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), T), nil) -> false
+540. prop_splice(cons(X, nil), opAppend(opAppend(opAppend(cons(?, ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+541. prop_splice(cons(X, nil), opAppend(opAppend(opAppend(cons(Y, Z), W), V), U), nil) ~> prop_splice(cons(X, nil), opAppend(opAppend(opAppend(cons(?, ?), ?), ?), ?), nil)
+542. prop_splice(cons(X, nil), opAppend(opAppend(splice(cons(?, ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+543. prop_splice(cons(X, nil), opAppend(opAppend(splice(cons(Y, Z), W), V), U), nil) ~> prop_splice(cons(X, nil), opAppend(opAppend(splice(cons(?, ?), ?), ?), ?), nil)
+544. prop_splice(cons(X, nil), opAppend(splice(opAppend(cons(?, ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+545. prop_splice(cons(X, nil), opAppend(splice(opAppend(cons(Y, Z), W), V), U), nil) ~> prop_splice(cons(X, nil), opAppend(splice(opAppend(cons(?, ?), ?), ?), ?), nil)
+546. prop_splice(cons(X, nil), opAppend(splice(splice(cons(?, ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+547. prop_splice(cons(X, nil), opAppend(splice(splice(cons(Y, Z), W), V), U), nil) ~> prop_splice(cons(X, nil), opAppend(splice(splice(cons(?, ?), ?), ?), ?), nil)
+548. prop_splice(cons(X, nil), splice(opAppend(opAppend(cons(?, ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+549. prop_splice(cons(X, nil), splice(opAppend(opAppend(cons(Y, Z), W), V), U), nil) ~> prop_splice(cons(X, nil), splice(opAppend(opAppend(cons(?, ?), ?), ?), ?), nil)
+550. prop_splice(cons(X, nil), splice(opAppend(splice(cons(?, ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+551. prop_splice(cons(X, nil), splice(opAppend(splice(cons(Y, Z), W), V), U), nil) ~> prop_splice(cons(X, nil), splice(opAppend(splice(cons(?, ?), ?), ?), ?), nil)
+552. prop_splice(cons(X, nil), splice(splice(opAppend(cons(?, ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+553. prop_splice(cons(X, nil), splice(splice(opAppend(cons(Y, Z), W), V), U), nil) ~> prop_splice(cons(X, nil), splice(splice(opAppend(cons(?, ?), ?), ?), ?), nil)
+554. prop_splice(cons(X, nil), splice(splice(splice(cons(?, ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+555. prop_splice(cons(X, nil), splice(splice(splice(cons(Y, Z), W), V), U), nil) ~> prop_splice(cons(X, nil), splice(splice(splice(cons(?, ?), ?), ?), ?), nil)
+556. prop_splice(cons(X, nil), nil, opAppend(opAppend(opAppend(cons(?, ?), ?), ?), ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+557. prop_splice(cons(X, nil), nil, opAppend(opAppend(opAppend(cons(Y, Z), W), V), U)) ~> prop_splice(cons(X, nil), nil, opAppend(opAppend(opAppend(cons(?, ?), ?), ?), ?))
+558. prop_splice(cons(X, nil), nil, opAppend(opAppend(splice(cons(?, ?), ?), ?), ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+559. prop_splice(cons(X, nil), nil, opAppend(opAppend(splice(cons(Y, Z), W), V), U)) ~> prop_splice(cons(X, nil), nil, opAppend(opAppend(splice(cons(?, ?), ?), ?), ?))
+560. prop_splice(cons(X, nil), nil, opAppend(splice(opAppend(cons(?, ?), ?), ?), ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+561. prop_splice(cons(X, nil), nil, opAppend(splice(opAppend(cons(Y, Z), W), V), U)) ~> prop_splice(cons(X, nil), nil, opAppend(splice(opAppend(cons(?, ?), ?), ?), ?))
+562. prop_splice(cons(X, nil), nil, opAppend(splice(splice(cons(?, ?), ?), ?), ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+563. prop_splice(cons(X, nil), nil, opAppend(splice(splice(cons(Y, Z), W), V), U)) ~> prop_splice(cons(X, nil), nil, opAppend(splice(splice(cons(?, ?), ?), ?), ?))
+564. prop_splice(cons(X, nil), nil, splice(opAppend(opAppend(cons(?, ?), ?), ?), ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+565. prop_splice(cons(X, nil), nil, splice(opAppend(opAppend(cons(Y, Z), W), V), U)) ~> prop_splice(cons(X, nil), nil, splice(opAppend(opAppend(cons(?, ?), ?), ?), ?))
+566. prop_splice(cons(X, nil), nil, splice(opAppend(splice(cons(?, ?), ?), ?), ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+567. prop_splice(cons(X, nil), nil, splice(opAppend(splice(cons(Y, Z), W), V), U)) ~> prop_splice(cons(X, nil), nil, splice(opAppend(splice(cons(?, ?), ?), ?), ?))
+568. prop_splice(cons(X, nil), nil, splice(splice(opAppend(cons(?, ?), ?), ?), ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+569. prop_splice(cons(X, nil), nil, splice(splice(opAppend(cons(Y, Z), W), V), U)) ~> prop_splice(cons(X, nil), nil, splice(splice(opAppend(cons(?, ?), ?), ?), ?))
+570. prop_splice(cons(X, nil), nil, splice(splice(splice(cons(?, ?), ?), ?), ?)) = eqBool(false, opAnd(eqNat(X, X), false))
+571. prop_splice(cons(X, nil), nil, splice(splice(splice(cons(Y, Z), W), V), U)) ~> prop_splice(cons(X, nil), nil, splice(splice(splice(cons(?, ?), ?), ?), ?))
+572. eqBool(false, eqList_Nat(opAppend(X, opAppend(opAppend(cons(Y, Z), W), V)), X)) -> prop_splice(cons(zero, X), opAppend(opAppend(cons(Y, Z), W), V), nil)
+573. eqBool(false, eqList_Nat(opAppend(X, opAppend(splice(cons(Y, Z), W), V)), X)) -> prop_splice(cons(zero, X), opAppend(splice(cons(Y, Z), W), V), nil)
+574. eqBool(false, eqList_Nat(opAppend(X, splice(opAppend(cons(Y, Z), W), V)), X)) -> prop_splice(cons(zero, X), splice(opAppend(cons(Y, Z), W), V), nil)
+575. eqBool(false, eqList_Nat(opAppend(X, splice(splice(cons(Y, Z), W), V)), X)) -> prop_splice(cons(zero, X), splice(splice(cons(Y, Z), W), V), nil)
+576. eqBool(false, eqList_Nat(opAppend(X, nil), splice(opAppend(cons(Y, Z), W), X))) -> prop_splice(cons(zero, X), nil, opAppend(cons(Y, Z), W))
+577. eqBool(false, eqList_Nat(opAppend(X, nil), splice(splice(cons(Y, Z), W), X))) -> prop_splice(cons(zero, X), nil, splice(cons(Y, Z), W))
+578. splice(cons(X, nil), opAppend(opAppend(opAppend(cons(Y, Z), W), V), U)) -> opAppend(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U)
+579. splice(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), cons(U, nil)) -> opAppend(opAppend(cons(X, cons(U, cons(Y, Z))), W), V)
+580. splice(cons(X, nil), opAppend(opAppend(splice(cons(Y, Z), W), V), U)) -> opAppend(opAppend(splice(cons(X, W), cons(Y, Z)), V), U)
+581. splice(cons(X, nil), opAppend(splice(opAppend(cons(Y, Z), W), V), U)) -> opAppend(splice(cons(X, V), opAppend(cons(Y, Z), W)), U)
+582. splice(opAppend(splice(cons(X, Y), cons(Z, W)), V), cons(U, nil)) -> opAppend(splice(cons(X, cons(Z, W)), cons(U, Y)), V)
+583. splice(cons(X, nil), opAppend(splice(splice(cons(Y, Z), W), V), U)) -> opAppend(splice(cons(X, V), splice(cons(Y, Z), W)), U)
+584. splice(cons(X, nil), splice(opAppend(opAppend(cons(Y, Z), W), V), U)) -> splice(cons(X, U), opAppend(opAppend(cons(Y, Z), W), V))
+585. splice(splice(cons(X, Y), opAppend(cons(Z, W), V)), cons(U, nil)) -> splice(opAppend(cons(X, cons(Z, W)), V), cons(U, Y))
+586. splice(cons(X, nil), splice(opAppend(splice(cons(Y, Z), W), V), U)) -> splice(cons(X, U), opAppend(splice(cons(Y, Z), W), V))
+587. splice(cons(X, nil), splice(splice(opAppend(cons(Y, Z), W), V), U)) -> splice(cons(X, U), splice(opAppend(cons(Y, Z), W), V))
+588. splice(splice(cons(X, Y), splice(cons(Z, W), V)), cons(U, nil)) -> splice(splice(cons(X, V), cons(Z, W)), cons(U, Y))
+589. splice(cons(X, nil), splice(splice(splice(cons(Y, Z), W), V), U)) -> splice(cons(X, U), splice(splice(cons(Y, Z), W), V))
+590. splice(cons(X, cons(Y, nil)), opAppend(cons(Z, cons(W, V)), U)) -> opAppend(cons(X, cons(Z, cons(Y, cons(W, V)))), U)
+591. splice(cons(X, cons(Y, cons(Z, W))), cons(V, cons(U, nil))) -> cons(X, cons(V, cons(Y, cons(U, cons(Z, W)))))
+592. splice(cons(X, cons(Y, nil)), splice(cons(Z, W), cons(V, U))) -> splice(cons(X, cons(Y, W)), cons(Z, cons(V, U)))
+593. opAppend(cons(X, cons(Y, cons(Z, cons(W, cons(V, nil))))), U) -> cons(X, cons(Y, cons(Z, cons(W, cons(V, U)))))
+594. splice(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), nil) -> opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U)
+595. splice(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), nil) -> opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U)
+596. splice(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), nil) -> opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U)
+597. splice(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), nil) -> opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U)
+598. splice(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), nil) -> opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U)
+599. splice(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), nil) -> opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U)
+600. splice(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), nil) -> opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U)
+601. splice(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), nil) -> opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U)
+602. splice(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), nil) -> splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U)
+603. splice(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), nil) -> splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U)
+604. splice(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), nil) -> splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U)
+605. splice(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), nil) -> splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U)
+606. splice(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), nil) -> splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U)
+607. splice(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), nil) -> splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U)
+608. splice(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), nil) -> splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U)
+609. splice(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), nil) -> splice(splice(splice(splice(cons(X, Y), Z), W), V), U)
+610. splice(splice(opAppend(cons(X, Y), Z), cons(W, V)), cons(U, nil)) -> splice(cons(X, cons(W, V)), opAppend(cons(U, Y), Z))
+611. splice(splice(splice(cons(X, Y), Z), cons(W, V)), cons(U, nil)) -> splice(cons(X, cons(W, V)), splice(cons(U, Y), Z))
+612. prop_splice(nil, opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), cons(suc(V), U)) -> true
+613. prop_splice(nil, opAppend(opAppend(cons(zero, X), Y), Z), opAppend(cons(suc(W), V), U)) -> true
+614. prop_splice(nil, opAppend(opAppend(splice(cons(zero, X), Y), Z), W), cons(suc(V), U)) -> true
+615. prop_splice(nil, opAppend(opAppend(cons(zero, X), Y), Z), splice(cons(suc(W), V), U)) -> true
+616. prop_splice(nil, opAppend(cons(zero, X), Y), opAppend(opAppend(cons(suc(Z), W), V), U)) -> true
+617. prop_splice(nil, opAppend(splice(cons(zero, X), Y), Z), opAppend(cons(suc(W), V), U)) -> true
+618. prop_splice(nil, opAppend(cons(zero, X), Y), opAppend(splice(cons(suc(Z), W), V), U)) -> true
+619. prop_splice(nil, opAppend(splice(opAppend(cons(zero, X), Y), Z), W), cons(suc(V), U)) -> true
+620. prop_splice(nil, opAppend(splice(splice(cons(zero, X), Y), Z), W), cons(suc(V), U)) -> true
+621. prop_splice(nil, opAppend(splice(cons(zero, X), Y), Z), splice(cons(suc(W), V), U)) -> true
+622. prop_splice(nil, opAppend(cons(zero, X), Y), splice(opAppend(cons(suc(Z), W), V), U)) -> true
+623. prop_splice(nil, opAppend(cons(zero, X), Y), splice(splice(cons(suc(Z), W), V), U)) -> true
+624. prop_splice(nil, cons(zero, X), opAppend(opAppend(opAppend(cons(suc(Y), Z), W), V), U)) -> true
+625. prop_splice(nil, splice(cons(zero, X), Y), opAppend(opAppend(cons(suc(Z), W), V), U)) -> true
+626. prop_splice(nil, cons(zero, X), opAppend(opAppend(splice(cons(suc(Y), Z), W), V), U)) -> true
+627. prop_splice(nil, splice(opAppend(cons(zero, X), Y), Z), opAppend(cons(suc(W), V), U)) -> true
+628. prop_splice(nil, splice(splice(cons(zero, X), Y), Z), opAppend(cons(suc(W), V), U)) -> true
+629. prop_splice(nil, splice(cons(zero, X), Y), opAppend(splice(cons(suc(Z), W), V), U)) -> true
+630. prop_splice(nil, cons(zero, X), opAppend(splice(opAppend(cons(suc(Y), Z), W), V), U)) -> true
+631. prop_splice(nil, cons(zero, X), opAppend(splice(splice(cons(suc(Y), Z), W), V), U)) -> true
+632. prop_splice(nil, splice(opAppend(opAppend(cons(zero, X), Y), Z), W), cons(suc(V), U)) -> true
+633. prop_splice(nil, splice(opAppend(splice(cons(zero, X), Y), Z), W), cons(suc(V), U)) -> true
+634. prop_splice(nil, splice(opAppend(cons(zero, X), Y), Z), splice(cons(suc(W), V), U)) -> true
+635. prop_splice(nil, splice(splice(opAppend(cons(zero, X), Y), Z), W), cons(suc(V), U)) -> true
+636. prop_splice(nil, splice(splice(splice(cons(zero, X), Y), Z), W), cons(suc(V), U)) -> true
+637. prop_splice(nil, splice(splice(cons(zero, X), Y), Z), splice(cons(suc(W), V), U)) -> true
+638. prop_splice(nil, splice(cons(zero, X), Y), splice(opAppend(cons(suc(Z), W), V), U)) -> true
+639. prop_splice(nil, splice(cons(zero, X), Y), splice(splice(cons(suc(Z), W), V), U)) -> true
+640. prop_splice(nil, cons(zero, X), splice(opAppend(opAppend(cons(suc(Y), Z), W), V), U)) -> true
+641. prop_splice(nil, cons(zero, X), splice(opAppend(splice(cons(suc(Y), Z), W), V), U)) -> true
+642. prop_splice(nil, cons(zero, X), splice(splice(opAppend(cons(suc(Y), Z), W), V), U)) -> true
+643. prop_splice(nil, cons(zero, X), splice(splice(splice(cons(suc(Y), Z), W), V), U)) -> true
+644. prop_splice(nil, opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), cons(zero, U)) -> true
+645. prop_splice(nil, opAppend(opAppend(cons(suc(X), Y), Z), W), opAppend(cons(zero, V), U)) -> true
+646. prop_splice(nil, opAppend(opAppend(splice(cons(suc(X), Y), Z), W), V), cons(zero, U)) -> true
+647. prop_splice(nil, opAppend(opAppend(cons(suc(X), Y), Z), W), splice(cons(zero, V), U)) -> true
+648. prop_splice(nil, opAppend(cons(suc(X), Y), Z), opAppend(opAppend(cons(zero, W), V), U)) -> true
+649. prop_splice(nil, opAppend(splice(cons(suc(X), Y), Z), W), opAppend(cons(zero, V), U)) -> true
+650. prop_splice(nil, opAppend(cons(suc(X), Y), Z), opAppend(splice(cons(zero, W), V), U)) -> true
+651. prop_splice(nil, opAppend(splice(opAppend(cons(suc(X), Y), Z), W), V), cons(zero, U)) -> true
+652. prop_splice(nil, opAppend(splice(splice(cons(suc(X), Y), Z), W), V), cons(zero, U)) -> true
+653. prop_splice(nil, opAppend(splice(cons(suc(X), Y), Z), W), splice(cons(zero, V), U)) -> true
+654. prop_splice(nil, opAppend(cons(suc(X), Y), Z), splice(opAppend(cons(zero, W), V), U)) -> true
+655. prop_splice(nil, opAppend(cons(suc(X), Y), Z), splice(splice(cons(zero, W), V), U)) -> true
+656. prop_splice(nil, cons(suc(X), Y), opAppend(opAppend(opAppend(cons(zero, Z), W), V), U)) -> true
+657. prop_splice(nil, splice(cons(suc(X), Y), Z), opAppend(opAppend(cons(zero, W), V), U)) -> true
+658. prop_splice(nil, cons(suc(X), Y), opAppend(opAppend(splice(cons(zero, Z), W), V), U)) -> true
+659. prop_splice(nil, splice(opAppend(cons(suc(X), Y), Z), W), opAppend(cons(zero, V), U)) -> true
+660. prop_splice(nil, splice(splice(cons(suc(X), Y), Z), W), opAppend(cons(zero, V), U)) -> true
+661. prop_splice(nil, splice(cons(suc(X), Y), Z), opAppend(splice(cons(zero, W), V), U)) -> true
+662. prop_splice(nil, cons(suc(X), Y), opAppend(splice(opAppend(cons(zero, Z), W), V), U)) -> true
+663. prop_splice(nil, cons(suc(X), Y), opAppend(splice(splice(cons(zero, Z), W), V), U)) -> true
+664. prop_splice(nil, splice(opAppend(opAppend(cons(suc(X), Y), Z), W), V), cons(zero, U)) -> true
+665. prop_splice(nil, splice(opAppend(splice(cons(suc(X), Y), Z), W), V), cons(zero, U)) -> true
+666. prop_splice(nil, splice(opAppend(cons(suc(X), Y), Z), W), splice(cons(zero, V), U)) -> true
+667. prop_splice(nil, splice(splice(opAppend(cons(suc(X), Y), Z), W), V), cons(zero, U)) -> true
+668. prop_splice(nil, splice(splice(splice(cons(suc(X), Y), Z), W), V), cons(zero, U)) -> true
+669. prop_splice(nil, splice(splice(cons(suc(X), Y), Z), W), splice(cons(zero, V), U)) -> true
+670. prop_splice(nil, splice(cons(suc(X), Y), Z), splice(opAppend(cons(zero, W), V), U)) -> true
+671. prop_splice(nil, splice(cons(suc(X), Y), Z), splice(splice(cons(zero, W), V), U)) -> true
+672. prop_splice(nil, cons(suc(X), Y), splice(opAppend(opAppend(cons(zero, Z), W), V), U)) -> true
+673. prop_splice(nil, cons(suc(X), Y), splice(opAppend(splice(cons(zero, Z), W), V), U)) -> true
+674. prop_splice(nil, cons(suc(X), Y), splice(splice(opAppend(cons(zero, Z), W), V), U)) -> true
+675. prop_splice(nil, cons(suc(X), Y), splice(splice(splice(cons(zero, Z), W), V), U)) -> true
+676. eqBool(false, opAnd(eqNat(X, X), eqList_Nat(opAppend(Y, nil), splice(cons(Z, W), Y)))) -> prop_splice(cons(X, Y), nil, cons(Z, W))
+677. prop_splice(cons(X, nil), opAppend(cons(zero, Y), Z), cons(suc(W), V)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+678. prop_splice(cons(X, nil), cons(zero, Y), opAppend(cons(suc(Z), W), V)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+679. prop_splice(cons(X, nil), splice(cons(zero, Y), Z), cons(suc(W), V)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+680. prop_splice(cons(X, nil), cons(zero, Y), splice(cons(suc(Z), W), V)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+681. prop_splice(cons(X, nil), opAppend(cons(suc(Y), Z), W), cons(zero, V)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+682. prop_splice(cons(X, nil), cons(suc(Y), Z), opAppend(cons(zero, W), V)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+683. prop_splice(cons(X, nil), splice(cons(suc(Y), Z), W), cons(zero, V)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+684. prop_splice(cons(X, nil), cons(suc(Y), Z), splice(cons(zero, W), V)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+685. eqBool(true, opAnd(eqNat(X, X), opAnd(eqNat(Y, Y), eqList_Nat(opAppend(Z, nil), Z)))) -> prop_splice(cons(X, cons(Y, Z)), nil, nil)
+686. prop_splice(cons(X, cons(zero, Y)), nil, nil) -> prop_splice(cons(X, Y), nil, nil)
+687. prop_splice(cons(X, cons(suc(Y), Z)), nil, nil) -> prop_splice(cons(X, cons(Y, Z)), nil, nil)
+688. prop_splice(opAppend(cons(X, cons(zero, Y)), Z), nil, nil) -> prop_splice(opAppend(cons(X, Y), Z), nil, nil)
+689. prop_splice(splice(cons(X, Y), cons(zero, Z)), nil, nil) -> prop_splice(splice(cons(X, Z), Y), nil, nil)
+690. prop_splice(opAppend(cons(X, cons(suc(Y), Z)), W), nil, nil) -> prop_splice(opAppend(cons(X, cons(Y, Z)), W), nil, nil)
+691. prop_splice(splice(cons(X, Y), cons(suc(Z), W)), nil, nil) -> prop_splice(splice(cons(X, Y), cons(Z, W)), nil, nil)
+692. prop_splice(opAppend(opAppend(cons(X, cons(zero, Y)), Z), W), nil, nil) -> prop_splice(opAppend(opAppend(cons(X, Y), Z), W), nil, nil)
+693. prop_splice(opAppend(splice(cons(X, Y), cons(zero, Z)), W), nil, nil) -> prop_splice(opAppend(splice(cons(X, Z), Y), W), nil, nil)
+694. prop_splice(splice(opAppend(cons(X, Y), Z), cons(zero, W)), nil, nil) -> prop_splice(splice(cons(X, W), opAppend(Y, Z)), nil, nil)
+695. prop_splice(splice(cons(X, Y), opAppend(cons(zero, Z), W)), nil, nil) -> prop_splice(splice(opAppend(cons(X, Z), W), Y), nil, nil)
+696. prop_splice(splice(splice(cons(X, Y), Z), cons(zero, W)), nil, nil) -> prop_splice(splice(cons(X, W), splice(Z, Y)), nil, nil)
+697. prop_splice(splice(cons(X, Y), splice(cons(zero, Z), W)), nil, nil) -> prop_splice(splice(splice(cons(X, Z), W), Y), nil, nil)
+698. prop_splice(cons(X, cons(Y, nil)), nil, opAppend(opAppend(cons(Z, W), V), U)) -> prop_splice(cons(X, cons(Y, nil)), nil, cons(Z, ?))
+699. prop_splice(cons(X, cons(Y, nil)), nil, opAppend(splice(cons(Z, W), V), U)) -> prop_splice(cons(X, cons(Y, nil)), nil, cons(Z, ?))
+700. prop_splice(cons(X, cons(Y, nil)), nil, splice(opAppend(cons(Z, W), V), U)) -> prop_splice(cons(X, cons(Y, nil)), nil, cons(Z, ?))
+701. prop_splice(cons(X, cons(Y, nil)), nil, splice(splice(cons(Z, W), V), U)) -> prop_splice(cons(X, cons(Y, nil)), nil, cons(Z, ?))
+702. prop_splice(cons(X, cons(Y, nil)), opAppend(opAppend(cons(?, ?), ?), ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+703. prop_splice(cons(X, cons(Y, nil)), opAppend(opAppend(cons(Z, W), V), U), nil) ~> prop_splice(cons(X, cons(Y, nil)), opAppend(opAppend(cons(?, ?), ?), ?), nil)
+704. prop_splice(cons(X, cons(Y, nil)), opAppend(splice(cons(?, ?), ?), ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+705. prop_splice(cons(X, cons(Y, nil)), opAppend(splice(cons(Z, W), V), U), nil) ~> prop_splice(cons(X, cons(Y, nil)), opAppend(splice(cons(?, ?), ?), ?), nil)
+706. prop_splice(cons(X, cons(Y, nil)), splice(opAppend(cons(?, ?), ?), ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+707. prop_splice(cons(X, cons(Y, nil)), splice(opAppend(cons(Z, W), V), U), nil) ~> prop_splice(cons(X, cons(Y, nil)), splice(opAppend(cons(?, ?), ?), ?), nil)
+708. prop_splice(cons(X, cons(Y, nil)), splice(splice(cons(?, ?), ?), ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+709. prop_splice(cons(X, cons(Y, nil)), splice(splice(cons(Z, W), V), U), nil) ~> prop_splice(cons(X, cons(Y, nil)), splice(splice(cons(?, ?), ?), ?), nil)
+710. prop_splice(nil, cons(X, nil), splice(opAppend(cons(Y, Z), W), cons(V, U))) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+711. prop_splice(nil, cons(X, nil), splice(splice(cons(Y, Z), W), cons(V, U))) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+712. prop_splice(nil, splice(opAppend(cons(X, Y), Z), cons(W, V)), cons(U, nil)) -> prop_splice(nil, cons(X, nil), cons(U, cons(?, ?)))
+713. prop_splice(nil, splice(splice(cons(X, Y), Z), cons(W, V)), cons(U, nil)) -> prop_splice(nil, cons(X, nil), cons(U, cons(?, ?)))
+714. eqBool(false, opAnd(eqNat(X, Y), eqList_Nat(opAppend(Z, nil), cons(X, Z)))) -> prop_splice(cons(zero, cons(X, Z)), nil, cons(Y, nil))
+715. prop_splice(cons(zero, cons(zero, X)), nil, cons(suc(Y), nil)) -> true
+716. prop_splice(cons(zero, cons(suc(X), Y)), nil, cons(zero, nil)) -> true
+717. prop_splice(cons(zero, cons(zero, X)), nil, cons(zero, nil)) = eqBool(false, eqList_Nat(opAppend(X, nil), cons(zero, X)))
+718. equals(eqBool(false, eqList_Nat(opAppend(X, nil), cons(zero, X))), false) -> false
+719. prop_splice(opAppend(cons(zero, cons(zero, X)), Y), nil, cons(suc(Z), nil)) -> true
+720. prop_splice(splice(cons(zero, X), cons(zero, Y)), nil, cons(suc(Z), nil)) -> true
+721. prop_splice(opAppend(cons(zero, cons(suc(X), Y)), Z), nil, cons(zero, nil)) -> true
+722. prop_splice(splice(cons(zero, X), cons(suc(Y), Z)), nil, cons(zero, nil)) -> true
+723. equals(eqBool(false, opAnd(eqNat(X, zero), opAnd(eqNat(Y, X), false))), false) -> false
+724. prop_splice(cons(zero, cons(zero, cons(X, nil))), nil, cons(zero, nil)) -> eqBool(false, opAnd(eqNat(X, zero), false))
+725. prop_splice(cons(zero, cons(X, cons(Y, nil))), nil, cons(Z, nil)) = eqBool(false, opAnd(eqNat(X, Z), opAnd(eqNat(Y, X), false)))
+726. equals(eqBool(false, opAnd(eqNat(X, Y), opAnd(eqNat(Z, X), false))), false) -> false
+727. prop_splice(cons(X, nil), cons(Y, nil), opAppend(cons(Z, cons(W, V)), U)) -> prop_splice(cons(X, nil), cons(Y, nil), cons(Z, cons(?, ?)))
+728. prop_splice(cons(X, nil), opAppend(cons(Y, cons(Z, W)), V), cons(U, nil)) -> prop_splice(cons(X, nil), cons(Y, nil), cons(U, cons(?, ?)))
+729. prop_splice(cons(X, nil), cons(Y, nil), splice(cons(Z, W), cons(V, U))) -> prop_splice(cons(X, nil), cons(Y, nil), cons(Z, cons(?, ?)))
+730. prop_splice(cons(X, nil), splice(cons(Y, Z), cons(W, V)), cons(U, nil)) -> prop_splice(cons(X, nil), cons(Y, nil), cons(U, cons(?, ?)))
+731. eqBool(opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), false)), opAnd(eqNat(X, Y), opAnd(eqNat(Z, W), false))) -> prop_splice(nil, cons(X, cons(Z, nil)), cons(Y, cons(W, cons(?, ?))))
+732. prop_splice(nil, cons(X, cons(Y, nil)), cons(Z, cons(W, cons(V, U)))) ~> prop_splice(nil, cons(X, cons(Y, nil)), cons(Z, cons(W, cons(?, ?))))
+733. prop_splice(nil, cons(X, cons(Y, cons(Z, W))), cons(V, cons(U, nil))) -> prop_splice(nil, cons(X, cons(Y, nil)), cons(V, cons(U, cons(?, ?))))
+734. eqBool(false, opAnd(eqNat(X, X), eqList_Nat(opAppend(Y, opAppend(cons(Z, W), V)), Y))) -> prop_splice(cons(X, Y), opAppend(cons(Z, W), V), nil)
+735. eqBool(false, opAnd(eqNat(X, X), eqList_Nat(opAppend(Y, splice(cons(Z, W), V)), Y))) -> prop_splice(cons(X, Y), splice(cons(Z, W), V), nil)
+736. prop_splice(cons(zero, nil), nil, opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U)) -> true
+737. prop_splice(cons(zero, nil), nil, opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U)) -> true
+738. prop_splice(cons(zero, nil), nil, opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U)) -> true
+739. prop_splice(cons(zero, nil), nil, opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U)) -> true
+740. prop_splice(cons(zero, nil), nil, opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U)) -> true
+741. prop_splice(cons(zero, nil), nil, opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U)) -> true
+742. prop_splice(cons(zero, nil), nil, opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U)) -> true
+743. prop_splice(cons(zero, nil), nil, opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U)) -> true
+744. prop_splice(cons(zero, nil), nil, splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U)) -> true
+745. prop_splice(cons(zero, nil), nil, splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U)) -> true
+746. prop_splice(cons(zero, nil), nil, splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U)) -> true
+747. prop_splice(cons(zero, nil), nil, splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U)) -> true
+748. prop_splice(cons(zero, nil), nil, splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U)) -> true
+749. prop_splice(cons(zero, nil), nil, splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U)) -> true
+750. prop_splice(cons(zero, nil), nil, splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U)) -> true
+751. prop_splice(cons(zero, nil), nil, splice(splice(splice(splice(cons(X, Y), Z), W), V), U)) -> true
+752. prop_splice(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), U, nil) -> prop_splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U, nil)
+753. prop_splice(opAppend(opAppend(splice(cons(suc(X), Y), Z), W), V), U, nil) -> prop_splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U, nil)
+754. prop_splice(opAppend(splice(opAppend(cons(suc(X), Y), Z), W), V), U, nil) -> prop_splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U, nil)
+755. prop_splice(opAppend(splice(splice(cons(suc(X), Y), Z), W), V), U, nil) -> prop_splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U, nil)
+756. prop_splice(splice(opAppend(opAppend(cons(suc(X), Y), Z), W), V), U, nil) -> prop_splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U, nil)
+757. prop_splice(splice(opAppend(splice(cons(suc(X), Y), Z), W), V), U, nil) -> prop_splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U, nil)
+758. prop_splice(splice(splice(opAppend(cons(suc(X), Y), Z), W), V), U, nil) -> prop_splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U, nil)
+759. prop_splice(splice(splice(splice(cons(suc(X), Y), Z), W), V), U, nil) -> prop_splice(splice(splice(splice(cons(X, Y), Z), W), V), U, nil)
+760. prop_splice(nil, cons(X, cons(suc(Y), Z)), cons(W, cons(suc(V), U))) -> prop_splice(nil, cons(X, cons(Y, Z)), cons(W, cons(V, U)))
+761. eqBool(false, eqList_Nat(opAppend(X, nil), splice(X, opAppend(opAppend(cons(Y, Z), W), V)))) -> prop_splice(X, nil, opAppend(opAppend(cons(Y, Z), W), V))
+762. eqBool(false, eqList_Nat(opAppend(X, nil), splice(X, opAppend(splice(cons(Y, Z), W), V)))) -> prop_splice(X, nil, opAppend(splice(cons(Y, Z), W), V))
+763. eqBool(false, eqList_Nat(opAppend(X, opAppend(opAppend(cons(Y, Z), W), V)), splice(X, nil))) -> prop_splice(X, opAppend(opAppend(cons(Y, Z), W), V), nil)
+764. eqBool(false, eqList_Nat(opAppend(X, opAppend(splice(cons(Y, Z), W), V)), splice(X, nil))) -> prop_splice(X, opAppend(splice(cons(Y, Z), W), V), nil)
+765. eqBool(false, eqList_Nat(opAppend(X, nil), splice(X, splice(opAppend(cons(Y, Z), W), V)))) -> prop_splice(X, nil, splice(opAppend(cons(Y, Z), W), V))
+766. eqBool(false, eqList_Nat(opAppend(X, nil), splice(X, splice(splice(cons(Y, Z), W), V)))) -> prop_splice(X, nil, splice(splice(cons(Y, Z), W), V))
+767. eqBool(false, eqList_Nat(opAppend(X, splice(opAppend(cons(Y, Z), W), V)), splice(X, nil))) -> prop_splice(X, splice(opAppend(cons(Y, Z), W), V), nil)
+768. eqBool(false, eqList_Nat(opAppend(X, splice(splice(cons(Y, Z), W), V)), splice(X, nil))) -> prop_splice(X, splice(splice(cons(Y, Z), W), V), nil)
+769. prop_splice(cons(zero, cons(X, cons(Y, nil))), nil, cons(X, nil)) -> prop_splice(cons(X, cons(Y, nil)), nil, cons(X, ?))
+770. eqBool(true, opAnd(eqNat(X, X), opAnd(eqNat(Y, Y), opAnd(eqNat(Z, Z), true)))) -> prop_splice(cons(X, cons(Y, cons(Z, nil))), nil, nil)
+771. prop_splice(cons(X, cons(Y, cons(zero, nil))), nil, nil) -> prop_splice(cons(X, cons(Y, nil)), nil, nil)
+772. prop_splice(cons(X, cons(Y, cons(suc(Z), nil))), nil, nil) -> prop_splice(cons(X, cons(Y, cons(Z, nil))), nil, nil)
+773. prop_splice(cons(X, cons(Y, nil)), opAppend(opAppend(cons(?, ?), ?), ?), nil) -> prop_splice(cons(X, cons(Y, nil)), cons(?, ?), nil)
+774. prop_splice(cons(X, cons(Y, nil)), opAppend(splice(cons(?, ?), ?), ?), nil) -> prop_splice(cons(X, cons(Y, nil)), cons(?, ?), nil)
+775. prop_splice(cons(X, cons(Y, nil)), splice(opAppend(cons(?, ?), ?), ?), nil) -> prop_splice(cons(X, cons(Y, nil)), cons(?, ?), nil)
+776. prop_splice(cons(X, cons(Y, nil)), splice(splice(cons(?, ?), ?), ?), nil) -> prop_splice(cons(X, cons(Y, nil)), cons(?, ?), nil)
+777. prop_splice(cons(X, nil), nil, opAppend(opAppend(opAppend(cons(?, ?), ?), ?), ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+778. prop_splice(cons(X, nil), nil, opAppend(opAppend(splice(cons(?, ?), ?), ?), ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+779. prop_splice(cons(X, nil), nil, opAppend(splice(opAppend(cons(?, ?), ?), ?), ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+780. prop_splice(cons(X, nil), nil, opAppend(splice(splice(cons(?, ?), ?), ?), ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+781. prop_splice(cons(X, nil), opAppend(opAppend(opAppend(cons(?, ?), ?), ?), ?), nil) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+782. prop_splice(cons(X, nil), opAppend(opAppend(splice(cons(?, ?), ?), ?), ?), nil) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+783. prop_splice(cons(X, nil), opAppend(splice(opAppend(cons(?, ?), ?), ?), ?), nil) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+784. prop_splice(cons(X, nil), opAppend(splice(splice(cons(?, ?), ?), ?), ?), nil) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+785. prop_splice(cons(X, nil), nil, splice(opAppend(opAppend(cons(?, ?), ?), ?), ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+786. prop_splice(cons(X, nil), nil, splice(opAppend(splice(cons(?, ?), ?), ?), ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+787. prop_splice(cons(X, nil), nil, splice(splice(opAppend(cons(?, ?), ?), ?), ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+788. prop_splice(cons(X, nil), nil, splice(splice(splice(cons(?, ?), ?), ?), ?)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+789. prop_splice(cons(X, nil), splice(opAppend(opAppend(cons(?, ?), ?), ?), ?), nil) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+790. prop_splice(cons(X, nil), splice(opAppend(splice(cons(?, ?), ?), ?), ?), nil) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+791. prop_splice(cons(X, nil), splice(splice(opAppend(cons(?, ?), ?), ?), ?), nil) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+792. prop_splice(cons(X, nil), splice(splice(splice(cons(?, ?), ?), ?), ?), nil) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+793. prop_splice(nil, opAppend(cons(X, cons(zero, Y)), Z), cons(W, cons(zero, V))) -> prop_splice(nil, opAppend(cons(X, Y), Z), cons(W, V))
+794. prop_splice(nil, cons(X, cons(zero, Y)), opAppend(cons(Z, cons(zero, W)), V)) -> prop_splice(nil, cons(X, Y), opAppend(cons(Z, W), V))
+795. prop_splice(nil, splice(cons(X, Y), cons(zero, Z)), cons(W, cons(zero, V))) -> prop_splice(nil, splice(cons(X, Z), Y), cons(W, V))
+796. prop_splice(nil, cons(X, cons(zero, Y)), splice(cons(Z, W), cons(zero, V))) -> prop_splice(nil, cons(X, Y), splice(cons(Z, V), W))
+797. prop_splice(opAppend(opAppend(cons(X, cons(suc(Y), Z)), W), V), nil, nil) -> prop_splice(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), nil, nil)
+798. prop_splice(opAppend(splice(cons(X, Y), cons(suc(Z), W)), V), nil, nil) -> prop_splice(opAppend(splice(cons(X, Y), cons(Z, W)), V), nil, nil)
+799. prop_splice(splice(opAppend(cons(X, Y), Z), cons(suc(W), V)), nil, nil) -> prop_splice(splice(opAppend(cons(X, Y), Z), cons(W, V)), nil, nil)
+800. prop_splice(splice(cons(X, Y), opAppend(cons(suc(Z), W), V)), nil, nil) -> prop_splice(splice(cons(X, Y), opAppend(cons(Z, W), V)), nil, nil)
+801. prop_splice(splice(splice(cons(X, Y), Z), cons(suc(W), V)), nil, nil) -> prop_splice(splice(splice(cons(X, Y), Z), cons(W, V)), nil, nil)
+802. prop_splice(splice(cons(X, Y), splice(cons(suc(Z), W), V)), nil, nil) -> prop_splice(splice(cons(X, Y), splice(cons(Z, W), V)), nil, nil)
+803. prop_splice(cons(zero, cons(zero, cons(X, Y))), nil, cons(zero, nil)) -> prop_splice(cons(zero, cons(X, Y)), nil, cons(zero, nil))
+804. equals(eqBool(false, opAnd(eqNat(X, Y), opAnd(eqNat(Z, suc(X)), false))), false) -> false
+805. equals(eqBool(false, opAnd(eqNat(suc(X), Y), opAnd(eqNat(Z, X), false))), false) -> false
+806. prop_splice(nil, nil, opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
+807. prop_splice(nil, nil, opAppend(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T)) -> true
+808. prop_splice(nil, nil, opAppend(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
+809. prop_splice(nil, nil, opAppend(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T)) -> true
+810. prop_splice(nil, nil, opAppend(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
+811. prop_splice(nil, nil, opAppend(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T)) -> true
+812. prop_splice(nil, nil, opAppend(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
+813. prop_splice(nil, nil, opAppend(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), T)) -> true
+814. prop_splice(nil, nil, opAppend(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
+815. prop_splice(nil, nil, opAppend(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T)) -> true
+816. prop_splice(nil, nil, opAppend(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
+817. prop_splice(nil, nil, opAppend(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T)) -> true
+818. prop_splice(nil, nil, opAppend(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
+819. prop_splice(nil, nil, opAppend(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T)) -> true
+820. prop_splice(nil, nil, opAppend(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
+821. prop_splice(nil, nil, opAppend(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), T)) -> true
+822. prop_splice(nil, nil, splice(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
+823. prop_splice(nil, nil, splice(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T)) -> true
+824. prop_splice(nil, nil, splice(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
+825. prop_splice(nil, nil, splice(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T)) -> true
+826. prop_splice(nil, nil, splice(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
+827. prop_splice(nil, nil, splice(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T)) -> true
+828. prop_splice(nil, nil, splice(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
+829. prop_splice(nil, nil, splice(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), T)) -> true
+830. prop_splice(nil, nil, splice(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
+831. prop_splice(nil, nil, splice(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T)) -> true
+832. prop_splice(nil, nil, splice(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
+833. prop_splice(nil, nil, splice(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T)) -> true
+834. prop_splice(nil, nil, splice(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
+835. prop_splice(nil, nil, splice(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T)) -> true
+836. prop_splice(nil, nil, splice(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T)) -> true
+837. prop_splice(nil, nil, splice(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), T)) -> true
+838. prop_splice(nil, opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
+839. prop_splice(nil, opAppend(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), nil) -> true
+840. prop_splice(nil, opAppend(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
+841. prop_splice(nil, opAppend(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), nil) -> true
+842. prop_splice(nil, opAppend(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
+843. prop_splice(nil, opAppend(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), nil) -> true
+844. prop_splice(nil, opAppend(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
+845. prop_splice(nil, opAppend(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), T), nil) -> true
+846. prop_splice(nil, opAppend(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
+847. prop_splice(nil, opAppend(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), nil) -> true
+848. prop_splice(nil, opAppend(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
+849. prop_splice(nil, opAppend(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), nil) -> true
+850. prop_splice(nil, opAppend(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
+851. prop_splice(nil, opAppend(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), nil) -> true
+852. prop_splice(nil, opAppend(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
+853. prop_splice(nil, opAppend(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), T), nil) -> true
+854. prop_splice(nil, splice(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
+855. prop_splice(nil, splice(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), nil) -> true
+856. prop_splice(nil, splice(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
+857. prop_splice(nil, splice(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), nil) -> true
+858. prop_splice(nil, splice(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
+859. prop_splice(nil, splice(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), nil) -> true
+860. prop_splice(nil, splice(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
+861. prop_splice(nil, splice(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), T), nil) -> true
+862. prop_splice(nil, splice(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
+863. prop_splice(nil, splice(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), nil) -> true
+864. prop_splice(nil, splice(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
+865. prop_splice(nil, splice(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), nil) -> true
+866. prop_splice(nil, splice(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
+867. prop_splice(nil, splice(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), nil) -> true
+868. prop_splice(nil, splice(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), nil) -> true
+869. prop_splice(nil, splice(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), T), nil) -> true
+870. prop_splice(opAppend(opAppend(opAppend(cons(suc(X), Y), Z), W), V), U, T) -> prop_splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U, T)
+871. prop_splice(opAppend(opAppend(splice(cons(suc(X), Y), Z), W), V), U, T) -> prop_splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U, T)
+872. prop_splice(opAppend(splice(opAppend(cons(suc(X), Y), Z), W), V), U, T) -> prop_splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U, T)
+873. prop_splice(opAppend(splice(splice(cons(suc(X), Y), Z), W), V), U, T) -> prop_splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U, T)
+874. prop_splice(splice(opAppend(opAppend(cons(suc(X), Y), Z), W), V), U, T) -> prop_splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U, T)
+875. prop_splice(splice(opAppend(splice(cons(suc(X), Y), Z), W), V), U, T) -> prop_splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U, T)
+876. prop_splice(splice(splice(opAppend(cons(suc(X), Y), Z), W), V), U, T) -> prop_splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U, T)
+877. prop_splice(splice(splice(splice(cons(suc(X), Y), Z), W), V), U, T) -> prop_splice(splice(splice(splice(cons(X, Y), Z), W), V), U, T)
+878. prop_splice(opAppend(opAppend(cons(zero, X), Y), Z), W, opAppend(opAppend(X, Y), Z)) -> prop_splice(opAppend(opAppend(X, Y), Z), W, opAppend(opAppend(X, Y), Z))
+879. prop_splice(opAppend(splice(cons(zero, X), Y), Z), W, opAppend(splice(Y, X), Z)) -> prop_splice(opAppend(splice(Y, X), Z), W, opAppend(splice(Y, X), Z))
+880. prop_splice(splice(opAppend(cons(zero, X), Y), Z), W, splice(Z, opAppend(X, Y))) -> prop_splice(splice(Z, opAppend(X, Y)), W, splice(Z, opAppend(X, Y)))
+881. prop_splice(splice(splice(cons(zero, X), Y), Z), W, splice(Z, splice(Y, X))) -> prop_splice(splice(Z, splice(Y, X)), W, splice(Z, splice(Y, X)))
+882. prop_splice(opAppend(opAppend(opAppend(cons(zero, cons(X, Y)), Z), W), V), U, nil) -> prop_splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U, nil)
+883. prop_splice(opAppend(opAppend(splice(cons(zero, X), cons(Y, Z)), W), V), U, nil) -> prop_splice(opAppend(opAppend(splice(cons(Y, Z), X), W), V), U, nil)
+884. prop_splice(opAppend(splice(cons(zero, X), opAppend(cons(Y, Z), W)), V), U, nil) -> prop_splice(opAppend(splice(opAppend(cons(Y, Z), W), X), V), U, nil)
+885. prop_splice(opAppend(splice(cons(zero, X), splice(cons(Y, Z), W)), V), U, nil) -> prop_splice(opAppend(splice(splice(cons(Y, Z), W), X), V), U, nil)
+886. prop_splice(splice(cons(zero, X), opAppend(opAppend(cons(Y, Z), W), V)), U, nil) -> prop_splice(splice(opAppend(opAppend(cons(Y, Z), W), V), X), U, nil)
+887. prop_splice(splice(cons(zero, X), opAppend(splice(cons(Y, Z), W), V)), U, nil) -> prop_splice(splice(opAppend(splice(cons(Y, Z), W), V), X), U, nil)
+888. prop_splice(splice(cons(zero, X), splice(opAppend(cons(Y, Z), W), V)), U, nil) -> prop_splice(splice(splice(opAppend(cons(Y, Z), W), V), X), U, nil)
+889. prop_splice(splice(cons(zero, X), splice(splice(cons(Y, Z), W), V)), U, nil) -> prop_splice(splice(splice(splice(cons(Y, Z), W), V), X), U, nil)
+890. prop_splice(cons(zero, nil), X, opAppend(opAppend(opAppend(cons(Y, Z), W), V), U)) -> prop_splice(nil, X, opAppend(opAppend(opAppend(cons(Y, Z), W), V), U))
+891. prop_splice(cons(zero, nil), X, opAppend(opAppend(splice(cons(Y, Z), W), V), U)) -> prop_splice(nil, X, opAppend(opAppend(splice(cons(Y, Z), W), V), U))
+892. prop_splice(cons(zero, nil), X, opAppend(splice(opAppend(cons(Y, Z), W), V), U)) -> prop_splice(nil, X, opAppend(splice(opAppend(cons(Y, Z), W), V), U))
+893. prop_splice(cons(zero, nil), X, opAppend(splice(splice(cons(Y, Z), W), V), U)) -> prop_splice(nil, X, opAppend(splice(splice(cons(Y, Z), W), V), U))
+894. prop_splice(cons(zero, nil), X, splice(opAppend(opAppend(cons(Y, Z), W), V), U)) -> prop_splice(nil, X, splice(opAppend(opAppend(cons(Y, Z), W), V), U))
+895. prop_splice(cons(zero, nil), X, splice(opAppend(splice(cons(Y, Z), W), V), U)) -> prop_splice(nil, X, splice(opAppend(splice(cons(Y, Z), W), V), U))
+896. prop_splice(cons(zero, nil), X, splice(splice(opAppend(cons(Y, Z), W), V), U)) -> prop_splice(nil, X, splice(splice(opAppend(cons(Y, Z), W), V), U))
+897. prop_splice(cons(zero, nil), X, splice(splice(splice(cons(Y, Z), W), V), U)) -> prop_splice(nil, X, splice(splice(splice(cons(Y, Z), W), V), U))
+898. prop_splice(nil, opAppend(opAppend(cons(suc(X), Y), Z), W), cons(suc(V), U)) -> prop_splice(nil, opAppend(opAppend(cons(X, Y), Z), W), cons(V, U))
+899. prop_splice(nil, opAppend(cons(suc(X), Y), Z), opAppend(cons(suc(W), V), U)) -> prop_splice(nil, opAppend(cons(X, Y), Z), opAppend(cons(W, V), U))
+900. prop_splice(nil, opAppend(splice(cons(suc(X), Y), Z), W), cons(suc(V), U)) -> prop_splice(nil, opAppend(splice(cons(X, Y), Z), W), cons(V, U))
+901. prop_splice(nil, opAppend(cons(suc(X), Y), Z), splice(cons(suc(W), V), U)) -> prop_splice(nil, opAppend(cons(X, Y), Z), splice(cons(W, V), U))
+902. prop_splice(nil, cons(suc(X), Y), opAppend(opAppend(cons(suc(Z), W), V), U)) -> prop_splice(nil, cons(X, Y), opAppend(opAppend(cons(Z, W), V), U))
+903. prop_splice(nil, splice(cons(suc(X), Y), Z), opAppend(cons(suc(W), V), U)) -> prop_splice(nil, splice(cons(X, Y), Z), opAppend(cons(W, V), U))
+904. prop_splice(nil, cons(suc(X), Y), opAppend(splice(cons(suc(Z), W), V), U)) -> prop_splice(nil, cons(X, Y), opAppend(splice(cons(Z, W), V), U))
+905. prop_splice(nil, splice(opAppend(cons(suc(X), Y), Z), W), cons(suc(V), U)) -> prop_splice(nil, splice(opAppend(cons(X, Y), Z), W), cons(V, U))
+906. prop_splice(nil, splice(splice(cons(suc(X), Y), Z), W), cons(suc(V), U)) -> prop_splice(nil, splice(splice(cons(X, Y), Z), W), cons(V, U))
+907. prop_splice(nil, splice(cons(suc(X), Y), Z), splice(cons(suc(W), V), U)) -> prop_splice(nil, splice(cons(X, Y), Z), splice(cons(W, V), U))
+908. prop_splice(nil, cons(suc(X), Y), splice(opAppend(cons(suc(Z), W), V), U)) -> prop_splice(nil, cons(X, Y), splice(opAppend(cons(Z, W), V), U))
+909. prop_splice(nil, cons(suc(X), Y), splice(splice(cons(suc(Z), W), V), U)) -> prop_splice(nil, cons(X, Y), splice(splice(cons(Z, W), V), U))
+910. prop_splice(cons(X, nil), opAppend(cons(suc(Y), Z), W), cons(suc(V), U)) -> prop_splice(cons(X, nil), opAppend(cons(Y, Z), W), cons(V, U))
+911. prop_splice(cons(X, nil), cons(suc(Y), Z), opAppend(cons(suc(W), V), U)) -> prop_splice(cons(X, nil), cons(Y, Z), opAppend(cons(W, V), U))
+912. prop_splice(cons(X, nil), splice(cons(suc(Y), Z), W), cons(suc(V), U)) -> prop_splice(cons(X, nil), splice(cons(Y, Z), W), cons(V, U))
+913. prop_splice(cons(X, nil), cons(suc(Y), Z), splice(cons(suc(W), V), U)) -> prop_splice(cons(X, nil), cons(Y, Z), splice(cons(W, V), U))
+914. prop_splice(opAppend(splice(opAppend(cons(zero, X), Y), cons(Z, W)), V), nil, nil) -> prop_splice(opAppend(splice(cons(Z, W), opAppend(X, Y)), V), nil, nil)
+915. prop_splice(opAppend(splice(splice(cons(zero, X), Y), cons(Z, W)), V), nil, nil) -> prop_splice(opAppend(splice(cons(Z, W), splice(Y, X)), V), nil, nil)
+916. prop_splice(splice(opAppend(cons(zero, X), Y), opAppend(cons(Z, W), V)), nil, nil) -> prop_splice(splice(opAppend(cons(Z, W), V), opAppend(X, Y)), nil, nil)
+917. prop_splice(splice(splice(cons(zero, X), Y), opAppend(cons(Z, W), V)), nil, nil) -> prop_splice(splice(opAppend(cons(Z, W), V), splice(Y, X)), nil, nil)
+918. prop_splice(splice(opAppend(cons(zero, X), Y), splice(cons(Z, W), V)), nil, nil) -> prop_splice(splice(splice(cons(Z, W), V), opAppend(X, Y)), nil, nil)
+919. prop_splice(splice(splice(cons(zero, X), Y), splice(cons(Z, W), V)), nil, nil) -> prop_splice(splice(splice(cons(Z, W), V), splice(Y, X)), nil, nil)
+920. prop_splice(nil, opAppend(opAppend(opAppend(cons(zero, X), Y), Z), W), cons(zero, V)) -> prop_splice(nil, opAppend(opAppend(opAppend(X, Y), Z), W), V)
+921. prop_splice(nil, opAppend(opAppend(cons(zero, X), Y), Z), opAppend(cons(zero, W), V)) -> prop_splice(nil, opAppend(opAppend(X, Y), Z), opAppend(W, V))
+922. prop_splice(nil, opAppend(opAppend(splice(cons(zero, X), Y), Z), W), cons(zero, V)) -> prop_splice(nil, opAppend(opAppend(splice(Y, X), Z), W), V)
+923. prop_splice(nil, opAppend(opAppend(cons(zero, X), Y), Z), splice(cons(zero, W), V)) -> prop_splice(nil, opAppend(opAppend(X, Y), Z), splice(V, W))
+924. prop_splice(nil, opAppend(cons(zero, X), Y), opAppend(opAppend(cons(zero, Z), W), V)) -> prop_splice(nil, opAppend(X, Y), opAppend(opAppend(Z, W), V))
+925. prop_splice(nil, opAppend(splice(cons(zero, X), Y), Z), opAppend(cons(zero, W), V)) -> prop_splice(nil, opAppend(splice(Y, X), Z), opAppend(W, V))
+926. prop_splice(nil, opAppend(cons(zero, X), Y), opAppend(splice(cons(zero, Z), W), V)) -> prop_splice(nil, opAppend(X, Y), opAppend(splice(W, Z), V))
+927. prop_splice(nil, opAppend(splice(opAppend(cons(zero, X), Y), Z), W), cons(zero, V)) -> prop_splice(nil, opAppend(splice(Z, opAppend(X, Y)), W), V)
+928. prop_splice(nil, opAppend(splice(splice(cons(zero, X), Y), Z), W), cons(zero, V)) -> prop_splice(nil, opAppend(splice(Z, splice(Y, X)), W), V)
+929. prop_splice(nil, opAppend(splice(cons(zero, X), Y), Z), splice(cons(zero, W), V)) -> prop_splice(nil, opAppend(splice(Y, X), Z), splice(V, W))
+930. prop_splice(nil, opAppend(cons(zero, X), Y), splice(opAppend(cons(zero, Z), W), V)) -> prop_splice(nil, opAppend(X, Y), splice(V, opAppend(Z, W)))
+931. prop_splice(nil, opAppend(cons(zero, X), Y), splice(splice(cons(zero, Z), W), V)) -> prop_splice(nil, opAppend(X, Y), splice(V, splice(W, Z)))
+932. prop_splice(nil, cons(zero, X), opAppend(opAppend(opAppend(cons(zero, Y), Z), W), V)) -> prop_splice(nil, X, opAppend(opAppend(opAppend(Y, Z), W), V))
+933. prop_splice(nil, splice(cons(zero, X), Y), opAppend(opAppend(cons(zero, Z), W), V)) -> prop_splice(nil, splice(Y, X), opAppend(opAppend(Z, W), V))
+934. prop_splice(nil, cons(zero, X), opAppend(opAppend(splice(cons(zero, Y), Z), W), V)) -> prop_splice(nil, X, opAppend(opAppend(splice(Z, Y), W), V))
+935. prop_splice(nil, splice(opAppend(cons(zero, X), Y), Z), opAppend(cons(zero, W), V)) -> prop_splice(nil, splice(Z, opAppend(X, Y)), opAppend(W, V))
+936. prop_splice(nil, splice(splice(cons(zero, X), Y), Z), opAppend(cons(zero, W), V)) -> prop_splice(nil, splice(Z, splice(Y, X)), opAppend(W, V))
+937. prop_splice(nil, splice(cons(zero, X), Y), opAppend(splice(cons(zero, Z), W), V)) -> prop_splice(nil, splice(Y, X), opAppend(splice(W, Z), V))
+938. prop_splice(nil, cons(zero, X), opAppend(splice(opAppend(cons(zero, Y), Z), W), V)) -> prop_splice(nil, X, opAppend(splice(W, opAppend(Y, Z)), V))
+939. prop_splice(nil, cons(zero, X), opAppend(splice(splice(cons(zero, Y), Z), W), V)) -> prop_splice(nil, X, opAppend(splice(W, splice(Z, Y)), V))
+940. prop_splice(nil, splice(opAppend(opAppend(cons(zero, X), Y), Z), W), cons(zero, V)) -> prop_splice(nil, splice(W, opAppend(opAppend(X, Y), Z)), V)
+941. prop_splice(nil, splice(opAppend(splice(cons(zero, X), Y), Z), W), cons(zero, V)) -> prop_splice(nil, splice(W, opAppend(splice(Y, X), Z)), V)
+942. prop_splice(nil, splice(opAppend(cons(zero, X), Y), Z), splice(cons(zero, W), V)) -> prop_splice(nil, splice(Z, opAppend(X, Y)), splice(V, W))
+943. prop_splice(nil, splice(splice(opAppend(cons(zero, X), Y), Z), W), cons(zero, V)) -> prop_splice(nil, splice(W, splice(Z, opAppend(X, Y))), V)
+944. prop_splice(nil, splice(splice(splice(cons(zero, X), Y), Z), W), cons(zero, V)) -> prop_splice(nil, splice(W, splice(Z, splice(Y, X))), V)
+945. prop_splice(nil, splice(splice(cons(zero, X), Y), Z), splice(cons(zero, W), V)) -> prop_splice(nil, splice(Z, splice(Y, X)), splice(V, W))
+946. prop_splice(nil, splice(cons(zero, X), Y), splice(opAppend(cons(zero, Z), W), V)) -> prop_splice(nil, splice(Y, X), splice(V, opAppend(Z, W)))
+947. prop_splice(nil, splice(cons(zero, X), Y), splice(splice(cons(zero, Z), W), V)) -> prop_splice(nil, splice(Y, X), splice(V, splice(W, Z)))
+948. prop_splice(nil, cons(zero, X), splice(opAppend(opAppend(cons(zero, Y), Z), W), V)) -> prop_splice(nil, X, splice(V, opAppend(opAppend(Y, Z), W)))
+949. prop_splice(nil, cons(zero, X), splice(opAppend(splice(cons(zero, Y), Z), W), V)) -> prop_splice(nil, X, splice(V, opAppend(splice(Z, Y), W)))
+950. prop_splice(nil, cons(zero, X), splice(splice(opAppend(cons(zero, Y), Z), W), V)) -> prop_splice(nil, X, splice(V, splice(W, opAppend(Y, Z))))
+951. prop_splice(nil, cons(zero, X), splice(splice(splice(cons(zero, Y), Z), W), V)) -> prop_splice(nil, X, splice(V, splice(W, splice(Z, Y))))
+952. prop_splice(cons(X, nil), opAppend(cons(zero, Y), Z), cons(zero, cons(W, V))) -> prop_splice(cons(X, nil), opAppend(Y, Z), cons(W, V))
+953. prop_splice(cons(X, nil), splice(cons(zero, Y), Z), cons(zero, cons(W, V))) -> prop_splice(cons(X, nil), splice(Z, Y), cons(W, V))
+954. prop_splice(cons(zero, cons(suc(X), cons(zero, nil))), nil, cons(Y, nil)) -> eqBool(false, opAnd(eqNat(suc(X), Y), false))
+955. prop_splice(nil, cons(X, nil), opAppend(opAppend(opAppend(cons(Y, cons(Z, W)), V), U), T)) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+956. prop_splice(nil, cons(X, nil), opAppend(opAppend(splice(cons(Y, Z), cons(W, V)), U), T)) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+957. prop_splice(nil, cons(X, nil), opAppend(splice(cons(Y, Z), opAppend(cons(W, V), U)), T)) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+958. prop_splice(nil, cons(X, nil), opAppend(splice(cons(Y, Z), splice(cons(W, V), U)), T)) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+959. prop_splice(nil, cons(X, nil), splice(cons(Y, Z), opAppend(opAppend(cons(W, V), U), T))) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+960. prop_splice(nil, cons(X, nil), splice(cons(Y, Z), opAppend(splice(cons(W, V), U), T))) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+961. prop_splice(nil, cons(X, nil), splice(cons(Y, Z), splice(opAppend(cons(W, V), U), T))) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+962. prop_splice(nil, cons(X, nil), splice(cons(Y, Z), splice(splice(cons(W, V), U), T))) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+963. prop_splice(nil, opAppend(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U), cons(T, nil)) -> prop_splice(nil, cons(X, nil), cons(T, cons(?, ?)))
+964. prop_splice(nil, opAppend(opAppend(splice(cons(X, Y), cons(Z, W)), V), U), cons(T, nil)) -> prop_splice(nil, cons(X, nil), cons(T, cons(?, ?)))
+965. prop_splice(nil, opAppend(splice(cons(X, Y), opAppend(cons(Z, W), V)), U), cons(T, nil)) -> prop_splice(nil, cons(X, nil), cons(T, cons(?, ?)))
+966. prop_splice(nil, opAppend(splice(cons(X, Y), splice(cons(Z, W), V)), U), cons(T, nil)) -> prop_splice(nil, cons(X, nil), cons(T, cons(?, ?)))
+967. prop_splice(nil, splice(cons(X, Y), opAppend(opAppend(cons(Z, W), V), U)), cons(T, nil)) -> prop_splice(nil, cons(X, nil), cons(T, cons(?, ?)))
+968. prop_splice(nil, splice(cons(X, Y), opAppend(splice(cons(Z, W), V), U)), cons(T, nil)) -> prop_splice(nil, cons(X, nil), cons(T, cons(?, ?)))
+969. prop_splice(nil, splice(cons(X, Y), splice(opAppend(cons(Z, W), V), U)), cons(T, nil)) -> prop_splice(nil, cons(X, nil), cons(T, cons(?, ?)))
+970. prop_splice(nil, splice(cons(X, Y), splice(splice(cons(Z, W), V), U)), cons(T, nil)) -> prop_splice(nil, cons(X, nil), cons(T, cons(?, ?)))
+971. prop_splice(cons(X, nil), cons(zero, Y), opAppend(opAppend(cons(zero, cons(Z, W)), V), U)) -> prop_splice(cons(X, nil), Y, opAppend(opAppend(cons(Z, W), V), U))
+972. prop_splice(cons(X, nil), cons(zero, Y), opAppend(splice(cons(zero, Z), cons(W, V)), U)) -> prop_splice(cons(X, nil), Y, opAppend(splice(cons(W, V), Z), U))
+973. prop_splice(cons(X, nil), cons(zero, Y), splice(cons(zero, Z), opAppend(cons(W, V), U))) -> prop_splice(cons(X, nil), Y, splice(opAppend(cons(W, V), U), Z))
+974. prop_splice(cons(X, nil), cons(zero, Y), splice(cons(zero, Z), splice(cons(W, V), U))) -> prop_splice(cons(X, nil), Y, splice(splice(cons(W, V), U), Z))
+975. eqBool(false, opAnd(eqNat(X, X), opAnd(eqNat(Y, Y), opAnd(eqNat(Z, Z), false)))) -> prop_splice(cons(X, cons(Y, cons(Z, nil))), cons(?, ?), nil)
+976. prop_splice(cons(X, cons(Y, cons(Z, nil))), cons(W, V), nil) ~> prop_splice(cons(X, cons(Y, cons(Z, nil))), cons(?, ?), nil)
+977. prop_splice(cons(X, cons(zero, cons(Y, nil))), cons(?, ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+978. prop_splice(cons(X, cons(Y, cons(zero, nil))), cons(?, ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+979. prop_splice(cons(X, cons(zero, cons(Y, nil))), cons(?, ?), nil) -> prop_splice(cons(X, cons(Y, nil)), cons(?, ?), nil)
+980. prop_splice(cons(X, cons(Y, cons(zero, nil))), cons(?, ?), nil) -> prop_splice(cons(X, cons(Y, nil)), cons(?, ?), nil)
+981. prop_splice(cons(X, cons(suc(Y), cons(Z, nil))), cons(?, ?), nil) -> prop_splice(cons(X, cons(Y, cons(Z, nil))), cons(?, ?), nil)
+982. prop_splice(cons(X, cons(Y, cons(suc(Z), nil))), cons(?, ?), nil) -> prop_splice(cons(X, cons(Y, cons(Z, nil))), cons(?, ?), nil)
+983. prop_splice(cons(X, cons(Y, cons(Z, nil))), opAppend(cons(W, V), U), nil) -> prop_splice(cons(X, cons(Y, cons(Z, nil))), cons(?, ?), nil)
+984. prop_splice(cons(X, cons(Y, cons(Z, nil))), splice(cons(W, V), U), nil) -> prop_splice(cons(X, cons(Y, cons(Z, nil))), cons(?, ?), nil)
+985. prop_splice(nil, opAppend(cons(X, cons(zero, Y)), Z), cons(W, cons(suc(V), U))) -> prop_splice(nil, cons(X, nil), cons(W, cons(?, ?)))
+986. prop_splice(nil, cons(X, cons(zero, Y)), opAppend(cons(Z, cons(suc(W), V)), U)) -> prop_splice(nil, cons(X, nil), cons(Z, cons(?, ?)))
+987. prop_splice(nil, splice(cons(X, Y), cons(zero, Z)), cons(W, cons(suc(V), U))) -> prop_splice(nil, cons(X, nil), cons(W, cons(?, ?)))
+988. prop_splice(nil, cons(X, cons(zero, Y)), splice(cons(Z, W), cons(suc(V), U))) -> prop_splice(nil, cons(X, nil), cons(Z, cons(?, ?)))
+989. prop_splice(nil, opAppend(cons(X, cons(suc(Y), Z)), W), cons(V, cons(zero, U))) -> prop_splice(nil, cons(X, nil), cons(V, cons(?, ?)))
+990. prop_splice(nil, cons(X, cons(suc(Y), Z)), opAppend(cons(W, cons(zero, V)), U)) -> prop_splice(nil, cons(X, nil), cons(W, cons(?, ?)))
+991. prop_splice(nil, splice(cons(X, Y), cons(suc(Z), W)), cons(V, cons(zero, U))) -> prop_splice(nil, cons(X, nil), cons(V, cons(?, ?)))
+992. prop_splice(nil, cons(X, cons(suc(Y), Z)), splice(cons(W, V), cons(zero, U))) -> prop_splice(nil, cons(X, nil), cons(W, cons(?, ?)))
+993. eqList_Nat(nil, opAppend(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+994. eqList_Nat(nil, opAppend(opAppend(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+995. eqList_Nat(nil, opAppend(opAppend(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+996. eqList_Nat(nil, opAppend(opAppend(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+997. eqList_Nat(nil, opAppend(opAppend(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+998. eqList_Nat(nil, opAppend(opAppend(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+999. eqList_Nat(nil, opAppend(opAppend(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1000. eqList_Nat(nil, opAppend(opAppend(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1001. eqList_Nat(nil, opAppend(opAppend(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1002. eqList_Nat(nil, opAppend(opAppend(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1003. eqList_Nat(nil, opAppend(opAppend(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1004. eqList_Nat(nil, opAppend(opAppend(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1005. eqList_Nat(nil, opAppend(opAppend(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1006. eqList_Nat(nil, opAppend(opAppend(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1007. eqList_Nat(nil, opAppend(opAppend(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1008. eqList_Nat(nil, opAppend(opAppend(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1009. eqList_Nat(nil, opAppend(splice(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1010. eqList_Nat(nil, opAppend(splice(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1011. eqList_Nat(nil, opAppend(splice(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1012. eqList_Nat(nil, opAppend(splice(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1013. eqList_Nat(nil, opAppend(splice(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1014. eqList_Nat(nil, opAppend(splice(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1015. eqList_Nat(nil, opAppend(splice(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1016. eqList_Nat(nil, opAppend(splice(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1017. eqList_Nat(nil, opAppend(splice(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1018. eqList_Nat(nil, opAppend(splice(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1019. eqList_Nat(nil, opAppend(splice(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1020. eqList_Nat(nil, opAppend(splice(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1021. eqList_Nat(nil, opAppend(splice(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1022. eqList_Nat(nil, opAppend(splice(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1023. eqList_Nat(nil, opAppend(splice(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1024. eqList_Nat(nil, opAppend(splice(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1025. eqList_Nat(nil, splice(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1026. eqList_Nat(nil, splice(opAppend(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1027. eqList_Nat(nil, splice(opAppend(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1028. eqList_Nat(nil, splice(opAppend(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1029. eqList_Nat(nil, splice(opAppend(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1030. eqList_Nat(nil, splice(opAppend(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+  (simplifying rules with respect to one another...)
+  (delete rule 51)
+  (delete rule 52)
+  (delete rule 58)
+  (delete rule 60)
+  (delete rule 101)
+  (delete rule 102)
+  (delete rule 107)
+  (delete rule 108)
+  (delete rule 122)
+  (delete rule 124)
+  (delete rule 126)
+  (delete rule 127)
+  (delete rule 128)
+  (delete rule 130)
+  (delete rule 155)
+  (delete rule 157)
+  (delete rule 175)
+  (delete rule 176)
+  (delete rule 243)
+  (delete rule 245)
+  (delete rule 246)
+  (delete rule 247)
+  (delete rule 248)
+  (delete rule 267)
+  (delete rule 268)
+  (delete rule 293)
+  (delete rule 294)
+  (delete rule 295)
+  (delete rule 296)
+  (delete rule 318)
+  (delete rule 319)
+  (delete rule 320)
+  (delete rule 321)
+  (delete rule 322)
+  (delete rule 323)
+  (delete rule 324)
+  (delete rule 325)
+  (delete rule 340)
+  (delete rule 341)
+  (delete rule 342)
+  (delete rule 343)
+  (delete rule 390)
+  (delete rule 400)
+  (delete rule 401)
+  (delete rule 723)
+  (delete rule 724)
+  (delete rule 752)
+  (delete rule 753)
+  (delete rule 754)
+  (delete rule 755)
+  (delete rule 756)
+  (delete rule 757)
+  (delete rule 758)
+  (delete rule 759)
+1031. eqList_Nat(nil, splice(opAppend(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1032. eqList_Nat(nil, splice(opAppend(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1033. eqList_Nat(nil, splice(opAppend(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1034. eqList_Nat(nil, splice(opAppend(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1035. eqList_Nat(nil, splice(opAppend(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1036. eqList_Nat(nil, splice(opAppend(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1037. eqList_Nat(nil, splice(opAppend(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1038. eqList_Nat(nil, splice(opAppend(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1039. eqList_Nat(nil, splice(opAppend(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1040. eqList_Nat(nil, splice(opAppend(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1041. eqList_Nat(nil, splice(splice(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1042. eqList_Nat(nil, splice(splice(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1043. eqList_Nat(nil, splice(splice(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1044. eqList_Nat(nil, splice(splice(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1045. eqList_Nat(nil, splice(splice(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1046. eqList_Nat(nil, splice(splice(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1047. eqList_Nat(nil, splice(splice(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1048. eqList_Nat(nil, splice(splice(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1049. eqList_Nat(nil, splice(splice(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1050. eqList_Nat(nil, splice(splice(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1051. eqList_Nat(nil, splice(splice(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1052. eqList_Nat(nil, splice(splice(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1053. eqList_Nat(nil, splice(splice(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1054. eqList_Nat(nil, splice(splice(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1055. eqList_Nat(nil, splice(splice(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), S)) -> false
+1056. eqList_Nat(nil, splice(splice(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), T), S)) -> false
+1057. eqList_Nat(opAppend(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1058. eqList_Nat(opAppend(opAppend(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1059. eqList_Nat(opAppend(opAppend(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1060. eqList_Nat(opAppend(opAppend(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1061. eqList_Nat(opAppend(opAppend(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1062. eqList_Nat(opAppend(opAppend(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1063. eqList_Nat(opAppend(opAppend(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1064. eqList_Nat(opAppend(opAppend(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1065. eqList_Nat(opAppend(opAppend(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1066. eqList_Nat(opAppend(opAppend(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1067. eqList_Nat(opAppend(opAppend(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1068. eqList_Nat(opAppend(opAppend(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1069. eqList_Nat(opAppend(opAppend(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1070. eqList_Nat(opAppend(opAppend(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1071. eqList_Nat(opAppend(opAppend(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1072. eqList_Nat(opAppend(opAppend(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1073. eqList_Nat(opAppend(splice(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1074. eqList_Nat(opAppend(splice(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1075. eqList_Nat(opAppend(splice(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1076. eqList_Nat(opAppend(splice(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1077. eqList_Nat(opAppend(splice(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1078. eqList_Nat(opAppend(splice(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1079. eqList_Nat(opAppend(splice(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1080. eqList_Nat(opAppend(splice(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1081. eqList_Nat(opAppend(splice(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1082. eqList_Nat(opAppend(splice(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1083. eqList_Nat(opAppend(splice(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1084. eqList_Nat(opAppend(splice(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1085. eqList_Nat(opAppend(splice(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1086. eqList_Nat(opAppend(splice(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1087. eqList_Nat(opAppend(splice(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1088. eqList_Nat(opAppend(splice(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1089. eqList_Nat(splice(opAppend(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1090. eqList_Nat(splice(opAppend(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1091. eqList_Nat(splice(opAppend(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1092. eqList_Nat(splice(opAppend(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1093. eqList_Nat(splice(opAppend(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1094. eqList_Nat(splice(opAppend(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1095. eqList_Nat(splice(opAppend(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1096. eqList_Nat(splice(opAppend(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1097. eqList_Nat(splice(opAppend(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1098. eqList_Nat(splice(opAppend(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1099. eqList_Nat(splice(opAppend(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1100. eqList_Nat(splice(opAppend(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1101. eqList_Nat(splice(opAppend(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1102. eqList_Nat(splice(opAppend(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1103. eqList_Nat(splice(opAppend(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1104. eqList_Nat(splice(opAppend(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1105. eqList_Nat(splice(splice(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1106. eqList_Nat(splice(splice(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1107. eqList_Nat(splice(splice(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1108. eqList_Nat(splice(splice(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1109. eqList_Nat(splice(splice(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1110. eqList_Nat(splice(splice(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1111. eqList_Nat(splice(splice(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1112. eqList_Nat(splice(splice(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1113. eqList_Nat(splice(splice(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1114. eqList_Nat(splice(splice(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1115. eqList_Nat(splice(splice(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1116. eqList_Nat(splice(splice(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1117. eqList_Nat(splice(splice(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1118. eqList_Nat(splice(splice(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1119. eqList_Nat(splice(splice(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1120. eqList_Nat(splice(splice(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), T), S), nil) -> false
+1121. prop_splice(cons(X, nil), opAppend(opAppend(cons(zero, Y), Z), W), cons(suc(V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1122. prop_splice(cons(X, nil), opAppend(cons(zero, Y), Z), opAppend(cons(suc(W), V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1123. prop_splice(cons(X, nil), opAppend(splice(cons(zero, Y), Z), W), cons(suc(V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1124. prop_splice(cons(X, nil), opAppend(cons(zero, Y), Z), splice(cons(suc(W), V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1125. prop_splice(cons(X, nil), cons(zero, Y), opAppend(opAppend(cons(suc(Z), W), V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1126. prop_splice(cons(X, nil), splice(cons(zero, Y), Z), opAppend(cons(suc(W), V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1127. prop_splice(cons(X, nil), cons(zero, Y), opAppend(splice(cons(suc(Z), W), V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1128. prop_splice(cons(X, nil), splice(opAppend(cons(zero, Y), Z), W), cons(suc(V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1129. prop_splice(cons(X, nil), splice(splice(cons(zero, Y), Z), W), cons(suc(V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1130. prop_splice(cons(X, nil), splice(cons(zero, Y), Z), splice(cons(suc(W), V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1131. prop_splice(cons(X, nil), cons(zero, Y), splice(opAppend(cons(suc(Z), W), V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1132. prop_splice(cons(X, nil), cons(zero, Y), splice(splice(cons(suc(Z), W), V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1133. prop_splice(cons(X, nil), opAppend(opAppend(cons(suc(Y), Z), W), V), cons(zero, U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1134. prop_splice(cons(X, nil), opAppend(cons(suc(Y), Z), W), opAppend(cons(zero, V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1135. prop_splice(cons(X, nil), opAppend(splice(cons(suc(Y), Z), W), V), cons(zero, U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1136. prop_splice(cons(X, nil), opAppend(cons(suc(Y), Z), W), splice(cons(zero, V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1137. prop_splice(cons(X, nil), cons(suc(Y), Z), opAppend(opAppend(cons(zero, W), V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1138. prop_splice(cons(X, nil), splice(cons(suc(Y), Z), W), opAppend(cons(zero, V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1139. prop_splice(cons(X, nil), cons(suc(Y), Z), opAppend(splice(cons(zero, W), V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1140. prop_splice(cons(X, nil), splice(opAppend(cons(suc(Y), Z), W), V), cons(zero, U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1141. prop_splice(cons(X, nil), splice(splice(cons(suc(Y), Z), W), V), cons(zero, U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1142. prop_splice(cons(X, nil), splice(cons(suc(Y), Z), W), splice(cons(zero, V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1143. prop_splice(cons(X, nil), cons(suc(Y), Z), splice(opAppend(cons(zero, W), V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1144. prop_splice(cons(X, nil), cons(suc(Y), Z), splice(splice(cons(zero, W), V), U)) -> prop_splice(cons(X, nil), nil, cons(?, ?))
+1145. prop_splice(cons(X, nil), opAppend(opAppend(opAppend(opAppend(cons(?, ?), ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+1146. prop_splice(cons(X, nil), opAppend(opAppend(opAppend(opAppend(cons(Y, Z), W), V), U), T), nil) ~> prop_splice(cons(X, nil), opAppend(opAppend(opAppend(opAppend(cons(?, ?), ?), ?), ?), ?), nil)
+1147. prop_splice(cons(X, nil), opAppend(opAppend(opAppend(splice(cons(?, ?), ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+1148. prop_splice(cons(X, nil), opAppend(opAppend(opAppend(splice(cons(Y, Z), W), V), U), T), nil) ~> prop_splice(cons(X, nil), opAppend(opAppend(opAppend(splice(cons(?, ?), ?), ?), ?), ?), nil)
+1149. prop_splice(cons(X, nil), opAppend(opAppend(splice(opAppend(cons(?, ?), ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+1150. prop_splice(cons(X, nil), opAppend(opAppend(splice(opAppend(cons(Y, Z), W), V), U), T), nil) ~> prop_splice(cons(X, nil), opAppend(opAppend(splice(opAppend(cons(?, ?), ?), ?), ?), ?), nil)
+1151. prop_splice(cons(X, nil), opAppend(opAppend(splice(splice(cons(?, ?), ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+1152. prop_splice(cons(X, nil), opAppend(opAppend(splice(splice(cons(Y, Z), W), V), U), T), nil) ~> prop_splice(cons(X, nil), opAppend(opAppend(splice(splice(cons(?, ?), ?), ?), ?), ?), nil)
+1153. prop_splice(cons(X, nil), opAppend(splice(opAppend(opAppend(cons(?, ?), ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+1154. prop_splice(cons(X, nil), opAppend(splice(opAppend(opAppend(cons(Y, Z), W), V), U), T), nil) ~> prop_splice(cons(X, nil), opAppend(splice(opAppend(opAppend(cons(?, ?), ?), ?), ?), ?), nil)
+1155. prop_splice(cons(X, nil), opAppend(splice(opAppend(splice(cons(?, ?), ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+1156. prop_splice(cons(X, nil), opAppend(splice(opAppend(splice(cons(Y, Z), W), V), U), T), nil) ~> prop_splice(cons(X, nil), opAppend(splice(opAppend(splice(cons(?, ?), ?), ?), ?), ?), nil)
+1157. prop_splice(cons(X, nil), opAppend(splice(splice(opAppend(cons(?, ?), ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+1158. prop_splice(cons(X, nil), opAppend(splice(splice(opAppend(cons(Y, Z), W), V), U), T), nil) ~> prop_splice(cons(X, nil), opAppend(splice(splice(opAppend(cons(?, ?), ?), ?), ?), ?), nil)
+1159. prop_splice(cons(X, nil), opAppend(splice(splice(splice(cons(?, ?), ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+1160. prop_splice(cons(X, nil), opAppend(splice(splice(splice(cons(Y, Z), W), V), U), T), nil) ~> prop_splice(cons(X, nil), opAppend(splice(splice(splice(cons(?, ?), ?), ?), ?), ?), nil)
+1161. prop_splice(cons(X, nil), splice(opAppend(opAppend(opAppend(cons(?, ?), ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+1162. prop_splice(cons(X, nil), splice(opAppend(opAppend(opAppend(cons(Y, Z), W), V), U), T), nil) ~> prop_splice(cons(X, nil), splice(opAppend(opAppend(opAppend(cons(?, ?), ?), ?), ?), ?), nil)
+1163. prop_splice(cons(X, nil), splice(opAppend(opAppend(splice(cons(?, ?), ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+1164. prop_splice(cons(X, nil), splice(opAppend(opAppend(splice(cons(Y, Z), W), V), U), T), nil) ~> prop_splice(cons(X, nil), splice(opAppend(opAppend(splice(cons(?, ?), ?), ?), ?), ?), nil)
+1165. prop_splice(cons(X, nil), splice(opAppend(splice(opAppend(cons(?, ?), ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+1166. prop_splice(cons(X, nil), splice(opAppend(splice(opAppend(cons(Y, Z), W), V), U), T), nil) ~> prop_splice(cons(X, nil), splice(opAppend(splice(opAppend(cons(?, ?), ?), ?), ?), ?), nil)
+1167. prop_splice(cons(X, nil), splice(opAppend(splice(splice(cons(?, ?), ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+1168. prop_splice(cons(X, nil), splice(opAppend(splice(splice(cons(Y, Z), W), V), U), T), nil) ~> prop_splice(cons(X, nil), splice(opAppend(splice(splice(cons(?, ?), ?), ?), ?), ?), nil)
+1169. prop_splice(cons(X, nil), splice(splice(opAppend(opAppend(cons(?, ?), ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+1170. prop_splice(cons(X, nil), splice(splice(opAppend(opAppend(cons(Y, Z), W), V), U), T), nil) ~> prop_splice(cons(X, nil), splice(splice(opAppend(opAppend(cons(?, ?), ?), ?), ?), ?), nil)
+1171. prop_splice(cons(X, nil), splice(splice(opAppend(splice(cons(?, ?), ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+1172. prop_splice(cons(X, nil), splice(splice(opAppend(splice(cons(Y, Z), W), V), U), T), nil) ~> prop_splice(cons(X, nil), splice(splice(opAppend(splice(cons(?, ?), ?), ?), ?), ?), nil)
+1173. prop_splice(cons(X, nil), splice(splice(splice(opAppend(cons(?, ?), ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+1174. prop_splice(cons(X, nil), splice(splice(splice(opAppend(cons(Y, Z), W), V), U), T), nil) ~> prop_splice(cons(X, nil), splice(splice(splice(opAppend(cons(?, ?), ?), ?), ?), ?), nil)
+1175. prop_splice(cons(X, nil), splice(splice(splice(splice(cons(?, ?), ?), ?), ?), ?), nil) = eqBool(false, opAnd(eqNat(X, X), false))
+1176. prop_splice(cons(X, nil), splice(splice(splice(splice(cons(Y, Z), W), V), U), T), nil) ~> prop_splice(cons(X, nil), splice(splice(splice(splice(cons(?, ?), ?), ?), ?), ?), nil)
+1177. equals(eqBool(false, eqList_Nat(opAppend(opAppend(X, Y), nil), opAppend(cons(zero, X), Y))), false) -> false
+1178. equals(eqBool(false, eqList_Nat(opAppend(splice(X, Y), nil), splice(cons(zero, Y), X))), false) -> false
+1179. prop_splice(opAppend(opAppend(cons(zero, cons(zero, X)), Y), Z), nil, cons(suc(W), nil)) -> true
+1180. prop_splice(opAppend(splice(cons(zero, X), cons(zero, Y)), Z), nil, cons(suc(W), nil)) -> true
+1181. prop_splice(splice(opAppend(cons(zero, X), Y), cons(zero, Z)), nil, cons(suc(W), nil)) -> true
+1182. prop_splice(splice(cons(zero, X), opAppend(cons(zero, Y), Z)), nil, cons(suc(W), nil)) -> true
+1183. prop_splice(splice(splice(cons(zero, X), Y), cons(zero, Z)), nil, cons(suc(W), nil)) -> true
+1184. prop_splice(splice(cons(zero, X), splice(cons(zero, Y), Z)), nil, cons(suc(W), nil)) -> true
+1185. prop_splice(opAppend(opAppend(cons(zero, cons(suc(X), Y)), Z), W), nil, cons(zero, nil)) -> true
+1186. prop_splice(opAppend(splice(cons(zero, X), cons(suc(Y), Z)), W), nil, cons(zero, nil)) -> true
+1187. prop_splice(splice(opAppend(cons(zero, X), Y), cons(suc(Z), W)), nil, cons(zero, nil)) -> true
+1188. prop_splice(splice(cons(zero, X), opAppend(cons(suc(Y), Z), W)), nil, cons(zero, nil)) -> true
+1189. prop_splice(splice(splice(cons(zero, X), Y), cons(suc(Z), W)), nil, cons(zero, nil)) -> true
+1190. prop_splice(splice(cons(zero, X), splice(cons(suc(Y), Z), W)), nil, cons(zero, nil)) -> true
+1191. eqBool(eqList_Nat(X, nil), opAnd(eqNat(Y, Y), opAnd(eqNat(Z, Z), eqList_Nat(opAppend(W, X), W)))) -> prop_splice(cons(Y, cons(Z, W)), X, nil)
+1192. prop_splice(cons(X, cons(zero, Y)), Z, nil) -> prop_splice(cons(X, Y), Z, nil)
+1193. prop_splice(cons(X, cons(suc(Y), Z)), W, nil) -> prop_splice(cons(X, cons(Y, Z)), W, nil)
+1194. prop_splice(opAppend(cons(X, cons(zero, Y)), Z), W, nil) -> prop_splice(opAppend(cons(X, Y), Z), W, nil)
+1195. prop_splice(splice(cons(X, Y), cons(zero, Z)), W, nil) -> prop_splice(splice(cons(X, Z), Y), W, nil)
+1196. prop_splice(opAppend(cons(X, cons(suc(Y), Z)), W), V, nil) -> prop_splice(opAppend(cons(X, cons(Y, Z)), W), V, nil)
+1197. prop_splice(splice(cons(X, Y), cons(suc(Z), W)), V, nil) -> prop_splice(splice(cons(X, Y), cons(Z, W)), V, nil)
+1198. prop_splice(opAppend(opAppend(cons(X, cons(zero, Y)), Z), W), V, nil) -> prop_splice(opAppend(opAppend(cons(X, Y), Z), W), V, nil)
+1199. prop_splice(opAppend(splice(cons(X, Y), cons(zero, Z)), W), V, nil) -> prop_splice(opAppend(splice(cons(X, Z), Y), W), V, nil)
+1200. prop_splice(splice(opAppend(cons(X, Y), Z), cons(zero, W)), V, nil) -> prop_splice(splice(cons(X, W), opAppend(Y, Z)), V, nil)
+1201. prop_splice(splice(cons(X, Y), opAppend(cons(zero, Z), W)), V, nil) -> prop_splice(splice(opAppend(cons(X, Z), W), Y), V, nil)
+1202. prop_splice(splice(splice(cons(X, Y), Z), cons(zero, W)), V, nil) -> prop_splice(splice(cons(X, W), splice(Z, Y)), V, nil)
+1203. prop_splice(splice(cons(X, Y), splice(cons(zero, Z), W)), V, nil) -> prop_splice(splice(splice(cons(X, Z), W), Y), V, nil)
+1204. prop_splice(opAppend(opAppend(cons(X, cons(suc(Y), Z)), W), V), U, nil) -> prop_splice(opAppend(opAppend(cons(X, cons(Y, Z)), W), V), U, nil)
+1205. prop_splice(opAppend(splice(cons(X, Y), cons(suc(Z), W)), V), U, nil) -> prop_splice(opAppend(splice(cons(X, Y), cons(Z, W)), V), U, nil)
+1206. prop_splice(splice(opAppend(cons(X, Y), Z), cons(suc(W), V)), U, nil) -> prop_splice(splice(opAppend(cons(X, Y), Z), cons(W, V)), U, nil)
+1207. prop_splice(splice(cons(X, Y), opAppend(cons(suc(Z), W), V)), U, nil) -> prop_splice(splice(cons(X, Y), opAppend(cons(Z, W), V)), U, nil)
+1208. prop_splice(splice(splice(cons(X, Y), Z), cons(suc(W), V)), U, nil) -> prop_splice(splice(splice(cons(X, Y), Z), cons(W, V)), U, nil)
+1209. prop_splice(splice(cons(X, Y), splice(cons(suc(Z), W), V)), U, nil) -> prop_splice(splice(cons(X, Y), splice(cons(Z, W), V)), U, nil)
+1210. eqBool(eqList_Nat(X, Y), opAnd(eqNat(Z, Z), eqList_Nat(cons(W, X), splice(Y, cons(W, nil))))) -> prop_splice(cons(Z, cons(W, nil)), X, Y)
+1211. eqBool(false, eqList_Nat(opAppend(X, opAppend(opAppend(opAppend(cons(Y, Z), W), V), U)), X)) -> prop_splice(cons(zero, X), opAppend(opAppend(opAppend(cons(Y, Z), W), V), U), nil)
+1212. eqBool(false, eqList_Nat(opAppend(X, opAppend(opAppend(splice(cons(Y, Z), W), V), U)), X)) -> prop_splice(cons(zero, X), opAppend(opAppend(splice(cons(Y, Z), W), V), U), nil)
+1213. eqBool(false, eqList_Nat(opAppend(X, opAppend(splice(opAppend(cons(Y, Z), W), V), U)), X)) -> prop_splice(cons(zero, X), opAppend(splice(opAppend(cons(Y, Z), W), V), U), nil)
+1214. eqBool(false, eqList_Nat(opAppend(X, opAppend(splice(splice(cons(Y, Z), W), V), U)), X)) -> prop_splice(cons(zero, X), opAppend(splice(splice(cons(Y, Z), W), V), U), nil)
+1215. eqBool(false, eqList_Nat(opAppend(X, splice(opAppend(opAppend(cons(Y, Z), W), V), U)), X)) -> prop_splice(cons(zero, X), splice(opAppend(opAppend(cons(Y, Z), W), V), U), nil)
+1216. eqBool(false, eqList_Nat(opAppend(X, splice(opAppend(splice(cons(Y, Z), W), V), U)), X)) -> prop_splice(cons(zero, X), splice(opAppend(splice(cons(Y, Z), W), V), U), nil)
+1217. eqBool(false, eqList_Nat(opAppend(X, splice(splice(opAppend(cons(Y, Z), W), V), U)), X)) -> prop_splice(cons(zero, X), splice(splice(opAppend(cons(Y, Z), W), V), U), nil)
+1218. eqBool(false, eqList_Nat(opAppend(X, splice(splice(splice(cons(Y, Z), W), V), U)), X)) -> prop_splice(cons(zero, X), splice(splice(splice(cons(Y, Z), W), V), U), nil)
+1219. prop_splice(cons(X, nil), opAppend(opAppend(cons(zero, Y), Z), W), cons(zero, nil)) -> prop_splice(cons(X, nil), opAppend(opAppend(Y, Z), W), nil)
+1220. prop_splice(cons(X, nil), opAppend(splice(cons(zero, Y), Z), W), cons(zero, nil)) -> prop_splice(cons(X, nil), opAppend(splice(Z, Y), W), nil)
+1221. prop_splice(cons(X, nil), splice(opAppend(cons(zero, Y), Z), W), cons(zero, nil)) -> prop_splice(cons(X, nil), splice(W, opAppend(Y, Z)), nil)
+1222. prop_splice(cons(X, nil), splice(splice(cons(zero, Y), Z), W), cons(zero, nil)) -> prop_splice(cons(X, nil), splice(W, splice(Z, Y)), nil)
+1223. eqList_Nat(opAppend(cons(X, Y), Z), opAppend(opAppend(opAppend(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(opAppend(opAppend(V, U), T), S)))
+1224. eqList_Nat(cons(X, Y), opAppend(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(opAppend(opAppend(W, V), U), T), S)))
+1225. eqList_Nat(splice(cons(X, Y), Z), opAppend(opAppend(opAppend(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(splice(Z, Y), opAppend(opAppend(opAppend(V, U), T), S)))
+1226. eqList_Nat(cons(X, Y), opAppend(opAppend(opAppend(splice(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(opAppend(splice(V, W), U), T), S)))
+1227. eqList_Nat(opAppend(cons(X, Y), Z), opAppend(opAppend(splice(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(opAppend(splice(U, V), T), S)))
+1228. eqList_Nat(cons(X, Y), opAppend(opAppend(splice(opAppend(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(splice(U, opAppend(W, V)), T), S)))
+1229. eqList_Nat(splice(cons(X, Y), Z), opAppend(opAppend(splice(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(splice(Z, Y), opAppend(opAppend(splice(U, V), T), S)))
+1230. eqList_Nat(cons(X, Y), opAppend(opAppend(splice(splice(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(opAppend(splice(U, splice(V, W)), T), S)))
+1231. eqList_Nat(opAppend(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(opAppend(opAppend(opAppend(opAppend(Y, Z), W), V), U), S))
+1232. eqList_Nat(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), opAppend(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(opAppend(opAppend(Y, Z), W), V), opAppend(T, S)))
+1233. eqList_Nat(opAppend(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(opAppend(opAppend(opAppend(splice(Z, Y), W), V), U), S))
+1234. eqList_Nat(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), splice(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(opAppend(opAppend(Y, Z), W), V), splice(S, T)))
+1235. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), opAppend(opAppend(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), opAppend(opAppend(U, T), S)))
+1236. eqList_Nat(opAppend(opAppend(splice(cons(X, Y), Z), W), V), opAppend(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(opAppend(splice(Z, Y), W), V), opAppend(T, S)))
+1237. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), opAppend(splice(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), opAppend(splice(T, U), S)))
+1238. eqList_Nat(opAppend(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(opAppend(opAppend(splice(W, opAppend(Y, Z)), V), U), S))
+1239. eqList_Nat(opAppend(opAppend(splice(splice(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(opAppend(opAppend(splice(W, splice(Z, Y)), V), U), S))
+1240. eqList_Nat(opAppend(opAppend(splice(cons(X, Y), Z), W), V), splice(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(opAppend(splice(Z, Y), W), V), splice(S, T)))
+1241. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), splice(opAppend(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), splice(S, opAppend(U, T))))
+1242. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), splice(splice(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(opAppend(Y, Z), W), splice(S, splice(T, U))))
+1243. eqList_Nat(opAppend(splice(cons(X, Y), Z), W), opAppend(opAppend(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(splice(Z, Y), W), opAppend(opAppend(U, T), S)))
+1244. eqList_Nat(opAppend(splice(opAppend(cons(X, Y), Z), W), V), opAppend(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(splice(W, opAppend(Y, Z)), V), opAppend(T, S)))
+1245. eqList_Nat(opAppend(splice(splice(cons(X, Y), Z), W), V), opAppend(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(splice(W, splice(Z, Y)), V), opAppend(T, S)))
+1246. eqList_Nat(opAppend(splice(cons(X, Y), Z), W), opAppend(splice(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(splice(Z, Y), W), opAppend(splice(T, U), S)))
+1247. eqList_Nat(opAppend(cons(X, Y), Z), opAppend(splice(opAppend(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(splice(T, opAppend(V, U)), S)))
+1248. eqList_Nat(opAppend(cons(X, Y), Z), opAppend(splice(splice(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), opAppend(splice(T, splice(U, V)), S)))
+1249. eqList_Nat(opAppend(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(opAppend(splice(V, opAppend(opAppend(Y, Z), W)), U), S))
+1250. eqList_Nat(opAppend(splice(opAppend(splice(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(opAppend(splice(V, opAppend(splice(Z, Y), W)), U), S))
+1251. eqList_Nat(opAppend(splice(opAppend(cons(X, Y), Z), W), V), splice(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(splice(W, opAppend(Y, Z)), V), splice(S, T)))
+1252. eqList_Nat(opAppend(splice(splice(opAppend(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(opAppend(splice(V, splice(W, opAppend(Y, Z))), U), S))
+1253. eqList_Nat(opAppend(splice(splice(splice(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(opAppend(splice(V, splice(W, splice(Z, Y))), U), S))
+1254. eqList_Nat(opAppend(splice(splice(cons(X, Y), Z), W), V), splice(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(opAppend(splice(W, splice(Z, Y)), V), splice(S, T)))
+1255. eqList_Nat(opAppend(splice(cons(X, Y), Z), W), splice(opAppend(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(splice(Z, Y), W), splice(S, opAppend(U, T))))
+1256. eqList_Nat(opAppend(splice(cons(X, Y), Z), W), splice(splice(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(opAppend(splice(Z, Y), W), splice(S, splice(T, U))))
+1257. eqList_Nat(opAppend(cons(X, Y), Z), splice(opAppend(opAppend(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), splice(S, opAppend(opAppend(V, U), T))))
+1258. eqList_Nat(opAppend(cons(X, Y), Z), splice(opAppend(splice(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), splice(S, opAppend(splice(U, V), T))))
+1259. eqList_Nat(opAppend(cons(X, Y), Z), splice(splice(opAppend(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), splice(S, splice(T, opAppend(V, U)))))
+1260. eqList_Nat(opAppend(cons(X, Y), Z), splice(splice(splice(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), splice(S, splice(T, splice(U, V)))))
+1261. eqList_Nat(splice(opAppend(cons(X, Y), Z), W), opAppend(opAppend(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(splice(W, opAppend(Y, Z)), opAppend(opAppend(U, T), S)))
+1262. eqList_Nat(splice(splice(cons(X, Y), Z), W), opAppend(opAppend(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(splice(W, splice(Z, Y)), opAppend(opAppend(U, T), S)))
+1263. eqList_Nat(splice(opAppend(opAppend(cons(X, Y), Z), W), V), opAppend(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(splice(V, opAppend(opAppend(Y, Z), W)), opAppend(T, S)))
+1264. eqList_Nat(splice(opAppend(splice(cons(X, Y), Z), W), V), opAppend(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(splice(V, opAppend(splice(Z, Y), W)), opAppend(T, S)))
+1265. eqList_Nat(splice(opAppend(cons(X, Y), Z), W), opAppend(splice(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(splice(W, opAppend(Y, Z)), opAppend(splice(T, U), S)))
+1266. eqList_Nat(splice(splice(opAppend(cons(X, Y), Z), W), V), opAppend(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(splice(V, splice(W, opAppend(Y, Z))), opAppend(T, S)))
+1267. eqList_Nat(splice(splice(splice(cons(X, Y), Z), W), V), opAppend(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(splice(V, splice(W, splice(Z, Y))), opAppend(T, S)))
+1268. eqList_Nat(splice(splice(cons(X, Y), Z), W), opAppend(splice(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(splice(W, splice(Z, Y)), opAppend(splice(T, U), S)))
+1269. eqList_Nat(splice(cons(X, Y), Z), opAppend(splice(opAppend(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(splice(Z, Y), opAppend(splice(T, opAppend(V, U)), S)))
+1270. eqList_Nat(splice(cons(X, Y), Z), opAppend(splice(splice(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(splice(Z, Y), opAppend(splice(T, splice(U, V)), S)))
+1271. eqList_Nat(cons(X, Y), opAppend(splice(opAppend(opAppend(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(splice(T, opAppend(opAppend(W, V), U)), S)))
+1272. eqList_Nat(cons(X, Y), opAppend(splice(opAppend(splice(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(splice(T, opAppend(splice(V, W), U)), S)))
+1273. eqList_Nat(cons(X, Y), opAppend(splice(splice(opAppend(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(splice(T, splice(U, opAppend(W, V))), S)))
+1274. eqList_Nat(cons(X, Y), opAppend(splice(splice(splice(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(splice(T, splice(U, splice(V, W))), S)))
+1275. eqList_Nat(splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(splice(U, opAppend(opAppend(opAppend(Y, Z), W), V)), S))
+1276. eqList_Nat(splice(opAppend(opAppend(splice(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(splice(U, opAppend(opAppend(splice(Z, Y), W), V)), S))
+1277. eqList_Nat(splice(opAppend(opAppend(cons(X, Y), Z), W), V), splice(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(splice(V, opAppend(opAppend(Y, Z), W)), splice(S, T)))
+1278. eqList_Nat(splice(opAppend(splice(opAppend(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(splice(U, opAppend(splice(W, opAppend(Y, Z)), V)), S))
+1279. eqList_Nat(splice(opAppend(splice(splice(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(splice(U, opAppend(splice(W, splice(Z, Y)), V)), S))
+1280. eqList_Nat(splice(opAppend(splice(cons(X, Y), Z), W), V), splice(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(splice(V, opAppend(splice(Z, Y), W)), splice(S, T)))
+1281. eqList_Nat(splice(opAppend(cons(X, Y), Z), W), splice(opAppend(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(splice(W, opAppend(Y, Z)), splice(S, opAppend(U, T))))
+1282. eqList_Nat(splice(opAppend(cons(X, Y), Z), W), splice(splice(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(splice(W, opAppend(Y, Z)), splice(S, splice(T, U))))
+1283. eqList_Nat(splice(splice(opAppend(opAppend(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(splice(U, splice(V, opAppend(opAppend(Y, Z), W))), S))
+1284. eqList_Nat(splice(splice(opAppend(splice(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(splice(U, splice(V, opAppend(splice(Z, Y), W))), S))
+1285. eqList_Nat(splice(splice(opAppend(cons(X, Y), Z), W), V), splice(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(splice(V, splice(W, opAppend(Y, Z))), splice(S, T)))
+1286. eqList_Nat(splice(splice(splice(opAppend(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(splice(U, splice(V, splice(W, opAppend(Y, Z)))), S))
+1287. eqList_Nat(splice(splice(splice(splice(cons(X, Y), Z), W), V), U), cons(T, S)) -> opAnd(eqNat(X, T), eqList_Nat(splice(U, splice(V, splice(W, splice(Z, Y)))), S))
+1288. eqList_Nat(splice(splice(splice(cons(X, Y), Z), W), V), splice(cons(U, T), S)) -> opAnd(eqNat(X, U), eqList_Nat(splice(V, splice(W, splice(Z, Y))), splice(S, T)))
+1289. eqList_Nat(splice(splice(cons(X, Y), Z), W), splice(opAppend(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(splice(W, splice(Z, Y)), splice(S, opAppend(U, T))))
+1290. eqList_Nat(splice(splice(cons(X, Y), Z), W), splice(splice(cons(V, U), T), S)) -> opAnd(eqNat(X, V), eqList_Nat(splice(W, splice(Z, Y)), splice(S, splice(T, U))))
+1291. eqList_Nat(splice(cons(X, Y), Z), splice(opAppend(opAppend(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(splice(Z, Y), splice(S, opAppend(opAppend(V, U), T))))
+1292. eqList_Nat(splice(cons(X, Y), Z), splice(opAppend(splice(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(splice(Z, Y), splice(S, opAppend(splice(U, V), T))))
+1293. eqList_Nat(splice(cons(X, Y), Z), splice(splice(opAppend(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(splice(Z, Y), splice(S, splice(T, opAppend(V, U)))))
+1294. eqList_Nat(splice(cons(X, Y), Z), splice(splice(splice(cons(W, V), U), T), S)) -> opAnd(eqNat(X, W), eqList_Nat(splice(Z, Y), splice(S, splice(T, splice(U, V)))))
+1295. eqList_Nat(cons(X, Y), splice(opAppend(opAppend(opAppend(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, splice(S, opAppend(opAppend(opAppend(W, V), U), T))))
+1296. eqList_Nat(cons(X, Y), splice(opAppend(opAppend(splice(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, splice(S, opAppend(opAppend(splice(V, W), U), T))))
+1297. eqList_Nat(cons(X, Y), splice(opAppend(splice(opAppend(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, splice(S, opAppend(splice(U, opAppend(W, V)), T))))
+1298. eqList_Nat(cons(X, Y), splice(opAppend(splice(splice(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, splice(S, opAppend(splice(U, splice(V, W)), T))))
+1299. eqList_Nat(cons(X, Y), splice(splice(opAppend(opAppend(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, splice(S, splice(T, opAppend(opAppend(W, V), U)))))
+1300. eqList_Nat(cons(X, Y), splice(splice(opAppend(splice(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, splice(S, splice(T, opAppend(splice(V, W), U)))))
+1301. eqList_Nat(cons(X, Y), splice(splice(splice(opAppend(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, splice(S, splice(T, splice(U, opAppend(W, V))))))
+1302. eqList_Nat(cons(X, Y), splice(splice(splice(splice(cons(Z, W), V), U), T), S)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, splice(S, splice(T, splice(U, splice(V, W))))))
+1303. eqBool(false, eqList_Nat(opAppend(opAppend(X, Y), nil), opAppend(cons(zero, X), Y))) -> prop_splice(opAppend(cons(zero, cons(zero, X)), Y), nil, cons(zero, nil))
+1304. eqBool(false, eqList_Nat(opAppend(splice(X, Y), nil), splice(cons(zero, Y), X))) -> prop_splice(splice(cons(zero, X), cons(zero, Y)), nil, cons(zero, nil))
+1305. prop_splice(cons(X, cons(Y, nil)), opAppend(opAppend(opAppend(cons(?, ?), ?), ?), ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+1306. prop_splice(cons(X, cons(Y, nil)), opAppend(opAppend(opAppend(cons(Z, W), V), U), T), nil) ~> prop_splice(cons(X, cons(Y, nil)), opAppend(opAppend(opAppend(cons(?, ?), ?), ?), ?), nil)
+1307. prop_splice(cons(X, cons(Y, nil)), opAppend(opAppend(splice(cons(?, ?), ?), ?), ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+1308. prop_splice(cons(X, cons(Y, nil)), opAppend(opAppend(splice(cons(Z, W), V), U), T), nil) ~> prop_splice(cons(X, cons(Y, nil)), opAppend(opAppend(splice(cons(?, ?), ?), ?), ?), nil)
+1309. prop_splice(cons(X, cons(Y, nil)), opAppend(splice(opAppend(cons(?, ?), ?), ?), ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+1310. prop_splice(cons(X, cons(Y, nil)), opAppend(splice(opAppend(cons(Z, W), V), U), T), nil) ~> prop_splice(cons(X, cons(Y, nil)), opAppend(splice(opAppend(cons(?, ?), ?), ?), ?), nil)
+1311. prop_splice(cons(X, cons(Y, nil)), opAppend(splice(splice(cons(?, ?), ?), ?), ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+1312. prop_splice(cons(X, cons(Y, nil)), opAppend(splice(splice(cons(Z, W), V), U), T), nil) ~> prop_splice(cons(X, cons(Y, nil)), opAppend(splice(splice(cons(?, ?), ?), ?), ?), nil)
+1313. prop_splice(cons(X, cons(Y, nil)), splice(opAppend(opAppend(cons(?, ?), ?), ?), ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+1314. prop_splice(cons(X, cons(Y, nil)), splice(opAppend(opAppend(cons(Z, W), V), U), T), nil) ~> prop_splice(cons(X, cons(Y, nil)), splice(opAppend(opAppend(cons(?, ?), ?), ?), ?), nil)
+1315. prop_splice(cons(X, cons(Y, nil)), splice(opAppend(splice(cons(?, ?), ?), ?), ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+1316. prop_splice(cons(X, cons(Y, nil)), splice(opAppend(splice(cons(Z, W), V), U), T), nil) ~> prop_splice(cons(X, cons(Y, nil)), splice(opAppend(splice(cons(?, ?), ?), ?), ?), nil)
+1317. prop_splice(cons(X, cons(Y, nil)), splice(splice(opAppend(cons(?, ?), ?), ?), ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+1318. prop_splice(cons(X, cons(Y, nil)), splice(splice(opAppend(cons(Z, W), V), U), T), nil) ~> prop_splice(cons(X, cons(Y, nil)), splice(splice(opAppend(cons(?, ?), ?), ?), ?), nil)
+1319. prop_splice(cons(X, cons(Y, nil)), splice(splice(splice(cons(?, ?), ?), ?), ?), nil) = prop_splice(cons(X, cons(Y, nil)), nil, cons(Y, ?))
+1320. prop_splice(cons(X, cons(Y, nil)), splice(splice(splice(cons(Z, W), V), U), T), nil) ~> prop_splice(cons(X, cons(Y, nil)), splice(splice(splice(cons(?, ?), ?), ?), ?), nil)
+1321. prop_splice(nil, cons(X, nil), opAppend(splice(opAppend(cons(Y, Z), W), cons(V, U)), T)) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+1322. prop_splice(nil, cons(X, nil), opAppend(splice(splice(cons(Y, Z), W), cons(V, U)), T)) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+1323. prop_splice(nil, opAppend(splice(opAppend(cons(X, Y), Z), cons(W, V)), U), cons(T, nil)) -> prop_splice(nil, cons(X, nil), cons(T, cons(?, ?)))
+1324. prop_splice(nil, opAppend(splice(splice(cons(X, Y), Z), cons(W, V)), U), cons(T, nil)) -> prop_splice(nil, cons(X, nil), cons(T, cons(?, ?)))
+1325. prop_splice(nil, cons(X, nil), splice(opAppend(cons(Y, Z), W), opAppend(cons(V, U), T))) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+1326. prop_splice(nil, cons(X, nil), splice(splice(cons(Y, Z), W), opAppend(cons(V, U), T))) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+1327. prop_splice(nil, cons(X, nil), splice(opAppend(cons(Y, Z), W), splice(cons(V, U), T))) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+1328. prop_splice(nil, cons(X, nil), splice(splice(cons(Y, Z), W), splice(cons(V, U), T))) -> prop_splice(nil, cons(X, nil), cons(Y, cons(?, ?)))
+1329. prop_splice(nil, splice(opAppend(cons(X, Y), Z), opAppend(cons(W, V), U)), cons(T, nil)) -> prop_splice(nil, cons(X, nil), cons(T, cons(?, ?)))
+1330. prop_splice(nil, splice(splice(cons(X, Y), Z), opAppend(cons(W, V), U)), cons(T, nil)) -> prop_splice(nil, cons(X, nil), cons(T, cons(?, ?)))
+1331. prop_splice(nil, splice(opAppend(cons(X, Y), Z), splice(cons(W, V), U)), cons(T, nil)) -> prop_splice(nil, cons(X, nil), cons(T, cons(?, ?)))
+1332. prop_splice(nil, splice(splice(cons(X, Y), Z), splice(cons(W, V), U)), cons(T, nil)) -> prop_splice(nil, cons(X, nil), cons(T, cons(?, ?)))
+1333. prop_splice(opAppend(splice(opAppend(cons(zero, X), Y), cons(Z, W)), V), U, nil) -> prop_splice(opAppend(splice(cons(Z, W), opAppend(X, Y)), V), U, nil)
+1334. prop_splice(opAppend(splice(splice(cons(zero, X), Y), cons(Z, W)), V), U, nil) -> prop_splice(opAppend(splice(cons(Z, W), splice(Y, X)), V), U, nil)
+1335. prop_splice(splice(opAppend(opAppend(cons(zero, X), Y), Z), cons(W, V)), U, nil) -> prop_splice(splice(cons(W, V), opAppend(opAppend(X, Y), Z)), U, nil)
+1336. prop_splice(splice(opAppend(cons(zero, X), Y), opAppend(cons(Z, W), V)), U, nil) -> prop_splice(splice(opAppend(cons(Z, W), V), opAppend(X, Y)), U, nil)
+1337. prop_splice(splice(opAppend(splice(cons(zero, X), Y), Z), cons(W, V)), U, nil) -> prop_splice(splice(cons(W, V), opAppend(splice(Y, X), Z)), U, nil)
+1338. prop_splice(splice(opAppend(cons(zero, X), Y), splice(cons(Z, W), V)), U, nil) -> prop_splice(splice(splice(cons(Z, W), V), opAppend(X, Y)), U, nil)
+1339. prop_splice(splice(splice(cons(zero, X), Y), opAppend(cons(Z, W), V)), U, nil) -> prop_splice(splice(opAppend(cons(Z, W), V), splice(Y, X)), U, nil)
+1340. prop_splice(splice(splice(opAppend(cons(zero, X), Y), Z), cons(W, V)), U, nil) -> prop_splice(splice(cons(W, V), splice(Z, opAppend(X, Y))), U, nil)
+1341. prop_splice(splice(splice(splice(cons(zero, X), Y), Z), cons(W, V)), U, nil) -> prop_splice(splice(cons(W, V), splice(Z, splice(Y, X))), U, nil)
+1342. prop_splice(splice(splice(cons(zero, X), Y), splice(cons(Z, W), V)), U, nil) -> prop_splice(splice(splice(cons(Z, W), V), splice(Y, X)), U, nil)
+1343. prop_splice(opAppend(opAppend(opAppend(cons(X, cons(zero, Y)), Z), W), V), U, nil) -> prop_splice(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), U, nil)
+1344. prop_splice(opAppend(opAppend(splice(cons(X, Y), cons(zero, Z)), W), V), U, nil) -> prop_splice(opAppend(opAppend(splice(cons(X, Z), Y), W), V), U, nil)
+1345. prop_splice(opAppend(splice(opAppend(cons(X, Y), Z), cons(zero, W)), V), U, nil) -> prop_splice(opAppend(splice(cons(X, W), opAppend(Y, Z)), V), U, nil)
+1346. prop_splice(opAppend(splice(cons(X, Y), opAppend(cons(zero, Z), W)), V), U, nil) -> prop_splice(opAppend(splice(opAppend(cons(X, Z), W), Y), V), U, nil)
+1347. prop_splice(opAppend(splice(splice(cons(X, Y), Z), cons(zero, W)), V), U, nil) -> prop_splice(opAppend(splice(cons(X, W), splice(Z, Y)), V), U, nil)
+1348. prop_splice(opAppend(splice(cons(X, Y), splice(cons(zero, Z), W)), V), U, nil) -> prop_splice(opAppend(splice(splice(cons(X, Z), W), Y), V), U, nil)
+1349. prop_splice(splice(opAppend(opAppend(cons(X, Y), Z), W), cons(zero, V)), U, nil) -> prop_splice(splice(cons(X, V), opAppend(opAppend(Y, Z), W)), U, nil)
+1350. prop_splice(splice(opAppend(cons(X, Y), Z), opAppend(cons(zero, W), V)), U, nil) -> prop_splice(splice(opAppend(cons(X, W), V), opAppend(Y, Z)), U, nil)
+1351. prop_splice(splice(opAppend(splice(cons(X, Y), Z), W), cons(zero, V)), U, nil) -> prop_splice(splice(cons(X, V), opAppend(splice(Z, Y), W)), U, nil)
+1352. prop_splice(splice(opAppend(cons(X, Y), Z), splice(cons(zero, W), V)), U, nil) -> prop_splice(splice(splice(cons(X, W), V), opAppend(Y, Z)), U, nil)
+1353. prop_splice(splice(cons(X, Y), opAppend(opAppend(cons(zero, Z), W), V)), U, nil) -> prop_splice(splice(opAppend(opAppend(cons(X, Z), W), V), Y), U, nil)
+1354. prop_splice(splice(splice(cons(X, Y), Z), opAppend(cons(zero, W), V)), U, nil) -> prop_splice(splice(opAppend(cons(X, W), V), splice(Z, Y)), U, nil)
+1355. prop_splice(splice(cons(X, Y), opAppend(splice(cons(zero, Z), W), V)), U, nil) -> prop_splice(splice(opAppend(splice(cons(X, Z), W), V), Y), U, nil)
+1356. prop_splice(splice(splice(opAppend(cons(X, Y), Z), W), cons(zero, V)), U, nil) -> prop_splice(splice(cons(X, V), splice(W, opAppend(Y, Z))), U, nil)
+1357. prop_splice(splice(splice(splice(cons(X, Y), Z), W), cons(zero, V)), U, nil) -> prop_splice(splice(cons(X, V), splice(W, splice(Z, Y))), U, nil)
+1358. prop_splice(splice(splice(cons(X, Y), Z), splice(cons(zero, W), V)), U, nil) -> prop_splice(splice(splice(cons(X, W), V), splice(Z, Y)), U, nil)
+1359. prop_splice(splice(cons(X, Y), splice(opAppend(cons(zero, Z), W), V)), U, nil) -> prop_splice(splice(splice(opAppend(cons(X, Z), W), V), Y), U, nil)
+1360. prop_splice(splice(cons(X, Y), splice(splice(cons(zero, Z), W), V)), U, nil) -> prop_splice(splice(splice(splice(cons(X, Z), W), V), Y), U, nil)
+1361. eqBool(false, eqList_Nat(opAppend(X, nil), splice(opAppend(opAppend(cons(Y, Z), W), V), X))) -> prop_splice(cons(zero, X), nil, opAppend(opAppend(cons(Y, Z), W), V))
+1362. eqBool(false, eqList_Nat(opAppend(X, nil), splice(opAppend(splice(cons(Y, Z), W), V), X))) -> prop_splice(cons(zero, X), nil, opAppend(splice(cons(Y, Z), W), V))
+1363. eqBool(false, eqList_Nat(opAppend(X, nil), splice(splice(opAppend(cons(Y, Z), W), V), X))) -> prop_splice(cons(zero, X), nil, splice(opAppend(cons(Y, Z), W), V))
+1364. eqBool(false, eqList_Nat(opAppend(X, nil), splice(splice(splice(cons(Y, Z), W), V), X))) -> prop_splice(cons(zero, X), nil, splice(splice(cons(Y, Z), W), V))
+1365. eqBool(false, opAnd(eqNat(X, Y), eqList_Nat(opAppend(Z, nil), splice(cons(X, Z), W)))) -> prop_splice(cons(zero, cons(X, Z)), nil, cons(Y, W))
+1366. prop_splice(cons(zero, cons(zero, X)), nil, cons(suc(Y), Z)) -> true
+1367. prop_splice(cons(zero, cons(suc(X), Y)), nil, cons(zero, Z)) -> true
+1368. eqBool(false, eqList_Nat(opAppend(X, nil), splice(cons(zero, X), Y))) -> prop_splice(cons(zero, cons(zero, X)), nil, cons(zero, Y))
+1369. prop_splice(opAppend(cons(zero, cons(zero, X)), Y), nil, cons(suc(Z), W)) -> true
+1370. prop_splice(cons(zero, cons(zero, X)), nil, opAppend(cons(suc(Y), Z), W)) -> true
+1371. prop_splice(splice(cons(zero, X), cons(zero, Y)), nil, cons(suc(Z), W)) -> true
+1372. prop_splice(cons(zero, cons(zero, X)), nil, splice(cons(suc(Y), Z), W)) -> true
+1373. prop_splice(opAppend(cons(zero, cons(suc(X), Y)), Z), nil, cons(zero, W)) -> true
+1374. prop_splice(cons(zero, cons(suc(X), Y)), nil, opAppend(cons(zero, Z), W)) -> true
+1375. prop_splice(splice(cons(zero, X), cons(suc(Y), Z)), nil, cons(zero, W)) -> true
+1376. prop_splice(cons(zero, cons(suc(X), Y)), nil, splice(cons(zero, Z), W)) -> true
+1377. prop_splice(opAppend(opAppend(cons(zero, cons(zero, X)), Y), Z), nil, cons(suc(W), V)) -> true
+1378. prop_splice(opAppend(cons(zero, cons(zero, X)), Y), nil, opAppend(cons(suc(Z), W), V)) -> true
+1379. prop_splice(opAppend(splice(cons(zero, X), cons(zero, Y)), Z), nil, cons(suc(W), V)) -> true
+1380. prop_splice(opAppend(cons(zero, cons(zero, X)), Y), nil, splice(cons(suc(Z), W), V)) -> true
+1381. prop_splice(cons(zero, cons(zero, X)), nil, opAppend(opAppend(cons(suc(Y), Z), W), V)) -> true
+1382. prop_splice(splice(cons(zero, X), cons(zero, Y)), nil, opAppend(cons(suc(Z), W), V)) -> true
+1383. prop_splice(cons(zero, cons(zero, X)), nil, opAppend(splice(cons(suc(Y), Z), W), V)) -> true
+1384. prop_splice(splice(opAppend(cons(zero, X), Y), cons(zero, Z)), nil, cons(suc(W), V)) -> true
+1385. prop_splice(splice(cons(zero, X), opAppend(cons(zero, Y), Z)), nil, cons(suc(W), V)) -> true
+1386. prop_splice(splice(splice(cons(zero, X), Y), cons(zero, Z)), nil, cons(suc(W), V)) -> true
+1387. prop_splice(splice(cons(zero, X), splice(cons(zero, Y), Z)), nil, cons(suc(W), V)) -> true
+1388. prop_splice(splice(cons(zero, X), cons(zero, Y)), nil, splice(cons(suc(Z), W), V)) -> true
+1389. prop_splice(cons(zero, cons(zero, X)), nil, splice(opAppend(cons(suc(Y), Z), W), V)) -> true
+1390. prop_splice(cons(zero, cons(zero, X)), nil, splice(splice(cons(suc(Y), Z), W), V)) -> true
+1391. prop_splice(opAppend(opAppend(cons(zero, cons(suc(X), Y)), Z), W), nil, cons(zero, V)) -> true
+1392. prop_splice(opAppend(cons(zero, cons(suc(X), Y)), Z), nil, opAppend(cons(zero, W), V)) -> true
+1393. prop_splice(opAppend(splice(cons(zero, X), cons(suc(Y), Z)), W), nil, cons(zero, V)) -> true
+1394. prop_splice(opAppend(cons(zero, cons(suc(X), Y)), Z), nil, splice(cons(zero, W), V)) -> true
+1395. prop_splice(cons(zero, cons(suc(X), Y)), nil, opAppend(opAppend(cons(zero, Z), W), V)) -> true
+1396. prop_splice(splice(cons(zero, X), cons(suc(Y), Z)), nil, opAppend(cons(zero, W), V)) -> true
+1397. prop_splice(cons(zero, cons(suc(X), Y)), nil, opAppend(splice(cons(zero, Z), W), V)) -> true
+1398. prop_splice(splice(opAppend(cons(zero, X), Y), cons(suc(Z), W)), nil, cons(zero, V)) -> true
+1399. prop_splice(splice(cons(zero, X), opAppend(cons(suc(Y), Z), W)), nil, cons(zero, V)) -> true
+1400. prop_splice(splice(splice(cons(zero, X), Y), cons(suc(Z), W)), nil, cons(zero, V)) -> true
+1401. prop_splice(splice(cons(zero, X), splice(cons(suc(Y), Z), W)), nil, cons(zero, V)) -> true
+1402. prop_splice(splice(cons(zero, X), cons(suc(Y), Z)), nil, splice(cons(zero, W), V)) -> true
+1403. prop_splice(cons(zero, cons(suc(X), Y)), nil, splice(opAppend(cons(zero, Z), W), V)) -> true
+1404. prop_splice(cons(zero, cons(suc(X), Y)), nil, splice(splice(cons(zero, Z), W), V)) -> true
+1405. eqBool(false, opAnd(eqNat(X, zero), eqList_Nat(nil, splice(Y, cons(X, nil))))) -> prop_splice(cons(zero, cons(zero, cons(X, nil))), nil, cons(zero, Y))
+1406. prop_splice(cons(zero, cons(zero, cons(suc(X), nil))), nil, cons(zero, Y)) -> true
+1407. prop_splice(cons(zero, cons(zero, cons(zero, nil))), nil, cons(zero, X)) -> eqBool(false, eqList_Nat(nil, splice(X, cons(zero, nil))))
+1408. equals(eqBool(false, eqList_Nat(nil, splice(X, cons(zero, nil)))), false) -> false
+1409. eqBool(eqList_Nat(X, cons(Y, nil)), opAnd(eqNat(Z, Y), eqList_Nat(X, cons(Z, nil)))) -> prop_splice(cons(zero, cons(Z, nil)), X, cons(Y, nil))
+1410. prop_splice(cons(zero, cons(suc(X), nil)), Y, cons(zero, nil)) -> eqBool(eqList_Nat(Y, cons(zero, nil)), false)
+1411. equals(eqBool(eqList_Nat(X, cons(zero, nil)), false), false) -> false
+1412. equals(eqBool(opAnd(eqNat(X, zero), eqList_Nat(Y, nil)), false), false) -> false
+1413. equals(eqBool(eqList_Nat(X, nil), false), false) -> false
+1414. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (opAnd_2): opAnd(true, X) = X.
+Axiom 2 (opAnd_1): opAnd(false, X) = false.
+Axiom 3 (opAppend_1): opAppend(nil, X) = X.
+Axiom 4 (splice_1): splice(nil, X) = X.
+Axiom 5 (eqBool_3): eqBool(true, false) = false.
+Axiom 6 (eqNat_1): eqNat(zero, zero) = true.
+Axiom 7 (eqNat_3): eqNat(suc(X), zero) = false.
+Axiom 8 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
+Axiom 9 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+Axiom 10 (splice_2): splice(cons(X, Y), Z) = cons(X, splice(Z, Y)).
+Axiom 11 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
+Axiom 12 (prop_splice_1): prop_splice(X, Y, Z) = eqBool(eqList_Nat(Y, Z), eqList_Nat(opAppend(X, Y), splice(X, Z))).
+
+Goal 1 (prop_splice): prop_splice(X, Y, Z) = false.
+The goal is true when:
+  X = cons(zero, cons(suc(X), nil))
+  Y = cons(zero, nil)
+  Z = cons(zero, nil)
+
+Proof:
+  prop_splice(cons(zero, cons(suc(X), nil)), cons(zero, nil), cons(zero, nil))
+= { by axiom 12 (prop_splice_1) }
+  eqBool(eqList_Nat(cons(zero, nil), cons(zero, nil)), eqList_Nat(opAppend(cons(zero, cons(suc(X), nil)), cons(zero, nil)), splice(cons(zero, cons(suc(X), nil)), cons(zero, nil))))
+= { by axiom 10 (splice_2) }
+  eqBool(eqList_Nat(cons(zero, nil), cons(zero, nil)), eqList_Nat(opAppend(cons(zero, cons(suc(X), nil)), cons(zero, nil)), cons(zero, splice(cons(zero, nil), cons(suc(X), nil)))))
+= { by axiom 9 (opAppend_2) }
+  eqBool(eqList_Nat(cons(zero, nil), cons(zero, nil)), eqList_Nat(cons(zero, opAppend(cons(suc(X), nil), cons(zero, nil))), cons(zero, splice(cons(zero, nil), cons(suc(X), nil)))))
+= { by axiom 11 (eqList_Nat_4) }
+  eqBool(eqList_Nat(cons(zero, nil), cons(zero, nil)), opAnd(eqNat(zero, zero), eqList_Nat(opAppend(cons(suc(X), nil), cons(zero, nil)), splice(cons(zero, nil), cons(suc(X), nil)))))
+= { by axiom 6 (eqNat_1) }
+  eqBool(eqList_Nat(cons(zero, nil), cons(zero, nil)), opAnd(true, eqList_Nat(opAppend(cons(suc(X), nil), cons(zero, nil)), splice(cons(zero, nil), cons(suc(X), nil)))))
+= { by axiom 1 (opAnd_2) }
+  eqBool(eqList_Nat(cons(zero, nil), cons(zero, nil)), eqList_Nat(opAppend(cons(suc(X), nil), cons(zero, nil)), splice(cons(zero, nil), cons(suc(X), nil))))
+= { by axiom 9 (opAppend_2) }
+  eqBool(eqList_Nat(cons(zero, nil), cons(zero, nil)), eqList_Nat(cons(suc(X), opAppend(nil, cons(zero, nil))), splice(cons(zero, nil), cons(suc(X), nil))))
+= { by axiom 3 (opAppend_1) }
+  eqBool(eqList_Nat(cons(zero, nil), cons(zero, nil)), eqList_Nat(cons(suc(X), cons(zero, nil)), splice(cons(zero, nil), cons(suc(X), nil))))
+= { by axiom 10 (splice_2) }
+  eqBool(eqList_Nat(cons(zero, nil), cons(zero, nil)), eqList_Nat(cons(suc(X), cons(zero, nil)), cons(zero, splice(cons(suc(X), nil), nil))))
+= { by axiom 10 (splice_2) }
+  eqBool(eqList_Nat(cons(zero, nil), cons(zero, nil)), eqList_Nat(cons(suc(X), cons(zero, nil)), cons(zero, cons(suc(X), splice(nil, nil)))))
+= { by axiom 4 (splice_1) }
+  eqBool(eqList_Nat(cons(zero, nil), cons(zero, nil)), eqList_Nat(cons(suc(X), cons(zero, nil)), cons(zero, cons(suc(X), nil))))
+= { by axiom 11 (eqList_Nat_4) }
+  eqBool(eqList_Nat(cons(zero, nil), cons(zero, nil)), opAnd(eqNat(suc(X), zero), eqList_Nat(cons(zero, nil), cons(suc(X), nil))))
+= { by axiom 7 (eqNat_3) }
+  eqBool(eqList_Nat(cons(zero, nil), cons(zero, nil)), opAnd(false, eqList_Nat(cons(zero, nil), cons(suc(X), nil))))
+= { by axiom 2 (opAnd_1) }
+  eqBool(eqList_Nat(cons(zero, nil), cons(zero, nil)), false)
+= { by axiom 11 (eqList_Nat_4) }
+  eqBool(opAnd(eqNat(zero, zero), eqList_Nat(nil, nil)), false)
+= { by axiom 6 (eqNat_1) }
+  eqBool(opAnd(true, eqList_Nat(nil, nil)), false)
+= { by axiom 1 (opAnd_2) }
+  eqBool(eqList_Nat(nil, nil), false)
+= { by axiom 8 (eqList_Nat_1) }
+  eqBool(true, false)
+= { by axiom 5 (eqBool_3) }
+  false
+
+RESULT: Theorem (the conjecture is true).

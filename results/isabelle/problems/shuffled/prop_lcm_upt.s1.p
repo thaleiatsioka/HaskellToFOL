@@ -1,59 +1,58 @@
-fof(fn_id_Nat_Nat_1, axiom, ![X]: eval_Nat_Nat(fn_id_Nat_Nat, X) = X).
-fof(ltNat_4, axiom, ![M, N]: ltNat(suc(M), suc(N)) = ltNat(M, N)).
-fof(upt_2, axiom, ![M, N]: upt_case1(M, N, true) = cons(M, upt(suc(M), N))).
-fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
-fof(divN_1, axiom, ![M, N]: divN_case2(M, N, false) = suc(divN(minusNat(M, N), N))).
-fof(modN_4, axiom, ![M, N]: modN_case1(M, N, true) = M).
-fof(upt_3, axiom, ![M, N]: upt(M, N) = upt_case1(M, N, ltNat(M, N))).
-fof(fn_case_Nat_Nat_2, axiom, ![B1, B2, X1]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), suc(X1)) = app(fn_Nat_Nat(B2), X1)).
 fof(upt_1, axiom, ![M, N]: upt_case1(M, N, false) = nil).
-fof(ltNat_3, axiom, ![M]: ltNat(suc(M), zero) = false).
-fof(implies_2, axiom, ![P]: implies(true, P) = P).
-fof(gcdN_2, axiom, ![N, M]: gcdN_case1(N, M, true) = M).
+fof(map_1, axiom, ![F]: map(F, nil) = nil).
+fof(upt_2, axiom, ![M, N]: upt_case1(M, N, true) = cons(M, upt(suc(M), N))).
+fof(implies_1, axiom, ![P]: implies(false, P) = true).
+fof(eqNat_1, axiom, eqNat(zero, zero) = true).
+fof(opOr_1, axiom, ![X1]: opOr(false, X1) = X1).
+fof(fn_case_Nat_1, axiom, ![B1, B2]: app(fn_case_Nat(B1, B2), zero) = B1).
+fof(ltNat_4, axiom, ![M, N]: ltNat(suc(M), suc(N)) = ltNat(M, N)).
+fof(minusNat_3, axiom, ![M, Y]: minusNat(suc(M), suc(Y)) = minusNat(M, Y)).
+fof(opIndex_2, axiom, ![X, Xs, N]: opIndex(cons(X, Xs), suc(N)) = opIndex(Xs, N)).
 fof(opIndex_1, axiom, ![X, Xs]: opIndex(cons(X, Xs), zero) = X).
-fof(modN_1, axiom, ![M, N]: modN_case2(M, N, false) = modN(minusNat(M, N), N)).
-fof(prop_lcm_upt_1, axiom, ![F, I, N, M]: prop_lcm_upt(F, I, N, M) = implies(ltNat(I, minusNat(N, M)), eqNat(app(F, lcmN(M, I)), opIndex(map(F, upt(M, N)), I)))).
-fof(minusNat_2, axiom, ![Y]: minusNat(zero, suc(Y)) = zero).
+fof(upt_3, axiom, ![M, N]: upt(M, N) = upt_case1(M, N, ltNat(M, N))).
+fof(timesNat_2, axiom, ![M, N]: timesNat(suc(M), N) = plusNat(N, timesNat(M, N))).
+fof(modN_2, axiom, ![M, N]: modN_case2(M, N, true) = M).
+fof(ltNat_1, axiom, ltNat(zero, zero) = false).
 fof(plusNat_2, axiom, ![M, N]: plusNat(suc(M), N) = suc(plusNat(M, N))).
 fof(plusNat_1, axiom, ![N]: plusNat(zero, N) = N).
-fof(ltNat_1, axiom, ltNat(zero, zero) = false).
-fof(divN_2, axiom, ![M, N]: divN_case2(M, N, true) = zero).
-fof(opOr_2, axiom, ![X1]: opOr(true, X1) = true).
-fof(minusNat_3, axiom, ![M, Y]: minusNat(suc(M), suc(Y)) = minusNat(M, Y)).
-fof(timesNat_2, axiom, ![M, N]: timesNat(suc(M), N) = plusNat(N, timesNat(M, N))).
-fof(opIndex_2, axiom, ![X, Xs, N]: opIndex(cons(X, Xs), suc(N)) = opIndex(Xs, N)).
-fof(gcdN_3, axiom, ![M, N]: gcdN(M, N) = gcdN_case1(N, M, eqNat(N, zero))).
-fof(implies_1, axiom, ![P]: implies(false, P) = true).
-fof(fn_suc_Nat_Nat_1, axiom, ![X]: eval_Nat_Nat(fn_suc_Nat_Nat, X) = suc(X)).
-fof(minusNat_1, axiom, ![M]: minusNat(M, zero) = M).
-fof(lcmN_3, axiom, ![M, N]: lcmN(M, N) = lcmN_case1(M, N, opOr(eqNat(M, zero), eqNat(N, zero)))).
-fof(divN_5, axiom, ![M, N]: divN(M, N) = divN_case1(M, N, eqNat(N, zero))).
-fof(divN_3, axiom, ![M, N]: divN_case1(M, N, false) = divN_case2(M, N, ltNat(M, N))).
-fof(map_2, axiom, ![F, X, Xs]: map(F, cons(X, Xs)) = cons(app(F, X), map(F, Xs))).
-fof(lcmN_1, axiom, ![M, N]: lcmN_case1(M, N, false) = divN(timesNat(M, N), gcdN(M, N))).
-fof(fn_Nat_Nat_1, axiom, ![C, X]: app(fn_Nat_Nat(C), X) = eval_Nat_Nat(C, X)).
-fof(modN_2, axiom, ![M, N]: modN_case2(M, N, true) = M).
-fof(timesNat_1, axiom, ![N]: timesNat(zero, N) = zero).
-fof(fn_const_Nat_Nat_1, axiom, ![V, X]: eval_Nat_Nat(fn_const_Nat_Nat(V), X) = V).
-fof(lcmN_2, axiom, ![M, N]: lcmN_case1(M, N, true) = zero).
-fof(eqNat_1, axiom, eqNat(zero, zero) = true).
 fof(ltNat_2, axiom, ![Y]: ltNat(zero, suc(Y)) = true).
-fof(divN_4, axiom, ![M, N]: divN_case1(M, N, true) = zero).
+fof(divN_2, axiom, ![M, N]: divN_case2(M, N, true) = zero).
+fof(minusNat_1, axiom, ![M]: minusNat(M, zero) = M).
+fof(divN_1, axiom, ![M, N]: divN_case2(M, N, false) = suc(divN(minusNat(M, N), N))).
+fof(divN_3, axiom, ![M, N]: divN_case1(M, N, false) = divN_case2(M, N, ltNat(M, N))).
 fof(modN_5, axiom, ![M, N]: modN(M, N) = modN_case1(M, N, eqNat(N, zero))).
+fof(gcdN_3, axiom, ![M, N]: gcdN(M, N) = gcdN_case1(N, M, eqNat(N, zero))).
+fof(implies_2, axiom, ![P]: implies(true, P) = P).
+fof(fn_case_Nat_2, axiom, ![B1, B2, X1]: app(fn_case_Nat(B1, B2), suc(X1)) = app(B2, X1)).
+fof(minusNat_2, axiom, ![Y]: minusNat(zero, suc(Y)) = zero).
+fof(lcmN_3, axiom, ![M, N]: lcmN(M, N) = lcmN_case1(M, N, opOr(eqNat(M, zero), eqNat(N, zero)))).
+fof(modN_1, axiom, ![M, N]: modN_case2(M, N, false) = modN(minusNat(M, N), N)).
+fof(divN_4, axiom, ![M, N]: divN_case1(M, N, true) = zero).
+fof(prop_lcm_upt_1, axiom, ![F, I, N, M]: prop_lcm_upt(F, I, N, M) = implies(ltNat(I, minusNat(N, M)), eqNat(app(F, lcmN(M, I)), opIndex(map(F, upt(M, N)), I)))).
+fof(lcmN_1, axiom, ![M, N]: lcmN_case1(M, N, false) = divN(timesNat(M, N), gcdN(M, N))).
+fof(fn_const_1, axiom, ![Y, X]: app(fn_const(Y), X) = Y).
 fof(modN_3, axiom, ![M, N]: modN_case1(M, N, false) = modN_case2(M, N, ltNat(M, N))).
-fof(gcdN_1, axiom, ![N, M]: gcdN_case1(N, M, false) = gcdN(N, modN(M, N))).
+fof(timesNat_1, axiom, ![N]: timesNat(zero, N) = zero).
+fof(fn_id_1, axiom, ![X]: app(fn_id, X) = X).
+fof(lcmN_2, axiom, ![M, N]: lcmN_case1(M, N, true) = zero).
 fof(eqNat_2, axiom, ![Y]: eqNat(zero, suc(Y)) = false).
-fof(map_1, axiom, ![F]: map(F, nil) = nil).
-fof(fn_case_Nat_Nat_1, axiom, ![B1, B2]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), zero) = B1).
-fof(opOr_1, axiom, ![X1]: opOr(false, X1) = X1).
+fof(ltNat_3, axiom, ![M]: ltNat(suc(M), zero) = false).
+fof(divN_5, axiom, ![M, N]: divN(M, N) = divN_case1(M, N, eqNat(N, zero))).
+fof(gcdN_1, axiom, ![N, M]: gcdN_case1(N, M, false) = gcdN(N, modN(M, N))).
+fof(modN_4, axiom, ![M, N]: modN_case1(M, N, true) = M).
+fof(gcdN_2, axiom, ![N, M]: gcdN_case1(N, M, true) = M).
 fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
+fof(map_2, axiom, ![F, X, Xs]: map(F, cons(X, Xs)) = cons(app(F, X), map(F, Xs))).
+fof(suc_pa0_1, axiom, ![Y]: app(suc_pa0, Y) = suc(Y)).
+fof(opOr_2, axiom, ![X1]: opOr(true, X1) = true).
+fof(eqNat_4, axiom, ![X, Y]: eqNat(suc(X), suc(Y)) = eqNat(X, Y)).
 % Generated by hs2fol from Isabelle.hs
 % Property prop_lcm_upt :: (Nat -> Nat) -> Nat -> Nat -> Nat -> Bool
 % No axioms for datatypes: a proof of the conjecture is a computation
 % of the property to False, i.e. a counterexample.
 
 
-% typed function codes (for function-valued counterexamples)
+% function builders (untyped)
 
 % == :: Nat -> Nat -> Bool   (eqNat)
 
@@ -71,7 +70,7 @@ fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
 
 % gcdN :: Nat -> Nat -> Nat
 
-% !! :: [t1909] -> Nat -> t1909
+% !! :: [t1920] -> Nat -> t1920
 
 % || :: Bool -> Bool -> Bool
 
@@ -86,6 +85,6 @@ fof(eqNat_3, axiom, ![X]: eqNat(suc(X), zero) = false).
 % prop_lcm_upt :: (Nat -> Nat) -> Nat -> Nat -> Nat -> Bool
 
 % the property: find arguments for which it evaluates to False
-fof(prop_lcm_upt, conjecture, ?[F, I, N, M]: prop_lcm_upt(fn_Nat_Nat(F), I, N, M) = false).
+fof(prop_lcm_upt, conjecture, ?[F, I, N, M]: prop_lcm_upt(F, I, N, M) = false).
 
-% HS2FOL-META Meta {metaProp = "prop_lcm_upt", metaModule = "Isabelle", metaSource = "/home/claude/haskelltofol/benchmarks/isabelle/Isabelle.hs", metaParams = [("f",TFun (TCon "Nat" []) (TCon "Nat" [])),("i",TCon "Nat" []),("n",TCon "Nat" []),("m",TCon "Nat" [])], metaVars = ["F","I","N","M"], metaSyms = [("app",SIApp),("cons",SICon ":" 2),("divN",SIFun "divN" 2),("divN_case1",SIAux),("divN_case2",SIAux),("eqNat",SIFun "==" 2),("eval_Nat_Nat",SIAux),("false",SICon "False" 0),("fn_Nat_Nat",SIFunCode (TFun (TCon "Nat" []) (TCon "Nat" []))),("fn_case_Nat_Nat",SICodeCase "Nat"),("fn_const_Nat_Nat",SICodeConst),("fn_id_Nat_Nat",SICodeId),("fn_suc_Nat_Nat",SICodeCon "Suc"),("gcdN",SIFun "gcdN" 2),("gcdN_case1",SIAux),("implies",SIFun "==>" 2),("lcmN",SIFun "lcmN" 2),("lcmN_case1",SIAux),("ltNat",SIFun "<" 2),("map",SIFun "map" 2),("minusNat",SIFun "-" 2),("modN",SIFun "modN" 2),("modN_case1",SIAux),("modN_case2",SIAux),("nil",SICon "[]" 0),("opIndex",SIFun "!!" 2),("opOr",SIFun "||" 2),("plusNat",SIFun "+" 2),("prop_lcm_upt",SIFun "prop_lcm_upt" 4),("suc",SICon "Suc" 1),("timesNat",SIFun "*" 2),("true",SICon "True" 0),("upt",SIFun "upt" 2),("upt_case1",SIAux),("zero",SICon "Zero" 0)], metaTypes = [("divN",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Nat" []))),("eqNat",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Bool" []))),("gcdN",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Nat" []))),("implies",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("lcmN",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Nat" []))),("ltNat",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Bool" []))),("map",TFun (TFun (TVar "t401") (TVar "t402")) (TFun (TCon "[]" [TVar "t401"]) (TCon "[]" [TVar "t402"]))),("minusNat",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Nat" []))),("modN",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Nat" []))),("opIndex",TFun (TCon "[]" [TVar "t1909"]) (TFun (TCon "Nat" []) (TVar "t1909"))),("opOr",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("plusNat",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Nat" []))),("prop_lcm_upt",TFun (TFun (TCon "Nat" []) (TCon "Nat" [])) (TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Bool" []))))),("timesNat",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Nat" []))),("upt",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "[]" [TCon "Nat" []])))], metaArgs = [FApp "fn_Nat_Nat" [FVar "F"],FVar "I",FVar "N",FVar "M"], metaData = [DataDecl {dataName = "[]", dataParams = ["a"], dataCons = [("[]",[]),(":",[TVar "a",TCon "[]" [TVar "a"]])], dataFields = [("[]",[]),(":",[Nothing,Nothing])]},DataDecl {dataName = "()", dataParams = [], dataCons = [("()",[])], dataFields = [("()",[])]},DataDecl {dataName = "(,)", dataParams = ["a1","a2"], dataCons = [("(,)",[TVar "a1",TVar "a2"])], dataFields = [("(,)",[Nothing,Nothing])]},DataDecl {dataName = "(,,)", dataParams = ["a1","a2","a3"], dataCons = [("(,,)",[TVar "a1",TVar "a2",TVar "a3"])], dataFields = [("(,,)",[Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,)", dataParams = ["a1","a2","a3","a4"], dataCons = [("(,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4"])], dataFields = [("(,,,)",[Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,)", dataParams = ["a1","a2","a3","a4","a5"], dataCons = [("(,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5"])], dataFields = [("(,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,,)", dataParams = ["a1","a2","a3","a4","a5","a6"], dataCons = [("(,,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5",TVar "a6"])], dataFields = [("(,,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,,,)", dataParams = ["a1","a2","a3","a4","a5","a6","a7"], dataCons = [("(,,,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5",TVar "a6",TVar "a7"])], dataFields = [("(,,,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "Bool", dataParams = [], dataCons = [("False",[]),("True",[])], dataFields = [("False",[]),("True",[])]},DataDecl {dataName = "Ordering", dataParams = [], dataCons = [("LT",[]),("EQ",[]),("GT",[])], dataFields = [("LT",[]),("EQ",[]),("GT",[])]},DataDecl {dataName = "Maybe", dataParams = ["a"], dataCons = [("Nothing",[]),("Just",[TVar "a"])], dataFields = [("Nothing",[]),("Just",[Nothing])]},DataDecl {dataName = "Either", dataParams = ["a","b"], dataCons = [("Left",[TVar "a"]),("Right",[TVar "b"])], dataFields = [("Left",[Nothing]),("Right",[Nothing])]},DataDecl {dataName = "Nat", dataParams = [], dataCons = [("Zero",[]),("Suc",[TCon "Nat" []])], dataFields = [("Zero",[]),("Suc",[Nothing])]},DataDecl {dataName = "Tree", dataParams = [], dataCons = [("Twig",[]),("Leaf",[TCon "Nat" []]),("Branch",[TCon "Tree" [],TCon "Tree" []])], dataFields = [("Twig",[]),("Leaf",[Nothing]),("Branch",[Nothing,Nothing])]},DataDecl {dataName = "NTree", dataParams = [], dataCons = [("Tip",[TCon "Nat" []]),("Node",[TCon "Nat" [],TCon "NTree" [],TCon "NTree" []])], dataFields = [("Tip",[Nothing]),("Node",[Nothing,Nothing,Nothing])]},DataDecl {dataName = "Point", dataParams = [], dataCons = [("Point",[TCon "Nat" [],TCon "Nat" []])], dataFields = [("Point",[Just "xpos",Just "ypos"])]},DataDecl {dataName = "Colour", dataParams = [], dataCons = [("Red",[]),("Green",[]),("Blue",[])], dataFields = [("Red",[]),("Green",[]),("Blue",[])]},DataDecl {dataName = "CPoint", dataParams = [], dataCons = [("CPoint",[TCon "Nat" [],TCon "Nat" [],TCon "Colour" []])], dataFields = [("CPoint",[Just "cxpos",Just "cypos",Just "colour"])]}]}
+% HS2FOL-META Meta {metaProp = "prop_lcm_upt", metaModule = "Isabelle", metaSource = "/home/claude/haskelltofol/benchmarks/isabelle/Isabelle.hs", metaParams = [("f",TFun (TCon "Nat" []) (TCon "Nat" [])),("i",TCon "Nat" []),("n",TCon "Nat" []),("m",TCon "Nat" [])], metaVars = ["F","I","N","M"], metaSyms = [("app",SIApp),("cons",SICon ":" 2),("divN",SIFun "divN" 2),("divN_case1",SIAux),("divN_case2",SIAux),("eqNat",SIFun "==" 2),("false",SICon "False" 0),("fn_case_Nat",SICase "Nat"),("fn_const",SIConst),("fn_id",SIId),("gcdN",SIFun "gcdN" 2),("gcdN_case1",SIAux),("implies",SIFun "==>" 2),("lcmN",SIFun "lcmN" 2),("lcmN_case1",SIAux),("ltNat",SIFun "<" 2),("map",SIFun "map" 2),("minusNat",SIFun "-" 2),("modN",SIFun "modN" 2),("modN_case1",SIAux),("modN_case2",SIAux),("nil",SICon "[]" 0),("opIndex",SIFun "!!" 2),("opOr",SIFun "||" 2),("plusNat",SIFun "+" 2),("prop_lcm_upt",SIFun "prop_lcm_upt" 4),("suc",SICon "Suc" 1),("suc_pa0",SIClosure "Suc" 1 0 True),("timesNat",SIFun "*" 2),("true",SICon "True" 0),("upt",SIFun "upt" 2),("upt_case1",SIAux),("zero",SICon "Zero" 0)], metaTypes = [("divN",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Nat" []))),("eqNat",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Bool" []))),("gcdN",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Nat" []))),("implies",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("lcmN",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Nat" []))),("ltNat",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Bool" []))),("map",TFun (TFun (TVar "t401") (TVar "t402")) (TFun (TCon "[]" [TVar "t401"]) (TCon "[]" [TVar "t402"]))),("minusNat",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Nat" []))),("modN",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Nat" []))),("opIndex",TFun (TCon "[]" [TVar "t1920"]) (TFun (TCon "Nat" []) (TVar "t1920"))),("opOr",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("plusNat",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Nat" []))),("prop_lcm_upt",TFun (TFun (TCon "Nat" []) (TCon "Nat" [])) (TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Bool" []))))),("timesNat",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "Nat" []))),("upt",TFun (TCon "Nat" []) (TFun (TCon "Nat" []) (TCon "[]" [TCon "Nat" []])))], metaArgs = [FVar "F",FVar "I",FVar "N",FVar "M"], metaData = [DataDecl {dataName = "[]", dataParams = ["a"], dataCons = [("[]",[]),(":",[TVar "a",TCon "[]" [TVar "a"]])], dataFields = [("[]",[]),(":",[Nothing,Nothing])]},DataDecl {dataName = "()", dataParams = [], dataCons = [("()",[])], dataFields = [("()",[])]},DataDecl {dataName = "(,)", dataParams = ["a1","a2"], dataCons = [("(,)",[TVar "a1",TVar "a2"])], dataFields = [("(,)",[Nothing,Nothing])]},DataDecl {dataName = "(,,)", dataParams = ["a1","a2","a3"], dataCons = [("(,,)",[TVar "a1",TVar "a2",TVar "a3"])], dataFields = [("(,,)",[Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,)", dataParams = ["a1","a2","a3","a4"], dataCons = [("(,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4"])], dataFields = [("(,,,)",[Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,)", dataParams = ["a1","a2","a3","a4","a5"], dataCons = [("(,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5"])], dataFields = [("(,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,,)", dataParams = ["a1","a2","a3","a4","a5","a6"], dataCons = [("(,,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5",TVar "a6"])], dataFields = [("(,,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,,,)", dataParams = ["a1","a2","a3","a4","a5","a6","a7"], dataCons = [("(,,,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5",TVar "a6",TVar "a7"])], dataFields = [("(,,,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "Bool", dataParams = [], dataCons = [("False",[]),("True",[])], dataFields = [("False",[]),("True",[])]},DataDecl {dataName = "Ordering", dataParams = [], dataCons = [("LT",[]),("EQ",[]),("GT",[])], dataFields = [("LT",[]),("EQ",[]),("GT",[])]},DataDecl {dataName = "Maybe", dataParams = ["a"], dataCons = [("Nothing",[]),("Just",[TVar "a"])], dataFields = [("Nothing",[]),("Just",[Nothing])]},DataDecl {dataName = "Either", dataParams = ["a","b"], dataCons = [("Left",[TVar "a"]),("Right",[TVar "b"])], dataFields = [("Left",[Nothing]),("Right",[Nothing])]},DataDecl {dataName = "Nat", dataParams = [], dataCons = [("Zero",[]),("Suc",[TCon "Nat" []])], dataFields = [("Zero",[]),("Suc",[Nothing])]},DataDecl {dataName = "Tree", dataParams = [], dataCons = [("Twig",[]),("Leaf",[TCon "Nat" []]),("Branch",[TCon "Tree" [],TCon "Tree" []])], dataFields = [("Twig",[]),("Leaf",[Nothing]),("Branch",[Nothing,Nothing])]},DataDecl {dataName = "NTree", dataParams = [], dataCons = [("Tip",[TCon "Nat" []]),("Node",[TCon "Nat" [],TCon "NTree" [],TCon "NTree" []])], dataFields = [("Tip",[Nothing]),("Node",[Nothing,Nothing,Nothing])]},DataDecl {dataName = "Point", dataParams = [], dataCons = [("Point",[TCon "Nat" [],TCon "Nat" []])], dataFields = [("Point",[Just "xpos",Just "ypos"])]},DataDecl {dataName = "Colour", dataParams = [], dataCons = [("Red",[]),("Green",[]),("Blue",[])], dataFields = [("Red",[]),("Green",[]),("Blue",[])]},DataDecl {dataName = "CPoint", dataParams = [], dataCons = [("CPoint",[TCon "Nat" [],TCon "Nat" [],TCon "Colour" []])], dataFields = [("CPoint",[Just "cxpos",Just "cypos",Just "colour"])]}]}

@@ -63,6 +63,8 @@ def pcell(p, pv):
         return "**%.1fs**" % r["time"]
     if r["counterexample"]:
         return "wrong (%s)" % r["verified"]
+    if r.get("ill_typed"):
+        return "ill-typed"
     return "–"
 
 
@@ -129,6 +131,10 @@ for g in ("basic", "custom"):
         w("| QuickCheck %s, %d tests: found in >= 50%% of runs (in all runs) | %d (%d) | %d (%d) |" % (
             g, b, len(rel), len(alw), sum(has_ante[p] for p in rel), sum(has_ante[p] for p in alw)))
 w("")
+w("Prover answers from which no well-typed counterexample could be built (default order): %d.  "
+  "Answers that did not verify in GHC: %d.\n" % (
+      sum(1 for r in res.values() if r.get("ill_typed")),
+      sum(1 for r in res.values() if r["counterexample"] and r["verified"] != "VERIFIED")))
 w("Properties without a counterexample (%d): number of prover answers = %d (expected 0)." % (
     len(none_props), sum(1 for p in none_props for pv in PV if res.get((p, pv), {}).get("counterexample"))))
 w("")
@@ -192,7 +198,8 @@ if any(r.get("order", "default") != "default" for r in provers):
       "; properties solved by some prover in at least one order: %d/%d.\n" % (
           sum(1 for p in cex_props if any(r["verified"] == "VERIFIED" for pv in PV for r in orders.get((p, pv), []))), len(cex_props)))
     wrong = [r for r in provers if r["counterexample"] and r["verified"] != "VERIFIED"]
-    w("Answers that did not verify (any order): %d.\n" % len(wrong))
+    w("Answers that did not verify (any order): %d.  Answers from which no well-typed counterexample "
+      "could be built (any order): %d.\n" % (len(wrong), sum(1 for r in provers if r.get("ill_typed"))))
 
 w("## Counterexamples found by the provers (as Haskell)\n")
 w("| property | Isabelle lemma | counterexample (first verified answer) |")

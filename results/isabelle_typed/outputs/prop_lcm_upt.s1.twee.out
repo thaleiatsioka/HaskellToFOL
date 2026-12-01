@@ -1,0 +1,1652 @@
+Here is the input problem:
+  Axiom 1 (implies_2): implies(true, X) = X.
+  Axiom 2 (implies_1): implies(false, X) = true.
+  Axiom 3 (opOr_2): opOr(true, X) = true.
+  Axiom 4 (opOr_1): opOr(false, X) = X.
+  Axiom 5 (map_1): map(X, nil) = nil.
+  Axiom 6 (plusNat_1): plusNat(zero, X) = X.
+  Axiom 7 (timesNat_1): timesNat(zero, X) = zero.
+  Axiom 8 (fn_id_Nat_Nat_1): eval_Nat_Nat(fn_id_Nat_Nat, X) = X.
+  Axiom 9 (fn_suc_Nat_Nat_1): eval_Nat_Nat(fn_suc_Nat_Nat, X) = suc(X).
+  Axiom 10 (minusNat_1): minusNat(X, zero) = X.
+  Axiom 11 (minusNat_2): minusNat(zero, suc(X)) = zero.
+  Axiom 12 (minusNat_3): minusNat(suc(X), suc(Y)) = minusNat(X, Y).
+  Axiom 13 (ltNat_1): ltNat(zero, zero) = false.
+  Axiom 14 (ltNat_2): ltNat(zero, suc(X)) = true.
+  Axiom 15 (ltNat_3): ltNat(suc(X), zero) = false.
+  Axiom 16 (ltNat_4): ltNat(suc(X), suc(Y)) = ltNat(X, Y).
+  Axiom 17 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 18 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 19 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 20 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 21 (plusNat_2): plusNat(suc(X), Y) = suc(plusNat(X, Y)).
+  Axiom 22 (upt_1): upt_case1(X, Y, false) = nil.
+  Axiom 23 (divN_2): divN_case2(X, Y, true) = zero.
+  Axiom 24 (modN_4): modN_case1(X, Y, true) = X.
+  Axiom 25 (gcdN_2): gcdN_case1(X, Y, true) = Y.
+  Axiom 26 (modN_2): modN_case2(X, Y, true) = X.
+  Axiom 27 (lcmN_2): lcmN_case1(X, Y, true) = zero.
+  Axiom 28 (divN_4): divN_case1(X, Y, true) = zero.
+  Axiom 29 (fn_Nat_Nat_1): app(fn_Nat_Nat(X), Y) = eval_Nat_Nat(X, Y).
+  Axiom 30 (fn_const_Nat_Nat_1): eval_Nat_Nat(fn_const_Nat_Nat(X), Y) = X.
+  Axiom 31 (modN_1): modN_case2(X, Y, false) = modN(minusNat(X, Y), Y).
+  Axiom 32 (gcdN_1): gcdN_case1(X, Y, false) = gcdN(X, modN(Y, X)).
+  Axiom 33 (opIndex_1): opIndex(cons(X, Y), zero) = X.
+  Axiom 34 (opIndex_2): opIndex(cons(X, Y), suc(Z)) = opIndex(Y, Z).
+  Axiom 35 (timesNat_2): timesNat(suc(X), Y) = plusNat(Y, timesNat(X, Y)).
+  Axiom 36 (upt_2): upt_case1(X, Y, true) = cons(X, upt(suc(X), Y)).
+  Axiom 37 (fn_case_Nat_Nat_1): eval_Nat_Nat(fn_case_Nat_Nat(X, Y), zero) = X.
+  Axiom 38 (fn_case_Nat_Nat_2): eval_Nat_Nat(fn_case_Nat_Nat(X, Y), suc(Z)) = app(fn_Nat_Nat(Y), Z).
+  Axiom 39 (divN_1): divN_case2(X, Y, false) = suc(divN(minusNat(X, Y), Y)).
+  Axiom 40 (upt_3): upt(X, Y) = upt_case1(X, Y, ltNat(X, Y)).
+  Axiom 41 (divN_3): divN_case1(X, Y, false) = divN_case2(X, Y, ltNat(X, Y)).
+  Axiom 42 (modN_5): modN(X, Y) = modN_case1(X, Y, eqNat(Y, zero)).
+  Axiom 43 (gcdN_3): gcdN(X, Y) = gcdN_case1(Y, X, eqNat(Y, zero)).
+  Axiom 44 (modN_3): modN_case1(X, Y, false) = modN_case2(X, Y, ltNat(X, Y)).
+  Axiom 45 (divN_5): divN(X, Y) = divN_case1(X, Y, eqNat(Y, zero)).
+  Axiom 46 (lcmN_1): lcmN_case1(X, Y, false) = divN(timesNat(X, Y), gcdN(X, Y)).
+  Axiom 47 (map_2): map(X, cons(Y, Z)) = cons(app(X, Y), map(X, Z)).
+  Axiom 48 (lcmN_3): lcmN(X, Y) = lcmN_case1(X, Y, opOr(eqNat(X, zero), eqNat(Y, zero))).
+  Axiom 49 (prop_lcm_upt_1): prop_lcm_upt(X, Y, Z, W) = implies(ltNat(Y, minusNat(Z, W)), eqNat(app(X, lcmN(W, Y)), opIndex(map(X, upt(W, Z)), Y))).
+  Axiom 50 (reflexivity): equals(X, X) = true.
+  Axiom 51 (prop_lcm_upt): equals(prop_lcm_upt(fn_Nat_Nat(X), Y, Z, W), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. implies(true, X) -> X
+2. implies(false, X) -> true
+3. opOr(true, X) -> true
+4. opOr(false, X) -> X
+5. map(X, nil) -> nil
+6. plusNat(zero, X) -> X
+7. timesNat(zero, X) -> zero
+8. eval_Nat_Nat(fn_id_Nat_Nat, X) -> X
+9. eval_Nat_Nat(fn_suc_Nat_Nat, X) -> suc(X)
+10. minusNat(X, zero) -> X
+11. minusNat(zero, suc(X)) -> zero
+12. minusNat(suc(X), suc(Y)) -> minusNat(X, Y)
+13. ltNat(zero, zero) -> false
+14. ltNat(zero, suc(X)) -> true
+15. ltNat(suc(X), zero) -> false
+16. ltNat(suc(X), suc(Y)) -> ltNat(X, Y)
+17. eqNat(zero, zero) -> true
+18. eqNat(zero, suc(X)) -> false
+19. eqNat(suc(X), zero) -> false
+20. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+21. suc(plusNat(X, Y)) -> plusNat(suc(X), Y)
+22. upt_case1(X, Y, false) -> nil
+23. divN_case2(X, Y, true) -> zero
+24. modN_case1(X, Y, true) -> X
+25. gcdN_case1(X, Y, true) -> Y
+26. modN_case2(X, Y, true) -> X
+27. lcmN_case1(X, Y, true) -> zero
+28. divN_case1(X, Y, true) -> zero
+29. app(fn_Nat_Nat(X), Y) -> eval_Nat_Nat(X, Y)
+30. eval_Nat_Nat(fn_const_Nat_Nat(X), Y) -> X
+31. modN(minusNat(X, Y), Y) -> modN_case2(X, Y, false)
+32. gcdN(X, modN(Y, X)) -> gcdN_case1(X, Y, false)
+33. opIndex(cons(X, Y), zero) -> X
+34. opIndex(cons(X, Y), suc(Z)) -> opIndex(Y, Z)
+35. plusNat(X, timesNat(Y, X)) -> timesNat(suc(Y), X)
+36. cons(X, upt(suc(X), Y)) -> upt_case1(X, Y, true)
+37. eval_Nat_Nat(fn_case_Nat_Nat(X, Y), zero) -> X
+38. eval_Nat_Nat(fn_case_Nat_Nat(X, Y), suc(Z)) -> eval_Nat_Nat(Y, Z)
+39. suc(divN(minusNat(X, Y), Y)) -> divN_case2(X, Y, false)
+40. upt_case1(X, Y, ltNat(X, Y)) -> upt(X, Y)
+41. divN_case2(X, Y, ltNat(X, Y)) -> divN_case1(X, Y, false)
+42. modN_case1(X, Y, eqNat(Y, zero)) -> modN(X, Y)
+43. gcdN_case1(X, Y, eqNat(X, zero)) -> gcdN(Y, X)
+44. modN_case2(X, Y, ltNat(X, Y)) -> modN_case1(X, Y, false)
+45. divN_case1(X, Y, eqNat(Y, zero)) -> divN(X, Y)
+46. divN(timesNat(X, Y), gcdN(X, Y)) -> lcmN_case1(X, Y, false)
+47. cons(app(X, Y), map(X, Z)) -> map(X, cons(Y, Z))
+48. lcmN_case1(X, Y, opOr(eqNat(X, zero), eqNat(Y, zero))) -> lcmN(X, Y)
+49. implies(ltNat(X, minusNat(Y, Z)), eqNat(app(W, lcmN(Z, X)), opIndex(map(W, upt(Z, Y)), X))) -> prop_lcm_upt(W, X, Y, Z)
+50. equals(X, X) -> true
+51. equals(prop_lcm_upt(fn_Nat_Nat(X), Y, Z, W), false) -> false
+52. modN(X, zero) -> X
+53. gcdN(X, zero) -> X
+54. divN(X, zero) -> zero
+55. lcmN(zero, X) -> zero
+56. upt(zero, zero) -> nil
+57. upt(suc(X), zero) -> nil
+58. plusNat(suc(zero), X) -> suc(X)
+59. modN_case2(X, zero, false) -> X
+60. timesNat(suc(X), zero) -> timesNat(X, zero)
+61. timesNat(suc(zero), X) -> plusNat(X, zero)
+62. divN_case2(X, zero, false) -> suc(zero)
+63. divN_case1(zero, zero, false) -> suc(zero)
+64. modN_case1(zero, zero, false) -> zero
+65. gcdN_case1(zero, X, false) -> gcdN(zero, X)
+66. upt_case1(X, zero, true) -> cons(X, nil)
+67. divN_case1(zero, suc(X), false) -> zero
+68. modN_case1(zero, suc(X), false) -> zero
+69. modN_case1(X, suc(Y), false) -> modN(X, suc(Y))
+70. modN(zero, suc(X)) -> zero
+71. gcdN_case1(suc(X), Y, false) -> gcdN(Y, suc(X))
+72. divN_case1(X, suc(Y), false) -> divN(X, suc(Y))
+73. divN(zero, suc(X)) -> zero
+74. modN_case2(zero, suc(X), false) -> zero
+75. upt_case1(zero, suc(X), true) -> upt(zero, suc(X))
+76. divN(zero, gcdN(zero, X)) -> lcmN_case1(zero, X, false)
+77. lcmN_case1(zero, zero, false) -> zero
+78. cons(app(X, Y), nil) -> map(X, cons(Y, nil))
+79. opIndex(upt_case1(X, Y, true), zero) -> X
+80. minusNat(zero, plusNat(suc(X), Y)) -> zero
+81. ltNat(zero, plusNat(suc(X), Y)) -> true
+82. ltNat(plusNat(suc(X), Y), zero) -> false
+83. eqNat(zero, plusNat(suc(X), Y)) -> false
+84. eqNat(plusNat(suc(X), Y), zero) -> false
+85. minusNat(zero, divN_case2(X, Y, false)) -> zero
+86. ltNat(zero, divN_case2(X, Y, false)) -> true
+87. ltNat(divN_case2(X, Y, false), zero) -> false
+88. eqNat(zero, divN_case2(X, Y, false)) -> false
+89. eqNat(divN_case2(X, Y, false), zero) -> false
+90. divN_case2(zero, suc(X), false) -> suc(zero)
+91. divN_case1(suc(X), zero, false) -> suc(zero)
+92. modN_case1(suc(X), zero, false) -> suc(X)
+93. plusNat(suc(suc(zero)), X) -> suc(suc(X))
+94. divN(timesNat(X, zero), X) -> lcmN_case1(X, zero, false)
+95. lcmN_case1(suc(zero), zero, false) -> zero
+96. gcdN(zero, suc(X)) -> suc(X)
+97. upt(plusNat(suc(X), Y), zero) -> nil
+98. upt(divN_case2(X, Y, false), zero) -> nil
+99. plusNat(X, plusNat(X, zero)) -> timesNat(suc(suc(zero)), X)
+100. suc(timesNat(X, suc(zero))) -> timesNat(suc(X), suc(zero))
+101. opIndex(upt(zero, suc(X)), zero) -> zero
+102. lcmN_case1(zero, suc(X), false) -> zero
+103. timesNat(suc(suc(zero)), suc(zero)) -> suc(suc(zero))
+104. plusNat(suc(X), timesNat(Y, X)) -> suc(timesNat(suc(Y), X))
+105. gcdN(X, modN_case2(Y, X, false)) -> gcdN_case1(X, minusNat(Y, X), false)
+106. modN(zero, plusNat(suc(X), Y)) -> zero
+107. modN(zero, divN_case2(X, Y, false)) -> zero
+108. divN(zero, plusNat(suc(X), Y)) -> zero
+109. divN(zero, divN_case2(X, Y, false)) -> zero
+110. modN(minusNat(X, Y), suc(Y)) -> modN_case2(suc(X), suc(Y), false)
+111. timesNat(suc(suc(zero)), suc(suc(zero))) -> suc(suc(suc(suc(zero))))
+112. opIndex(map(X, cons(Y, Z)), zero) -> app(X, Y)
+113. modN_case2(suc(X), suc(zero), false) -> modN(X, suc(zero))
+114. timesNat(plusNat(suc(X), Y), zero) -> timesNat(plusNat(X, Y), zero)
+115. map(fn_Nat_Nat(X), cons(Y, nil)) -> cons(eval_Nat_Nat(X, Y), nil)
+116. divN(timesNat(X, zero), suc(X)) -> lcmN_case1(suc(X), zero, false)
+117. lcmN_case1(suc(suc(zero)), zero, false) -> zero
+118. divN_case1(zero, plusNat(suc(X), Y), false) -> zero
+119. divN_case1(zero, divN_case2(X, Y, false), false) -> zero
+120. modN_case1(zero, plusNat(suc(X), Y), false) -> zero
+121. modN_case1(zero, divN_case2(X, Y, false), false) -> zero
+122. modN_case2(zero, plusNat(suc(X), Y), false) -> zero
+123. modN_case2(zero, divN_case2(X, Y, false), false) -> zero
+124. minusNat(zero, timesNat(suc(X), suc(Y))) -> zero
+125. ltNat(zero, timesNat(suc(X), suc(Y))) -> true
+126. ltNat(timesNat(suc(X), suc(Y)), zero) -> false
+127. eqNat(zero, timesNat(suc(X), suc(Y))) -> false
+128. eqNat(timesNat(suc(X), suc(Y)), zero) -> false
+129. lcmN_case1(suc(X), Y, eqNat(Y, zero)) -> lcmN(suc(X), Y)
+130. lcmN(suc(X), zero) -> zero
+131. lcmN(plusNat(suc(X), Y), zero) -> zero
+132. lcmN(divN_case2(X, Y, false), zero) -> zero
+133. lcmN_case1(suc(X), suc(Y), false) -> lcmN(suc(X), suc(Y))
+134. modN_case2(suc(zero), suc(suc(X)), false) -> zero
+135. minusNat(plusNat(suc(X), Y), suc(Z)) -> minusNat(plusNat(X, Y), Z)
+136. minusNat(suc(X), plusNat(suc(Y), Z)) -> minusNat(X, plusNat(Y, Z))
+137. ltNat(plusNat(suc(X), Y), suc(Z)) -> ltNat(plusNat(X, Y), Z)
+138. ltNat(suc(X), plusNat(suc(Y), Z)) -> ltNat(X, plusNat(Y, Z))
+139. eqNat(plusNat(suc(X), Y), suc(Z)) -> eqNat(plusNat(X, Y), Z)
+140. eqNat(suc(X), plusNat(suc(Y), Z)) -> eqNat(X, plusNat(Y, Z))
+141. divN_case1(plusNat(suc(X), Y), zero, false) -> suc(zero)
+142. divN_case1(divN_case2(X, Y, false), zero, false) -> suc(zero)
+143. divN_case2(zero, plusNat(suc(X), Y), false) -> suc(zero)
+144. divN_case2(zero, divN_case2(X, Y, false), false) -> suc(zero)
+145. plusNat(suc(X), plusNat(X, zero)) -> suc(timesNat(suc(suc(zero)), X))
+146. plusNat(suc(suc(suc(zero))), X) -> suc(suc(suc(X)))
+147. opIndex(upt_case1(X, Y, true), suc(Z)) -> opIndex(upt(suc(X), Y), Z)
+148. upt(timesNat(suc(X), suc(Y)), zero) -> nil
+149. suc(divN(minusNat(X, Y), suc(Y))) -> divN_case2(suc(X), suc(Y), false)
+150. divN_case2(suc(X), suc(zero), false) -> suc(divN(X, suc(zero)))
+151. divN_case2(suc(zero), suc(suc(X)), false) -> suc(zero)
+152. timesNat(suc(suc(suc(zero))), suc(zero)) -> suc(suc(suc(zero)))
+153. modN(zero, timesNat(suc(X), suc(zero))) -> zero
+154. divN(zero, timesNat(suc(X), suc(zero))) -> zero
+155. lcmN(timesNat(suc(X), suc(zero)), zero) -> zero
+156. modN_case1(plusNat(suc(X), Y), zero, false) -> plusNat(suc(X), Y)
+157. modN_case1(divN_case2(X, Y, false), zero, false) -> divN_case2(X, Y, false)
+158. gcdN(zero, plusNat(suc(X), Y)) -> plusNat(suc(X), Y)
+159. gcdN(zero, divN_case2(X, Y, false)) -> divN_case2(X, Y, false)
+160. minusNat(divN(minusNat(X, Y), Y), Z) -> minusNat(divN_case2(X, Y, false), suc(Z))
+161. minusNat(X, divN(minusNat(Y, Z), Z)) -> minusNat(suc(X), divN_case2(Y, Z, false))
+162. ltNat(divN(minusNat(X, Y), Y), Z) -> ltNat(divN_case2(X, Y, false), suc(Z))
+163. ltNat(X, divN(minusNat(Y, Z), Z)) -> ltNat(suc(X), divN_case2(Y, Z, false))
+164. eqNat(divN(minusNat(X, Y), Y), Z) -> eqNat(divN_case2(X, Y, false), suc(Z))
+165. eqNat(X, divN(minusNat(Y, Z), Z)) -> eqNat(suc(X), divN_case2(Y, Z, false))
+166. minusNat(zero, plusNat(plusNat(suc(X), Y), Z)) -> zero
+167. minusNat(zero, plusNat(divN_case2(X, Y, false), Z)) -> zero
+168. ltNat(zero, plusNat(plusNat(suc(X), Y), Z)) -> true
+169. ltNat(zero, plusNat(divN_case2(X, Y, false), Z)) -> true
+170. ltNat(plusNat(plusNat(suc(X), Y), Z), zero) -> false
+171. ltNat(plusNat(divN_case2(X, Y, false), Z), zero) -> false
+172. eqNat(zero, plusNat(plusNat(suc(X), Y), Z)) -> false
+173. eqNat(zero, plusNat(divN_case2(X, Y, false), Z)) -> false
+174. eqNat(plusNat(plusNat(suc(X), Y), Z), zero) -> false
+175. eqNat(plusNat(divN_case2(X, Y, false), Z), zero) -> false
+176. minusNat(divN_case2(X, Y, false), suc(zero)) = divN(minusNat(X, Y), Y)
+177. lcmN_case1(X, zero, opOr(eqNat(X, zero), true)) -> lcmN(X, zero)
+178. lcmN(timesNat(suc(X), suc(Y)), zero) -> zero
+179. modN_case1(X, plusNat(suc(Y), Z), false) -> modN(X, plusNat(suc(Y), Z))
+180. modN_case1(X, divN_case2(Y, Z, false), false) -> modN(X, divN_case2(Y, Z, false))
+181. gcdN_case1(plusNat(suc(X), Y), Z, false) -> gcdN(Z, plusNat(suc(X), Y))
+182. gcdN_case1(divN_case2(X, Y, false), Z, false) -> gcdN(Z, divN_case2(X, Y, false))
+183. divN_case1(X, plusNat(suc(Y), Z), false) -> divN(X, plusNat(suc(Y), Z))
+184. divN_case1(X, divN_case2(Y, Z, false), false) -> divN(X, divN_case2(Y, Z, false))
+185. modN(zero, timesNat(suc(X), suc(Y))) -> zero
+186. divN(zero, timesNat(suc(X), suc(Y))) -> zero
+187. timesNat(divN(minusNat(X, Y), Y), zero) -> timesNat(divN_case2(X, Y, false), zero)
+188. plusNat(suc(suc(X)), timesNat(Y, X)) -> suc(suc(timesNat(suc(Y), X)))
+189. opIndex(cons(X, Y), plusNat(suc(Z), W)) -> opIndex(Y, plusNat(Z, W))
+190. eval_Nat_Nat(fn_case_Nat_Nat(X, Y), plusNat(suc(Z), W)) -> eval_Nat_Nat(Y, plusNat(Z, W))
+191. opIndex(map(X, cons(Y, Z)), suc(W)) -> opIndex(map(X, Z), W)
+192. upt_case1(suc(X), suc(Y), ltNat(X, Y)) -> upt(suc(X), suc(Y))
+193. upt(suc(zero), suc(zero)) -> nil
+194. cons(zero, nil) -> upt(zero, suc(zero))
+195. upt(suc(suc(X)), suc(zero)) -> nil
+196. upt_case1(suc(X), suc(zero), true) -> cons(suc(X), nil)
+197. upt(plusNat(suc(suc(X)), Y), suc(zero)) -> nil
+198. upt(suc(divN_case2(X, Y, false)), suc(zero)) -> nil
+199. upt_case1(zero, plusNat(suc(X), Y), true) -> upt(zero, plusNat(suc(X), Y))
+200. upt_case1(zero, divN_case2(X, Y, false), true) -> upt(zero, divN_case2(X, Y, false))
+201. opIndex(map(X, upt_case1(Y, Z, true)), zero) -> app(X, Y)
+202. cons(eval_Nat_Nat(X, Y), map(fn_Nat_Nat(X), Z)) -> map(fn_Nat_Nat(X), cons(Y, Z))
+203. cons(X, map(fn_Nat_Nat(fn_id_Nat_Nat), Y)) -> map(fn_Nat_Nat(fn_id_Nat_Nat), cons(X, Y))
+204. cons(suc(X), map(fn_Nat_Nat(fn_suc_Nat_Nat), Y)) -> map(fn_Nat_Nat(fn_suc_Nat_Nat), cons(X, Y))
+205. cons(X, map(fn_Nat_Nat(fn_const_Nat_Nat(X)), Y)) -> map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, Y))
+206. map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(Y, Z)) ~> map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, Z))
+207. upt(plusNat(plusNat(suc(X), Y), Z), zero) -> nil
+208. upt(plusNat(divN_case2(X, Y, false), Z), zero) -> nil
+209. lcmN(plusNat(plusNat(suc(X), Y), Z), zero) -> zero
+210. lcmN(plusNat(divN_case2(X, Y, false), Z), zero) -> zero
+211. upt_case1(suc(zero), suc(suc(X)), true) -> upt(suc(zero), suc(suc(X)))
+212. divN_case2(suc(X), suc(Y), ltNat(X, Y)) -> divN(suc(X), suc(Y))
+213. divN(suc(zero), suc(zero)) -> suc(zero)
+214. divN(suc(zero), suc(suc(X))) -> zero
+215. suc(divN(suc(X), suc(zero))) -> divN(suc(suc(X)), suc(zero))
+216. divN(suc(suc(zero)), suc(zero)) -> suc(suc(zero))
+217. divN(suc(zero), plusNat(suc(suc(X)), Y)) -> zero
+218. divN(suc(zero), suc(divN_case2(X, Y, false))) -> zero
+219. divN(suc(suc(suc(zero))), suc(zero)) -> suc(suc(suc(zero)))
+220. modN_case2(suc(X), suc(Y), ltNat(X, Y)) -> modN(suc(X), suc(Y))
+221. modN(suc(zero), suc(zero)) -> zero
+222. gcdN(suc(zero), suc(zero)) -> suc(zero)
+223. lcmN(suc(zero), suc(zero)) -> suc(zero)
+224. modN(suc(zero), suc(suc(X))) -> suc(zero)
+225. modN(suc(suc(X)), suc(zero)) -> modN(suc(X), suc(zero))
+226. gcdN(suc(suc(X)), suc(zero)) -> gcdN(suc(X), suc(zero))
+227. gcdN(suc(zero), suc(suc(X))) = gcdN(suc(X), suc(zero))
+228. modN(suc(zero), plusNat(suc(suc(X)), Y)) -> suc(zero)
+229. modN(suc(zero), suc(divN_case2(X, Y, false))) -> suc(zero)
+230. opIndex(upt(suc(zero), suc(X)), Y) -> opIndex(upt(zero, suc(X)), suc(Y))
+231. opIndex(upt(zero, suc(zero)), suc(X)) -> opIndex(nil, X)
+232. opIndex(upt(zero, plusNat(suc(X), Y)), zero) -> zero
+233. opIndex(upt(zero, divN_case2(X, Y, false)), zero) -> zero
+234. lcmN_case1(zero, plusNat(suc(X), Y), false) -> zero
+235. lcmN_case1(zero, divN_case2(X, Y, false), false) -> zero
+236. divN_case1(zero, timesNat(suc(X), suc(Y)), false) -> zero
+237. modN_case1(zero, timesNat(suc(X), suc(Y)), false) -> zero
+238. modN_case2(zero, timesNat(suc(X), suc(Y)), false) -> zero
+239. opIndex(X, divN(minusNat(Y, Z), Z)) = opIndex(cons(?, X), divN_case2(Y, Z, false))
+240. opIndex(cons(X, Y), divN_case2(Z, W, false)) ~> opIndex(cons(?, Y), divN_case2(Z, W, false))
+241. eval_Nat_Nat(X, divN(minusNat(Y, Z), Z)) = eval_Nat_Nat(fn_case_Nat_Nat(?, X), divN_case2(Y, Z, false))
+242. eval_Nat_Nat(fn_case_Nat_Nat(X, Y), divN_case2(Z, W, false)) ~> eval_Nat_Nat(fn_case_Nat_Nat(?, Y), divN_case2(Z, W, false))
+243. upt(timesNat(suc(suc(X)), suc(zero)), suc(zero)) -> nil
+244. divN(suc(zero), timesNat(suc(suc(X)), suc(zero))) -> zero
+245. minusNat(zero, divN(suc(suc(X)), suc(zero))) -> zero
+246. ltNat(zero, divN(suc(suc(X)), suc(zero))) -> true
+247. ltNat(divN(suc(suc(X)), suc(zero)), zero) -> false
+248. eqNat(zero, divN(suc(suc(X)), suc(zero))) -> false
+249. eqNat(divN(suc(suc(X)), suc(zero)), zero) -> false
+250. upt(divN(suc(suc(X)), suc(zero)), zero) -> nil
+251. modN(zero, divN(suc(suc(X)), suc(zero))) -> zero
+252. divN(zero, divN(suc(suc(X)), suc(zero))) -> zero
+253. lcmN(divN(suc(suc(X)), suc(zero)), zero) -> zero
+254. eval_Nat_Nat(fn_case_Nat_Nat(?, fn_suc_Nat_Nat), divN_case2(X, Y, false)) -> divN_case2(X, Y, false)
+255. divN(timesNat(X, zero), suc(suc(X))) -> lcmN_case1(suc(suc(X)), zero, false)
+256. lcmN_case1(suc(suc(suc(zero))), zero, false) -> zero
+257. divN_case1(timesNat(suc(X), suc(Y)), zero, false) -> suc(zero)
+258. divN_case2(zero, timesNat(suc(X), suc(Y)), false) -> suc(zero)
+259. plusNat(suc(suc(suc(suc(zero)))), zero) -> suc(suc(suc(suc(zero))))
+260. eval_Nat_Nat(fn_case_Nat_Nat(?, fn_const_Nat_Nat(X)), divN_case2(Y, Z, false)) -> X
+261. suc(suc(timesNat(X, suc(suc(zero))))) -> timesNat(suc(X), suc(suc(zero)))
+262. timesNat(timesNat(suc(X), suc(zero)), zero) -> timesNat(timesNat(X, suc(zero)), zero)
+263. modN(zero, plusNat(plusNat(suc(X), Y), Z)) -> zero
+264. modN(zero, plusNat(divN_case2(X, Y, false), Z)) -> zero
+265. divN(zero, plusNat(plusNat(suc(X), Y), Z)) -> zero
+266. divN(zero, plusNat(divN_case2(X, Y, false), Z)) -> zero
+267. opIndex(upt(zero, suc(suc(X))), suc(zero)) -> suc(zero)
+268. modN(suc(zero), timesNat(suc(suc(X)), suc(zero))) -> suc(zero)
+269. eval_Nat_Nat(fn_case_Nat_Nat(?, fn_id_Nat_Nat), divN_case2(X, Y, false)) = divN(minusNat(X, Y), Y)
+270. divN(plusNat(X, zero), gcdN(suc(zero), X)) -> lcmN_case1(suc(zero), X, false)
+271. lcmN(suc(zero), suc(suc(zero))) -> suc(suc(zero))
+272. opIndex(map(X, upt(zero, suc(Y))), zero) -> app(X, zero)
+273. eqNat(app(X, zero), app(X, zero)) -> prop_lcm_upt(X, zero, suc(?), zero)
+274. prop_lcm_upt(X, zero, suc(Y), zero) ~> prop_lcm_upt(X, zero, suc(?), zero)
+275. modN_case2(suc(zero), plusNat(suc(suc(X)), Y), false) -> zero
+276. modN_case2(suc(zero), suc(divN_case2(X, Y, false)), false) -> zero
+277. lcmN_case1(X, suc(Y), opOr(eqNat(X, zero), false)) -> lcmN(X, suc(Y))
+278. plusNat(suc(suc(X)), plusNat(X, zero)) -> suc(suc(timesNat(suc(suc(zero)), X)))
+279. gcdN(zero, timesNat(suc(X), suc(zero))) -> timesNat(suc(X), suc(zero))
+280. plusNat(suc(suc(suc(suc(zero)))), X) -> suc(suc(suc(suc(X))))
+281. map(fn_Nat_Nat(X), upt(zero, suc(zero))) -> cons(eval_Nat_Nat(X, zero), nil)
+282. gcdN(suc(X), suc(zero)) = gcdN(suc(zero), suc(suc(suc(X))))
+283. upt(timesNat(suc(X), suc(suc(zero))), suc(zero)) -> nil
+284. divN(suc(zero), timesNat(suc(X), suc(suc(zero)))) -> zero
+285. suc(minusNat(divN_case2(X, Y, false), suc(zero))) -> divN_case2(X, Y, false)
+286. lcmN_case1(suc(X), plusNat(suc(Y), Z), false) -> lcmN(suc(X), plusNat(suc(Y), Z))
+287. lcmN_case1(suc(X), divN_case2(Y, Z, false), false) -> lcmN(suc(X), divN_case2(Y, Z, false))
+288. divN_case2(suc(zero), plusNat(suc(suc(X)), Y), false) -> suc(zero)
+289. divN_case2(suc(zero), suc(divN_case2(X, Y, false)), false) -> suc(zero)
+290. lcmN_case1(plusNat(suc(X), Y), suc(Z), false) -> lcmN(plusNat(suc(X), Y), suc(Z))
+291. lcmN_case1(divN_case2(X, Y, false), suc(Z), false) -> lcmN(divN_case2(X, Y, false), suc(Z))
+292. timesNat(suc(suc(suc(suc(zero)))), suc(zero)) -> suc(suc(suc(suc(zero))))
+293. divN_case1(zero, plusNat(plusNat(suc(X), Y), Z), false) -> zero
+294. divN_case1(zero, plusNat(divN_case2(X, Y, false), Z), false) -> zero
+295. modN_case1(zero, plusNat(plusNat(suc(X), Y), Z), false) -> zero
+296. modN_case1(zero, plusNat(divN_case2(X, Y, false), Z), false) -> zero
+297. modN_case2(zero, plusNat(plusNat(suc(X), Y), Z), false) -> zero
+298. modN_case2(zero, plusNat(divN_case2(X, Y, false), Z), false) -> zero
+299. minusNat(zero, timesNat(plusNat(suc(X), Y), suc(Z))) -> zero
+300. minusNat(zero, timesNat(suc(X), plusNat(suc(Y), Z))) -> zero
+301. minusNat(zero, timesNat(divN_case2(X, Y, false), suc(Z))) -> zero
+302. minusNat(zero, timesNat(suc(X), divN_case2(Y, Z, false))) -> zero
+303. ltNat(zero, timesNat(plusNat(suc(X), Y), suc(Z))) -> true
+304. ltNat(zero, timesNat(suc(X), plusNat(suc(Y), Z))) -> true
+305. ltNat(zero, timesNat(divN_case2(X, Y, false), suc(Z))) -> true
+306. ltNat(zero, timesNat(suc(X), divN_case2(Y, Z, false))) -> true
+307. ltNat(timesNat(plusNat(suc(X), Y), suc(Z)), zero) -> false
+308. ltNat(timesNat(suc(X), plusNat(suc(Y), Z)), zero) -> false
+309. ltNat(timesNat(divN_case2(X, Y, false), suc(Z)), zero) -> false
+310. ltNat(timesNat(suc(X), divN_case2(Y, Z, false)), zero) -> false
+311. eqNat(zero, timesNat(plusNat(suc(X), Y), suc(Z))) -> false
+312. eqNat(zero, timesNat(suc(X), plusNat(suc(Y), Z))) -> false
+313. eqNat(zero, timesNat(divN_case2(X, Y, false), suc(Z))) -> false
+314. eqNat(zero, timesNat(suc(X), divN_case2(Y, Z, false))) -> false
+315. eqNat(timesNat(plusNat(suc(X), Y), suc(Z)), zero) -> false
+316. eqNat(timesNat(suc(X), plusNat(suc(Y), Z)), zero) -> false
+317. eqNat(timesNat(divN_case2(X, Y, false), suc(Z)), zero) -> false
+318. eqNat(timesNat(suc(X), divN_case2(Y, Z, false)), zero) -> false
+319. minusNat(zero, plusNat(timesNat(suc(X), suc(Y)), Z)) -> zero
+320. ltNat(zero, plusNat(timesNat(suc(X), suc(Y)), Z)) -> true
+321. ltNat(plusNat(timesNat(suc(X), suc(Y)), Z), zero) -> false
+322. eqNat(zero, plusNat(timesNat(suc(X), suc(Y)), Z)) -> false
+323. eqNat(plusNat(timesNat(suc(X), suc(Y)), Z), zero) -> false
+324. modN(minusNat(X, Y), suc(suc(Y))) -> modN_case2(suc(suc(X)), suc(suc(Y)), false)
+325. modN(suc(zero), timesNat(suc(X), suc(suc(zero)))) -> suc(zero)
+326. modN_case1(timesNat(suc(X), suc(Y)), zero, false) -> timesNat(suc(X), suc(Y))
+327. gcdN(zero, timesNat(suc(X), suc(Y))) -> timesNat(suc(X), suc(Y))
+328. map(fn_Nat_Nat(fn_id_Nat_Nat), cons(X, cons(Y, nil))) -> cons(X, cons(Y, nil))
+329. modN(plusNat(suc(suc(X)), Y), suc(zero)) -> modN(plusNat(suc(X), Y), suc(zero))
+330. modN(suc(divN_case2(X, Y, false)), suc(zero)) -> modN(divN_case2(X, Y, false), suc(zero))
+331. minusNat(plusNat(X, timesNat(Y, suc(X))), Z) -> minusNat(timesNat(suc(Y), suc(X)), suc(Z))
+332. minusNat(X, plusNat(Y, timesNat(Z, suc(Y)))) -> minusNat(suc(X), timesNat(suc(Z), suc(Y)))
+333. ltNat(plusNat(X, timesNat(Y, suc(X))), Z) -> ltNat(timesNat(suc(Y), suc(X)), suc(Z))
+334. ltNat(X, plusNat(Y, timesNat(Z, suc(Y)))) -> ltNat(suc(X), timesNat(suc(Z), suc(Y)))
+335. eqNat(plusNat(X, timesNat(Y, suc(X))), Z) -> eqNat(timesNat(suc(Y), suc(X)), suc(Z))
+336. eqNat(X, plusNat(Y, timesNat(Z, suc(Y)))) -> eqNat(suc(X), timesNat(suc(Z), suc(Y)))
+337. cons(X, map(fn_Nat_Nat(fn_case_Nat_Nat(X, Y)), Z)) -> map(fn_Nat_Nat(fn_case_Nat_Nat(X, Y)), cons(zero, Z))
+338. upt(plusNat(timesNat(suc(X), suc(zero)), Y), zero) -> nil
+339. upt(suc(timesNat(suc(X), suc(Y))), suc(zero)) -> nil
+340. upt(timesNat(suc(X), suc(suc(Y))), suc(zero)) -> nil
+341. divN(suc(zero), suc(timesNat(suc(X), suc(Y)))) -> zero
+342. divN(suc(zero), timesNat(suc(X), suc(suc(Y)))) -> zero
+343. minusNat(suc(zero), timesNat(suc(X), suc(suc(Y)))) -> zero
+344. ltNat(timesNat(suc(X), suc(suc(Y))), suc(zero)) -> false
+345. ltNat(suc(zero), timesNat(suc(X), suc(suc(Y)))) -> true
+346. eqNat(timesNat(suc(X), suc(suc(Y))), suc(zero)) -> false
+347. eqNat(suc(zero), timesNat(suc(X), suc(suc(Y)))) -> false
+348. lcmN(suc(suc(zero)), suc(zero)) -> suc(suc(zero))
+349. timesNat(suc(suc(suc(zero))), suc(suc(zero))) -> suc(suc(suc(suc(suc(suc(zero))))))
+350. timesNat(suc(suc(zero)), suc(suc(suc(zero)))) -> suc(suc(suc(suc(suc(suc(zero))))))
+351. opIndex(map(X, map(Y, cons(Z, W))), zero) -> app(X, app(Y, Z))
+352. divN_case1(plusNat(plusNat(suc(X), Y), Z), zero, false) -> suc(zero)
+353. divN_case1(plusNat(divN_case2(X, Y, false), Z), zero, false) -> suc(zero)
+354. divN_case2(zero, plusNat(plusNat(suc(X), Y), Z), false) -> suc(zero)
+355. divN_case2(zero, plusNat(divN_case2(X, Y, false), Z), false) -> suc(zero)
+356. eqNat(eval_Nat_Nat(X, zero), eval_Nat_Nat(X, zero)) -> prop_lcm_upt(fn_Nat_Nat(X), zero, suc(?), zero)
+357. prop_lcm_upt(fn_Nat_Nat(fn_id_Nat_Nat), zero, suc(?), zero) -> true
+358. equals(true, false) -> false
+359. prop_lcm_upt(fn_Nat_Nat(fn_suc_Nat_Nat), zero, suc(?), zero) -> true
+360. modN_case2(suc(suc(X)), suc(suc(zero)), false) -> modN(X, suc(suc(zero)))
+361. opIndex(upt(zero, timesNat(suc(X), suc(zero))), zero) -> zero
+362. lcmN_case1(zero, timesNat(suc(X), suc(zero)), false) -> zero
+363. modN_case2(suc(zero), timesNat(suc(suc(X)), suc(zero)), false) -> zero
+364. suc(divN(minusNat(X, Y), suc(suc(Y)))) -> divN_case2(suc(suc(X)), suc(suc(Y)), false)
+365. timesNat(divN(minusNat(X, Y), suc(Y)), zero) -> timesNat(divN_case2(suc(X), suc(Y), false), zero)
+366. divN_case1(zero, divN(suc(suc(X)), suc(zero)), false) -> zero
+367. modN_case1(zero, divN(suc(suc(X)), suc(zero)), false) -> zero
+368. modN_case2(zero, divN(suc(suc(X)), suc(zero)), false) -> zero
+369. upt(divN(suc(suc(suc(X))), suc(zero)), suc(zero)) -> nil
+370. divN(suc(zero), divN(suc(suc(suc(X))), suc(zero))) -> zero
+371. modN_case2(suc(suc(zero)), suc(suc(suc(X))), false) -> zero
+372. plusNat(X, timesNat(Y, suc(X))) = minusNat(timesNat(suc(Y), suc(X)), suc(zero))
+373. minusNat(timesNat(suc(X), suc(zero)), suc(Y)) -> minusNat(timesNat(X, suc(zero)), Y)
+374. minusNat(suc(X), timesNat(suc(Y), suc(zero))) -> minusNat(X, timesNat(Y, suc(zero)))
+375. ltNat(timesNat(suc(X), suc(zero)), suc(Y)) -> ltNat(timesNat(X, suc(zero)), Y)
+376. ltNat(suc(X), timesNat(suc(Y), suc(zero))) -> ltNat(X, timesNat(Y, suc(zero)))
+377. eqNat(timesNat(suc(X), suc(zero)), suc(Y)) -> eqNat(timesNat(X, suc(zero)), Y)
+378. eqNat(suc(X), timesNat(suc(Y), suc(zero))) -> eqNat(X, timesNat(Y, suc(zero)))
+379. modN_case2(plusNat(suc(X), Y), suc(zero), false) -> modN(plusNat(X, Y), suc(zero))
+380. upt_case1(divN_case2(X, Y, false), suc(zero), true) -> cons(divN_case2(X, Y, false), nil)
+381. suc(divN(plusNat(suc(X), Y), suc(zero))) -> divN(plusNat(suc(suc(X)), Y), suc(zero))
+382. suc(divN(divN_case2(X, Y, false), suc(zero))) -> divN(suc(divN_case2(X, Y, false)), suc(zero))
+383. timesNat(plusNat(plusNat(suc(X), Y), Z), zero) -> timesNat(plusNat(plusNat(X, Y), Z), zero)
+384. map(fn_Nat_Nat(X), map(Y, cons(Z, nil))) -> cons(eval_Nat_Nat(X, app(Y, Z)), nil)
+385. modN_case1(X, timesNat(suc(Y), suc(Z)), false) -> modN(X, timesNat(suc(Y), suc(Z)))
+386. gcdN_case1(timesNat(suc(X), suc(Y)), Z, false) -> gcdN(Z, timesNat(suc(X), suc(Y)))
+387. divN_case1(X, timesNat(suc(Y), suc(Z)), false) -> divN(X, timesNat(suc(Y), suc(Z)))
+388. modN(suc(zero), suc(timesNat(suc(X), suc(Y)))) -> suc(zero)
+389. modN(suc(zero), timesNat(suc(X), suc(suc(Y)))) -> suc(zero)
+390. timesNat(plusNat(X, timesNat(Y, suc(X))), zero) -> timesNat(timesNat(suc(Y), suc(X)), zero)
+391. plusNat(suc(suc(suc(X))), timesNat(Y, X)) -> suc(suc(suc(timesNat(suc(Y), X))))
+392. divN(suc(suc(suc(suc(zero)))), suc(zero)) -> suc(suc(suc(suc(zero))))
+393. timesNat(suc(suc(zero)), suc(suc(suc(suc(zero))))) -> suc(suc(suc(suc(suc(suc(suc(suc(zero))))))))
+394. timesNat(timesNat(suc(suc(suc(zero))), suc(suc(suc(zero)))), zero) -> zero
+395. lcmN_case1(plusNat(suc(X), Y), Z, eqNat(Z, zero)) -> lcmN(plusNat(suc(X), Y), Z)
+396. lcmN_case1(divN_case2(X, Y, false), Z, eqNat(Z, zero)) -> lcmN(divN_case2(X, Y, false), Z)
+397. modN_case2(timesNat(suc(X), suc(zero)), suc(zero), false) -> modN(timesNat(X, suc(zero)), suc(zero))
+398. upt(timesNat(plusNat(suc(X), Y), suc(Z)), zero) -> nil
+399. upt(timesNat(suc(X), plusNat(suc(Y), Z)), zero) -> nil
+400. upt(timesNat(divN_case2(X, Y, false), suc(Z)), zero) -> nil
+401. upt(timesNat(suc(X), divN_case2(Y, Z, false)), zero) -> nil
+402. lcmN(timesNat(plusNat(suc(X), Y), suc(Z)), zero) -> zero
+403. lcmN(timesNat(suc(X), plusNat(suc(Y), Z)), zero) -> zero
+404. lcmN(timesNat(divN_case2(X, Y, false), suc(Z)), zero) -> zero
+405. lcmN(timesNat(suc(X), divN_case2(Y, Z, false)), zero) -> zero
+406. upt(plusNat(timesNat(suc(X), suc(Y)), Z), zero) -> nil
+407. lcmN(plusNat(timesNat(suc(X), suc(Y)), Z), zero) -> zero
+408. gcdN(suc(zero), suc(suc(suc(X)))) -> gcdN(suc(zero), suc(suc(X)))
+409. divN_case2(suc(suc(X)), suc(suc(zero)), false) -> suc(divN(X, suc(suc(zero))))
+410. divN_case2(suc(zero), timesNat(suc(suc(X)), suc(zero)), false) -> suc(zero)
+411. divN_case2(zero, divN(suc(suc(X)), suc(zero)), false) -> suc(zero)
+412. divN_case1(divN(suc(suc(X)), suc(zero)), zero, false) -> suc(zero)
+413. modN(suc(zero), divN(suc(suc(suc(X))), suc(zero))) -> suc(zero)
+414. divN_case2(suc(suc(zero)), suc(suc(suc(X))), false) -> suc(zero)
+415. upt_case1(zero, timesNat(suc(X), suc(Y)), true) -> upt(zero, timesNat(suc(X), suc(Y)))
+416. divN_case2(plusNat(suc(X), Y), suc(zero), false) -> suc(divN(plusNat(X, Y), suc(zero)))
+417. map(fn_Nat_Nat(fn_suc_Nat_Nat), cons(X, cons(Y, nil))) -> cons(suc(X), cons(suc(Y), nil))
+418. eval_Nat_Nat(fn_case_Nat_Nat(?, fn_id_Nat_Nat), divN_case2(X, Y, false)) -> minusNat(divN_case2(X, Y, false), suc(zero))
+419. gcdN(plusNat(suc(suc(X)), Y), suc(zero)) -> gcdN(plusNat(suc(X), Y), suc(zero))
+420. gcdN(divN_case2(X, Y, false), suc(zero)) -> gcdN(suc(zero), suc(suc(divN_case2(X, Y, false))))
+421. modN(zero, plusNat(timesNat(suc(X), suc(zero)), Y)) -> zero
+422. divN(zero, plusNat(timesNat(suc(X), suc(zero)), Y)) -> zero
+423. modN(zero, timesNat(plusNat(suc(X), Y), suc(zero))) -> zero
+424. modN(zero, timesNat(divN_case2(X, Y, false), suc(zero))) -> zero
+425. divN(zero, timesNat(plusNat(suc(X), Y), suc(zero))) -> zero
+426. divN(zero, timesNat(divN_case2(X, Y, false), suc(zero))) -> zero
+427. opIndex(upt(zero, timesNat(suc(X), suc(Y))), zero) -> zero
+428. lcmN_case1(zero, timesNat(suc(X), suc(Y)), false) -> zero
+429. minusNat(plusNat(plusNat(suc(X), Y), Z), suc(W)) -> minusNat(plusNat(plusNat(X, Y), Z), W)
+430. minusNat(plusNat(suc(X), Y), plusNat(suc(Z), W)) -> minusNat(plusNat(X, Y), plusNat(Z, W))
+431. minusNat(suc(X), plusNat(plusNat(suc(Y), Z), W)) -> minusNat(X, plusNat(plusNat(Y, Z), W))
+432. ltNat(plusNat(plusNat(suc(X), Y), Z), suc(W)) -> ltNat(plusNat(plusNat(X, Y), Z), W)
+433. ltNat(plusNat(suc(X), Y), plusNat(suc(Z), W)) -> ltNat(plusNat(X, Y), plusNat(Z, W))
+434. ltNat(suc(X), plusNat(plusNat(suc(Y), Z), W)) -> ltNat(X, plusNat(plusNat(Y, Z), W))
+435. eqNat(plusNat(plusNat(suc(X), Y), Z), suc(W)) -> eqNat(plusNat(plusNat(X, Y), Z), W)
+436. eqNat(plusNat(suc(X), Y), plusNat(suc(Z), W)) -> eqNat(plusNat(X, Y), plusNat(Z, W))
+437. eqNat(suc(X), plusNat(plusNat(suc(Y), Z), W)) -> eqNat(X, plusNat(plusNat(Y, Z), W))
+438. divN_case2(timesNat(suc(X), suc(zero)), suc(zero), false) -> suc(divN(timesNat(X, suc(zero)), suc(zero)))
+439. timesNat(divN(suc(suc(X)), suc(zero)), zero) -> timesNat(divN(suc(X), suc(zero)), zero)
+440. modN(timesNat(suc(suc(X)), suc(zero)), suc(zero)) -> modN(timesNat(suc(X), suc(zero)), suc(zero))
+441. modN(divN(minusNat(X, Y), Y), suc(zero)) -> modN_case2(divN_case2(X, Y, false), suc(zero), false)
+442. modN(zero, timesNat(timesNat(suc(X), suc(zero)), suc(zero))) -> zero
+443. divN(zero, timesNat(timesNat(suc(X), suc(zero)), suc(zero))) -> zero
+444. lcmN(timesNat(timesNat(suc(X), suc(zero)), suc(zero)), zero) -> zero
+445. modN_case2(suc(zero), timesNat(suc(X), suc(suc(zero))), false) -> zero
+446. opIndex(map(X, map(Y, cons(Z, nil))), suc(W)) -> opIndex(nil, W)
+447. upt_case1(plusNat(suc(X), Y), suc(zero), true) -> cons(plusNat(suc(X), Y), nil)
+448. gcdN(plusNat(suc(X), Y), suc(zero)) -> gcdN(suc(zero), plusNat(suc(suc(X)), Y))
+449. gcdN(suc(zero), suc(suc(divN_case2(X, Y, false)))) -> gcdN(suc(zero), suc(divN_case2(X, Y, false)))
+450. minusNat(zero, plusNat(plusNat(plusNat(suc(X), Y), Z), W)) -> zero
+451. minusNat(zero, plusNat(plusNat(divN_case2(X, Y, false), Z), W)) -> zero
+452. ltNat(zero, plusNat(plusNat(plusNat(suc(X), Y), Z), W)) -> true
+453. ltNat(zero, plusNat(plusNat(divN_case2(X, Y, false), Z), W)) -> true
+454. eqNat(zero, plusNat(plusNat(plusNat(suc(X), Y), Z), W)) -> false
+455. eqNat(zero, plusNat(plusNat(divN_case2(X, Y, false), Z), W)) -> false
+456. cons(plusNat(X, Y), upt(plusNat(suc(X), Y), Z)) -> upt_case1(plusNat(X, Y), Z, true)
+457. divN(timesNat(X, modN(Y, X)), gcdN_case1(X, Y, false)) -> lcmN_case1(X, modN(Y, X), false)
+458. ltNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), zero) -> false
+459. ltNat(plusNat(plusNat(divN_case2(X, Y, false), Z), W), zero) -> false
+460. eqNat(plusNat(plusNat(plusNat(suc(X), Y), Z), W), zero) -> false
+461. eqNat(plusNat(plusNat(divN_case2(X, Y, false), Z), W), zero) -> false
+462. lcmN(suc(suc(suc(suc(zero)))), suc(zero)) -> suc(suc(suc(suc(zero))))
+463. timesNat(plusNat(X, plusNat(suc(X), zero)), zero) -> timesNat(timesNat(suc(suc(zero)), suc(X)), zero)
+464. minusNat(timesNat(suc(suc(zero)), suc(X)), suc(zero)) = plusNat(X, plusNat(suc(X), zero))
+465. opIndex(upt_case1(X, Y, true), plusNat(suc(Z), W)) -> opIndex(upt(suc(X), Y), plusNat(Z, W))
+466. modN_case2(divN(minusNat(X, Y), Y), Z, false) = modN(minusNat(divN_case2(X, Y, false), suc(Z)), Z)
+467. opIndex(X, plusNat(Y, timesNat(Z, suc(Y)))) = opIndex(cons(?, X), timesNat(suc(Z), suc(Y)))
+468. opIndex(cons(X, Y), timesNat(suc(Z), suc(W))) ~> opIndex(cons(?, Y), timesNat(suc(Z), suc(W)))
+469. eval_Nat_Nat(X, plusNat(Y, timesNat(Z, suc(Y)))) = eval_Nat_Nat(fn_case_Nat_Nat(?, X), timesNat(suc(Z), suc(Y)))
+470. eval_Nat_Nat(fn_case_Nat_Nat(X, Y), timesNat(suc(Z), suc(W))) ~> eval_Nat_Nat(fn_case_Nat_Nat(?, Y), timesNat(suc(Z), suc(W)))
+471. eval_Nat_Nat(fn_case_Nat_Nat(?, fn_const_Nat_Nat(X)), timesNat(suc(Y), suc(Z))) -> X
+472. opIndex(map(X, upt_case1(Y, Z, true)), suc(W)) -> opIndex(map(X, upt(suc(Y), Z)), W)
+473. modN(zero, timesNat(plusNat(suc(X), Y), suc(Z))) -> zero
+474. modN(zero, timesNat(suc(X), plusNat(suc(Y), Z))) -> zero
+475. modN(zero, timesNat(divN_case2(X, Y, false), suc(Z))) -> zero
+476. modN(zero, timesNat(suc(X), divN_case2(Y, Z, false))) -> zero
+477. divN(zero, timesNat(plusNat(suc(X), Y), suc(Z))) -> zero
+478. divN(zero, timesNat(suc(X), plusNat(suc(Y), Z))) -> zero
+479. divN(zero, timesNat(divN_case2(X, Y, false), suc(Z))) -> zero
+480. divN(zero, timesNat(suc(X), divN_case2(Y, Z, false))) -> zero
+481. upt(plusNat(plusNat(suc(suc(X)), Y), Z), suc(zero)) -> nil
+482. upt(plusNat(suc(divN_case2(X, Y, false)), Z), suc(zero)) -> nil
+483. divN(suc(zero), plusNat(plusNat(suc(suc(X)), Y), Z)) -> zero
+484. divN(suc(zero), plusNat(suc(divN_case2(X, Y, false)), Z)) -> zero
+485. gcdN(zero, divN(suc(suc(X)), suc(zero))) -> divN(suc(suc(X)), suc(zero))
+486. suc(divN(timesNat(suc(X), suc(zero)), suc(zero))) -> divN(timesNat(suc(suc(X)), suc(zero)), suc(zero))
+487. modN(zero, plusNat(timesNat(suc(X), suc(Y)), Z)) -> zero
+488. divN(zero, plusNat(timesNat(suc(X), suc(Y)), Z)) -> zero
+489. divN_case2(suc(zero), timesNat(suc(X), suc(suc(zero))), false) -> suc(zero)
+490. map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, cons(?, nil))) = cons(X, cons(X, nil))
+491. map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, cons(Y, nil))) ~> map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, cons(?, nil)))
+492. eval_Nat_Nat(fn_case_Nat_Nat(?, fn_suc_Nat_Nat), timesNat(suc(X), suc(Y))) -> timesNat(suc(X), suc(Y))
+493. minusNat(divN(minusNat(X, Y), suc(Y)), Z) -> minusNat(divN_case2(suc(X), suc(Y), false), suc(Z))
+494. minusNat(X, divN(minusNat(Y, Z), suc(Z))) -> minusNat(suc(X), divN_case2(suc(Y), suc(Z), false))
+495. ltNat(divN(minusNat(X, Y), suc(Y)), Z) -> ltNat(divN_case2(suc(X), suc(Y), false), suc(Z))
+496. ltNat(X, divN(minusNat(Y, Z), suc(Z))) -> ltNat(suc(X), divN_case2(suc(Y), suc(Z), false))
+497. eqNat(divN(minusNat(X, Y), suc(Y)), Z) -> eqNat(divN_case2(suc(X), suc(Y), false), suc(Z))
+498. eqNat(X, divN(minusNat(Y, Z), suc(Z))) -> eqNat(suc(X), divN_case2(suc(Y), suc(Z), false))
+499. opIndex(map(X, upt(zero, suc(zero))), suc(Y)) -> opIndex(nil, Y)
+500. divN(timesNat(X, zero), suc(suc(suc(X)))) -> lcmN_case1(suc(suc(suc(X))), zero, false)
+501. lcmN_case1(suc(suc(suc(suc(zero)))), zero, false) -> zero
+502. modN_case1(plusNat(plusNat(suc(X), Y), Z), zero, false) -> plusNat(plusNat(suc(X), Y), Z)
+503. modN_case1(plusNat(divN_case2(X, Y, false), Z), zero, false) -> plusNat(divN_case2(X, Y, false), Z)
+504. divN_case1(zero, plusNat(timesNat(suc(X), suc(zero)), Y), false) -> zero
+505. modN_case1(zero, plusNat(timesNat(suc(X), suc(zero)), Y), false) -> zero
+506. modN_case2(zero, plusNat(timesNat(suc(X), suc(zero)), Y), false) -> zero
+507. minusNat(zero, timesNat(timesNat(suc(X), suc(zero)), suc(Y))) -> zero
+508. minusNat(zero, timesNat(suc(X), timesNat(suc(Y), suc(zero)))) -> zero
+509. modN_case2(suc(zero), suc(timesNat(suc(X), suc(Y))), false) -> zero
+510. ltNat(zero, timesNat(timesNat(suc(X), suc(zero)), suc(Y))) -> true
+511. ltNat(zero, timesNat(suc(X), timesNat(suc(Y), suc(zero)))) -> true
+512. ltNat(timesNat(timesNat(suc(X), suc(zero)), suc(Y)), zero) -> false
+513. ltNat(timesNat(suc(X), timesNat(suc(Y), suc(zero))), zero) -> false
+514. eqNat(zero, timesNat(timesNat(suc(X), suc(zero)), suc(Y))) -> false
+515. eqNat(zero, timesNat(suc(X), timesNat(suc(Y), suc(zero)))) -> false
+516. eqNat(timesNat(timesNat(suc(X), suc(zero)), suc(Y)), zero) -> false
+517. eqNat(timesNat(suc(X), timesNat(suc(Y), suc(zero))), zero) -> false
+518. gcdN(zero, plusNat(plusNat(suc(X), Y), Z)) -> plusNat(plusNat(suc(X), Y), Z)
+519. gcdN(zero, plusNat(divN_case2(X, Y, false), Z)) -> plusNat(divN_case2(X, Y, false), Z)
+520. upt(plusNat(timesNat(suc(suc(X)), suc(zero)), Y), suc(zero)) -> nil
+521. minusNat(zero, plusNat(divN(suc(suc(X)), suc(zero)), Y)) -> zero
+522. ltNat(zero, plusNat(divN(suc(suc(X)), suc(zero)), Y)) -> true
+523. ltNat(plusNat(divN(suc(suc(X)), suc(zero)), Y), zero) -> false
+524. eqNat(zero, plusNat(divN(suc(suc(X)), suc(zero)), Y)) -> false
+525. eqNat(plusNat(divN(suc(suc(X)), suc(zero)), Y), zero) -> false
+526. upt(plusNat(divN(suc(suc(X)), suc(zero)), Y), zero) -> nil
+527. divN(suc(zero), plusNat(timesNat(suc(suc(X)), suc(zero)), Y)) -> zero
+528. modN_case2(suc(zero), timesNat(suc(X), suc(suc(Y))), false) -> zero
+529. minusNat(zero, divN(plusNat(suc(suc(X)), Y), suc(zero))) -> zero
+530. ltNat(zero, divN(plusNat(suc(suc(X)), Y), suc(zero))) -> true
+531. ltNat(divN(plusNat(suc(suc(X)), Y), suc(zero)), zero) -> false
+532. eqNat(zero, divN(plusNat(suc(suc(X)), Y), suc(zero))) -> false
+533. eqNat(divN(plusNat(suc(suc(X)), Y), suc(zero)), zero) -> false
+534. upt(divN(plusNat(suc(suc(X)), Y), suc(zero)), zero) -> nil
+535. modN(zero, divN(plusNat(suc(suc(X)), Y), suc(zero))) -> zero
+536. divN(zero, divN(plusNat(suc(suc(X)), Y), suc(zero))) -> zero
+537. lcmN(divN(plusNat(suc(suc(X)), Y), suc(zero)), zero) -> zero
+538. minusNat(zero, divN(suc(divN_case2(X, Y, false)), suc(zero))) -> zero
+539. ltNat(zero, divN(suc(divN_case2(X, Y, false)), suc(zero))) -> true
+540. ltNat(divN(suc(divN_case2(X, Y, false)), suc(zero)), zero) -> false
+541. eqNat(zero, divN(suc(divN_case2(X, Y, false)), suc(zero))) -> false
+542. eqNat(divN(suc(divN_case2(X, Y, false)), suc(zero)), zero) -> false
+543. upt(divN(suc(divN_case2(X, Y, false)), suc(zero)), zero) -> nil
+544. modN(zero, divN(suc(divN_case2(X, Y, false)), suc(zero))) -> zero
+545. divN(zero, divN(suc(divN_case2(X, Y, false)), suc(zero))) -> zero
+546. lcmN(divN(suc(divN_case2(X, Y, false)), suc(zero)), zero) -> zero
+547. minusNat(plusNat(divN(minusNat(X, Y), Y), Z), W) -> minusNat(plusNat(divN_case2(X, Y, false), Z), suc(W))
+548. minusNat(X, plusNat(divN(minusNat(Y, Z), Z), W)) -> minusNat(suc(X), plusNat(divN_case2(Y, Z, false), W))
+549. ltNat(plusNat(divN(minusNat(X, Y), Y), Z), W) -> ltNat(plusNat(divN_case2(X, Y, false), Z), suc(W))
+550. ltNat(X, plusNat(divN(minusNat(Y, Z), Z), W)) -> ltNat(suc(X), plusNat(divN_case2(Y, Z, false), W))
+551. eqNat(plusNat(divN(minusNat(X, Y), Y), Z), W) -> eqNat(plusNat(divN_case2(X, Y, false), Z), suc(W))
+552. eqNat(X, plusNat(divN(minusNat(Y, Z), Z), W)) -> eqNat(suc(X), plusNat(divN_case2(Y, Z, false), W))
+553. plusNat(suc(suc(suc(suc(suc(zero))))), zero) -> suc(suc(suc(suc(suc(zero)))))
+554. lcmN(suc(suc(suc(zero))), suc(zero)) -> suc(suc(suc(zero)))
+555. timesNat(suc(suc(suc(suc(suc(zero))))), suc(zero)) -> suc(suc(suc(suc(suc(zero)))))
+556. lcmN(suc(zero), suc(suc(suc(zero)))) -> suc(suc(suc(zero)))
+557. prop_lcm_upt(fn_Nat_Nat(fn_const_Nat_Nat(X)), zero, suc(?), zero) = eqNat(X, X)
+558. equals(eqNat(X, X), false) -> false
+559. prop_lcm_upt(X, zero, plusNat(suc(Y), Z), zero) -> prop_lcm_upt(X, zero, suc(?), zero)
+560. prop_lcm_upt(X, zero, divN_case2(Y, Z, false), zero) -> prop_lcm_upt(X, zero, suc(?), zero)
+561. upt_case1(timesNat(suc(X), suc(zero)), suc(zero), true) -> cons(timesNat(suc(X), suc(zero)), nil)
+562. modN(suc(zero), plusNat(plusNat(suc(suc(X)), Y), Z)) -> suc(zero)
+563. modN(suc(zero), plusNat(suc(divN_case2(X, Y, false)), Z)) -> suc(zero)
+564. gcdN(timesNat(suc(suc(X)), suc(zero)), suc(zero)) -> gcdN(timesNat(suc(X), suc(zero)), suc(zero))
+565. gcdN(timesNat(suc(X), suc(zero)), suc(zero)) -> gcdN(suc(zero), timesNat(suc(suc(X)), suc(zero)))
+566. timesNat(timesNat(suc(X), suc(suc(zero))), zero) -> timesNat(timesNat(X, suc(suc(zero))), zero)
+567. opIndex(map(X, cons(Y, nil)), plusNat(suc(Z), W)) -> opIndex(nil, plusNat(Z, W))
+568. minusNat(divN_case2(suc(X), suc(Y), false), suc(zero)) = divN(minusNat(X, Y), suc(Y))
+569. opIndex(upt(zero, divN(suc(suc(X)), suc(zero))), zero) -> zero
+570. lcmN_case1(zero, divN(suc(suc(X)), suc(zero)), false) -> zero
+571. modN_case2(suc(zero), divN(suc(suc(suc(X))), suc(zero)), false) -> zero
+572. plusNat(X, timesNat(Y, suc(X))) = eval_Nat_Nat(fn_case_Nat_Nat(?, fn_id_Nat_Nat), timesNat(suc(Y), suc(X)))
+573. timesNat(minusNat(divN_case2(X, Y, false), suc(zero)), zero) -> timesNat(divN_case2(X, Y, false), zero)
+574. upt_case1(suc(zero), plusNat(suc(suc(X)), Y), true) -> upt(suc(zero), plusNat(suc(suc(X)), Y))
+575. upt_case1(suc(zero), suc(divN_case2(X, Y, false)), true) -> upt(suc(zero), suc(divN_case2(X, Y, false)))
+576. upt(plusNat(plusNat(plusNat(suc(X), Y), Z), W), zero) -> nil
+577. upt(plusNat(plusNat(divN_case2(X, Y, false), Z), W), zero) -> nil
+578. lcmN(plusNat(plusNat(plusNat(suc(X), Y), Z), W), zero) -> zero
+579. lcmN(plusNat(plusNat(divN_case2(X, Y, false), Z), W), zero) -> zero
+580. plusNat(divN(minusNat(X, Y), Y), Z) = minusNat(plusNat(divN_case2(X, Y, false), Z), suc(zero))
+581. minusNat(minusNat(divN_case2(X, Y, false), suc(zero)), Z) -> minusNat(divN_case2(X, Y, false), suc(Z))
+582. minusNat(X, minusNat(divN_case2(Y, Z, false), suc(zero))) -> minusNat(suc(X), divN_case2(Y, Z, false))
+583. ltNat(minusNat(divN_case2(X, Y, false), suc(zero)), Z) -> ltNat(divN_case2(X, Y, false), suc(Z))
+584. ltNat(X, minusNat(divN_case2(Y, Z, false), suc(zero))) -> ltNat(suc(X), divN_case2(Y, Z, false))
+585. eqNat(minusNat(divN_case2(X, Y, false), suc(zero)), Z) -> eqNat(divN_case2(X, Y, false), suc(Z))
+586. eqNat(X, minusNat(divN_case2(Y, Z, false), suc(zero))) -> eqNat(suc(X), divN_case2(Y, Z, false))
+587. divN_case1(plusNat(timesNat(suc(X), suc(zero)), Y), zero, false) -> suc(zero)
+588. divN_case2(zero, plusNat(timesNat(suc(X), suc(zero)), Y), false) -> suc(zero)
+589. divN_case2(suc(zero), suc(timesNat(suc(X), suc(Y))), false) -> suc(zero)
+590. modN(suc(zero), plusNat(timesNat(suc(suc(X)), suc(zero)), Y)) -> suc(zero)
+591. divN_case2(suc(zero), timesNat(suc(X), suc(suc(Y))), false) -> suc(zero)
+592. opIndex(upt(suc(zero), plusNat(suc(suc(X)), Y)), zero) -> suc(zero)
+593. opIndex(upt(zero, suc(divN_case2(X, Y, false))), suc(zero)) -> suc(zero)
+594. timesNat(suc(suc(suc(suc(zero)))), suc(suc(zero))) -> suc(suc(suc(suc(suc(suc(suc(suc(zero))))))))
+595. timesNat(timesNat(suc(suc(suc(zero))), suc(suc(suc(suc(zero))))), zero) -> zero
+596. opIndex(map(X, upt(zero, plusNat(suc(Y), Z))), zero) -> app(X, zero)
+597. opIndex(map(X, upt(zero, divN_case2(Y, Z, false))), zero) -> app(X, zero)
+598. plusNat(suc(suc(suc(X))), plusNat(X, zero)) -> suc(suc(suc(timesNat(suc(suc(zero)), X))))
+599. modN_case1(X, plusNat(plusNat(suc(Y), Z), W), false) -> modN(X, plusNat(plusNat(suc(Y), Z), W))
+600. gcdN_case1(plusNat(plusNat(suc(X), Y), Z), W, false) -> gcdN(W, plusNat(plusNat(suc(X), Y), Z))
+601. divN_case1(X, plusNat(plusNat(suc(Y), Z), W), false) -> divN(X, plusNat(plusNat(suc(Y), Z), W))
+602. modN_case1(X, plusNat(divN_case2(Y, Z, false), W), false) -> modN(X, plusNat(divN_case2(Y, Z, false), W))
+603. gcdN_case1(plusNat(divN_case2(X, Y, false), Z), W, false) -> gcdN(W, plusNat(divN_case2(X, Y, false), Z))
+604. divN_case1(X, plusNat(divN_case2(Y, Z, false), W), false) -> divN(X, plusNat(divN_case2(Y, Z, false), W))
+605. timesNat(plusNat(divN(minusNat(X, Y), Y), Z), zero) -> timesNat(plusNat(divN_case2(X, Y, false), Z), zero)
+606. cons(eval_Nat_Nat(X, Y), cons(eval_Nat_Nat(X, Z), nil)) -> map(fn_Nat_Nat(X), cons(Y, cons(Z, nil)))
+607. opIndex(upt(zero, plusNat(plusNat(suc(X), Y), Z)), zero) -> zero
+608. opIndex(upt(zero, plusNat(divN_case2(X, Y, false), Z)), zero) -> zero
+609. lcmN_case1(zero, plusNat(plusNat(suc(X), Y), Z), false) -> zero
+610. lcmN_case1(zero, plusNat(divN_case2(X, Y, false), Z), false) -> zero
+611. divN_case1(zero, timesNat(plusNat(suc(X), Y), suc(Z)), false) -> zero
+612. divN_case1(zero, timesNat(suc(X), plusNat(suc(Y), Z)), false) -> zero
+613. divN_case1(zero, timesNat(divN_case2(X, Y, false), suc(Z)), false) -> zero
+614. divN_case1(zero, timesNat(suc(X), divN_case2(Y, Z, false)), false) -> zero
+615. modN_case1(zero, timesNat(plusNat(suc(X), Y), suc(Z)), false) -> zero
+616. modN_case1(zero, timesNat(suc(X), plusNat(suc(Y), Z)), false) -> zero
+617. modN_case1(zero, timesNat(divN_case2(X, Y, false), suc(Z)), false) -> zero
+618. modN_case1(zero, timesNat(suc(X), divN_case2(Y, Z, false)), false) -> zero
+619. modN_case2(zero, timesNat(plusNat(suc(X), Y), suc(Z)), false) -> zero
+620. modN_case2(zero, timesNat(suc(X), plusNat(suc(Y), Z)), false) -> zero
+621. modN_case2(zero, timesNat(divN_case2(X, Y, false), suc(Z)), false) -> zero
+622. modN_case2(zero, timesNat(suc(X), divN_case2(Y, Z, false)), false) -> zero
+623. modN(suc(timesNat(X, suc(suc(zero)))), suc(zero)) -> modN(timesNat(suc(X), suc(suc(zero))), suc(zero))
+624. gcdN(timesNat(suc(X), suc(suc(zero))), suc(zero)) -> gcdN(suc(zero), timesNat(suc(X), suc(suc(zero))))
+625. plusNat(suc(suc(suc(suc(suc(zero))))), X) -> suc(suc(suc(suc(suc(X)))))
+626. divN_case1(zero, plusNat(timesNat(suc(X), suc(Y)), Z), false) -> zero
+627. modN_case1(zero, plusNat(timesNat(suc(X), suc(Y)), Z), false) -> zero
+628. modN_case2(zero, plusNat(timesNat(suc(X), suc(Y)), Z), false) -> zero
+629. minusNat(zero, timesNat(timesNat(suc(X), suc(Y)), suc(Z))) -> zero
+630. minusNat(zero, timesNat(suc(X), timesNat(suc(Y), suc(Z)))) -> zero
+631. ltNat(zero, timesNat(timesNat(suc(X), suc(Y)), suc(Z))) -> true
+632. ltNat(zero, timesNat(suc(X), timesNat(suc(Y), suc(Z)))) -> true
+633. ltNat(timesNat(timesNat(suc(X), suc(Y)), suc(Z)), zero) -> false
+634. ltNat(timesNat(suc(X), timesNat(suc(Y), suc(Z))), zero) -> false
+635. eqNat(zero, timesNat(timesNat(suc(X), suc(Y)), suc(Z))) -> false
+636. eqNat(zero, timesNat(suc(X), timesNat(suc(Y), suc(Z)))) -> false
+637. eqNat(timesNat(timesNat(suc(X), suc(Y)), suc(Z)), zero) -> false
+638. eqNat(timesNat(suc(X), timesNat(suc(Y), suc(Z))), zero) -> false
+639. modN_case1(divN(suc(suc(X)), suc(zero)), zero, false) -> divN(suc(suc(X)), suc(zero))
+640. divN_case2(suc(zero), divN(suc(suc(suc(X))), suc(zero)), false) -> suc(zero)
+641. opIndex(upt(zero, suc(zero)), plusNat(suc(X), Y)) -> opIndex(nil, plusNat(X, Y))
+642. minusNat(divN(suc(suc(X)), suc(zero)), suc(Y)) -> minusNat(divN(suc(X), suc(zero)), Y)
+643. minusNat(suc(X), divN(suc(suc(Y)), suc(zero))) -> minusNat(X, divN(suc(Y), suc(zero)))
+644. ltNat(divN(suc(suc(X)), suc(zero)), suc(Y)) -> ltNat(divN(suc(X), suc(zero)), Y)
+645. ltNat(suc(X), divN(suc(suc(Y)), suc(zero))) -> ltNat(X, divN(suc(Y), suc(zero)))
+646. eqNat(divN(suc(suc(X)), suc(zero)), suc(Y)) -> eqNat(divN(suc(X), suc(zero)), Y)
+647. eqNat(suc(X), divN(suc(suc(Y)), suc(zero))) -> eqNat(X, divN(suc(Y), suc(zero)))
+648. suc(minusNat(timesNat(suc(X), suc(Y)), suc(zero))) -> timesNat(suc(X), suc(Y))
+649. opIndex(cons(X, Y), plusNat(plusNat(suc(Z), W), V)) -> opIndex(Y, plusNat(plusNat(Z, W), V))
+650. opIndex(map(X, cons(Y, Z)), plusNat(suc(W), V)) -> opIndex(map(X, Z), plusNat(W, V))
+651. eval_Nat_Nat(fn_case_Nat_Nat(X, Y), plusNat(plusNat(suc(Z), W), V)) -> eval_Nat_Nat(Y, plusNat(plusNat(Z, W), V))
+652. opIndex(map(X, map(Y, cons(Z, W))), suc(V)) -> opIndex(map(X, map(Y, W)), V)
+653. plusNat(plusNat(suc(X), Y), timesNat(Z, plusNat(X, Y))) -> suc(timesNat(suc(Z), plusNat(X, Y)))
+654. lcmN_case1(suc(X), timesNat(suc(Y), suc(Z)), false) -> lcmN(suc(X), timesNat(suc(Y), suc(Z)))
+655. upt_case1(zero, plusNat(plusNat(suc(X), Y), Z), true) -> upt(zero, plusNat(plusNat(suc(X), Y), Z))
+656. upt_case1(zero, plusNat(divN_case2(X, Y, false), Z), true) -> upt(zero, plusNat(divN_case2(X, Y, false), Z))
+657. cons(plusNat(suc(X), Y), map(fn_Nat_Nat(fn_suc_Nat_Nat), Z)) -> map(fn_Nat_Nat(fn_suc_Nat_Nat), cons(plusNat(X, Y), Z))
+658. opIndex(cons(?, X), divN_case2(Y, Z, false)) -> opIndex(X, minusNat(divN_case2(Y, Z, false), suc(zero)))
+659. eval_Nat_Nat(fn_case_Nat_Nat(?, X), divN_case2(Y, Z, false)) -> eval_Nat_Nat(X, minusNat(divN_case2(Y, Z, false), suc(zero)))
+660. lcmN_case1(timesNat(suc(X), suc(Y)), suc(Z), false) -> lcmN(timesNat(suc(X), suc(Y)), suc(Z))
+661. upt(timesNat(timesNat(suc(X), suc(zero)), suc(Y)), zero) -> nil
+662. upt(timesNat(suc(X), timesNat(suc(Y), suc(zero))), zero) -> nil
+663. lcmN(timesNat(timesNat(suc(X), suc(zero)), suc(Y)), zero) -> zero
+664. lcmN(timesNat(suc(X), timesNat(suc(Y), suc(zero))), zero) -> zero
+665. modN(zero, plusNat(divN(suc(suc(X)), suc(zero)), Y)) -> zero
+666. divN(zero, plusNat(divN(suc(suc(X)), suc(zero)), Y)) -> zero
+667. lcmN(plusNat(divN(suc(suc(X)), suc(zero)), Y), zero) -> zero
+668. upt(timesNat(plusNat(suc(suc(X)), Y), suc(zero)), suc(zero)) -> nil
+669. upt(timesNat(suc(divN_case2(X, Y, false)), suc(zero)), suc(zero)) -> nil
+670. divN(suc(zero), timesNat(plusNat(suc(suc(X)), Y), suc(zero))) -> zero
+671. divN(suc(zero), timesNat(suc(divN_case2(X, Y, false)), suc(zero))) -> zero
+672. upt(plusNat(timesNat(suc(X), suc(suc(zero))), Y), suc(zero)) -> nil
+673. divN(suc(zero), plusNat(timesNat(suc(X), suc(suc(zero))), Y)) -> zero
+674. suc(divN(divN(minusNat(X, Y), Y), suc(zero))) -> divN_case2(divN_case2(X, Y, false), suc(zero), false)
+675. divN_case1(timesNat(plusNat(suc(X), Y), suc(Z)), zero, false) -> suc(zero)
+676. divN_case1(timesNat(suc(X), plusNat(suc(Y), Z)), zero, false) -> suc(zero)
+677. divN_case1(timesNat(divN_case2(X, Y, false), suc(Z)), zero, false) -> suc(zero)
+678. divN_case1(timesNat(suc(X), divN_case2(Y, Z, false)), zero, false) -> suc(zero)
+679. divN_case2(zero, timesNat(plusNat(suc(X), Y), suc(Z)), false) -> suc(zero)
+680. divN_case2(zero, timesNat(suc(X), plusNat(suc(Y), Z)), false) -> suc(zero)
+681. divN_case2(zero, timesNat(divN_case2(X, Y, false), suc(Z)), false) -> suc(zero)
+682. divN_case2(zero, timesNat(suc(X), divN_case2(Y, Z, false)), false) -> suc(zero)
+683. divN_case1(plusNat(timesNat(suc(X), suc(Y)), Z), zero, false) -> suc(zero)
+684. opIndex(map(X, map(Y, upt_case1(Z, W, true))), zero) -> app(X, app(Y, Z))
+685. divN_case2(zero, plusNat(timesNat(suc(X), suc(Y)), Z), false) -> suc(zero)
+686. modN_case2(divN(suc(suc(X)), suc(zero)), suc(zero), false) -> modN(divN(suc(X), suc(zero)), suc(zero))
+687. upt_case1(suc(suc(X)), suc(suc(Y)), ltNat(X, Y)) -> upt(suc(suc(X)), suc(suc(Y)))
+688. upt(suc(suc(zero)), suc(suc(zero))) -> nil
+689. cons(suc(zero), nil) -> upt(suc(zero), suc(suc(zero)))
+690. upt(suc(suc(suc(X))), suc(suc(zero))) -> nil
+691. upt_case1(suc(suc(X)), suc(suc(zero)), true) -> cons(suc(suc(X)), nil)
+692. upt(suc(timesNat(suc(X), suc(suc(zero)))), suc(suc(zero))) -> nil
+693. upt(timesNat(suc(suc(X)), suc(suc(zero))), suc(suc(zero))) -> nil
+694. upt(plusNat(suc(suc(suc(X))), Y), suc(suc(zero))) -> nil
+695. upt(suc(suc(divN_case2(X, Y, false))), suc(suc(zero))) -> nil
+696. map(fn_Nat_Nat(X), upt(suc(zero), suc(suc(zero)))) -> cons(eval_Nat_Nat(X, suc(zero)), nil)
+697. opIndex(upt(zero, suc(suc(zero))), suc(suc(X))) -> opIndex(nil, X)
+698. divN_case2(suc(suc(X)), suc(suc(Y)), ltNat(X, Y)) -> divN(suc(suc(X)), suc(suc(Y)))
+699. divN(suc(suc(zero)), suc(suc(zero))) -> suc(zero)
+700. divN(suc(suc(zero)), suc(suc(suc(X)))) -> zero
+701. suc(divN(suc(X), suc(suc(zero)))) -> divN(suc(suc(suc(X))), suc(suc(zero)))
+702. divN(suc(suc(suc(zero))), suc(suc(zero))) -> suc(zero)
+703. divN(suc(suc(suc(suc(zero)))), suc(suc(zero))) -> suc(suc(zero))
+704. divN(suc(suc(zero)), suc(timesNat(suc(X), suc(suc(zero))))) -> zero
+705. divN(suc(suc(zero)), timesNat(suc(suc(X)), suc(suc(zero)))) -> zero
+706. divN(suc(suc(suc(suc(suc(zero))))), suc(suc(zero))) -> suc(suc(zero))
+707. divN(suc(suc(zero)), plusNat(suc(suc(suc(X))), Y)) -> zero
+708. divN(suc(suc(zero)), suc(suc(divN_case2(X, Y, false)))) -> zero
+709. modN_case2(suc(suc(X)), suc(suc(Y)), ltNat(X, Y)) -> modN(suc(suc(X)), suc(suc(Y)))
+710. modN(suc(suc(zero)), suc(suc(zero))) -> zero
+711. gcdN(suc(suc(zero)), suc(suc(zero))) -> suc(suc(zero))
+712. lcmN(suc(suc(zero)), suc(suc(zero))) -> suc(suc(zero))
+713. modN(suc(suc(zero)), suc(suc(suc(X)))) -> suc(suc(zero))
+714. modN(suc(suc(suc(X))), suc(suc(zero))) -> modN(suc(X), suc(suc(zero)))
+715. gcdN(suc(suc(suc(X))), suc(suc(zero))) -> gcdN(suc(X), suc(suc(zero)))
+716. modN(suc(suc(zero)), suc(timesNat(suc(X), suc(suc(zero))))) -> suc(suc(zero))
+717. modN(suc(suc(zero)), timesNat(suc(suc(X)), suc(suc(zero)))) -> suc(suc(zero))
+718. gcdN(suc(suc(zero)), suc(suc(suc(X)))) = gcdN(suc(X), suc(suc(zero)))
+719. modN(suc(suc(zero)), plusNat(suc(suc(suc(X))), Y)) -> suc(suc(zero))
+720. modN(suc(suc(zero)), suc(suc(divN_case2(X, Y, false)))) -> suc(suc(zero))
+721. divN(suc(suc(zero)), timesNat(suc(suc(zero)), suc(suc(suc(X))))) -> zero
+722. divN(suc(suc(zero)), suc(timesNat(suc(suc(zero)), suc(suc(X))))) -> zero
+723. divN(suc(suc(zero)), suc(suc(timesNat(suc(suc(zero)), suc(X))))) -> zero
+724. minusNat(plusNat(X, plusNat(suc(X), zero)), Y) -> minusNat(timesNat(suc(suc(zero)), suc(X)), suc(Y))
+725. minusNat(X, plusNat(Y, plusNat(suc(Y), zero))) -> minusNat(suc(X), timesNat(suc(suc(zero)), suc(Y)))
+726. ltNat(plusNat(X, plusNat(suc(X), zero)), Y) -> ltNat(timesNat(suc(suc(zero)), suc(X)), suc(Y))
+727. ltNat(X, plusNat(Y, plusNat(suc(Y), zero))) -> ltNat(suc(X), timesNat(suc(suc(zero)), suc(Y)))
+728. eqNat(plusNat(X, plusNat(suc(X), zero)), Y) -> eqNat(timesNat(suc(suc(zero)), suc(X)), suc(Y))
+729. eqNat(X, plusNat(Y, plusNat(suc(Y), zero))) -> eqNat(suc(X), timesNat(suc(suc(zero)), suc(Y)))
+730. modN(zero, timesNat(divN(suc(suc(X)), suc(zero)), suc(zero))) -> zero
+731. divN(zero, timesNat(divN(suc(suc(X)), suc(zero)), suc(zero))) -> zero
+732. lcmN(timesNat(divN(suc(suc(X)), suc(zero)), suc(zero)), zero) -> zero
+733. upt(timesNat(timesNat(suc(suc(X)), suc(zero)), suc(zero)), suc(zero)) -> nil
+734. divN(suc(zero), timesNat(timesNat(suc(suc(X)), suc(zero)), suc(zero))) -> zero
+735. minusNat(zero, divN(timesNat(suc(suc(X)), suc(zero)), suc(zero))) -> zero
+736. ltNat(zero, divN(timesNat(suc(suc(X)), suc(zero)), suc(zero))) -> true
+737. ltNat(divN(timesNat(suc(suc(X)), suc(zero)), suc(zero)), zero) -> false
+738. eqNat(zero, divN(timesNat(suc(suc(X)), suc(zero)), suc(zero))) -> false
+739. eqNat(divN(timesNat(suc(suc(X)), suc(zero)), suc(zero)), zero) -> false
+740. upt(divN(timesNat(suc(suc(X)), suc(zero)), suc(zero)), zero) -> nil
+741. modN(zero, divN(timesNat(suc(suc(X)), suc(zero)), suc(zero))) -> zero
+742. divN(zero, divN(timesNat(suc(suc(X)), suc(zero)), suc(zero))) -> zero
+743. lcmN(divN(timesNat(suc(suc(X)), suc(zero)), suc(zero)), zero) -> zero
+744. modN(zero, timesNat(timesNat(suc(X), suc(suc(zero))), suc(zero))) -> zero
+745. divN(zero, timesNat(timesNat(suc(X), suc(suc(zero))), suc(zero))) -> zero
+746. lcmN(timesNat(timesNat(suc(X), suc(suc(zero))), suc(zero)), zero) -> zero
+747. upt(timesNat(timesNat(suc(X), suc(suc(zero))), suc(zero)), suc(zero)) -> nil
+748. divN(suc(zero), timesNat(timesNat(suc(X), suc(suc(zero))), suc(zero))) -> zero
+749. minusNat(zero, divN(timesNat(suc(X), suc(suc(zero))), suc(zero))) -> zero
+750. ltNat(zero, divN(timesNat(suc(X), suc(suc(zero))), suc(zero))) -> true
+751. ltNat(divN(timesNat(suc(X), suc(suc(zero))), suc(zero)), zero) -> false
+752. eqNat(zero, divN(timesNat(suc(X), suc(suc(zero))), suc(zero))) -> false
+753. eqNat(divN(timesNat(suc(X), suc(suc(zero))), suc(zero)), zero) -> false
+754. upt(divN(timesNat(suc(X), suc(suc(zero))), suc(zero)), zero) -> nil
+755. modN(zero, divN(timesNat(suc(X), suc(suc(zero))), suc(zero))) -> zero
+756. divN(zero, divN(timesNat(suc(X), suc(suc(zero))), suc(zero))) -> zero
+757. lcmN(divN(timesNat(suc(X), suc(suc(zero))), suc(zero)), zero) -> zero
+758. modN_case2(suc(suc(zero)), suc(timesNat(suc(X), suc(suc(zero)))), false) -> zero
+759. modN_case2(suc(suc(zero)), timesNat(suc(suc(X)), suc(suc(zero))), false) -> zero
+760. equals(prop_lcm_upt(X, zero, suc(?), zero), false) -> false
+761. upt(timesNat(suc(suc(suc(X))), suc(zero)), suc(suc(zero))) -> nil
+762. upt(timesNat(suc(suc(zero)), suc(suc(suc(X)))), suc(suc(zero))) -> nil
+763. upt(suc(timesNat(suc(suc(zero)), suc(suc(X)))), suc(suc(zero))) -> nil
+764. upt(suc(suc(timesNat(suc(suc(zero)), suc(X)))), suc(suc(zero))) -> nil
+765. divN(suc(suc(zero)), timesNat(suc(suc(suc(X))), suc(zero))) -> zero
+766. minusNat(zero, divN(suc(suc(suc(X))), suc(suc(zero)))) -> zero
+767. ltNat(zero, divN(suc(suc(suc(X))), suc(suc(zero)))) -> true
+768. ltNat(divN(suc(suc(suc(X))), suc(suc(zero))), zero) -> false
+769. eqNat(zero, divN(suc(suc(suc(X))), suc(suc(zero)))) -> false
+770. eqNat(divN(suc(suc(suc(X))), suc(suc(zero))), zero) -> false
+771. upt(divN(suc(suc(suc(X))), suc(suc(zero))), zero) -> nil
+772. modN(zero, divN(suc(suc(suc(X))), suc(suc(zero)))) -> zero
+773. divN(zero, divN(suc(suc(suc(X))), suc(suc(zero)))) -> zero
+774. lcmN(divN(suc(suc(suc(X))), suc(suc(zero))), zero) -> zero
+775. timesNat(plusNat(timesNat(suc(X), suc(zero)), Y), zero) -> timesNat(plusNat(timesNat(X, suc(zero)), Y), zero)
+776. modN_case1(X, divN(suc(suc(Y)), suc(zero)), false) -> modN(X, divN(suc(suc(Y)), suc(zero)))
+777. gcdN_case1(divN(suc(suc(X)), suc(zero)), Y, false) -> gcdN(Y, divN(suc(suc(X)), suc(zero)))
+778. divN_case1(X, divN(suc(suc(Y)), suc(zero)), false) -> divN(X, divN(suc(suc(Y)), suc(zero)))
+779. modN(suc(timesNat(suc(X), suc(Y))), suc(zero)) -> modN(timesNat(suc(X), suc(Y)), suc(zero))
+780. minusNat(suc(timesNat(X, suc(suc(zero)))), Y) -> minusNat(timesNat(suc(X), suc(suc(zero))), suc(Y))
+781. minusNat(suc(X), timesNat(suc(Y), suc(suc(zero)))) -> minusNat(X, suc(timesNat(Y, suc(suc(zero)))))
+782. ltNat(suc(timesNat(X, suc(suc(zero)))), Y) -> ltNat(timesNat(suc(X), suc(suc(zero))), suc(Y))
+783. ltNat(suc(X), timesNat(suc(Y), suc(suc(zero)))) -> ltNat(X, suc(timesNat(Y, suc(suc(zero)))))
+784. eqNat(suc(timesNat(X, suc(suc(zero)))), Y) -> eqNat(timesNat(suc(X), suc(suc(zero))), suc(Y))
+785. eqNat(suc(X), timesNat(suc(Y), suc(suc(zero)))) -> eqNat(X, suc(timesNat(Y, suc(suc(zero)))))
+786. modN(zero, plusNat(plusNat(plusNat(suc(X), Y), Z), W)) -> zero
+787. modN(zero, plusNat(plusNat(divN_case2(X, Y, false), Z), W)) -> zero
+788. divN(zero, plusNat(plusNat(plusNat(suc(X), Y), Z), W)) -> zero
+789. divN(zero, plusNat(plusNat(divN_case2(X, Y, false), Z), W)) -> zero
+790. modN(minusNat(X, plusNat(Y, Z)), plusNat(suc(Y), Z)) -> modN_case2(suc(X), plusNat(suc(Y), Z), false)
+791. map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, map(Y, Z))) -> map(fn_Nat_Nat(fn_const_Nat_Nat(X)), map(Y, cons(?, Z)))
+792. map(fn_Nat_Nat(fn_const_Nat_Nat(X)), map(Y, cons(Z, W))) ~> map(fn_Nat_Nat(fn_const_Nat_Nat(X)), map(Y, cons(?, W)))
+793. opIndex(map(X, upt(suc(zero), suc(suc(Y)))), zero) -> app(X, suc(zero))
+794. eqNat(app(X, zero), app(X, suc(zero))) -> prop_lcm_upt(X, zero, suc(suc(?)), suc(zero))
+795. prop_lcm_upt(X, zero, suc(suc(Y)), suc(zero)) ~> prop_lcm_upt(X, zero, suc(suc(?)), suc(zero))
+796. opIndex(upt(suc(zero), plusNat(suc(X), Y)), Z) -> opIndex(upt(zero, plusNat(suc(X), Y)), suc(Z))
+797. opIndex(upt(suc(zero), divN_case2(X, Y, false)), Z) -> opIndex(upt(zero, divN_case2(X, Y, false)), suc(Z))
+798. opIndex(map(X, upt(suc(zero), suc(Y))), Z) -> opIndex(map(X, upt(zero, suc(Y))), suc(Z))
+799. modN(suc(zero), plusNat(timesNat(suc(X), suc(suc(zero))), Y)) -> suc(zero)
+800. opIndex(upt(zero, plusNat(suc(suc(X)), Y)), suc(zero)) -> suc(zero)
+801. modN(suc(zero), timesNat(plusNat(suc(suc(X)), Y), suc(zero))) -> suc(zero)
+802. modN(suc(zero), timesNat(suc(divN_case2(X, Y, false)), suc(zero))) -> suc(zero)
+803. lcmN_case1(timesNat(suc(suc(suc(zero))), suc(suc(suc(zero)))), zero, false) -> zero
+804. divN(timesNat(suc(X), modN(Y, suc(X))), gcdN(Y, suc(X))) -> lcmN_case1(suc(X), modN(Y, suc(X)), false)
+805. divN_case2(divN(minusNat(X, Y), Y), Z, false) = suc(divN(minusNat(divN_case2(X, Y, false), suc(Z)), Z))
+806. minusNat(zero, plusNat(plusNat(timesNat(suc(X), suc(zero)), Y), Z)) -> zero
+807. modN_case2(suc(zero), plusNat(plusNat(suc(suc(X)), Y), Z), false) -> zero
+808. modN_case2(suc(zero), plusNat(suc(divN_case2(X, Y, false)), Z), false) -> zero
+809. ltNat(zero, plusNat(plusNat(timesNat(suc(X), suc(zero)), Y), Z)) -> true
+810. ltNat(plusNat(plusNat(timesNat(suc(X), suc(zero)), Y), Z), zero) -> false
+811. eqNat(zero, plusNat(plusNat(timesNat(suc(X), suc(zero)), Y), Z)) -> false
+812. eqNat(plusNat(plusNat(timesNat(suc(X), suc(zero)), Y), Z), zero) -> false
+813. minusNat(suc(zero), timesNat(suc(X), plusNat(suc(suc(Y)), Z))) -> zero
+814. minusNat(suc(zero), timesNat(suc(X), suc(divN_case2(Y, Z, false)))) -> zero
+815. ltNat(timesNat(suc(X), plusNat(suc(suc(Y)), Z)), suc(zero)) -> false
+816. ltNat(timesNat(suc(X), suc(divN_case2(Y, Z, false))), suc(zero)) -> false
+817. ltNat(suc(zero), timesNat(suc(X), plusNat(suc(suc(Y)), Z))) -> true
+818. ltNat(suc(zero), timesNat(suc(X), suc(divN_case2(Y, Z, false)))) -> true
+819. eqNat(timesNat(suc(X), plusNat(suc(suc(Y)), Z)), suc(zero)) -> false
+820. eqNat(timesNat(suc(X), suc(divN_case2(Y, Z, false))), suc(zero)) -> false
+821. eqNat(suc(zero), timesNat(suc(X), plusNat(suc(suc(Y)), Z))) -> false
+822. eqNat(suc(zero), timesNat(suc(X), suc(divN_case2(Y, Z, false)))) -> false
+823. upt(timesNat(timesNat(suc(X), suc(Y)), suc(Z)), zero) -> nil
+824. upt(timesNat(suc(X), timesNat(suc(Y), suc(Z))), zero) -> nil
+825. lcmN(timesNat(timesNat(suc(X), suc(Y)), suc(Z)), zero) -> zero
+826. lcmN(timesNat(suc(X), timesNat(suc(Y), suc(Z))), zero) -> zero
+827. modN(zero, timesNat(timesNat(suc(X), suc(Y)), suc(Z))) -> zero
+828. modN(zero, timesNat(suc(X), timesNat(suc(Y), suc(Z)))) -> zero
+829. divN(zero, timesNat(timesNat(suc(X), suc(Y)), suc(Z))) -> zero
+830. divN(zero, timesNat(suc(X), timesNat(suc(Y), suc(Z)))) -> zero
+831. upt_case1(suc(zero), timesNat(suc(suc(X)), suc(zero)), true) -> upt(suc(zero), timesNat(suc(suc(X)), suc(zero)))
+832. upt_case1(zero, divN(suc(suc(X)), suc(zero)), true) -> upt(zero, divN(suc(suc(X)), suc(zero)))
+833. divN_case2(divN(suc(suc(X)), suc(zero)), suc(zero), false) -> suc(divN(divN(suc(X), suc(zero)), suc(zero)))
+834. modN(divN(suc(suc(suc(X))), suc(zero)), suc(zero)) -> modN(divN(suc(suc(X)), suc(zero)), suc(zero))
+835. opIndex(upt(zero, suc(zero)), timesNat(suc(X), suc(zero))) -> opIndex(nil, timesNat(X, suc(zero)))
+836. map(fn_Nat_Nat(fn_id_Nat_Nat), cons(X, upt(zero, suc(zero)))) -> cons(X, upt(zero, suc(zero)))
+837. upt_case1(suc(suc(zero)), suc(suc(suc(X))), true) -> upt(suc(suc(zero)), suc(suc(suc(X))))
+838. map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, cons(Y, Z))) ~> map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, cons(?, Z)))
+839. opIndex(X, plusNat(divN(minusNat(Y, Z), Z), W)) = opIndex(cons(?, X), plusNat(divN_case2(Y, Z, false), W))
+840. opIndex(cons(X, Y), plusNat(divN_case2(Z, W, false), V)) ~> opIndex(cons(?, Y), plusNat(divN_case2(Z, W, false), V))
+841. eval_Nat_Nat(X, plusNat(divN(minusNat(Y, Z), Z), W)) = eval_Nat_Nat(fn_case_Nat_Nat(?, X), plusNat(divN_case2(Y, Z, false), W))
+842. eval_Nat_Nat(fn_case_Nat_Nat(X, Y), plusNat(divN_case2(Z, W, false), V)) ~> eval_Nat_Nat(fn_case_Nat_Nat(?, Y), plusNat(divN_case2(Z, W, false), V))
+843. eval_Nat_Nat(fn_case_Nat_Nat(?, fn_const_Nat_Nat(X)), plusNat(divN_case2(Y, Z, false), W)) -> X
+844. opIndex(map(X, Y), divN(minusNat(Z, W), W)) = opIndex(map(X, cons(?, Y)), divN_case2(Z, W, false))
+845. opIndex(map(X, cons(Y, Z)), divN_case2(W, V, false)) ~> opIndex(map(X, cons(?, Z)), divN_case2(W, V, false))
+846. opIndex(nil, divN(minusNat(X, Y), Y)) = opIndex(upt(zero, suc(zero)), divN_case2(X, Y, false))
+847. opIndex(map(X, cons(?, nil)), divN_case2(Y, Z, false)) -> opIndex(nil, minusNat(divN_case2(Y, Z, false), suc(zero)))
+848. opIndex(upt(zero, timesNat(suc(suc(X)), suc(zero))), suc(zero)) -> suc(zero)
+849. opIndex(upt(zero, timesNat(suc(X), suc(suc(zero)))), suc(zero)) -> suc(zero)
+850. modN(suc(zero), timesNat(timesNat(suc(suc(X)), suc(zero)), suc(zero))) -> suc(zero)
+851. modN(suc(zero), timesNat(timesNat(suc(X), suc(suc(zero))), suc(zero))) -> suc(zero)
+852. divN_case2(suc(suc(zero)), suc(timesNat(suc(X), suc(suc(zero)))), false) -> suc(zero)
+853. divN_case2(suc(suc(zero)), timesNat(suc(suc(X)), suc(suc(zero))), false) -> suc(zero)
+854. opIndex(upt(suc(zero), timesNat(suc(suc(X)), suc(zero))), zero) -> suc(zero)
+855. opIndex(upt(suc(suc(zero)), suc(suc(X))), Y) -> opIndex(upt(zero, suc(suc(X))), suc(suc(Y)))
+856. suc(divN(timesNat(suc(X), suc(Y)), suc(zero))) -> divN(suc(timesNat(suc(X), suc(Y))), suc(zero))
+857. upt_case1(timesNat(suc(X), suc(Y)), suc(zero), true) -> cons(timesNat(suc(X), suc(Y)), nil)
+858. prop_lcm_upt(fn_Nat_Nat(fn_case_Nat_Nat(X, ?)), zero, suc(?), zero) = eqNat(X, X)
+859. prop_lcm_upt(fn_Nat_Nat(fn_case_Nat_Nat(X, Y)), zero, suc(?), zero) ~> prop_lcm_upt(fn_Nat_Nat(fn_case_Nat_Nat(X, ?)), zero, suc(?), zero)
+860. map(fn_Nat_Nat(X), map(Y, upt(zero, suc(zero)))) -> cons(eval_Nat_Nat(X, app(Y, zero)), nil)
+861. opIndex(upt(suc(X), Y), divN(minusNat(Z, W), W)) = opIndex(upt_case1(X, Y, true), divN_case2(Z, W, false))
+862. cons(eval_Nat_Nat(X, Y), map(fn_Nat_Nat(fn_case_Nat_Nat(Z, X)), W)) -> map(fn_Nat_Nat(fn_case_Nat_Nat(Z, X)), cons(suc(Y), W))
+863. cons(X, map(fn_Nat_Nat(fn_case_Nat_Nat(Y, fn_id_Nat_Nat)), Z)) -> map(fn_Nat_Nat(fn_case_Nat_Nat(Y, fn_id_Nat_Nat)), cons(suc(X), Z))
+864. cons(suc(X), map(fn_Nat_Nat(fn_case_Nat_Nat(Y, fn_suc_Nat_Nat)), Z)) -> map(fn_Nat_Nat(fn_case_Nat_Nat(Y, fn_suc_Nat_Nat)), cons(suc(X), Z))
+865. divN(plusNat(modN(X, suc(zero)), zero), gcdN(X, suc(zero))) -> lcmN_case1(suc(zero), modN(X, suc(zero)), false)
+866. modN_case2(suc(suc(zero)), plusNat(suc(suc(suc(X))), Y), false) -> zero
+867. divN(suc(suc(zero)), suc(suc(timesNat(suc(X), suc(Y))))) -> zero
+868. eval_Nat_Nat(fn_case_Nat_Nat(?, fn_suc_Nat_Nat), plusNat(divN_case2(X, Y, false), Z)) -> plusNat(divN_case2(X, Y, false), Z)
+869. divN_case1(zero, plusNat(divN(suc(suc(X)), suc(zero)), Y), false) -> zero
+870. modN_case1(zero, plusNat(divN(suc(suc(X)), suc(zero)), Y), false) -> zero
+871. modN_case2(zero, plusNat(divN(suc(suc(X)), suc(zero)), Y), false) -> zero
+872. minusNat(zero, timesNat(divN(suc(suc(X)), suc(zero)), suc(Y))) -> zero
+873. minusNat(zero, timesNat(suc(X), divN(suc(suc(Y)), suc(zero)))) -> zero
+874. ltNat(zero, timesNat(divN(suc(suc(X)), suc(zero)), suc(Y))) -> true
+875. ltNat(zero, timesNat(suc(X), divN(suc(suc(Y)), suc(zero)))) -> true
+876. ltNat(timesNat(divN(suc(suc(X)), suc(zero)), suc(Y)), zero) -> false
+877. ltNat(timesNat(suc(X), divN(suc(suc(Y)), suc(zero))), zero) -> false
+878. eqNat(zero, timesNat(divN(suc(suc(X)), suc(zero)), suc(Y))) -> false
+879. eqNat(zero, timesNat(suc(X), divN(suc(suc(Y)), suc(zero)))) -> false
+880. eqNat(timesNat(divN(suc(suc(X)), suc(zero)), suc(Y)), zero) -> false
+881. eqNat(timesNat(suc(X), divN(suc(suc(Y)), suc(zero))), zero) -> false
+882. upt(plusNat(divN(suc(suc(suc(X))), suc(zero)), Y), suc(zero)) -> nil
+883. divN(suc(zero), plusNat(divN(suc(suc(suc(X))), suc(zero)), Y)) -> zero
+884. modN_case2(suc(zero), plusNat(timesNat(suc(suc(X)), suc(zero)), Y), false) -> zero
+885. upt(timesNat(plusNat(suc(X), Y), suc(suc(zero))), suc(zero)) -> nil
+886. upt(timesNat(divN_case2(X, Y, false), suc(suc(zero))), suc(zero)) -> nil
+887. divN(suc(zero), timesNat(plusNat(suc(X), Y), suc(suc(zero)))) -> zero
+888. divN(suc(zero), timesNat(divN_case2(X, Y, false), suc(suc(zero)))) -> zero
+889. modN_case2(suc(suc(zero)), suc(suc(divN_case2(X, Y, false))), false) -> zero
+890. divN_case1(zero, divN(plusNat(suc(suc(X)), Y), suc(zero)), false) -> zero
+891. modN_case1(zero, divN(plusNat(suc(suc(X)), Y), suc(zero)), false) -> zero
+892. modN_case2(zero, divN(plusNat(suc(suc(X)), Y), suc(zero)), false) -> zero
+893. upt(divN(plusNat(suc(suc(suc(X))), Y), suc(zero)), suc(zero)) -> nil
+894. divN(suc(zero), divN(plusNat(suc(suc(suc(X))), Y), suc(zero))) -> zero
+895. divN_case1(zero, divN(suc(divN_case2(X, Y, false)), suc(zero)), false) -> zero
+896. modN_case1(zero, divN(suc(divN_case2(X, Y, false)), suc(zero)), false) -> zero
+897. modN_case2(zero, divN(suc(divN_case2(X, Y, false)), suc(zero)), false) -> zero
+898. upt(divN(suc(suc(divN_case2(X, Y, false))), suc(zero)), suc(zero)) -> nil
+899. divN(suc(zero), divN(suc(suc(divN_case2(X, Y, false))), suc(zero))) -> zero
+900. upt(suc(suc(timesNat(suc(X), suc(Y)))), suc(suc(zero))) -> nil
+901. plusNat(suc(suc(suc(suc(suc(suc(zero)))))), zero) -> suc(suc(suc(suc(suc(suc(zero))))))
+902. timesNat(plusNat(X, timesNat(Y, suc(suc(X)))), zero) -> timesNat(timesNat(suc(Y), suc(suc(X))), zero)
+903. plusNat(suc(suc(suc(suc(X)))), timesNat(Y, X)) -> suc(suc(suc(suc(timesNat(suc(Y), X)))))
+904. divN(suc(suc(suc(suc(suc(zero))))), suc(zero)) -> suc(suc(suc(suc(suc(zero)))))
+905. timesNat(suc(suc(zero)), suc(suc(suc(suc(suc(zero)))))) -> suc(suc(suc(suc(suc(suc(suc(suc(suc(suc(zero))))))))))
+906. lcmN(suc(suc(suc(suc(suc(zero))))), suc(zero)) -> suc(suc(suc(suc(suc(zero)))))
+907. divN(suc(suc(suc(suc(suc(suc(zero)))))), suc(suc(zero))) -> suc(suc(suc(zero)))
+908. map(fn_Nat_Nat(fn_case_Nat_Nat(X, fn_id_Nat_Nat)), cons(suc(X), Y)) -> map(fn_Nat_Nat(fn_case_Nat_Nat(X, fn_id_Nat_Nat)), cons(zero, Y))
+909. prop_lcm_upt(X, zero, timesNat(suc(Y), suc(Z)), zero) -> prop_lcm_upt(X, zero, suc(?), zero)
+910. lcmN_case1(timesNat(suc(X), suc(Y)), Z, eqNat(Z, zero)) -> lcmN(timesNat(suc(X), suc(Y)), Z)
+911. divN_case2(suc(zero), plusNat(plusNat(suc(suc(X)), Y), Z), false) -> suc(zero)
+912. divN_case2(suc(zero), plusNat(suc(divN_case2(X, Y, false)), Z), false) -> suc(zero)
+913. suc(suc(suc(timesNat(X, suc(suc(suc(zero))))))) -> timesNat(suc(X), suc(suc(suc(zero))))
+914. upt(timesNat(suc(X), suc(suc(suc(zero)))), suc(suc(zero))) -> nil
+915. divN(suc(suc(zero)), timesNat(suc(X), suc(suc(suc(zero))))) -> zero
+916. modN(suc(suc(zero)), timesNat(suc(X), suc(suc(suc(zero))))) -> suc(suc(zero))
+917. suc(divN(divN(suc(suc(X)), suc(zero)), suc(zero))) -> divN(divN(suc(suc(suc(X))), suc(zero)), suc(zero))
+918. modN_case2(timesNat(suc(X), suc(suc(zero))), suc(suc(zero)), false) -> modN(timesNat(X, suc(suc(zero))), suc(suc(zero)))
+919. map(fn_Nat_Nat(fn_suc_Nat_Nat), cons(X, upt(zero, suc(zero)))) -> cons(suc(X), upt(suc(zero), suc(suc(zero))))
+920. divN(timesNat(plusNat(X, Y), zero), plusNat(suc(X), Y)) -> lcmN_case1(plusNat(suc(X), Y), zero, false)
+921. lcmN_case1(suc(suc(suc(suc(suc(zero))))), zero, false) -> zero
+922. modN(suc(suc(zero)), timesNat(suc(suc(zero)), suc(suc(suc(X))))) -> suc(suc(zero))
+923. modN(suc(suc(zero)), suc(timesNat(suc(suc(zero)), suc(suc(X))))) -> suc(suc(zero))
+924. modN(suc(suc(zero)), suc(suc(timesNat(suc(suc(zero)), suc(X))))) -> suc(suc(zero))
+925. opIndex(upt(zero, suc(suc(suc(X)))), suc(suc(zero))) -> suc(suc(zero))
+926. upt(timesNat(timesNat(suc(X), suc(zero)), suc(suc(zero))), suc(zero)) -> nil
+927. upt(timesNat(timesNat(suc(X), suc(suc(zero))), suc(suc(zero))), suc(zero)) -> nil
+928. divN(suc(zero), timesNat(timesNat(suc(X), suc(zero)), suc(suc(zero)))) -> zero
+929. divN(suc(zero), timesNat(timesNat(suc(X), suc(suc(zero))), suc(suc(zero)))) -> zero
+930. upt(timesNat(suc(suc(zero)), timesNat(suc(X), suc(suc(zero)))), suc(zero)) -> nil
+931. divN(suc(zero), timesNat(suc(suc(zero)), timesNat(suc(X), suc(suc(zero))))) -> zero
+932. upt(timesNat(timesNat(suc(X), suc(suc(zero))), suc(suc(zero))), suc(suc(zero))) -> nil
+933. divN(suc(suc(zero)), timesNat(timesNat(suc(X), suc(suc(zero))), suc(suc(zero)))) -> zero
+934. modN(suc(suc(zero)), timesNat(suc(suc(suc(X))), suc(zero))) -> suc(suc(zero))
+935. modN_case2(suc(suc(zero)), timesNat(suc(X), suc(suc(suc(zero)))), false) -> zero
+936. upt(suc(timesNat(suc(X), suc(suc(suc(zero))))), suc(suc(zero))) -> nil
+937. divN(suc(suc(zero)), suc(timesNat(suc(X), suc(suc(suc(zero)))))) -> zero
+938. opIndex(upt(zero, suc(zero)), divN_case2(X, Y, false)) -> opIndex(nil, minusNat(divN_case2(X, Y, false), suc(zero)))
+939. timesNat(timesNat(plusNat(suc(X), Y), suc(zero)), zero) -> timesNat(timesNat(plusNat(X, Y), suc(zero)), zero)
+940. gcdN(suc(zero), suc(suc(timesNat(suc(X), suc(Y))))) -> gcdN(suc(zero), suc(timesNat(suc(X), suc(Y))))
+941. gcdN(timesNat(suc(X), suc(Y)), suc(zero)) -> gcdN(suc(zero), suc(timesNat(suc(X), suc(Y))))
+942. gcdN(suc(zero), plusNat(suc(suc(suc(X))), Y)) -> gcdN(suc(zero), plusNat(suc(suc(X)), Y))
+943. eval_Nat_Nat(fn_case_Nat_Nat(?, fn_id_Nat_Nat), timesNat(suc(X), suc(Y))) -> minusNat(timesNat(suc(X), suc(Y)), suc(zero))
+944. divN_case1(zero, plusNat(plusNat(plusNat(suc(X), Y), Z), W), false) -> zero
+945. divN_case1(zero, plusNat(plusNat(divN_case2(X, Y, false), Z), W), false) -> zero
+946. modN_case1(zero, plusNat(plusNat(plusNat(suc(X), Y), Z), W), false) -> zero
+947. modN_case1(zero, plusNat(plusNat(divN_case2(X, Y, false), Z), W), false) -> zero
+948. modN_case2(zero, plusNat(plusNat(plusNat(suc(X), Y), Z), W), false) -> zero
+949. modN_case2(zero, plusNat(plusNat(divN_case2(X, Y, false), Z), W), false) -> zero
+950. minusNat(zero, timesNat(plusNat(plusNat(suc(X), Y), Z), suc(W))) -> zero
+951. minusNat(zero, timesNat(plusNat(suc(X), Y), plusNat(suc(Z), W))) -> zero
+952. minusNat(zero, timesNat(plusNat(divN_case2(X, Y, false), Z), suc(W))) -> zero
+953. minusNat(zero, timesNat(plusNat(suc(X), Y), divN_case2(Z, W, false))) -> zero
+954. minusNat(zero, timesNat(suc(X), plusNat(plusNat(suc(Y), Z), W))) -> zero
+955. minusNat(zero, timesNat(divN_case2(X, Y, false), plusNat(suc(Z), W))) -> zero
+956. minusNat(zero, timesNat(suc(X), plusNat(divN_case2(Y, Z, false), W))) -> zero
+957. minusNat(zero, timesNat(divN_case2(X, Y, false), divN_case2(Z, W, false))) -> zero
+958. ltNat(zero, timesNat(plusNat(plusNat(suc(X), Y), Z), suc(W))) -> true
+959. ltNat(zero, timesNat(plusNat(suc(X), Y), plusNat(suc(Z), W))) -> true
+960. ltNat(zero, timesNat(plusNat(divN_case2(X, Y, false), Z), suc(W))) -> true
+961. ltNat(zero, timesNat(plusNat(suc(X), Y), divN_case2(Z, W, false))) -> true
+962. ltNat(zero, timesNat(suc(X), plusNat(plusNat(suc(Y), Z), W))) -> true
+963. ltNat(zero, timesNat(divN_case2(X, Y, false), plusNat(suc(Z), W))) -> true
+964. ltNat(zero, timesNat(suc(X), plusNat(divN_case2(Y, Z, false), W))) -> true
+965. ltNat(zero, timesNat(divN_case2(X, Y, false), divN_case2(Z, W, false))) -> true
+966. ltNat(timesNat(plusNat(plusNat(suc(X), Y), Z), suc(W)), zero) -> false
+967. ltNat(timesNat(plusNat(suc(X), Y), plusNat(suc(Z), W)), zero) -> false
+968. ltNat(timesNat(plusNat(divN_case2(X, Y, false), Z), suc(W)), zero) -> false
+969. ltNat(timesNat(suc(X), plusNat(plusNat(suc(Y), Z), W)), zero) -> false
+970. ltNat(timesNat(divN_case2(X, Y, false), plusNat(suc(Z), W)), zero) -> false
+971. ltNat(timesNat(suc(X), plusNat(divN_case2(Y, Z, false), W)), zero) -> false
+972. eqNat(zero, timesNat(plusNat(plusNat(suc(X), Y), Z), suc(W))) -> false
+973. eqNat(zero, timesNat(plusNat(suc(X), Y), plusNat(suc(Z), W))) -> false
+974. eqNat(zero, timesNat(plusNat(divN_case2(X, Y, false), Z), suc(W))) -> false
+975. eqNat(zero, timesNat(plusNat(suc(X), Y), divN_case2(Z, W, false))) -> false
+976. eqNat(zero, timesNat(suc(X), plusNat(plusNat(suc(Y), Z), W))) -> false
+977. eqNat(zero, timesNat(divN_case2(X, Y, false), plusNat(suc(Z), W))) -> false
+978. eqNat(zero, timesNat(suc(X), plusNat(divN_case2(Y, Z, false), W))) -> false
+979. eqNat(zero, timesNat(divN_case2(X, Y, false), divN_case2(Z, W, false))) -> false
+980. eqNat(timesNat(plusNat(plusNat(suc(X), Y), Z), suc(W)), zero) -> false
+981. eqNat(timesNat(plusNat(suc(X), Y), plusNat(suc(Z), W)), zero) -> false
+982. eqNat(timesNat(plusNat(divN_case2(X, Y, false), Z), suc(W)), zero) -> false
+983. eqNat(timesNat(suc(X), plusNat(plusNat(suc(Y), Z), W)), zero) -> false
+984. eqNat(timesNat(divN_case2(X, Y, false), plusNat(suc(Z), W)), zero) -> false
+985. eqNat(timesNat(suc(X), plusNat(divN_case2(Y, Z, false), W)), zero) -> false
+986. minusNat(zero, plusNat(timesNat(plusNat(suc(X), Y), suc(Z)), W)) -> zero
+987. minusNat(zero, plusNat(timesNat(suc(X), plusNat(suc(Y), Z)), W)) -> zero
+988. minusNat(zero, plusNat(timesNat(divN_case2(X, Y, false), suc(Z)), W)) -> zero
+989. minusNat(zero, plusNat(timesNat(suc(X), divN_case2(Y, Z, false)), W)) -> zero
+990. ltNat(zero, plusNat(timesNat(plusNat(suc(X), Y), suc(Z)), W)) -> true
+991. ltNat(zero, plusNat(timesNat(suc(X), plusNat(suc(Y), Z)), W)) -> true
+992. ltNat(zero, plusNat(timesNat(divN_case2(X, Y, false), suc(Z)), W)) -> true
+993. ltNat(zero, plusNat(timesNat(suc(X), divN_case2(Y, Z, false)), W)) -> true
+994. ltNat(plusNat(timesNat(plusNat(suc(X), Y), suc(Z)), W), zero) -> false
+995. ltNat(plusNat(timesNat(suc(X), plusNat(suc(Y), Z)), W), zero) -> false
+996. ltNat(plusNat(timesNat(divN_case2(X, Y, false), suc(Z)), W), zero) -> false
+997. ltNat(plusNat(timesNat(suc(X), divN_case2(Y, Z, false)), W), zero) -> false
+998. eqNat(zero, plusNat(timesNat(plusNat(suc(X), Y), suc(Z)), W)) -> false
+999. eqNat(zero, plusNat(timesNat(suc(X), plusNat(suc(Y), Z)), W)) -> false
+1000. eqNat(zero, plusNat(timesNat(divN_case2(X, Y, false), suc(Z)), W)) -> false
+1001. eqNat(zero, plusNat(timesNat(suc(X), divN_case2(Y, Z, false)), W)) -> false
+1002. eqNat(plusNat(timesNat(plusNat(suc(X), Y), suc(Z)), W), zero) -> false
+1003. eqNat(plusNat(timesNat(suc(X), plusNat(suc(Y), Z)), W), zero) -> false
+1004. eqNat(plusNat(timesNat(divN_case2(X, Y, false), suc(Z)), W), zero) -> false
+1005. eqNat(plusNat(timesNat(suc(X), divN_case2(Y, Z, false)), W), zero) -> false
+1006. minusNat(zero, plusNat(plusNat(timesNat(suc(X), suc(Y)), Z), W)) -> zero
+1007. ltNat(zero, plusNat(plusNat(timesNat(suc(X), suc(Y)), Z), W)) -> true
+1008. eqNat(zero, plusNat(plusNat(timesNat(suc(X), suc(Y)), Z), W)) -> false
+1009. ltNat(plusNat(plusNat(timesNat(suc(X), suc(Y)), Z), W), zero) -> false
+1010. eqNat(plusNat(plusNat(timesNat(suc(X), suc(Y)), Z), W), zero) -> false
+1011. ltNat(timesNat(plusNat(suc(X), Y), divN_case2(Z, W, false)), zero) -> false
+1012. ltNat(timesNat(divN_case2(X, Y, false), divN_case2(Z, W, false)), zero) -> false
+1013. eqNat(timesNat(plusNat(suc(X), Y), divN_case2(Z, W, false)), zero) -> false
+1014. eqNat(timesNat(divN_case2(X, Y, false), divN_case2(Z, W, false)), zero) -> false
+1015. opIndex(map(X, upt(zero, suc(suc(Y)))), suc(zero)) -> app(X, suc(zero))
+1016. prop_lcm_upt(X, suc(zero), suc(suc(Y)), zero) -> prop_lcm_upt(X, zero, suc(suc(?)), suc(zero))
+1017. plusNat(divN(minusNat(X, Y), Y), Z) = eval_Nat_Nat(fn_case_Nat_Nat(?, fn_id_Nat_Nat), plusNat(divN_case2(X, Y, false), Z))
+1018. divN_case2(suc(suc(zero)), plusNat(suc(suc(suc(X))), Y), false) -> suc(zero)
+1019. minusNat(plusNat(divN_case2(X, Y, false), Z), suc(zero)) -> plusNat(minusNat(divN_case2(X, Y, false), suc(zero)), Z)
+1020. gcdN(zero, plusNat(timesNat(suc(X), suc(Y)), Z)) -> plusNat(timesNat(suc(X), suc(Y)), Z)
+1021. opIndex(map(?, cons(?, nil)), divN_case2(X, Y, false)) = opIndex(nil, divN(minusNat(X, Y), Y))
+1022. opIndex(map(X, cons(?, nil)), divN_case2(Y, Z, false)) ~> opIndex(map(?, cons(?, nil)), divN_case2(Y, Z, false))
+1023. divN_case1(plusNat(divN(suc(suc(X)), suc(zero)), Y), zero, false) -> suc(zero)
+1024. divN_case2(zero, plusNat(divN(suc(suc(X)), suc(zero)), Y), false) -> suc(zero)
+1025. modN(suc(zero), plusNat(divN(suc(suc(suc(X))), suc(zero)), Y)) -> suc(zero)
+1026. divN_case2(suc(zero), plusNat(timesNat(suc(suc(X)), suc(zero)), Y), false) -> suc(zero)
+1027. modN(suc(zero), timesNat(plusNat(suc(X), Y), suc(suc(zero)))) -> suc(zero)
+1028. modN(suc(zero), timesNat(divN_case2(X, Y, false), suc(suc(zero)))) -> suc(zero)
+1029. divN_case2(suc(suc(zero)), suc(suc(divN_case2(X, Y, false))), false) -> suc(zero)
+1030. divN_case2(zero, divN(plusNat(suc(suc(X)), Y), suc(zero)), false) -> suc(zero)
+1031. divN_case1(divN(plusNat(suc(suc(X)), Y), suc(zero)), zero, false) -> suc(zero)
+1032. modN(suc(zero), divN(plusNat(suc(suc(suc(X))), Y), suc(zero))) -> suc(zero)
+1033. divN_case2(zero, divN(suc(divN_case2(X, Y, false)), suc(zero)), false) -> suc(zero)
+1034. divN_case1(divN(suc(divN_case2(X, Y, false)), suc(zero)), zero, false) -> suc(zero)
+1035. modN(suc(zero), divN(suc(suc(divN_case2(X, Y, false))), suc(zero))) -> suc(zero)
+1036. implies(ltNat(X, zero), eqNat(app(Y, zero), opIndex(nil, X))) -> prop_lcm_upt(Y, X, zero, zero)
+1037. prop_lcm_upt(X, zero, zero, zero) -> true
+1038. prop_lcm_upt(X, suc(Y), zero, zero) -> true
+1039. prop_lcm_upt(X, plusNat(suc(Y), Z), zero, zero) -> true
+1040. prop_lcm_upt(X, divN_case2(Y, Z, false), zero, zero) -> true
+1041. prop_lcm_upt(X, timesNat(suc(Y), suc(Z)), zero, zero) -> true
+1042. prop_lcm_upt(X, plusNat(plusNat(suc(Y), Z), W), zero, zero) -> true
+1043. prop_lcm_upt(X, plusNat(divN_case2(Y, Z, false), W), zero, zero) -> true
+1044. prop_lcm_upt(X, divN(suc(suc(Y)), suc(zero)), zero, zero) -> true
+1045. prop_lcm_upt(X, timesNat(plusNat(suc(Y), Z), suc(W)), zero, zero) -> true
+1046. prop_lcm_upt(X, timesNat(suc(Y), plusNat(suc(Z), W)), zero, zero) -> true
+1047. prop_lcm_upt(X, timesNat(divN_case2(Y, Z, false), suc(W)), zero, zero) -> true
+1048. prop_lcm_upt(X, timesNat(suc(Y), divN_case2(Z, W, false)), zero, zero) -> true
+1049. prop_lcm_upt(X, plusNat(timesNat(suc(Y), suc(Z)), W), zero, zero) -> true
+1050. timesNat(suc(suc(suc(suc(suc(suc(zero)))))), suc(zero)) -> suc(suc(suc(suc(suc(suc(zero))))))
+1051. opIndex(cons(X, Y), divN(suc(suc(Z)), suc(zero))) -> opIndex(Y, divN(suc(Z), suc(zero)))
+1052. eval_Nat_Nat(fn_case_Nat_Nat(X, Y), divN(suc(suc(Z)), suc(zero))) -> eval_Nat_Nat(Y, divN(suc(Z), suc(zero)))
+1053. opIndex(map(X, cons(?, Y)), divN_case2(Z, W, false)) -> opIndex(map(X, Y), minusNat(divN_case2(Z, W, false), suc(zero)))
+1054. lcmN(suc(zero), suc(suc(suc(suc(zero))))) -> suc(suc(suc(suc(zero))))
+1055. modN(timesNat(suc(suc(suc(suc(suc(zero))))), suc(suc(zero))), suc(zero)) -> zero
+1056. opIndex(map(X, map(Y, upt(zero, suc(Z)))), zero) -> app(X, app(Y, zero))
+1057. lcmN_case1(suc(suc(suc(suc(suc(suc(zero)))))), zero, false) -> zero
+1058. lcmN_case1(X, plusNat(suc(Y), Z), opOr(eqNat(X, zero), false)) -> lcmN(X, plusNat(suc(Y), Z))
+1059. lcmN_case1(X, divN_case2(Y, Z, false), opOr(eqNat(X, zero), false)) -> lcmN(X, divN_case2(Y, Z, false))
+1060. upt(plusNat(plusNat(timesNat(suc(X), suc(zero)), Y), Z), zero) -> nil
+1061. lcmN(plusNat(plusNat(timesNat(suc(X), suc(zero)), Y), Z), zero) -> zero
+1062. divN(suc(zero), suc(timesNat(plusNat(suc(X), Y), suc(Z)))) -> zero
+1063. divN(suc(zero), suc(timesNat(suc(X), plusNat(suc(Y), Z)))) -> zero
+1064. divN(suc(zero), suc(timesNat(divN_case2(X, Y, false), suc(Z)))) -> zero
+1065. divN(suc(zero), suc(timesNat(suc(X), divN_case2(Y, Z, false)))) -> zero
+1066. upt(suc(timesNat(plusNat(suc(X), Y), suc(Z))), suc(zero)) -> nil
+1067. upt(suc(timesNat(suc(X), plusNat(suc(Y), Z))), suc(zero)) -> nil
+1068. upt(suc(timesNat(divN_case2(X, Y, false), suc(Z))), suc(zero)) -> nil
+1069. upt(suc(timesNat(suc(X), divN_case2(Y, Z, false))), suc(zero)) -> nil
+1070. divN(suc(zero), plusNat(suc(timesNat(suc(X), suc(Y))), Z)) -> zero
+1071. upt(plusNat(suc(timesNat(suc(X), suc(Y))), Z), suc(zero)) -> nil
+1072. upt(plusNat(timesNat(plusNat(suc(X), Y), suc(zero)), Z), zero) -> nil
+1073. upt(plusNat(timesNat(divN_case2(X, Y, false), suc(zero)), Z), zero) -> nil
+1074. upt(timesNat(plusNat(suc(X), Y), suc(suc(Z))), suc(zero)) -> nil
+1075. upt(timesNat(suc(X), plusNat(suc(suc(Y)), Z)), suc(zero)) -> nil
+1076. upt(timesNat(divN_case2(X, Y, false), suc(suc(Z))), suc(zero)) -> nil
+1077. upt(timesNat(suc(X), suc(divN_case2(Y, Z, false))), suc(zero)) -> nil
+1078. divN(suc(zero), timesNat(plusNat(suc(X), Y), suc(suc(Z)))) -> zero
+1079. divN(suc(zero), timesNat(suc(X), plusNat(suc(suc(Y)), Z))) -> zero
+1080. divN(suc(zero), timesNat(divN_case2(X, Y, false), suc(suc(Z)))) -> zero
+1081. divN(suc(zero), timesNat(suc(X), suc(divN_case2(Y, Z, false)))) -> zero
+1082. minusNat(suc(zero), timesNat(plusNat(suc(X), Y), suc(suc(Z)))) -> zero
+1083. minusNat(suc(zero), timesNat(divN_case2(X, Y, false), suc(suc(Z)))) -> zero
+1084. ltNat(timesNat(plusNat(suc(X), Y), suc(suc(Z))), suc(zero)) -> false
+1085. ltNat(timesNat(divN_case2(X, Y, false), suc(suc(Z))), suc(zero)) -> false
+1086. ltNat(suc(zero), timesNat(plusNat(suc(X), Y), suc(suc(Z)))) -> true
+1087. ltNat(suc(zero), timesNat(divN_case2(X, Y, false), suc(suc(Z)))) -> true
+1088. eqNat(timesNat(plusNat(suc(X), Y), suc(suc(Z))), suc(zero)) -> false
+1089. eqNat(timesNat(divN_case2(X, Y, false), suc(suc(Z))), suc(zero)) -> false
+1090. eqNat(suc(zero), timesNat(plusNat(suc(X), Y), suc(suc(Z)))) -> false
+1091. eqNat(suc(zero), timesNat(divN_case2(X, Y, false), suc(suc(Z)))) -> false
+1092. divN(timesNat(suc(suc(X)), suc(zero)), gcdN(suc(X), suc(zero))) -> lcmN(suc(suc(X)), suc(zero))
+1093. upt(plusNat(timesNat(suc(X), suc(suc(Y))), Z), suc(zero)) -> nil
+1094. divN(suc(zero), plusNat(timesNat(suc(X), suc(suc(Y))), Z)) -> zero
+1095. lcmN_case1(zero, plusNat(timesNat(suc(X), suc(Y)), Z), false) -> zero
+1096. upt_case1(divN(suc(suc(X)), suc(zero)), suc(zero), true) -> cons(divN(suc(suc(X)), suc(zero)), nil)
+1097. gcdN(divN(suc(suc(suc(X))), suc(zero)), suc(zero)) -> gcdN(divN(suc(suc(X)), suc(zero)), suc(zero))
+1098. gcdN(divN(suc(suc(X)), suc(zero)), suc(zero)) -> gcdN(suc(zero), divN(suc(suc(suc(X))), suc(zero)))
+1099. modN_case2(timesNat(suc(X), suc(suc(zero))), suc(zero), false) -> modN(timesNat(suc(X), suc(suc(zero))), suc(zero))
+1100. divN_case2(timesNat(suc(X), suc(suc(zero))), suc(zero), false) -> divN(timesNat(suc(X), suc(suc(zero))), suc(zero))
+1101. upt_case1(suc(zero), timesNat(suc(X), suc(suc(zero))), true) -> upt(suc(zero), timesNat(suc(X), suc(suc(zero))))
+1102. gcdN(suc(zero), suc(timesNat(suc(X), suc(suc(zero))))) -> gcdN(suc(zero), timesNat(suc(X), suc(suc(zero))))
+1103. timesNat(timesNat(timesNat(suc(X), suc(zero)), suc(zero)), zero) -> timesNat(timesNat(timesNat(X, suc(zero)), suc(zero)), zero)
+1104. timesNat(timesNat(suc(X), suc(suc(suc(zero)))), zero) -> timesNat(timesNat(X, suc(suc(suc(zero)))), zero)
+1105. divN_case2(timesNat(suc(X), suc(suc(zero))), suc(suc(zero)), false) -> suc(divN(timesNat(X, suc(suc(zero))), suc(suc(zero))))
+1106. modN(suc(timesNat(suc(X), suc(suc(zero)))), suc(suc(zero))) -> modN(suc(timesNat(X, suc(suc(zero)))), suc(suc(zero)))
+1107. modN(timesNat(suc(suc(X)), suc(suc(zero))), suc(suc(zero))) -> modN(timesNat(suc(X), suc(suc(zero))), suc(suc(zero)))
+1108. modN(plusNat(X, timesNat(Y, suc(X))), suc(zero)) -> modN_case2(timesNat(suc(Y), suc(X)), suc(zero), false)
+1109. modN_case2(timesNat(suc(suc(suc(zero))), suc(suc(suc(zero)))), suc(zero), false) -> zero
+1110. modN_case2(timesNat(suc(suc(suc(zero))), suc(suc(suc(suc(zero))))), suc(zero), false) -> zero
+1111. plusNat(plusNat(suc(X), Y), plusNat(plusNat(X, Y), zero)) -> suc(timesNat(suc(suc(zero)), plusNat(X, Y)))
+1112. modN(suc(zero), timesNat(timesNat(suc(X), suc(zero)), suc(suc(zero)))) -> suc(zero)
+1113. modN(suc(zero), timesNat(timesNat(suc(X), suc(suc(zero))), suc(suc(zero)))) -> suc(zero)
+1114. modN(suc(zero), timesNat(suc(suc(zero)), timesNat(suc(X), suc(suc(zero))))) -> suc(zero)
+1115. divN_case2(suc(suc(zero)), timesNat(suc(X), suc(suc(suc(zero)))), false) -> suc(zero)
+1116. opIndex(upt(suc(zero), timesNat(suc(X), suc(suc(zero)))), zero) -> suc(zero)
+1117. modN_case1(plusNat(timesNat(suc(X), suc(zero)), Y), zero, false) -> plusNat(timesNat(suc(X), suc(zero)), Y)
+1118. gcdN(zero, timesNat(plusNat(suc(X), Y), suc(zero))) -> timesNat(plusNat(suc(X), Y), suc(zero))
+1119. gcdN(zero, timesNat(divN_case2(X, Y, false), suc(zero))) -> timesNat(divN_case2(X, Y, false), suc(zero))
+1120. gcdN(suc(zero), suc(timesNat(suc(X), suc(suc(Y))))) -> gcdN(suc(zero), timesNat(suc(X), suc(suc(Y))))
+1121. map(fn_Nat_Nat(fn_case_Nat_Nat(suc(X), fn_suc_Nat_Nat)), cons(suc(X), Y)) -> map(fn_Nat_Nat(fn_case_Nat_Nat(suc(X), fn_suc_Nat_Nat)), cons(zero, Y))
+1122. divN_case2(zero, plusNat(plusNat(plusNat(suc(X), Y), Z), W), false) -> suc(zero)
+1123. divN_case2(zero, plusNat(plusNat(divN_case2(X, Y, false), Z), W), false) -> suc(zero)
+1124. divN_case1(plusNat(plusNat(plusNat(suc(X), Y), Z), W), zero, false) -> suc(zero)
+1125. divN_case1(plusNat(plusNat(divN_case2(X, Y, false), Z), W), zero, false) -> suc(zero)
+1126. opIndex(map(X, upt(zero, suc(suc(zero)))), suc(suc(Y))) -> opIndex(nil, Y)
+1127. prop_lcm_upt(X, suc(suc(Y)), suc(suc(zero)), zero) -> prop_lcm_upt(X, Y, zero, zero)
+1128. minusNat(plusNat(timesNat(suc(X), suc(zero)), Y), suc(Z)) -> minusNat(plusNat(timesNat(X, suc(zero)), Y), Z)
+1129. minusNat(plusNat(suc(X), Y), timesNat(suc(Z), suc(zero))) -> minusNat(plusNat(X, Y), timesNat(Z, suc(zero)))
+1130. minusNat(timesNat(suc(X), suc(zero)), plusNat(suc(Y), Z)) -> minusNat(timesNat(X, suc(zero)), plusNat(Y, Z))
+1131. minusNat(suc(X), plusNat(timesNat(suc(Y), suc(zero)), Z)) -> minusNat(X, plusNat(timesNat(Y, suc(zero)), Z))
+1132. ltNat(plusNat(timesNat(suc(X), suc(zero)), Y), suc(Z)) -> ltNat(plusNat(timesNat(X, suc(zero)), Y), Z)
+1133. ltNat(plusNat(suc(X), Y), timesNat(suc(Z), suc(zero))) -> ltNat(plusNat(X, Y), timesNat(Z, suc(zero)))
+1134. ltNat(timesNat(suc(X), suc(zero)), plusNat(suc(Y), Z)) -> ltNat(timesNat(X, suc(zero)), plusNat(Y, Z))
+1135. ltNat(suc(X), plusNat(timesNat(suc(Y), suc(zero)), Z)) -> ltNat(X, plusNat(timesNat(Y, suc(zero)), Z))
+1136. eqNat(plusNat(timesNat(suc(X), suc(zero)), Y), suc(Z)) -> eqNat(plusNat(timesNat(X, suc(zero)), Y), Z)
+1137. eqNat(plusNat(suc(X), Y), timesNat(suc(Z), suc(zero))) -> eqNat(plusNat(X, Y), timesNat(Z, suc(zero)))
+1138. eqNat(timesNat(suc(X), suc(zero)), plusNat(suc(Y), Z)) -> eqNat(timesNat(X, suc(zero)), plusNat(Y, Z))
+1139. eqNat(suc(X), plusNat(timesNat(suc(Y), suc(zero)), Z)) -> eqNat(X, plusNat(timesNat(Y, suc(zero)), Z))
+1140. map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, upt(suc(Y), Z))) -> map(fn_Nat_Nat(fn_const_Nat_Nat(X)), upt_case1(Y, Z, true))
+1141. modN(suc(suc(zero)), suc(suc(timesNat(suc(X), suc(Y))))) -> suc(suc(zero))
+1142. upt(timesNat(divN(suc(suc(X)), suc(zero)), suc(Y)), zero) -> nil
+1143. upt(timesNat(suc(X), divN(suc(suc(Y)), suc(zero))), zero) -> nil
+1144. lcmN(timesNat(divN(suc(suc(X)), suc(zero)), suc(Y)), zero) -> zero
+1145. lcmN(timesNat(suc(X), divN(suc(suc(Y)), suc(zero))), zero) -> zero
+1146. opIndex(upt(zero, plusNat(timesNat(suc(X), suc(zero)), Y)), zero) -> zero
+1147. divN_case1(zero, timesNat(timesNat(suc(X), suc(zero)), suc(Y)), false) -> zero
+1148. divN_case1(zero, timesNat(suc(X), timesNat(suc(Y), suc(zero))), false) -> zero
+1149. modN_case1(zero, timesNat(timesNat(suc(X), suc(zero)), suc(Y)), false) -> zero
+1150. modN_case1(zero, timesNat(suc(X), timesNat(suc(Y), suc(zero))), false) -> zero
+1151. modN_case2(zero, timesNat(timesNat(suc(X), suc(zero)), suc(Y)), false) -> zero
+1152. modN_case2(zero, timesNat(suc(X), timesNat(suc(Y), suc(zero))), false) -> zero
+1153. modN_case2(suc(zero), plusNat(timesNat(suc(X), suc(suc(zero))), Y), false) -> zero
+1154. upt(plusNat(timesNat(timesNat(suc(X), suc(zero)), suc(zero)), Y), zero) -> nil
+1155. upt(suc(timesNat(timesNat(suc(X), suc(zero)), suc(Y))), suc(zero)) -> nil
+1156. upt(suc(timesNat(suc(X), timesNat(suc(Y), suc(zero)))), suc(zero)) -> nil
+1157. upt(timesNat(timesNat(suc(X), suc(zero)), suc(suc(Y))), suc(zero)) -> nil
+1158. upt(timesNat(suc(X), timesNat(suc(suc(Y)), suc(zero))), suc(zero)) -> nil
+1159. upt(timesNat(suc(X), timesNat(suc(Y), suc(suc(zero)))), suc(zero)) -> nil
+1160. divN(suc(zero), suc(timesNat(timesNat(suc(X), suc(zero)), suc(Y)))) -> zero
+1161. divN(suc(zero), suc(timesNat(suc(X), timesNat(suc(Y), suc(zero))))) -> zero
+1162. divN(suc(zero), timesNat(timesNat(suc(X), suc(zero)), suc(suc(Y)))) -> zero
+1163. divN(suc(zero), timesNat(suc(X), timesNat(suc(suc(Y)), suc(zero)))) -> zero
+1164. divN(suc(zero), timesNat(suc(X), timesNat(suc(Y), suc(suc(zero))))) -> zero
+1165. minusNat(suc(zero), timesNat(timesNat(suc(X), suc(zero)), suc(suc(Y)))) -> zero
+1166. minusNat(suc(zero), timesNat(suc(X), timesNat(suc(suc(Y)), suc(zero)))) -> zero
+1167. minusNat(suc(zero), timesNat(suc(X), timesNat(suc(Y), suc(suc(zero))))) -> zero
+1168. minusNat(suc(zero), plusNat(timesNat(suc(X), suc(suc(zero))), zero)) -> zero
+1169. ltNat(timesNat(timesNat(suc(X), suc(zero)), suc(suc(Y))), suc(zero)) -> false
+1170. ltNat(timesNat(suc(X), timesNat(suc(suc(Y)), suc(zero))), suc(zero)) -> false
+1171. upt(suc(timesNat(suc(X), suc(suc(Y)))), suc(suc(zero))) -> nil
+1172. ltNat(timesNat(suc(X), timesNat(suc(Y), suc(suc(zero)))), suc(zero)) -> false
+1173. ltNat(plusNat(timesNat(suc(X), suc(suc(zero))), zero), suc(zero)) -> false
+1174. ltNat(suc(zero), timesNat(timesNat(suc(X), suc(zero)), suc(suc(Y)))) -> true
+1175. ltNat(suc(zero), timesNat(suc(X), timesNat(suc(suc(Y)), suc(zero)))) -> true
+1176. divN(suc(suc(zero)), suc(timesNat(suc(X), suc(suc(Y))))) -> zero
+1177. ltNat(suc(zero), timesNat(suc(X), timesNat(suc(Y), suc(suc(zero))))) -> true
+1178. ltNat(suc(zero), plusNat(timesNat(suc(X), suc(suc(zero))), zero)) -> true
+1179. eqNat(timesNat(timesNat(suc(X), suc(zero)), suc(suc(Y))), suc(zero)) -> false
+1180. eqNat(timesNat(suc(X), timesNat(suc(suc(Y)), suc(zero))), suc(zero)) -> false
+1181. eqNat(timesNat(suc(X), timesNat(suc(Y), suc(suc(zero)))), suc(zero)) -> false
+1182. eqNat(plusNat(timesNat(suc(X), suc(suc(zero))), zero), suc(zero)) -> false
+1183. eqNat(suc(zero), timesNat(timesNat(suc(X), suc(zero)), suc(suc(Y)))) -> false
+1184. eqNat(suc(zero), timesNat(suc(X), timesNat(suc(suc(Y)), suc(zero)))) -> false
+1185. eqNat(suc(zero), timesNat(suc(X), timesNat(suc(Y), suc(suc(zero))))) -> false
+1186. eqNat(suc(zero), plusNat(timesNat(suc(X), suc(suc(zero))), zero)) -> false
+1187. opIndex(upt(zero, timesNat(plusNat(suc(X), Y), suc(zero))), zero) -> zero
+1188. opIndex(upt(zero, timesNat(divN_case2(X, Y, false), suc(zero))), zero) -> zero
+1189. lcmN_case1(zero, timesNat(plusNat(suc(X), Y), suc(zero)), false) -> zero
+1190. lcmN_case1(zero, timesNat(divN_case2(X, Y, false), suc(zero)), false) -> zero
+1191. modN_case2(suc(zero), timesNat(plusNat(suc(suc(X)), Y), suc(zero)), false) -> zero
+1192. modN_case2(suc(zero), timesNat(suc(divN_case2(X, Y, false)), suc(zero)), false) -> zero
+1193. minusNat(zero, minusNat(timesNat(suc(X), suc(suc(Y))), suc(zero))) -> zero
+1194. ltNat(zero, minusNat(timesNat(suc(X), suc(suc(Y))), suc(zero))) -> true
+1195. ltNat(minusNat(timesNat(suc(X), suc(suc(Y))), suc(zero)), zero) -> false
+1196. eqNat(zero, minusNat(timesNat(suc(X), suc(suc(Y))), suc(zero))) -> false
+1197. eqNat(minusNat(timesNat(suc(X), suc(suc(Y))), suc(zero)), zero) -> false
+1198. upt(minusNat(timesNat(suc(X), suc(suc(Y))), suc(zero)), zero) -> nil
+1199. modN(zero, minusNat(timesNat(suc(X), suc(suc(Y))), suc(zero))) -> zero
+1200. divN(zero, minusNat(timesNat(suc(X), suc(suc(Y))), suc(zero))) -> zero
+1201. lcmN(minusNat(timesNat(suc(X), suc(suc(Y))), suc(zero)), zero) -> zero
+1202. minusNat(zero, divN(timesNat(suc(X), suc(suc(Y))), suc(zero))) -> zero
+1203. minusNat(zero, divN(suc(timesNat(suc(X), suc(Y))), suc(zero))) -> zero
+1204. ltNat(zero, divN(timesNat(suc(X), suc(suc(Y))), suc(zero))) -> true
+1205. ltNat(zero, divN(suc(timesNat(suc(X), suc(Y))), suc(zero))) -> true
+1206. ltNat(divN(timesNat(suc(X), suc(suc(Y))), suc(zero)), zero) -> false
+1207. ltNat(divN(suc(timesNat(suc(X), suc(Y))), suc(zero)), zero) -> false
+1208. eqNat(zero, divN(timesNat(suc(X), suc(suc(Y))), suc(zero))) -> false
+1209. eqNat(zero, divN(suc(timesNat(suc(X), suc(Y))), suc(zero))) -> false
+1210. eqNat(divN(timesNat(suc(X), suc(suc(Y))), suc(zero)), zero) -> false
+1211. eqNat(divN(suc(timesNat(suc(X), suc(Y))), suc(zero)), zero) -> false
+1212. upt(divN(timesNat(suc(X), suc(suc(Y))), suc(zero)), zero) -> nil
+1213. upt(divN(suc(timesNat(suc(X), suc(Y))), suc(zero)), zero) -> nil
+1214. modN(zero, divN(timesNat(suc(X), suc(suc(Y))), suc(zero))) -> zero
+1215. modN(zero, divN(suc(timesNat(suc(X), suc(Y))), suc(zero))) -> zero
+1216. divN(zero, divN(timesNat(suc(X), suc(suc(Y))), suc(zero))) -> zero
+1217. divN(zero, divN(suc(timesNat(suc(X), suc(Y))), suc(zero))) -> zero
+1218. lcmN(divN(timesNat(suc(X), suc(suc(Y))), suc(zero)), zero) -> zero
+1219. lcmN(divN(suc(timesNat(suc(X), suc(Y))), suc(zero)), zero) -> zero
+1220. upt(timesNat(suc(X), suc(suc(suc(Y)))), suc(suc(zero))) -> nil
+1221. upt(plusNat(suc(timesNat(suc(X), suc(suc(zero)))), Y), suc(suc(zero))) -> nil
+1222. upt(plusNat(timesNat(suc(suc(X)), suc(suc(zero))), Y), suc(suc(zero))) -> nil
+1223. divN(suc(suc(zero)), timesNat(suc(X), suc(suc(suc(Y))))) -> zero
+1224. divN(suc(suc(zero)), plusNat(suc(timesNat(suc(X), suc(suc(zero)))), Y)) -> zero
+1225. divN(suc(suc(zero)), plusNat(timesNat(suc(suc(X)), suc(suc(zero))), Y)) -> zero
+1226. modN_case2(plusNat(X, timesNat(Y, suc(X))), Z, false) = modN(minusNat(timesNat(suc(Y), suc(X)), suc(Z)), Z)
+1227. cons(X, map(fn_Nat_Nat(fn_case_Nat_Nat(Y, fn_const_Nat_Nat(X))), Z)) -> map(fn_Nat_Nat(fn_case_Nat_Nat(Y, fn_const_Nat_Nat(X))), cons(suc(?), Z))
+1228. map(fn_Nat_Nat(fn_case_Nat_Nat(X, fn_const_Nat_Nat(Y))), cons(suc(Z), W)) ~> map(fn_Nat_Nat(fn_case_Nat_Nat(X, fn_const_Nat_Nat(Y))), cons(suc(?), W))
+1229. lcmN_case1(suc(X), plusNat(plusNat(suc(Y), Z), W), false) -> lcmN(suc(X), plusNat(plusNat(suc(Y), Z), W))
+1230. lcmN_case1(suc(X), plusNat(divN_case2(Y, Z, false), W), false) -> lcmN(suc(X), plusNat(divN_case2(Y, Z, false), W))
+1231. lcmN_case1(plusNat(plusNat(suc(X), Y), Z), suc(W), false) -> lcmN(plusNat(plusNat(suc(X), Y), Z), suc(W))
+1232. lcmN_case1(plusNat(divN_case2(X, Y, false), Z), suc(W), false) -> lcmN(plusNat(divN_case2(X, Y, false), Z), suc(W))
+1233. lcmN_case1(plusNat(suc(X), Y), plusNat(suc(Z), W), false) -> lcmN(plusNat(suc(X), Y), plusNat(suc(Z), W))
+1234. lcmN_case1(divN_case2(X, Y, false), plusNat(suc(Z), W), false) -> lcmN(divN_case2(X, Y, false), plusNat(suc(Z), W))
+1235. lcmN_case1(plusNat(suc(X), Y), divN_case2(Z, W, false), false) -> lcmN(plusNat(suc(X), Y), divN_case2(Z, W, false))
+1236. lcmN_case1(divN_case2(X, Y, false), divN_case2(Z, W, false), false) -> lcmN(divN_case2(X, Y, false), divN_case2(Z, W, false))
+1237. modN(plusNat(X, plusNat(suc(X), zero)), suc(zero)) -> modN_case2(timesNat(suc(suc(zero)), suc(X)), suc(zero), false)
+1238. timesNat(plusNat(X, plusNat(suc(suc(X)), zero)), zero) -> timesNat(timesNat(suc(suc(zero)), suc(suc(X))), zero)
+1239. eqNat(X, X) = prop_lcm_upt(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), zero, suc(?), zero)
+1240. map(fn_Nat_Nat(fn_suc_Nat_Nat), cons(divN(minusNat(X, Y), Y), Z)) -> cons(divN_case2(X, Y, false), map(fn_Nat_Nat(fn_suc_Nat_Nat), Z))
+1241. divN(timesNat(suc(X), suc(zero)), gcdN(suc(zero), suc(suc(X)))) -> lcmN(suc(X), suc(zero))
+1242. modN(suc(zero), suc(timesNat(plusNat(suc(X), Y), suc(Z)))) -> suc(zero)
+1243. modN(suc(zero), suc(timesNat(suc(X), plusNat(suc(Y), Z)))) -> suc(zero)
+1244. modN(suc(zero), suc(timesNat(divN_case2(X, Y, false), suc(Z)))) -> suc(zero)
+1245. modN(suc(zero), suc(timesNat(suc(X), divN_case2(Y, Z, false)))) -> suc(zero)
+1246. modN(suc(zero), plusNat(suc(timesNat(suc(X), suc(Y))), Z)) -> suc(zero)
+1247. modN(suc(zero), timesNat(plusNat(suc(X), Y), suc(suc(Z)))) -> suc(zero)
+1248. modN(suc(zero), timesNat(suc(X), plusNat(suc(suc(Y)), Z))) -> suc(zero)
+1249. modN(suc(zero), timesNat(divN_case2(X, Y, false), suc(suc(Z)))) -> suc(zero)
+1250. modN(suc(zero), timesNat(suc(X), suc(divN_case2(Y, Z, false)))) -> suc(zero)
+1251. modN(suc(zero), plusNat(timesNat(suc(X), suc(suc(Y))), Z)) -> suc(zero)
+1252. gcdN(zero, timesNat(timesNat(suc(X), suc(zero)), suc(zero))) -> timesNat(timesNat(suc(X), suc(zero)), suc(zero))
+1253. suc(divN(timesNat(suc(X), suc(suc(zero))), suc(suc(zero)))) -> divN(timesNat(suc(suc(X)), suc(suc(zero))), suc(suc(zero)))
+1254. divN(suc(suc(zero)), divN(suc(suc(suc(suc(X)))), suc(zero))) -> zero
+1255. modN_case2(suc(suc(zero)), timesNat(suc(suc(zero)), suc(suc(suc(X)))), false) -> zero
+1256. modN_case2(suc(suc(zero)), suc(timesNat(suc(suc(zero)), suc(suc(X)))), false) -> zero
+1257. modN_case2(suc(suc(zero)), suc(suc(timesNat(suc(suc(zero)), suc(X)))), false) -> zero
+1258. upt(timesNat(divN(suc(suc(suc(X))), suc(zero)), suc(zero)), suc(zero)) -> nil
+1259. divN(suc(zero), timesNat(divN(suc(suc(suc(X))), suc(zero)), suc(zero))) -> zero
+1260. minusNat(zero, divN(divN(suc(suc(suc(X))), suc(zero)), suc(zero))) -> zero
+1261. ltNat(zero, divN(divN(suc(suc(suc(X))), suc(zero)), suc(zero))) -> true
+1262. ltNat(divN(divN(suc(suc(suc(X))), suc(zero)), suc(zero)), zero) -> false
+1263. eqNat(zero, divN(divN(suc(suc(suc(X))), suc(zero)), suc(zero))) -> false
+1264. eqNat(divN(divN(suc(suc(suc(X))), suc(zero)), suc(zero)), zero) -> false
+1265. upt(divN(divN(suc(suc(suc(X))), suc(zero)), suc(zero)), zero) -> nil
+1266. modN(zero, divN(divN(suc(suc(suc(X))), suc(zero)), suc(zero))) -> zero
+1267. divN(zero, divN(divN(suc(suc(suc(X))), suc(zero)), suc(zero))) -> zero
+1268. lcmN(divN(divN(suc(suc(suc(X))), suc(zero)), suc(zero)), zero) -> zero
+1269. upt(timesNat(suc(timesNat(suc(X), suc(suc(zero)))), suc(zero)), suc(zero)) -> nil
+1270. divN(suc(zero), timesNat(suc(timesNat(suc(X), suc(suc(zero)))), suc(zero))) -> zero
+1271. modN(minusNat(X, Y), suc(suc(suc(Y)))) -> modN_case2(suc(suc(suc(X))), suc(suc(suc(Y))), false)
+1272. modN_case2(suc(suc(suc(zero))), suc(suc(suc(suc(X)))), false) -> zero
+1273. opIndex(upt(zero, timesNat(timesNat(suc(X), suc(zero)), suc(zero))), zero) -> zero
+1274. lcmN_case1(zero, timesNat(timesNat(suc(X), suc(zero)), suc(zero)), false) -> zero
+1275. modN_case2(suc(zero), timesNat(timesNat(suc(suc(X)), suc(zero)), suc(zero)), false) -> zero
+1276. modN_case2(suc(zero), timesNat(timesNat(suc(X), suc(suc(zero))), suc(zero)), false) -> zero
+1277. divN_case1(zero, divN(timesNat(suc(suc(X)), suc(zero)), suc(zero)), false) -> zero
+1278. divN_case1(zero, divN(timesNat(suc(X), suc(suc(zero))), suc(zero)), false) -> zero
+1279. modN_case1(zero, divN(timesNat(suc(suc(X)), suc(zero)), suc(zero)), false) -> zero
+1280. modN_case1(zero, divN(timesNat(suc(X), suc(suc(zero))), suc(zero)), false) -> zero
+1281. modN_case2(zero, divN(timesNat(suc(suc(X)), suc(zero)), suc(zero)), false) -> zero
+1282. modN_case2(zero, divN(timesNat(suc(X), suc(suc(zero))), suc(zero)), false) -> zero
+1283. upt(divN(timesNat(suc(suc(suc(X))), suc(zero)), suc(zero)), suc(zero)) -> nil
+1284. upt(divN(suc(timesNat(suc(X), suc(suc(zero)))), suc(zero)), suc(zero)) -> nil
+1285. upt(divN(timesNat(suc(suc(X)), suc(suc(zero))), suc(zero)), suc(zero)) -> nil
+1286. divN(suc(zero), divN(timesNat(suc(suc(suc(X))), suc(zero)), suc(zero))) -> zero
+1287. divN(suc(zero), divN(suc(timesNat(suc(X), suc(suc(zero)))), suc(zero))) -> zero
+1288. divN(suc(zero), divN(timesNat(suc(suc(X)), suc(suc(zero))), suc(zero))) -> zero
+1289. modN_case2(suc(suc(zero)), timesNat(suc(suc(suc(X))), suc(zero)), false) -> zero
+1290. opIndex(cons(?, X), timesNat(suc(suc(zero)), suc(Y))) = opIndex(X, plusNat(Y, plusNat(suc(Y), zero)))
+1291. eval_Nat_Nat(fn_case_Nat_Nat(?, X), timesNat(suc(suc(zero)), suc(Y))) = eval_Nat_Nat(X, plusNat(Y, plusNat(suc(Y), zero)))
+1292. upt(divN(suc(suc(suc(suc(X)))), suc(zero)), suc(suc(zero))) -> nil
+1293. divN_case1(zero, divN(suc(suc(suc(X))), suc(suc(zero))), false) -> zero
+1294. modN_case1(zero, divN(suc(suc(suc(X))), suc(suc(zero))), false) -> zero
+1295. modN_case2(zero, divN(suc(suc(suc(X))), suc(suc(zero))), false) -> zero
+1296. modN(suc(suc(zero)), timesNat(timesNat(suc(X), suc(suc(zero))), suc(suc(zero)))) -> suc(suc(zero))
+1297. upt(timesNat(timesNat(suc(suc(zero)), suc(X)), suc(suc(zero))), suc(zero)) -> nil
+1298. divN(suc(zero), timesNat(timesNat(suc(suc(zero)), suc(X)), suc(suc(zero)))) -> zero
+1299. modN(suc(suc(zero)), suc(timesNat(suc(X), suc(suc(suc(zero)))))) -> suc(suc(zero))
+1300. modN(plusNat(suc(suc(suc(X))), Y), suc(suc(zero))) -> modN(plusNat(suc(X), Y), suc(suc(zero)))
+1301. modN(suc(suc(divN_case2(X, Y, false))), suc(suc(zero))) -> modN(divN_case2(X, Y, false), suc(suc(zero)))
+1302. map(fn_Nat_Nat(fn_const_Nat_Nat(X)), map(Y, map(Z, cons(W, nil)))) -> cons(X, nil)
+1303. suc(divN(minusNat(X, plusNat(Y, Z)), plusNat(suc(Y), Z))) -> divN_case2(suc(X), plusNat(suc(Y), Z), false)
+1304. upt(timesNat(plusNat(plusNat(suc(X), Y), Z), suc(W)), zero) -> nil
+1305. upt(timesNat(plusNat(suc(X), Y), plusNat(suc(Z), W)), zero) -> nil
+1306. upt(timesNat(plusNat(divN_case2(X, Y, false), Z), suc(W)), zero) -> nil
+1307. upt(timesNat(suc(X), plusNat(plusNat(suc(Y), Z), W)), zero) -> nil
+1308. upt(timesNat(divN_case2(X, Y, false), plusNat(suc(Z), W)), zero) -> nil
+1309. upt(timesNat(suc(X), plusNat(divN_case2(Y, Z, false), W)), zero) -> nil
+1310. lcmN(timesNat(plusNat(plusNat(suc(X), Y), Z), suc(W)), zero) -> zero
+1311. lcmN(timesNat(plusNat(suc(X), Y), plusNat(suc(Z), W)), zero) -> zero
+1312. lcmN(timesNat(plusNat(divN_case2(X, Y, false), Z), suc(W)), zero) -> zero
+1313. lcmN(timesNat(suc(X), plusNat(plusNat(suc(Y), Z), W)), zero) -> zero
+1314. lcmN(timesNat(divN_case2(X, Y, false), plusNat(suc(Z), W)), zero) -> zero
+1315. lcmN(timesNat(suc(X), plusNat(divN_case2(Y, Z, false), W)), zero) -> zero
+1316. upt(plusNat(timesNat(plusNat(suc(X), Y), suc(Z)), W), zero) -> nil
+1317. upt(plusNat(timesNat(suc(X), plusNat(suc(Y), Z)), W), zero) -> nil
+1318. upt(plusNat(timesNat(divN_case2(X, Y, false), suc(Z)), W), zero) -> nil
+1319. upt(plusNat(timesNat(suc(X), divN_case2(Y, Z, false)), W), zero) -> nil
+1320. lcmN(plusNat(timesNat(plusNat(suc(X), Y), suc(Z)), W), zero) -> zero
+1321. lcmN(plusNat(timesNat(suc(X), plusNat(suc(Y), Z)), W), zero) -> zero
+1322. lcmN(plusNat(timesNat(divN_case2(X, Y, false), suc(Z)), W), zero) -> zero
+1323. lcmN(plusNat(timesNat(suc(X), divN_case2(Y, Z, false)), W), zero) -> zero
+1324. upt(plusNat(plusNat(timesNat(suc(X), suc(Y)), Z), W), zero) -> nil
+1325. lcmN(plusNat(plusNat(timesNat(suc(X), suc(Y)), Z), W), zero) -> zero
+1326. modN(zero, plusNat(plusNat(timesNat(suc(X), suc(Y)), Z), W)) -> zero
+1327. divN(zero, plusNat(plusNat(timesNat(suc(X), suc(Y)), Z), W)) -> zero
+1328. minusNat(plusNat(X, timesNat(Y, suc(suc(X)))), Z) -> minusNat(timesNat(suc(Y), suc(suc(X))), suc(suc(Z)))
+1329. minusNat(X, plusNat(Y, timesNat(Z, suc(suc(Y))))) -> minusNat(suc(suc(X)), timesNat(suc(Z), suc(suc(Y))))
+1330. minusNat(suc(suc(zero)), timesNat(suc(X), suc(suc(suc(Y))))) -> zero
+1331. ltNat(plusNat(X, timesNat(Y, suc(suc(X)))), Z) -> ltNat(timesNat(suc(Y), suc(suc(X))), suc(suc(Z)))
+1332. ltNat(timesNat(suc(X), suc(suc(suc(Y)))), suc(suc(zero))) -> false
+1333. ltNat(X, plusNat(Y, timesNat(Z, suc(suc(Y))))) -> ltNat(suc(suc(X)), timesNat(suc(Z), suc(suc(Y))))
+1334. ltNat(suc(suc(zero)), timesNat(suc(X), suc(suc(suc(Y))))) -> true
+1335. eqNat(plusNat(X, timesNat(Y, suc(suc(X)))), Z) -> eqNat(timesNat(suc(Y), suc(suc(X))), suc(suc(Z)))
+1336. eqNat(timesNat(suc(X), suc(suc(suc(Y)))), suc(suc(zero))) -> false
+  (simplifying rules with respect to one another...)
+  (delete rule 67)
+  (delete rule 68)
+  (delete rule 118)
+  (delete rule 119)
+  (delete rule 120)
+  (delete rule 121)
+  (delete rule 153)
+  (delete rule 154)
+  (delete rule 155)
+  (delete rule 226)
+  (delete rule 236)
+  (delete rule 237)
+  (delete rule 254)
+  (delete rule 259)
+  (delete rule 260)
+  (delete rule 269)
+  (delete rule 279)
+  (delete rule 283)
+  (delete rule 284)
+  (delete rule 293)
+  (delete rule 294)
+  (delete rule 295)
+  (delete rule 296)
+  (delete rule 325)
+  (delete rule 338)
+  (delete rule 361)
+  (delete rule 362)
+  (delete rule 366)
+  (delete rule 367)
+  (delete rule 394)
+  (delete rule 418)
+  (delete rule 419)
+  (delete rule 420)
+1337. gcdN(divN_case2(X, Y, false), suc(zero)) -> gcdN(suc(zero), suc(divN_case2(X, Y, false)))
+  (delete rule 421)
+  (delete rule 422)
+  (delete rule 423)
+  (delete rule 424)
+  (delete rule 425)
+  (delete rule 426)
+  (delete rule 442)
+  (delete rule 443)
+  (delete rule 444)
+  (delete rule 445)
+  (delete rule 446)
+  (delete rule 486)
+  (delete rule 489)
+  (delete rule 491)
+  (delete rule 504)
+  (delete rule 505)
+  (delete rule 506)
+  (delete rule 507)
+  (delete rule 508)
+  (delete rule 510)
+  (delete rule 511)
+  (delete rule 512)
+  (delete rule 513)
+  (delete rule 514)
+  (delete rule 515)
+  (delete rule 516)
+  (delete rule 517)
+  (delete rule 553)
+  (delete rule 561)
+  (delete rule 564)
+1338. gcdN(suc(zero), timesNat(suc(suc(suc(X))), suc(zero))) -> gcdN(suc(zero), timesNat(suc(suc(X)), suc(zero)))
+  (delete rule 565)
+  (delete rule 567)
+  (delete rule 587)
+  (delete rule 588)
+  (delete rule 592)
+  (delete rule 624)
+  (delete rule 661)
+  (delete rule 662)
+  (delete rule 663)
+  (delete rule 664)
+  (delete rule 672)
+  (delete rule 673)
+  (delete rule 692)
+  (delete rule 704)
+  (delete rule 715)
+1339. gcdN(suc(suc(zero)), suc(suc(suc(suc(suc(X)))))) = gcdN(suc(X), suc(suc(zero)))
+  (delete rule 721)
+  (delete rule 722)
+  (delete rule 723)
+  (delete rule 732)
+  (delete rule 744)
+  (delete rule 745)
+  (delete rule 746)
+  (delete rule 749)
+  (delete rule 750)
+  (delete rule 751)
+  (delete rule 752)
+  (delete rule 753)
+  (delete rule 754)
+  (delete rule 755)
+  (delete rule 756)
+  (delete rule 757)
+  (delete rule 762)
+  (delete rule 763)
+  (delete rule 764)
+  (delete rule 793)
+  (delete rule 799)
+  (delete rule 806)
+  (delete rule 809)
+  (delete rule 810)
+  (delete rule 811)
+  (delete rule 812)
+  (delete rule 847)
+  (delete rule 885)
+  (delete rule 886)
+  (delete rule 887)
+  (delete rule 888)
+  (delete rule 914)
+  (delete rule 915)
+  (delete rule 924)
+  (delete rule 926)
+  (delete rule 928)
+  (delete rule 930)
+  (delete rule 931)
+  (delete rule 936)
+  (delete rule 937)
+  (delete rule 1027)
+  (delete rule 1028)
+  (delete rule 1060)
+  (delete rule 1061)
+  (delete rule 1072)
+  (delete rule 1073)
+  (delete rule 1097)
+1340. gcdN(suc(zero), divN(suc(suc(suc(suc(X)))), suc(zero))) -> gcdN(suc(zero), divN(suc(suc(suc(X))), suc(zero)))
+  (delete rule 1102)
+1341. eqNat(X, plusNat(Y, timesNat(Z, suc(suc(Y))))) -> eqNat(suc(suc(X)), timesNat(suc(Z), suc(suc(Y))))
+1342. eqNat(suc(suc(zero)), timesNat(suc(X), suc(suc(suc(Y))))) -> false
+1343. map(fn_Nat_Nat(fn_case_Nat_Nat(X, Y)), cons(zero, cons(Z, nil))) = cons(X, cons(eval_Nat_Nat(fn_case_Nat_Nat(X, Y), Z), nil))
+1344. upt(timesNat(plusNat(suc(X), Y), divN_case2(Z, W, false)), zero) -> nil
+1345. upt(timesNat(divN_case2(X, Y, false), divN_case2(Z, W, false)), zero) -> nil
+1346. lcmN(timesNat(plusNat(suc(X), Y), divN_case2(Z, W, false)), zero) -> zero
+1347. lcmN(timesNat(divN_case2(X, Y, false), divN_case2(Z, W, false)), zero) -> zero
+1348. modN(minusNat(divN_case2(X, Y, false), suc(Z)), Z) = modN_case2(minusNat(divN_case2(X, Y, false), suc(zero)), Z, false)
+1349. divN(timesNat(X, zero), suc(suc(suc(suc(X))))) -> lcmN_case1(suc(suc(suc(suc(X)))), zero, false)
+1350. opIndex(upt_case1(X, Y, true), timesNat(suc(Z), suc(zero))) -> opIndex(upt(suc(X), Y), timesNat(Z, suc(zero)))
+1351. modN_case1(X, plusNat(timesNat(suc(Y), suc(zero)), Z), false) -> modN(X, plusNat(timesNat(suc(Y), suc(zero)), Z))
+1352. gcdN_case1(plusNat(timesNat(suc(X), suc(zero)), Y), Z, false) -> gcdN(Z, plusNat(timesNat(suc(X), suc(zero)), Y))
+1353. divN_case1(X, plusNat(timesNat(suc(Y), suc(zero)), Z), false) -> divN(X, plusNat(timesNat(suc(Y), suc(zero)), Z))
+1354. modN(plusNat(plusNat(suc(suc(X)), Y), Z), suc(zero)) -> modN(plusNat(plusNat(suc(X), Y), Z), suc(zero))
+1355. modN(plusNat(suc(divN_case2(X, Y, false)), Z), suc(zero)) -> modN(plusNat(divN_case2(X, Y, false), Z), suc(zero))
+1356. modN_case1(timesNat(plusNat(suc(X), Y), suc(Z)), zero, false) -> timesNat(plusNat(suc(X), Y), suc(Z))
+1357. modN_case1(timesNat(suc(X), plusNat(suc(Y), Z)), zero, false) -> timesNat(suc(X), plusNat(suc(Y), Z))
+1358. modN_case1(timesNat(divN_case2(X, Y, false), suc(Z)), zero, false) -> timesNat(divN_case2(X, Y, false), suc(Z))
+1359. modN_case1(timesNat(suc(X), divN_case2(Y, Z, false)), zero, false) -> timesNat(suc(X), divN_case2(Y, Z, false))
+1360. modN_case1(plusNat(timesNat(suc(X), suc(Y)), Z), zero, false) -> plusNat(timesNat(suc(X), suc(Y)), Z)
+1361. gcdN(zero, timesNat(plusNat(suc(X), Y), suc(Z))) -> timesNat(plusNat(suc(X), Y), suc(Z))
+1362. gcdN(zero, timesNat(suc(X), plusNat(suc(Y), Z))) -> timesNat(suc(X), plusNat(suc(Y), Z))
+1363. gcdN(zero, timesNat(divN_case2(X, Y, false), suc(Z))) -> timesNat(divN_case2(X, Y, false), suc(Z))
+1364. gcdN(zero, timesNat(suc(X), divN_case2(Y, Z, false))) -> timesNat(suc(X), divN_case2(Y, Z, false))
+1365. map(fn_Nat_Nat(fn_id_Nat_Nat), cons(X, cons(Y, cons(Z, nil)))) -> cons(X, cons(Y, cons(Z, nil)))
+1366. map(fn_Nat_Nat(fn_id_Nat_Nat), cons(X, map(Y, cons(Z, nil)))) -> cons(X, map(Y, cons(Z, nil)))
+1367. divN_case1(timesNat(timesNat(suc(X), suc(zero)), suc(Y)), zero, false) -> suc(zero)
+1368. divN_case1(timesNat(suc(X), timesNat(suc(Y), suc(zero))), zero, false) -> suc(zero)
+1369. divN_case2(zero, timesNat(timesNat(suc(X), suc(zero)), suc(Y)), false) -> suc(zero)
+1370. divN_case2(zero, timesNat(suc(X), timesNat(suc(Y), suc(zero))), false) -> suc(zero)
+1371. divN_case2(suc(zero), plusNat(timesNat(suc(X), suc(suc(zero))), Y), false) -> suc(zero)
+1372. modN(suc(zero), suc(timesNat(timesNat(suc(X), suc(zero)), suc(Y)))) -> suc(zero)
+1373. modN(suc(zero), suc(timesNat(suc(X), timesNat(suc(Y), suc(zero))))) -> suc(zero)
+1374. modN(suc(zero), timesNat(timesNat(suc(X), suc(zero)), suc(suc(Y)))) -> suc(zero)
+1375. modN(suc(zero), timesNat(suc(X), timesNat(suc(suc(Y)), suc(zero)))) -> suc(zero)
+1376. modN(suc(zero), timesNat(suc(X), timesNat(suc(Y), suc(suc(zero))))) -> suc(zero)
+1377. divN_case2(suc(zero), timesNat(plusNat(suc(suc(X)), Y), suc(zero)), false) -> suc(zero)
+1378. divN_case2(suc(zero), timesNat(suc(divN_case2(X, Y, false)), suc(zero)), false) -> suc(zero)
+1379. minusNat(plusNat(plusNat(X, timesNat(Y, suc(X))), Z), W) -> minusNat(plusNat(timesNat(suc(Y), suc(X)), Z), suc(W))
+1380. minusNat(X, plusNat(plusNat(Y, timesNat(Z, suc(Y))), W)) -> minusNat(suc(X), plusNat(timesNat(suc(Z), suc(Y)), W))
+1381. minusNat(suc(zero), plusNat(timesNat(suc(X), suc(suc(Y))), Z)) -> zero
+1382. ltNat(plusNat(plusNat(X, timesNat(Y, suc(X))), Z), W) -> ltNat(plusNat(timesNat(suc(Y), suc(X)), Z), suc(W))
+1383. ltNat(plusNat(timesNat(suc(X), suc(suc(Y))), Z), suc(zero)) -> false
+1384. ltNat(X, plusNat(plusNat(Y, timesNat(Z, suc(Y))), W)) -> ltNat(suc(X), plusNat(timesNat(suc(Z), suc(Y)), W))
+1385. ltNat(suc(zero), plusNat(timesNat(suc(X), suc(suc(Y))), Z)) -> true
+1386. eqNat(plusNat(plusNat(X, timesNat(Y, suc(X))), Z), W) -> eqNat(plusNat(timesNat(suc(Y), suc(X)), Z), suc(W))
+1387. eqNat(plusNat(timesNat(suc(X), suc(suc(Y))), Z), suc(zero)) -> false
+1388. eqNat(X, plusNat(plusNat(Y, timesNat(Z, suc(Y))), W)) -> eqNat(suc(X), plusNat(timesNat(suc(Z), suc(Y)), W))
+1389. eqNat(suc(zero), plusNat(timesNat(suc(X), suc(suc(Y))), Z)) -> false
+1390. lcmN_case1(timesNat(suc(suc(suc(zero))), suc(suc(suc(suc(zero))))), zero, false) -> zero
+1391. timesNat(timesNat(suc(suc(suc(zero))), suc(suc(suc(suc(suc(zero)))))), zero) -> zero
+1392. opIndex(map(X, upt(zero, timesNat(suc(Y), suc(Z)))), zero) -> app(X, zero)
+1393. opIndex(map(X, map(Y, upt(zero, suc(zero)))), suc(Z)) -> opIndex(nil, Z)
+1394. eqNat(eval_Nat_Nat(X, zero), eval_Nat_Nat(X, suc(zero))) -> prop_lcm_upt(fn_Nat_Nat(X), zero, suc(suc(?)), suc(zero))
+1395. prop_lcm_upt(fn_Nat_Nat(fn_id_Nat_Nat), zero, suc(suc(?)), suc(zero)) -> false
+1396. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (implies_2): implies(true, X) = X.
+Axiom 2 (opOr_1): opOr(false, X) = X.
+Axiom 3 (fn_id_Nat_Nat_1): eval_Nat_Nat(fn_id_Nat_Nat, X) = X.
+Axiom 4 (minusNat_1): minusNat(X, zero) = X.
+Axiom 5 (minusNat_3): minusNat(suc(X), suc(Y)) = minusNat(X, Y).
+Axiom 6 (ltNat_2): ltNat(zero, suc(X)) = true.
+Axiom 7 (ltNat_4): ltNat(suc(X), suc(Y)) = ltNat(X, Y).
+Axiom 8 (eqNat_1): eqNat(zero, zero) = true.
+Axiom 9 (eqNat_2): eqNat(zero, suc(X)) = false.
+Axiom 10 (eqNat_3): eqNat(suc(X), zero) = false.
+Axiom 11 (lcmN_2): lcmN_case1(X, Y, true) = zero.
+Axiom 12 (fn_Nat_Nat_1): app(fn_Nat_Nat(X), Y) = eval_Nat_Nat(X, Y).
+Axiom 13 (opIndex_1): opIndex(cons(X, Y), zero) = X.
+Axiom 14 (upt_2): upt_case1(X, Y, true) = cons(X, upt(suc(X), Y)).
+Axiom 15 (upt_3): upt(X, Y) = upt_case1(X, Y, ltNat(X, Y)).
+Axiom 16 (map_2): map(X, cons(Y, Z)) = cons(app(X, Y), map(X, Z)).
+Axiom 17 (lcmN_3): lcmN(X, Y) = lcmN_case1(X, Y, opOr(eqNat(X, zero), eqNat(Y, zero))).
+Axiom 18 (prop_lcm_upt_1): prop_lcm_upt(X, Y, Z, W) = implies(ltNat(Y, minusNat(Z, W)), eqNat(app(X, lcmN(W, Y)), opIndex(map(X, upt(W, Z)), Y))).
+
+Goal 1 (prop_lcm_upt): prop_lcm_upt(fn_Nat_Nat(X), Y, Z, W) = false.
+The goal is true when:
+  X = fn_id_Nat_Nat
+  Y = zero
+  Z = suc(suc(X))
+  W = suc(zero)
+
+Proof:
+  prop_lcm_upt(fn_Nat_Nat(fn_id_Nat_Nat), zero, suc(suc(X)), suc(zero))
+= { by axiom 18 (prop_lcm_upt_1) }
+  implies(ltNat(zero, minusNat(suc(suc(X)), suc(zero))), eqNat(app(fn_Nat_Nat(fn_id_Nat_Nat), lcmN(suc(zero), zero)), opIndex(map(fn_Nat_Nat(fn_id_Nat_Nat), upt(suc(zero), suc(suc(X)))), zero)))
+= { by axiom 15 (upt_3) }
+  implies(ltNat(zero, minusNat(suc(suc(X)), suc(zero))), eqNat(app(fn_Nat_Nat(fn_id_Nat_Nat), lcmN(suc(zero), zero)), opIndex(map(fn_Nat_Nat(fn_id_Nat_Nat), upt_case1(suc(zero), suc(suc(X)), ltNat(suc(zero), suc(suc(X))))), zero)))
+= { by axiom 7 (ltNat_4) }
+  implies(ltNat(zero, minusNat(suc(suc(X)), suc(zero))), eqNat(app(fn_Nat_Nat(fn_id_Nat_Nat), lcmN(suc(zero), zero)), opIndex(map(fn_Nat_Nat(fn_id_Nat_Nat), upt_case1(suc(zero), suc(suc(X)), ltNat(zero, suc(X)))), zero)))
+= { by axiom 6 (ltNat_2) }
+  implies(ltNat(zero, minusNat(suc(suc(X)), suc(zero))), eqNat(app(fn_Nat_Nat(fn_id_Nat_Nat), lcmN(suc(zero), zero)), opIndex(map(fn_Nat_Nat(fn_id_Nat_Nat), upt_case1(suc(zero), suc(suc(X)), true)), zero)))
+= { by axiom 14 (upt_2) }
+  implies(ltNat(zero, minusNat(suc(suc(X)), suc(zero))), eqNat(app(fn_Nat_Nat(fn_id_Nat_Nat), lcmN(suc(zero), zero)), opIndex(map(fn_Nat_Nat(fn_id_Nat_Nat), cons(suc(zero), upt(suc(suc(zero)), suc(suc(X))))), zero)))
+= { by axiom 16 (map_2) }
+  implies(ltNat(zero, minusNat(suc(suc(X)), suc(zero))), eqNat(app(fn_Nat_Nat(fn_id_Nat_Nat), lcmN(suc(zero), zero)), opIndex(cons(app(fn_Nat_Nat(fn_id_Nat_Nat), suc(zero)), map(fn_Nat_Nat(fn_id_Nat_Nat), upt(suc(suc(zero)), suc(suc(X))))), zero)))
+= { by axiom 13 (opIndex_1) }
+  implies(ltNat(zero, minusNat(suc(suc(X)), suc(zero))), eqNat(app(fn_Nat_Nat(fn_id_Nat_Nat), lcmN(suc(zero), zero)), app(fn_Nat_Nat(fn_id_Nat_Nat), suc(zero))))
+= { by axiom 5 (minusNat_3) }
+  implies(ltNat(zero, minusNat(suc(X), zero)), eqNat(app(fn_Nat_Nat(fn_id_Nat_Nat), lcmN(suc(zero), zero)), app(fn_Nat_Nat(fn_id_Nat_Nat), suc(zero))))
+= { by axiom 4 (minusNat_1) }
+  implies(ltNat(zero, suc(X)), eqNat(app(fn_Nat_Nat(fn_id_Nat_Nat), lcmN(suc(zero), zero)), app(fn_Nat_Nat(fn_id_Nat_Nat), suc(zero))))
+= { by axiom 6 (ltNat_2) }
+  implies(true, eqNat(app(fn_Nat_Nat(fn_id_Nat_Nat), lcmN(suc(zero), zero)), app(fn_Nat_Nat(fn_id_Nat_Nat), suc(zero))))
+= { by axiom 1 (implies_2) }
+  eqNat(app(fn_Nat_Nat(fn_id_Nat_Nat), lcmN(suc(zero), zero)), app(fn_Nat_Nat(fn_id_Nat_Nat), suc(zero)))
+= { by axiom 17 (lcmN_3) }
+  eqNat(app(fn_Nat_Nat(fn_id_Nat_Nat), lcmN_case1(suc(zero), zero, opOr(eqNat(suc(zero), zero), eqNat(zero, zero)))), app(fn_Nat_Nat(fn_id_Nat_Nat), suc(zero)))
+= { by axiom 10 (eqNat_3) }
+  eqNat(app(fn_Nat_Nat(fn_id_Nat_Nat), lcmN_case1(suc(zero), zero, opOr(false, eqNat(zero, zero)))), app(fn_Nat_Nat(fn_id_Nat_Nat), suc(zero)))
+= { by axiom 2 (opOr_1) }
+  eqNat(app(fn_Nat_Nat(fn_id_Nat_Nat), lcmN_case1(suc(zero), zero, eqNat(zero, zero))), app(fn_Nat_Nat(fn_id_Nat_Nat), suc(zero)))
+= { by axiom 8 (eqNat_1) }
+  eqNat(app(fn_Nat_Nat(fn_id_Nat_Nat), lcmN_case1(suc(zero), zero, true)), app(fn_Nat_Nat(fn_id_Nat_Nat), suc(zero)))
+= { by axiom 11 (lcmN_2) }
+  eqNat(app(fn_Nat_Nat(fn_id_Nat_Nat), zero), app(fn_Nat_Nat(fn_id_Nat_Nat), suc(zero)))
+= { by axiom 12 (fn_Nat_Nat_1) }
+  eqNat(eval_Nat_Nat(fn_id_Nat_Nat, zero), app(fn_Nat_Nat(fn_id_Nat_Nat), suc(zero)))
+= { by axiom 12 (fn_Nat_Nat_1) }
+  eqNat(eval_Nat_Nat(fn_id_Nat_Nat, zero), eval_Nat_Nat(fn_id_Nat_Nat, suc(zero)))
+= { by axiom 3 (fn_id_Nat_Nat_1) }
+  eqNat(zero, eval_Nat_Nat(fn_id_Nat_Nat, suc(zero)))
+= { by axiom 3 (fn_id_Nat_Nat_1) }
+  eqNat(zero, suc(zero))
+= { by axiom 9 (eqNat_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

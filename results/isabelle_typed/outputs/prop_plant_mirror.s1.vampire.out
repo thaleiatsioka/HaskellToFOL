@@ -1,0 +1,144 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=2592031316:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_plant_mirror.s1 for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-7262-7264"...
+% SZS answers Tuple [∀X0.[leaf(X0)]|_] for prop_plant_mirror.s1
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_plant_mirror.s1
+% SZS output start Proof for prop_plant_mirror.s1
+fof(f2,axiom,(
+  ! [X0, X1] : (reverse(cons(X0,X1)) = opAppend(reverse(X1),cons(X0,nil)))),
+  file('results/isabelle/problems/shuffled/prop_plant_mirror.s1.p','reverse_2')).
+fof(f7,axiom,(
+  ! [X0] : (mirror(leaf(X0)) = leaf(X0))),
+  file('results/isabelle/problems/shuffled/prop_plant_mirror.s1.p','mirror_2')).
+fof(f8,axiom,(
+  ! [X0] : (prop_plant_mirror(X0) = eqTree(plant(reverse(leaves(X0))),mirror(X0)))),
+  file('results/isabelle/problems/shuffled/prop_plant_mirror.s1.p','prop_plant_mirror_1')).
+fof(f13,axiom,(
+  ! [X0, X1, X2] : (eqTree(branch(X0,X1),leaf(X2)) = false)),
+  file('results/isabelle/problems/shuffled/prop_plant_mirror.s1.p','eqTree_8')).
+fof(f16,axiom,(
+  ! [X0] : (leaves(leaf(X0)) = cons(X0,nil))),
+  file('results/isabelle/problems/shuffled/prop_plant_mirror.s1.p','leaves_2')).
+fof(f25,axiom,(
+  ! [X0, X1] : (plant(cons(X0,X1)) = branch(leaf(X0),plant(X1)))),
+  file('results/isabelle/problems/shuffled/prop_plant_mirror.s1.p','plant_2')).
+fof(f26,axiom,(
+  reverse(nil) = nil),
+  file('results/isabelle/problems/shuffled/prop_plant_mirror.s1.p','reverse_1')).
+fof(f27,axiom,(
+  ! [X0] : (opAppend(nil,X0) = X0)),
+  file('results/isabelle/problems/shuffled/prop_plant_mirror.s1.p','opAppend_1')).
+fof(f29,conjecture,(
+  ? [X0] : (prop_plant_mirror(X0) = false)),
+  file('results/isabelle/problems/shuffled/prop_plant_mirror.s1.p','prop_plant_mirror')).
+fof(f30,negated_conjecture,(
+  ~ ? [X0] : (prop_plant_mirror(X0) = false)),
+  inference(conjecture_negation,[status(cth)],[f29])).
+fof(f31,plain,(
+  ~ ? [X0] : ((prop_plant_mirror(X0) = false) & ans0(X0))),
+  inference(answer_literal_injection,[],[f30])).
+fof(f32,plain,(
+  ! [X0] : ((false != prop_plant_mirror(X0)) | ~ans0(X0))),
+  inference(ennf_transformation,[],[f31])).
+fof(f34,plain,(
+  (! [X0,X1] : (reverse(cons(X0,X1)) = opAppend(reverse(X1),cons(X0,nil))))),
+  inference(cnf_transformation,[],[f2])).
+fof(f39,plain,(
+  (! [X0] : (leaf(X0) = mirror(leaf(X0))))),
+  inference(cnf_transformation,[],[f7])).
+fof(f40,plain,(
+  (! [X0] : (prop_plant_mirror(X0) = eqTree(plant(reverse(leaves(X0))),mirror(X0))))),
+  inference(cnf_transformation,[],[f8])).
+fof(f45,plain,(
+  (! [X0,X1,X2] : (false = eqTree(branch(X0,X1),leaf(X2))))),
+  inference(cnf_transformation,[],[f13])).
+fof(f48,plain,(
+  (! [X0] : (cons(X0,nil) = leaves(leaf(X0))))),
+  inference(cnf_transformation,[],[f16])).
+fof(f57,plain,(
+  (! [X0,X1] : (plant(cons(X0,X1)) = branch(leaf(X0),plant(X1))))),
+  inference(cnf_transformation,[],[f25])).
+fof(f58,plain,(
+  nil = reverse(nil)),
+  inference(cnf_transformation,[],[f26])).
+fof(f59,plain,(
+  (! [X0] : (opAppend(nil,X0) = X0))),
+  inference(cnf_transformation,[],[f27])).
+fof(f61,plain,(
+  (! [X0] : (false != prop_plant_mirror(X0) | ~ans0(X0)))),
+  inference(cnf_transformation,[],[f32])).
+fof(f66,plain,(
+  (! [X0] : (false != eqTree(plant(reverse(leaves(X0))),mirror(X0)) | ~ans0(X0)))),
+  inference(definition_unfolding,[],[f61,f40])).
+fof(f67,definition,(
+  (! [X0] : (sF1(X0) = reverse(leaves(X0))))),
+  introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
+fof(f68,plain,(
+  (! [X0] : (reverse(leaves(X0)) = sF1(X0)))),
+  inference(reorient_equations,[],[f67])).
+fof(f69,definition,(
+  (! [X0] : (sF2(X0) = plant(sF1(X0))))),
+  introduced(definition,[new_symbols(definition,[sF2])],[function_definition])).
+fof(f70,plain,(
+  (! [X0] : (plant(sF1(X0)) = sF2(X0)))),
+  inference(reorient_equations,[],[f69])).
+fof(f71,definition,(
+  (! [X0] : (sF3(X0) = eqTree(sF2(X0),mirror(X0))))),
+  introduced(definition,[new_symbols(definition,[sF3])],[function_definition])).
+fof(f72,plain,(
+  (! [X0] : (eqTree(sF2(X0),mirror(X0)) = sF3(X0)))),
+  inference(reorient_equations,[],[f71])).
+fof(f73,plain,(
+  (! [X0] : (false != sF3(X0) | ~ans0(X0)))),
+  inference(definition_folding,[],[f66,f72,f70,f68])).
+fof(f78,plain,(
+  (! [X0] : (sF1(leaf(X0)) = reverse(cons(X0,nil))))),
+  inference(superposition,[],[f68,f48])).
+fof(f81,plain,(
+  (! [X0] : (sF3(leaf(X0)) = eqTree(sF2(leaf(X0)),leaf(X0))))),
+  inference(superposition,[],[f72,f39])).
+fof(f96,plain,(
+  (! [X0] : (ans0(X0)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f162,plain,(
+  (! [X0,X1,X2] : (false = eqTree(plant(cons(X0,X1)),leaf(X2))))),
+  inference(superposition,[],[f45,f57])).
+fof(f207,plain,(
+  (! [X0] : (reverse(cons(X0,nil)) = opAppend(nil,cons(X0,nil))))),
+  inference(superposition,[],[f34,f58])).
+fof(f210,plain,(
+  (! [X0] : (cons(X0,nil) = reverse(cons(X0,nil))))),
+  inference(forward_demodulation,[],[f207,f59])).
+fof(f212,plain,(
+  (! [X0] : (cons(X0,nil) = sF1(leaf(X0))))),
+  inference(superposition,[],[f78,f210])).
+fof(f216,plain,(
+  (! [X0] : (sF2(leaf(X0)) = plant(cons(X0,nil))))),
+  inference(superposition,[],[f70,f212])).
+fof(f220,plain,(
+  (! [X0,X1] : (false = eqTree(sF2(leaf(X0)),leaf(X1))))),
+  inference(superposition,[],[f162,f216])).
+fof(f249,plain,(
+  (! [X0] : (false = sF3(leaf(X0))))),
+  inference(superposition,[],[f81,f220])).
+fof(f250,plain,(
+  (! [X0] : (false != false | ~ans0(leaf(X0))))),
+  inference(superposition,[],[f73,f249])).
+fof(f251,plain,(
+  (! [X0] : (~ans0(leaf(X0))))),
+  inference(trivial_inequality_removal,[],[f250])).
+fof(f252,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f251,f96])).
+% SZS output end Proof for prop_plant_mirror.s1
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.003 s
+% Peak memory usage: 9 MB
+% Success in time 0.005 s

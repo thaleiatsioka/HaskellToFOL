@@ -1,0 +1,120 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=193360784:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_plant_branch for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-3162-3164"...
+% SZS answers Tuple [[twig,twig]|_] for prop_plant_branch
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_plant_branch
+% SZS output start Proof for prop_plant_branch
+fof(f9,axiom,(
+  ! [X0, X1] : (eqTree(twig,branch(X0,X1)) = false)),
+  file('results/isabelle/problems/prop_plant_branch.p','eqTree_3')).
+fof(f16,axiom,(
+  ! [X0] : (opAppend(nil,X0) = X0)),
+  file('results/isabelle/problems/prop_plant_branch.p','opAppend_1')).
+fof(f18,axiom,(
+  leaves(twig) = nil),
+  file('results/isabelle/problems/prop_plant_branch.p','leaves_1')).
+fof(f21,axiom,(
+  plant(nil) = twig),
+  file('results/isabelle/problems/prop_plant_branch.p','plant_1')).
+fof(f23,axiom,(
+  ! [X0, X1] : (prop_plant_branch(X0,X1) = eqTree(plant(opAppend(leaves(X0),leaves(X1))),branch(X0,X1)))),
+  file('results/isabelle/problems/prop_plant_branch.p','prop_plant_branch_1')).
+fof(f24,conjecture,(
+  ? [X0, X1] : (prop_plant_branch(X0,X1) = false)),
+  file('results/isabelle/problems/prop_plant_branch.p','prop_plant_branch')).
+fof(f25,negated_conjecture,(
+  ~ ? [X0, X1] : (prop_plant_branch(X0,X1) = false)),
+  inference(conjecture_negation,[status(cth)],[f24])).
+fof(f26,plain,(
+  ~ ? [X0, X1] : ((prop_plant_branch(X0,X1) = false) & ans0(X0,X1))),
+  inference(answer_literal_injection,[],[f25])).
+fof(f27,plain,(
+  ! [X0, X1] : ((false != prop_plant_branch(X0,X1)) | ~ans0(X0,X1))),
+  inference(ennf_transformation,[],[f26])).
+fof(f36,plain,(
+  (! [X0,X1] : (false = eqTree(twig,branch(X0,X1))))),
+  inference(cnf_transformation,[],[f9])).
+fof(f43,plain,(
+  (! [X0] : (opAppend(nil,X0) = X0))),
+  inference(cnf_transformation,[],[f16])).
+fof(f45,plain,(
+  nil = leaves(twig)),
+  inference(cnf_transformation,[],[f18])).
+fof(f48,plain,(
+  twig = plant(nil)),
+  inference(cnf_transformation,[],[f21])).
+fof(f50,plain,(
+  (! [X0,X1] : (prop_plant_branch(X0,X1) = eqTree(plant(opAppend(leaves(X0),leaves(X1))),branch(X0,X1))))),
+  inference(cnf_transformation,[],[f23])).
+fof(f51,plain,(
+  (! [X0,X1] : (false != prop_plant_branch(X0,X1) | ~ans0(X0,X1)))),
+  inference(cnf_transformation,[],[f27])).
+fof(f56,plain,(
+  (! [X0,X1] : (false != eqTree(plant(opAppend(leaves(X0),leaves(X1))),branch(X0,X1)) | ~ans0(X0,X1)))),
+  inference(definition_unfolding,[],[f51,f50])).
+fof(f57,definition,(
+  (! [X0,X1] : (sF1(X0,X1) = opAppend(leaves(X0),leaves(X1))))),
+  introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
+fof(f58,plain,(
+  (! [X0,X1] : (opAppend(leaves(X0),leaves(X1)) = sF1(X0,X1)))),
+  inference(reorient_equations,[],[f57])).
+fof(f59,definition,(
+  (! [X0,X1] : (sF2(X0,X1) = plant(sF1(X0,X1))))),
+  introduced(definition,[new_symbols(definition,[sF2])],[function_definition])).
+fof(f60,plain,(
+  (! [X0,X1] : (plant(sF1(X0,X1)) = sF2(X0,X1)))),
+  inference(reorient_equations,[],[f59])).
+fof(f61,definition,(
+  (! [X0,X1] : (sF3(X0,X1) = eqTree(sF2(X0,X1),branch(X0,X1))))),
+  introduced(definition,[new_symbols(definition,[sF3])],[function_definition])).
+fof(f62,plain,(
+  (! [X0,X1] : (eqTree(sF2(X0,X1),branch(X0,X1)) = sF3(X0,X1)))),
+  inference(reorient_equations,[],[f61])).
+fof(f63,plain,(
+  (! [X0,X1] : (false != sF3(X0,X1) | ~ans0(X0,X1)))),
+  inference(definition_folding,[],[f56,f62,f60,f58])).
+fof(f64,plain,(
+  (! [X0] : (sF1(twig,X0) = opAppend(nil,leaves(X0))))),
+  inference(superposition,[],[f58,f45])).
+fof(f66,plain,(
+  (! [X0] : (leaves(X0) = sF1(twig,X0)))),
+  inference(forward_demodulation,[],[f64,f43])).
+fof(f67,plain,(
+  (! [X0] : (sF2(twig,X0) = plant(leaves(X0))))),
+  inference(superposition,[],[f60,f66])).
+fof(f129,plain,(
+  (! [X0] : (sF3(twig,X0) = eqTree(plant(leaves(X0)),branch(twig,X0))))),
+  inference(superposition,[],[f62,f67])).
+fof(f179,plain,(
+  sF3(twig,twig) = eqTree(plant(nil),branch(twig,twig))),
+  inference(superposition,[],[f129,f45])).
+fof(f183,plain,(
+  sF3(twig,twig) = eqTree(twig,branch(twig,twig))),
+  inference(forward_demodulation,[],[f179,f48])).
+fof(f184,plain,(
+  false = sF3(twig,twig)),
+  inference(forward_demodulation,[],[f183,f36])).
+fof(f185,plain,(
+  false != false | ~ans0(twig,twig)),
+  inference(superposition,[],[f63,f184])).
+fof(f186,plain,(
+  ~ans0(twig,twig)),
+  inference(trivial_inequality_removal,[],[f185])).
+fof(f187,plain,(
+  (! [X0,X1] : (ans0(X0,X1)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f188,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f186,f187])).
+% SZS output end Proof for prop_plant_branch
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.003 s
+% Peak memory usage: 8 MB
+% Success in time 0.006 s

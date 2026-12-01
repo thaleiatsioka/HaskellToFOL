@@ -7,6 +7,9 @@ module HS2FOL.Back
   , counterexample
   , verify
   , Verdict(..)
+    -- used by HS2FOL.Repair
+  , Rule(..), readRules, vampireDefs, expandDefs, substF, builtinData
+  , symInfo, paren, hsVar, defaultVal
   ) where
 
 import Control.Exception (try, SomeException, evaluate)
@@ -19,6 +22,7 @@ import System.Directory (getTemporaryDirectory, createDirectoryIfMissing)
 import System.Exit (ExitCode(..))
 import System.FilePath ((</>), takeDirectory)
 import System.Process (readProcessWithExitCode)
+import System.Posix.Process (getProcessID)
 import System.Timeout (timeout)
 
 import HS2FOL.Syntax
@@ -547,7 +551,8 @@ verify :: Meta -> [(Name, String)] -> IO Verdict
 verify meta args = do
   src <- readFile (metaSource meta)
   tmp <- getTemporaryDirectory
-  let dir = tmp </> ("hs2fol-verify-" ++ metaProp meta)
+  pid <- getProcessID
+  let dir = tmp </> ("hs2fol-verify-" ++ metaProp meta ++ "-" ++ show pid)
       imports = importLines src
       expr = unwords (metaProp meta : [ "(" ++ a ++ ")" | (_, a) <- args ])
       prog = unlines $

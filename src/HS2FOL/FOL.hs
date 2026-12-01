@@ -241,7 +241,7 @@ translateProp bottomUp untypedFuns modName srcFile tbl datas mfuns root = evalSt
       let (vs, _) = freshVars S.empty (mfParams rootF)
           (argTys, _) = funArgs (mfType rootF)
       unless (null (concatMap funTys argTys)) $
-        comment (if untypedFuns then "untyped function builders (--untyped-functions: unsound for function arguments)"
+        comment (if untypedFuns then "function builders (untyped)"
                                 else "typed function codes (for function-valued counterexamples)")
       conjArgs <- if untypedFuns
         then do
@@ -549,7 +549,7 @@ reorder items = concat (builders ++ reverse defs ++ take 1 groups)
   where
     groups = splitGroups items
     rest = drop 1 groups
-    isBuilder (IComment c : _) = any (`isPrefix` c) ["typed function codes", "untyped function builders"]
+    isBuilder (IComment c : _) = any (`isPrefix` c) ["typed function codes", "untyped function builders", "function builders"]
     isBuilder _ = False
     builders = filter isBuilder rest
     defs = filter (not . isBuilder) rest
@@ -568,7 +568,7 @@ reorderBottomUp items = concat (builders ++ map (gm M.!) (topo (M.keys gm)) ++ t
   where
     groups = splitGroups items
     rest = drop 1 groups
-    isBuilder (IComment c : _) = any (`isPrefix` c) ["typed function codes", "untyped function builders"]
+    isBuilder (IComment c : _) = any (`isPrefix` c) ["typed function codes", "untyped function builders", "function builders"]
     isBuilder _ = False
     builders = filter isBuilder rest
     defs = filter (not . isBuilder) rest

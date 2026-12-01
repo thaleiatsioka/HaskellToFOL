@@ -1,77 +1,64 @@
 Here is the input problem:
   Axiom 1 (implies_2): implies(true, X) = X.
   Axiom 2 (implies_1): implies(false, X) = true.
-  Axiom 3 (fn_id_Nat_Nat_1): eval_Nat_Nat(fn_id_Nat_Nat, X) = X.
-  Axiom 4 (fn_suc_Nat_Nat_1): eval_Nat_Nat(fn_suc_Nat_Nat, X) = suc(X).
+  Axiom 3 (fn_id_1): app(fn_id, X) = X.
+  Axiom 4 (suc_pa0_1): app(suc_pa0, X) = suc(X).
   Axiom 5 (eqNat_1): eqNat(zero, zero) = true.
   Axiom 6 (eqNat_2): eqNat(zero, suc(X)) = false.
   Axiom 7 (eqNat_3): eqNat(suc(X), zero) = false.
   Axiom 8 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
-  Axiom 9 (fn_Nat_Nat_1): app(fn_Nat_Nat(X), Y) = eval_Nat_Nat(X, Y).
-  Axiom 10 (fn_const_Nat_Nat_1): eval_Nat_Nat(fn_const_Nat_Nat(X), Y) = X.
-  Axiom 11 (fn_case_Nat_Nat_1): eval_Nat_Nat(fn_case_Nat_Nat(X, Y), zero) = X.
-  Axiom 12 (fn_case_Nat_Nat_2): eval_Nat_Nat(fn_case_Nat_Nat(X, Y), suc(Z)) = app(fn_Nat_Nat(Y), Z).
-  Axiom 13 (prop_eqopt5_1): prop_eqopt5(X, Y) = implies(eqNat(Y, app(X, Y)), eqNat(Y, zero)).
-  Axiom 14 (reflexivity): equals(X, X) = true.
-  Axiom 15 (prop_eqopt5): equals(prop_eqopt5(fn_Nat_Nat(X), Y), false) = false.
+  Axiom 9 (fn_const_1): app(fn_const(X), Y) = X.
+  Axiom 10 (fn_case_Nat_1): app(fn_case_Nat(X, Y), zero) = X.
+  Axiom 11 (fn_case_Nat_2): app(fn_case_Nat(X, Y), suc(Z)) = app(Y, Z).
+  Axiom 12 (prop_eqopt5_1): prop_eqopt5(X, Y) = implies(eqNat(Y, app(X, Y)), eqNat(Y, zero)).
+  Axiom 13 (reflexivity): equals(X, X) = true.
+  Axiom 14 (prop_eqopt5): equals(prop_eqopt5(X, Y), false) = false.
   Goal 1 (true_equals_false): true = false.
 
 1. implies(true, X) -> X
 2. implies(false, X) -> true
-3. eval_Nat_Nat(fn_id_Nat_Nat, X) -> X
-4. eval_Nat_Nat(fn_suc_Nat_Nat, X) -> suc(X)
+3. app(fn_id, X) -> X
+4. app(suc_pa0, X) -> suc(X)
 5. eqNat(zero, zero) -> true
 6. eqNat(zero, suc(X)) -> false
 7. eqNat(suc(X), zero) -> false
 8. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
-9. app(fn_Nat_Nat(X), Y) -> eval_Nat_Nat(X, Y)
-10. eval_Nat_Nat(fn_const_Nat_Nat(X), Y) -> X
-11. eval_Nat_Nat(fn_case_Nat_Nat(X, Y), zero) -> X
-12. eval_Nat_Nat(fn_case_Nat_Nat(X, Y), suc(Z)) -> eval_Nat_Nat(Y, Z)
-13. implies(eqNat(X, app(Y, X)), eqNat(X, zero)) -> prop_eqopt5(Y, X)
-14. equals(X, X) -> true
-15. equals(prop_eqopt5(fn_Nat_Nat(X), Y), false) -> false
-16. implies(eqNat(zero, app(X, zero)), true) -> prop_eqopt5(X, zero)
-17. implies(eqNat(zero, eval_Nat_Nat(X, zero)), true) -> prop_eqopt5(fn_Nat_Nat(X), zero)
-18. prop_eqopt5(fn_Nat_Nat(fn_id_Nat_Nat), zero) -> true
-19. equals(true, false) -> false
-20. prop_eqopt5(fn_Nat_Nat(fn_suc_Nat_Nat), zero) -> true
-21. implies(eqNat(zero, X), true) -> prop_eqopt5(fn_Nat_Nat(fn_const_Nat_Nat(X)), zero)
-22. prop_eqopt5(fn_Nat_Nat(fn_const_Nat_Nat(zero)), zero) -> true
-23. prop_eqopt5(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), zero) -> true
-24. prop_eqopt5(fn_Nat_Nat(fn_case_Nat_Nat(X, Y)), zero) -> prop_eqopt5(fn_Nat_Nat(fn_const_Nat_Nat(X)), zero)
-25. implies(eqNat(suc(X), app(Y, suc(X))), false) -> prop_eqopt5(Y, suc(X))
-26. prop_eqopt5(fn_Nat_Nat(fn_const_Nat_Nat(app(X, zero))), zero) -> prop_eqopt5(X, zero)
-27. equals(prop_eqopt5(X, zero), false) -> false
-28. prop_eqopt5(fn_Nat_Nat(fn_const_Nat_Nat(eval_Nat_Nat(X, zero))), zero) -> prop_eqopt5(fn_Nat_Nat(X), zero)
-29. implies(eqNat(X, eval_Nat_Nat(Y, X)), eqNat(X, zero)) -> prop_eqopt5(fn_Nat_Nat(Y), X)
-30. implies(eqNat(X, X), eqNat(X, zero)) -> prop_eqopt5(fn_Nat_Nat(fn_id_Nat_Nat), X)
-31. implies(eqNat(X, X), false) -> prop_eqopt5(fn_Nat_Nat(fn_id_Nat_Nat), suc(X))
-32. prop_eqopt5(fn_Nat_Nat(fn_id_Nat_Nat), suc(zero)) -> false
-33. false -> true
+9. app(fn_const(X), Y) -> X
+10. app(fn_case_Nat(X, Y), zero) -> X
+11. app(fn_case_Nat(X, Y), suc(Z)) -> app(Y, Z)
+12. implies(eqNat(X, app(Y, X)), eqNat(X, zero)) -> prop_eqopt5(Y, X)
+13. equals(X, X) -> true
+14. equals(prop_eqopt5(X, Y), false) -> false
+15. implies(eqNat(zero, X), true) -> prop_eqopt5(fn_case_Nat(X, ?), zero)
+16. prop_eqopt5(fn_case_Nat(X, Y), zero) ~> prop_eqopt5(fn_case_Nat(X, ?), zero)
+17. prop_eqopt5(fn_case_Nat(zero, ?), zero) -> true
+18. equals(true, false) -> false
+19. prop_eqopt5(fn_case_Nat(suc(X), ?), zero) -> true
+20. implies(eqNat(X, X), eqNat(X, zero)) -> prop_eqopt5(fn_id, X)
+21. prop_eqopt5(fn_id, zero) -> true
+22. implies(eqNat(X, X), false) -> prop_eqopt5(fn_id, suc(X))
+23. prop_eqopt5(fn_id, suc(zero)) -> false
+24. false -> true
 
 The conjecture is true! Here is a proof.
 
 Axiom 1 (implies_2): implies(true, X) = X.
-Axiom 2 (fn_id_Nat_Nat_1): eval_Nat_Nat(fn_id_Nat_Nat, X) = X.
+Axiom 2 (fn_id_1): app(fn_id, X) = X.
 Axiom 3 (eqNat_1): eqNat(zero, zero) = true.
 Axiom 4 (eqNat_3): eqNat(suc(X), zero) = false.
 Axiom 5 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
-Axiom 6 (fn_Nat_Nat_1): app(fn_Nat_Nat(X), Y) = eval_Nat_Nat(X, Y).
-Axiom 7 (prop_eqopt5_1): prop_eqopt5(X, Y) = implies(eqNat(Y, app(X, Y)), eqNat(Y, zero)).
+Axiom 6 (prop_eqopt5_1): prop_eqopt5(X, Y) = implies(eqNat(Y, app(X, Y)), eqNat(Y, zero)).
 
-Goal 1 (prop_eqopt5): prop_eqopt5(fn_Nat_Nat(X), Y) = false.
+Goal 1 (prop_eqopt5): prop_eqopt5(X, Y) = false.
 The goal is true when:
-  X = fn_id_Nat_Nat
+  X = fn_id
   Y = suc(zero)
 
 Proof:
-  prop_eqopt5(fn_Nat_Nat(fn_id_Nat_Nat), suc(zero))
-= { by axiom 7 (prop_eqopt5_1) }
-  implies(eqNat(suc(zero), app(fn_Nat_Nat(fn_id_Nat_Nat), suc(zero))), eqNat(suc(zero), zero))
-= { by axiom 6 (fn_Nat_Nat_1) }
-  implies(eqNat(suc(zero), eval_Nat_Nat(fn_id_Nat_Nat, suc(zero))), eqNat(suc(zero), zero))
-= { by axiom 2 (fn_id_Nat_Nat_1) }
+  prop_eqopt5(fn_id, suc(zero))
+= { by axiom 6 (prop_eqopt5_1) }
+  implies(eqNat(suc(zero), app(fn_id, suc(zero))), eqNat(suc(zero), zero))
+= { by axiom 2 (fn_id_1) }
   implies(eqNat(suc(zero), suc(zero)), eqNat(suc(zero), zero))
 = { by axiom 4 (eqNat_3) }
   implies(eqNat(suc(zero), suc(zero)), false)

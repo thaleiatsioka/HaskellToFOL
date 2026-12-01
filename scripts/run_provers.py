@@ -90,6 +90,10 @@ def run_one(prop, prover, problem, outdir, timeout, order="default"):
     res["verify_detail"] = m.group(2).strip()[:300] if m else None
     m = re.search(r"HS2FOL-RESULT: NO-ANSWER (.*)", cout)
     res["no_answer"] = m.group(1) if m else None
+    m = re.search(r"HS2FOL-RESULT: ILL-TYPED (.*)", cout)
+    res["ill_typed"] = m.group(1) if m else None
+    m = re.search(r"HS2FOL-CEX-TOTAL: (.*)", cout)
+    res["counterexample_total"] = m.group(1) if m else None
     res["bindings"] = re.findall(r"^  (\S+) = (.*)$", cout, re.M)
     return res
 

@@ -8,16 +8,17 @@ Here is the input problem:
   Axiom 7 (eqNat_2): eqNat(zero, suc(X)) = false.
   Axiom 8 (eqNat_3): eqNat(suc(X), zero) = false.
   Axiom 9 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
-  Axiom 10 (fn_Nat_List_Nat_1): app(fn_Nat_List_Nat(X), Y) = eval_Nat_List_Nat(X, Y).
-  Axiom 11 (fn_const_Nat_List_Nat_1): eval_Nat_List_Nat(fn_const_Nat_List_Nat(X), Y) = X.
-  Axiom 12 (fn_case_Nat_List_Nat_1): eval_Nat_List_Nat(fn_case_Nat_List_Nat(X, Y), zero) = X.
-  Axiom 13 (fn_case_Nat_List_Nat_2): eval_Nat_List_Nat(fn_case_Nat_List_Nat(X, Y), suc(Z)) = app(fn_Nat_List_Nat(Y), Z).
-  Axiom 14 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
-  Axiom 15 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
-  Axiom 16 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
-  Axiom 17 (prop_eqopt3_1): prop_eqopt3(X, Y, Z, W) = implies(eqList_Nat(app(X, Y), cons(Z, W)), opAnd(eqNat(Z, zero), eqList_Nat(W, nil))).
-  Axiom 18 (reflexivity): equals(X, X) = true.
-  Axiom 19 (prop_eqopt3): equals(prop_eqopt3(fn_Nat_List_Nat(X), Y, Z, W), false) = false.
+  Axiom 10 (cons_pa0_1): app(cons_pa0, X) = cons_pa1(X).
+  Axiom 11 (fn_const_1): app(fn_const(X), Y) = X.
+  Axiom 12 (cons_pa1_1): app(cons_pa1(X), Y) = cons(X, Y).
+  Axiom 13 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
+  Axiom 14 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
+  Axiom 15 (fn_case_Nat_1): app(fn_case_Nat(X, Y), zero) = X.
+  Axiom 16 (fn_case_Nat_2): app(fn_case_Nat(X, Y), suc(Z)) = app(Y, Z).
+  Axiom 17 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
+  Axiom 18 (prop_eqopt3_1): prop_eqopt3(X, Y, Z, W) = implies(eqList_Nat(app(X, Y), cons(Z, W)), opAnd(eqNat(Z, zero), eqList_Nat(W, nil))).
+  Axiom 19 (reflexivity): equals(X, X) = true.
+  Axiom 20 (prop_eqopt3): equals(prop_eqopt3(X, Y, Z, W), false) = false.
   Goal 1 (true_equals_false): true = false.
 
 1. implies(true, X) -> X
@@ -29,61 +30,56 @@ Here is the input problem:
 7. eqNat(zero, suc(X)) -> false
 8. eqNat(suc(X), zero) -> false
 9. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
-10. app(fn_Nat_List_Nat(X), Y) -> eval_Nat_List_Nat(X, Y)
-11. eval_Nat_List_Nat(fn_const_Nat_List_Nat(X), Y) -> X
-12. eval_Nat_List_Nat(fn_case_Nat_List_Nat(X, Y), zero) -> X
-13. eval_Nat_List_Nat(fn_case_Nat_List_Nat(X, Y), suc(Z)) -> eval_Nat_List_Nat(Y, Z)
-14. eqList_Nat(nil, cons(X, Y)) -> false
-15. eqList_Nat(cons(X, Y), nil) -> false
-16. eqList_Nat(cons(X, Y), cons(Z, W)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, W))
-17. implies(eqList_Nat(app(X, Y), cons(Z, W)), opAnd(eqNat(Z, zero), eqList_Nat(W, nil))) -> prop_eqopt3(X, Y, Z, W)
-18. equals(X, X) -> true
-19. equals(prop_eqopt3(fn_Nat_List_Nat(X), Y, Z, W), false) -> false
-20. implies(eqList_Nat(app(X, Y), cons(suc(Z), W)), false) -> prop_eqopt3(X, Y, suc(Z), W)
-21. implies(eqList_Nat(eval_Nat_List_Nat(X, Y), cons(suc(Z), W)), false) -> prop_eqopt3(fn_Nat_List_Nat(X), Y, suc(Z), W)
-22. implies(eqList_Nat(X, cons(suc(Y), Z)), false) -> prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(X)), ?, suc(Y), Z)
-23. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(X)), Y, suc(Z), W) ~> prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(X)), ?, suc(Z), W)
-24. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(nil)), ?, suc(X), Y) -> true
-25. equals(true, false) -> false
-26. prop_eqopt3(fn_Nat_List_Nat(fn_case_Nat_List_Nat(X, Y)), zero, suc(Z), W) -> prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(X)), ?, suc(Z), W)
-27. implies(eqList_Nat(app(X, Y), cons(zero, Z)), eqList_Nat(Z, nil)) -> prop_eqopt3(X, Y, zero, Z)
-28. implies(eqList_Nat(app(X, Y), cons(zero, nil)), true) -> prop_eqopt3(X, Y, zero, nil)
-29. implies(eqList_Nat(eval_Nat_List_Nat(X, Y), cons(zero, nil)), true) -> prop_eqopt3(fn_Nat_List_Nat(X), Y, zero, nil)
-30. implies(eqList_Nat(X, cons(zero, nil)), true) -> prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(X)), ?, zero, nil)
-31. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(X)), Y, zero, nil) ~> prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(X)), ?, zero, nil)
-32. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(nil)), ?, zero, nil) -> true
-33. prop_eqopt3(fn_Nat_List_Nat(fn_case_Nat_List_Nat(X, Y)), zero, zero, nil) -> prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(X)), ?, zero, nil)
-34. prop_eqopt3(fn_Nat_List_Nat(fn_case_Nat_List_Nat(X, Y)), suc(Z), zero, nil) -> prop_eqopt3(fn_Nat_List_Nat(Y), Z, zero, nil)
-35. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(app(X, Y))), ?, zero, nil) -> prop_eqopt3(X, Y, zero, nil)
-36. equals(prop_eqopt3(X, Y, zero, nil), false) -> false
-37. prop_eqopt3(fn_Nat_List_Nat(fn_case_Nat_List_Nat(X, Y)), suc(Z), suc(W), V) -> prop_eqopt3(fn_Nat_List_Nat(Y), Z, suc(W), V)
-38. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(eval_Nat_List_Nat(X, Y))), ?, zero, nil) -> prop_eqopt3(fn_Nat_List_Nat(X), Y, zero, nil)
-39. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(app(X, Y))), ?, suc(Z), W) -> prop_eqopt3(X, Y, suc(Z), W)
-40. equals(prop_eqopt3(X, Y, suc(Z), W), false) -> false
-41. implies(eqList_Nat(eval_Nat_List_Nat(X, Y), cons(zero, Z)), eqList_Nat(Z, nil)) -> prop_eqopt3(fn_Nat_List_Nat(X), Y, zero, Z)
-42. prop_eqopt3(fn_Nat_List_Nat(fn_case_Nat_List_Nat(X, Y)), suc(Z), zero, W) -> prop_eqopt3(fn_Nat_List_Nat(Y), Z, zero, W)
-43. implies(eqList_Nat(X, cons(zero, Y)), eqList_Nat(Y, nil)) -> prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(X)), ?, zero, Y)
-44. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(X)), Y, zero, Z) ~> prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(X)), ?, zero, Z)
-45. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(nil)), ?, zero, X) -> true
-46. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(app(X, Y))), ?, zero, Z) -> prop_eqopt3(X, Y, zero, Z)
-47. equals(prop_eqopt3(X, Y, zero, Z), false) -> false
-48. prop_eqopt3(fn_Nat_List_Nat(fn_case_Nat_List_Nat(X, Y)), zero, zero, Z) -> prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(X)), ?, zero, Z)
-49. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(eval_Nat_List_Nat(X, Y))), ?, zero, Z) -> prop_eqopt3(fn_Nat_List_Nat(X), Y, zero, Z)
-50. implies(eqList_Nat(X, cons(zero, cons(Y, Z))), false) -> prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(X)), ?, zero, cons(Y, Z))
-51. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(eval_Nat_List_Nat(X, Y))), ?, suc(Z), W) -> prop_eqopt3(fn_Nat_List_Nat(X), Y, suc(Z), W)
-52. implies(opAnd(eqNat(X, zero), eqList_Nat(Y, nil)), true) -> prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(cons(X, Y))), ?, zero, nil)
-53. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(cons(suc(X), Y))), ?, zero, nil) -> true
-54. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(cons(zero, X))), ?, zero, nil) -> implies(eqList_Nat(X, nil), true)
-55. equals(implies(eqList_Nat(X, nil), true), false) -> false
-56. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(cons(X, nil))), ?, zero, nil) -> implies(opAnd(eqNat(X, zero), true), true)
-57. equals(implies(opAnd(eqNat(X, zero), true), true), false) -> false
-58. implies(opAnd(eqNat(X, suc(Y)), eqList_Nat(Z, W)), false) -> prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(cons(X, Z))), ?, suc(Y), W)
-59. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(cons(zero, X))), ?, suc(Y), Z) -> true
-60. implies(eqList_Nat(app(X, Y), cons(Z, nil)), opAnd(eqNat(Z, zero), true)) -> prop_eqopt3(X, Y, Z, nil)
-61. prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(cons(X, nil))), ?, suc(Y), nil) -> implies(opAnd(eqNat(X, suc(Y)), true), false)
-62. equals(implies(opAnd(eqNat(X, suc(Y)), true), false), false) -> false
-63. equals(implies(opAnd(eqNat(X, Y), true), false), false) -> false
-64. false -> true
+10. app(cons_pa0, X) -> cons_pa1(X)
+11. app(fn_const(X), Y) -> X
+12. app(cons_pa1(X), Y) -> cons(X, Y)
+13. eqList_Nat(nil, cons(X, Y)) -> false
+14. eqList_Nat(cons(X, Y), nil) -> false
+15. app(fn_case_Nat(X, Y), zero) -> X
+16. app(fn_case_Nat(X, Y), suc(Z)) -> app(Y, Z)
+17. eqList_Nat(cons(X, Y), cons(Z, W)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, W))
+18. implies(eqList_Nat(app(X, Y), cons(Z, W)), opAnd(eqNat(Z, zero), eqList_Nat(W, nil))) -> prop_eqopt3(X, Y, Z, W)
+19. equals(X, X) -> true
+20. equals(prop_eqopt3(X, Y, Z, W), false) -> false
+21. prop_eqopt3(fn_case_Nat(X, Y), suc(Z), W, V) -> prop_eqopt3(Y, Z, W, V)
+22. implies(eqList_Nat(app(X, Y), cons(suc(Z), W)), false) -> prop_eqopt3(X, Y, suc(Z), W)
+23. implies(eqList_Nat(X, cons(suc(Y), Z)), false) -> prop_eqopt3(fn_const(X), ?, suc(Y), Z)
+24. prop_eqopt3(fn_const(X), Y, suc(Z), W) ~> prop_eqopt3(fn_const(X), ?, suc(Z), W)
+25. prop_eqopt3(fn_const(nil), ?, suc(X), Y) -> true
+26. equals(true, false) -> false
+27. prop_eqopt3(fn_case_Nat(X, Y), zero, suc(Z), W) -> prop_eqopt3(fn_const(X), ?, suc(Z), W)
+28. prop_eqopt3(fn_const(cons_pa1(X)), ?, suc(Y), Z) -> prop_eqopt3(cons_pa0, X, suc(Y), Z)
+29. prop_eqopt3(fn_const(app(X, Y)), ?, suc(Z), W) -> prop_eqopt3(X, Y, suc(Z), W)
+30. prop_eqopt3(fn_const(cons(X, Y)), ?, suc(Z), W) -> prop_eqopt3(cons_pa1(X), Y, suc(Z), W)
+31. implies(eqList_Nat(app(X, Y), cons(zero, Z)), eqList_Nat(Z, nil)) -> prop_eqopt3(X, Y, zero, Z)
+32. implies(eqList_Nat(app(X, Y), cons(zero, nil)), true) -> prop_eqopt3(X, Y, zero, nil)
+33. implies(eqList_Nat(X, cons(zero, nil)), true) -> prop_eqopt3(fn_const(X), ?, zero, nil)
+34. prop_eqopt3(fn_const(X), Y, zero, nil) ~> prop_eqopt3(fn_const(X), ?, zero, nil)
+35. prop_eqopt3(fn_const(nil), ?, zero, nil) -> true
+36. prop_eqopt3(fn_case_Nat(X, Y), zero, zero, nil) -> prop_eqopt3(fn_const(X), ?, zero, nil)
+37. prop_eqopt3(fn_const(cons_pa1(X)), ?, zero, nil) -> prop_eqopt3(cons_pa0, X, zero, nil)
+38. prop_eqopt3(fn_const(app(X, Y)), ?, zero, nil) -> prop_eqopt3(X, Y, zero, nil)
+39. implies(eqList_Nat(X, cons(zero, Y)), eqList_Nat(Y, nil)) -> prop_eqopt3(fn_const(X), ?, zero, Y)
+40. prop_eqopt3(fn_const(X), Y, zero, Z) ~> prop_eqopt3(fn_const(X), ?, zero, Z)
+41. prop_eqopt3(fn_const(nil), ?, zero, X) -> true
+42. prop_eqopt3(fn_const(app(X, Y)), ?, zero, Z) -> prop_eqopt3(X, Y, zero, Z)
+43. prop_eqopt3(fn_const(cons_pa1(X)), ?, zero, Y) -> prop_eqopt3(cons_pa0, X, zero, Y)
+44. prop_eqopt3(fn_case_Nat(X, Y), zero, zero, Z) -> prop_eqopt3(fn_const(X), ?, zero, Z)
+45. prop_eqopt3(fn_const(cons(X, Y)), ?, zero, Z) -> prop_eqopt3(cons_pa1(X), Y, zero, Z)
+46. implies(eqList_Nat(X, cons(zero, cons(Y, Z))), false) -> prop_eqopt3(fn_const(X), ?, zero, cons(Y, Z))
+47. implies(opAnd(eqNat(X, zero), eqList_Nat(Y, nil)), true) -> prop_eqopt3(cons_pa1(X), Y, zero, nil)
+48. prop_eqopt3(cons_pa1(suc(X)), Y, zero, nil) -> true
+49. prop_eqopt3(cons_pa1(zero), X, zero, nil) -> implies(eqList_Nat(X, nil), true)
+50. equals(implies(eqList_Nat(X, nil), true), false) -> false
+51. implies(opAnd(eqNat(X, zero), true), true) -> prop_eqopt3(cons_pa1(X), nil, zero, nil)
+52. prop_eqopt3(cons_pa1(X), cons(Y, Z), zero, nil) -> implies(opAnd(eqNat(X, zero), false), true)
+53. equals(implies(opAnd(eqNat(X, zero), false), true), false) -> false
+54. implies(opAnd(eqNat(X, suc(Y)), eqList_Nat(Z, W)), false) -> prop_eqopt3(cons_pa1(X), Z, suc(Y), W)
+55. prop_eqopt3(cons_pa1(zero), X, suc(Y), Z) -> true
+56. implies(opAnd(eqNat(X, suc(Y)), true), false) -> prop_eqopt3(cons_pa1(X), nil, suc(Y), nil)
+57. implies(opAnd(eqNat(X, Y), true), false) -> prop_eqopt3(cons_pa1(suc(X)), nil, suc(Y), nil)
+58. prop_eqopt3(cons_pa1(suc(zero)), nil, suc(zero), nil) -> false
+59. false -> true
 
 The conjecture is true! Here is a proof.
 
@@ -94,31 +90,28 @@ Axiom 4 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
 Axiom 5 (eqNat_1): eqNat(zero, zero) = true.
 Axiom 6 (eqNat_3): eqNat(suc(X), zero) = false.
 Axiom 7 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
-Axiom 8 (fn_Nat_List_Nat_1): app(fn_Nat_List_Nat(X), Y) = eval_Nat_List_Nat(X, Y).
-Axiom 9 (fn_const_Nat_List_Nat_1): eval_Nat_List_Nat(fn_const_Nat_List_Nat(X), Y) = X.
-Axiom 10 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
-Axiom 11 (prop_eqopt3_1): prop_eqopt3(X, Y, Z, W) = implies(eqList_Nat(app(X, Y), cons(Z, W)), opAnd(eqNat(Z, zero), eqList_Nat(W, nil))).
+Axiom 8 (cons_pa1_1): app(cons_pa1(X), Y) = cons(X, Y).
+Axiom 9 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
+Axiom 10 (prop_eqopt3_1): prop_eqopt3(X, Y, Z, W) = implies(eqList_Nat(app(X, Y), cons(Z, W)), opAnd(eqNat(Z, zero), eqList_Nat(W, nil))).
 
-Goal 1 (prop_eqopt3): prop_eqopt3(fn_Nat_List_Nat(X), Y, Z, W) = false.
+Goal 1 (prop_eqopt3): prop_eqopt3(X, Y, Z, W) = false.
 The goal is true when:
-  X = fn_const_Nat_List_Nat(cons(suc(zero), nil))
-  Y = X
+  X = cons_pa1(suc(zero))
+  Y = nil
   Z = suc(zero)
   W = nil
 
 Proof:
-  prop_eqopt3(fn_Nat_List_Nat(fn_const_Nat_List_Nat(cons(suc(zero), nil))), X, suc(zero), nil)
-= { by axiom 11 (prop_eqopt3_1) }
-  implies(eqList_Nat(app(fn_Nat_List_Nat(fn_const_Nat_List_Nat(cons(suc(zero), nil))), X), cons(suc(zero), nil)), opAnd(eqNat(suc(zero), zero), eqList_Nat(nil, nil)))
+  prop_eqopt3(cons_pa1(suc(zero)), nil, suc(zero), nil)
+= { by axiom 10 (prop_eqopt3_1) }
+  implies(eqList_Nat(app(cons_pa1(suc(zero)), nil), cons(suc(zero), nil)), opAnd(eqNat(suc(zero), zero), eqList_Nat(nil, nil)))
 = { by axiom 6 (eqNat_3) }
-  implies(eqList_Nat(app(fn_Nat_List_Nat(fn_const_Nat_List_Nat(cons(suc(zero), nil))), X), cons(suc(zero), nil)), opAnd(false, eqList_Nat(nil, nil)))
+  implies(eqList_Nat(app(cons_pa1(suc(zero)), nil), cons(suc(zero), nil)), opAnd(false, eqList_Nat(nil, nil)))
 = { by axiom 3 (opAnd_1) }
-  implies(eqList_Nat(app(fn_Nat_List_Nat(fn_const_Nat_List_Nat(cons(suc(zero), nil))), X), cons(suc(zero), nil)), false)
-= { by axiom 8 (fn_Nat_List_Nat_1) }
-  implies(eqList_Nat(eval_Nat_List_Nat(fn_const_Nat_List_Nat(cons(suc(zero), nil)), X), cons(suc(zero), nil)), false)
-= { by axiom 9 (fn_const_Nat_List_Nat_1) }
+  implies(eqList_Nat(app(cons_pa1(suc(zero)), nil), cons(suc(zero), nil)), false)
+= { by axiom 8 (cons_pa1_1) }
   implies(eqList_Nat(cons(suc(zero), nil), cons(suc(zero), nil)), false)
-= { by axiom 10 (eqList_Nat_4) }
+= { by axiom 9 (eqList_Nat_4) }
   implies(opAnd(eqNat(suc(zero), suc(zero)), eqList_Nat(nil, nil)), false)
 = { by axiom 4 (eqList_Nat_1) }
   implies(opAnd(eqNat(suc(zero), suc(zero)), true), false)

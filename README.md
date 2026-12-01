@@ -117,28 +117,15 @@ Two subtleties of the untyped encoding are handled explicitly:
    call (e.g. `head([])`).  Such a subterm was never inspected by pattern
    matching (otherwise the computation would be stuck), so the back-mapper
    replaces it by an arbitrary value of the right type.
-2. **Function-valued arguments.**  For a parameter `f :: Nat -> [Nat]`
-   an untyped variable `F` could be instantiated with a closure of a
-   *different* type, which `app` would happily evaluate (we observed E
-   answering `f = (1 :)` with `y = []`).  Therefore function-valued
-   parameters are passed as **typed codes**:
-   ```
-   fof(prop_eqopt3, conjecture, ?[F, Y, Zz, Zzs]: prop_eqopt3(fn_Nat_List_Nat(F), Y, Zz, Zzs) = false).
-   fof(fn_Nat_Nat_1, axiom, ![C, X]: app(fn_Nat_Nat(C), X) = eval_Nat_Nat(C, X)).
-   fof(fn_const_Nat_Nat_1, axiom, ![V, X]: eval_Nat_Nat(fn_const_Nat_Nat(V), X) = V).
-   fof(fn_id_Nat_Nat_1, axiom, ![X]: eval_Nat_Nat(fn_id_Nat_Nat, X) = X).
-   fof(fn_suc_Nat_Nat_1, axiom, ![X]: eval_Nat_Nat(fn_suc_Nat_Nat, X) = suc(X)).
-   fof(fn_case_Nat_Nat_1, axiom, ![B1, B2]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), zero) = B1).
-   fof(fn_case_Nat_Nat_2, axiom, ![B1, B2, X1]: eval_Nat_Nat(fn_case_Nat_Nat(B1, B2), suc(X1)) = app(fn_Nat_Nat(B2), X1)).
-   ```
-   The original untyped builders are still available with
-   `hs2fol translate --untyped-functions` (for experiments only).
-   The builders `fn_const_T`, `fn_id_T`, `fn_case_T` and unary
-   constructors are interpreted by a per-type `eval_T`, so a code can only
-   denote a function of type `T`.  Data containing functions (e.g.
-   `[Nat -> Nat]`) is passed through a typed `decode_T`.  The back-mapper
-   prints codes as Haskell (`const [1]`, `Suc`,
-   `\x -> case x of { Zero -> 1; Suc v1 -> 0 }`).
+2. **Function-valued arguments.**  For a parameter `f :: Nat -> [Nat]` the
+   untyped variable `F` can be instantiated with a closure of a *different*
+   type, which `app` happily evaluates: for `prop_eqopt3` all three provers
+   answer `f = (1 :)` with `y = []`.  hs2fol keeps the untyped encoding
+   (the default) and repairs such answers when mapping back (see below):
+   `f` is rebuilt from its observed calls as `\_ -> [1]` and `y` becomes
+   `undefined`.  An alternative typed encoding, where function arguments
+   are passed as typed codes (`fn_Nat_List_Nat(C)` with builders interpreted
+   by a per-type `eval`), is available with `--typed-functions`.
 
 All equations are unit equalities, so the problems are also accepted by
 Twee (which only takes Horn clauses).
@@ -147,20 +134,42 @@ Twee (which only takes Horn clauses).
 
 `hs2fol cex PROBLEM.p OUTPUT` understands E/Vampire
 (`% SZS answers Tuple [[...]|_]`, also Vampire's `[∀X0.[...]|_]`) and Twee
-(`The goal is true when: ...`).  The answer terms are
+(`The goal is true when: ...`).  It does not translate the answer terms
+literally (they may be ill typed, contain auxiliary functions, or Vampire's
+own definitions `sF1 = ...`, which are expanded first).  Instead it
 
-1. expanded with definitions Vampire introduced itself (`sF1 = ...`, read
-   from its proof),
-2. **evaluated with the problem's own equations** (answers often contain
-   function calls such as `dlInsert_case1(zero, nil, false)` or
-   `app(suc_pa0, zero)`),
-3. type-checked against the property's argument types; unconstrained
-   variables get a default value of the right type, stuck or ill-typed
-   parts are replaced (see above),
-4. printed as Haskell expressions, and
-5. checked by compiling a small program with GHC that runs the property on
-   them via QuickCheck's `once` (so `Bool` and `Property` both work).
-   `VERIFIED` means it evaluated to `False` with the antecedents true.
+1. **evaluates the property lazily on the answer** with the problem's own
+   equations (an orthogonal rewrite system: this is the computation the
+   prover found), recording which parts of each argument are inspected;
+2. **reads every argument back at its Haskell type**: a part that is never
+   inspected becomes `undefined`; an inspected part keeps its constructor,
+   which must belong to the expected type (otherwise the answer is reported
+   as ill typed: `HS2FOL-RESULT: ILL-TYPED ...`);
+3. **rebuilds every function argument from its observed calls**, copying
+   the inspected part of each result as a value:
+   `\_ -> r` if all calls give the same result, otherwise
+   `\x -> case x of { p1 -> r1; ...; _ -> undefined }`;
+4. checks with GHC, via QuickCheck's `once` (so `Bool` and `Property` both
+   work), that the property evaluates to `False` on this partial
+   counterexample (`HS2FOL-CEX`) and on a total version where `undefined`
+   is replaced by default values (`HS2FOL-CEX-TOTAL`).  By laziness the
+   computation never reaches the `undefined` parts; by monotonicity every
+   total refinement is also a counterexample.  `VERIFIED` means both checks
+   passed.
+
+Example (`prop_eqopt3 f y zz zzs = f y == zz : zzs ==> zz == 0 && zzs == []`,
+E's ill-typed answer `f = (1 :)`, `y = []`):
+
+```
+Counterexample for prop_eqopt3 (from E; undefined = any value):
+  f = \_ -> [1]
+  y = undefined
+  zz = 1
+  zzs = []
+HS2FOL-CEX: prop_eqopt3 (\_ -> [1]) (undefined) (1) ([])
+HS2FOL-CEX-TOTAL: prop_eqopt3 (\_ -> [1]) (0) (1) ([])
+HS2FOL-VERIFY: VERIFIED (the property evaluates to False)
+```
 
 The problem file carries the metadata needed for this in a
 `% HS2FOL-META` comment.
@@ -174,13 +183,15 @@ The problem file carries the metadata needed for this in a
 | `src/HS2FOL/Specialise.hs` | monomorphisation of overloading, reachability from the property |
 | `src/HS2FOL/Match.hs` | pattern-match compilation into non-overlapping case trees |
 | `src/HS2FOL/FOL.hs` | equations, auxiliary functions, defunctionalisation, typed function codes, TPTP output |
-| `src/HS2FOL/Back.hs` | answer parsing, evaluation, Haskell printing, GHC verification |
+| `src/HS2FOL/Back.hs` | answer parsing, Vampire definitions, GHC verification |
+| `src/HS2FOL/Repair.hs` | lazy evaluation of the property on an answer, demand tracking, reconstruction of (function) arguments |
 | `prelude/Prelude.hs` | the hs2fol Prelude (embedded in the binary; mirrors GHC's semantics) |
 | `lib/Nat.hs` | Peano naturals used instead of `Int` |
 | `benchmarks/isabelle/` | Isabelle examples in Haskell (`Isabelle.hs`) and the QuickCheck baselines (`QC.hs`) |
 | `benchmarks/hts/` | "How to Specify It!": `v0`–`v8/BST.hs` (correct + 8 bugs), `Spec.hs` (properties with `valid` preconditions), `SpecGen.hs` + `Gen.hs` (generator style), `QC.hs`, `paper_mttf.json` (the paper's measurements) |
 | `scripts/run_provers.py` | run all provers on all properties, map back and verify |
 | `scripts/report.py` | build `results/REPORT.md` |
+| `scripts/reverify.py` | map all stored prover outputs back again (without rerunning provers) |
 | `scripts/hts_run.py`, `scripts/hts_report.py` | run / report the "How to Specify It!" suite |
 | `results/isabelle/` | generated problems, raw prover outputs, JSON results |
 

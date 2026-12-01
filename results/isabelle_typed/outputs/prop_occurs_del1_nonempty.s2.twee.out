@@ -1,0 +1,203 @@
+Here is the input problem:
+  Axiom 1 (not_2): not(true) = false.
+  Axiom 2 (not_1): not(false) = true.
+  Axiom 3 (opAnd_2): opAnd(true, X) = X.
+  Axiom 4 (opAnd_1): opAnd(false, X) = false.
+  Axiom 5 (implies_2): implies(true, X) = X.
+  Axiom 6 (implies_1): implies(false, X) = true.
+  Axiom 7 (del1_1): del1(X, nil) = nil.
+  Axiom 8 (occurs_1): occurs(X, nil) = zero.
+  Axiom 9 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
+  Axiom 10 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 11 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 12 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 13 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 14 (occurs_3): occurs_case1(X, Y, true) = suc(occurs(X, Y)).
+  Axiom 15 (occurs_2): occurs_case1(X, Y, false) = occurs(X, Y).
+  Axiom 16 (neqList_Nat_1): neqList_Nat(X, Y) = not(eqList_Nat(X, Y)).
+  Axiom 17 (del1_3): del1_case1(X, Y, Z, true) = Z.
+  Axiom 18 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
+  Axiom 19 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
+  Axiom 20 (del1_2): del1_case1(X, Y, Z, false) = cons(X, del1(Y, Z)).
+  Axiom 21 (occurs_4): occurs(X, cons(Y, Z)) = occurs_case1(X, Z, eqNat(Y, X)).
+  Axiom 22 (del1_4): del1(X, cons(Y, Z)) = del1_case1(Y, X, Z, eqNat(Y, X)).
+  Axiom 23 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
+  Axiom 24 (prop_occurs_del1_nonempty_1): prop_occurs_del1_nonempty(X, Y) = implies(neqList_Nat(Y, nil), eqNat(suc(occurs(X, del1(X, Y))), occurs(X, Y))).
+  Axiom 25 (reflexivity): equals(X, X) = true.
+  Axiom 26 (prop_occurs_del1_nonempty): equals(prop_occurs_del1_nonempty(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. not(true) -> false
+2. not(false) -> true
+3. opAnd(true, X) -> X
+4. opAnd(false, X) -> false
+5. implies(true, X) -> X
+6. implies(false, X) -> true
+7. del1(X, nil) -> nil
+8. occurs(X, nil) -> zero
+9. eqList_Nat(nil, nil) -> true
+10. eqNat(zero, zero) -> true
+11. eqNat(zero, suc(X)) -> false
+12. eqNat(suc(X), zero) -> false
+13. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+14. occurs_case1(X, Y, true) -> suc(occurs(X, Y))
+15. occurs_case1(X, Y, false) -> occurs(X, Y)
+16. not(eqList_Nat(X, Y)) -> neqList_Nat(X, Y)
+17. del1_case1(X, Y, Z, true) -> Z
+18. eqList_Nat(nil, cons(X, Y)) -> false
+19. eqList_Nat(cons(X, Y), nil) -> false
+20. cons(X, del1(Y, Z)) -> del1_case1(X, Y, Z, false)
+21. occurs_case1(X, Y, eqNat(Z, X)) -> occurs(X, cons(Z, Y))
+22. del1_case1(X, Y, Z, eqNat(X, Y)) -> del1(Y, cons(X, Z))
+23. eqList_Nat(cons(X, Y), cons(Z, W)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, W))
+24. implies(neqList_Nat(X, nil), eqNat(suc(occurs(Y, del1(Y, X))), occurs(Y, X))) -> prop_occurs_del1_nonempty(Y, X)
+25. equals(X, X) -> true
+26. equals(prop_occurs_del1_nonempty(X, Y), false) -> false
+27. neqList_Nat(nil, nil) -> false
+28. prop_occurs_del1_nonempty(X, nil) -> true
+29. equals(true, false) -> false
+30. neqList_Nat(nil, cons(X, Y)) -> true
+31. neqList_Nat(cons(X, Y), nil) -> true
+32. del1(zero, cons(zero, X)) -> X
+33. del1_case1(X, Y, nil, false) -> cons(X, nil)
+34. occurs(zero, cons(zero, X)) -> suc(occurs(zero, X))
+35. occurs(zero, cons(suc(X), Y)) -> occurs(zero, Y)
+36. eqNat(occurs(zero, X), occurs(zero, X)) -> prop_occurs_del1_nonempty(zero, cons(zero, X))
+37. prop_occurs_del1_nonempty(zero, cons(zero, nil)) -> true
+38. occurs(suc(X), cons(zero, Y)) -> occurs(suc(X), Y)
+39. eqList_Nat(nil, del1_case1(X, Y, Z, false)) -> false
+40. eqList_Nat(del1_case1(X, Y, Z, false), nil) -> false
+41. del1(suc(X), cons(zero, Y)) -> del1_case1(zero, suc(X), Y, false)
+42. del1(zero, cons(suc(X), Y)) -> del1_case1(suc(X), zero, Y, false)
+43. neqList_Nat(nil, del1_case1(X, Y, Z, false)) -> true
+44. neqList_Nat(del1_case1(X, Y, Z, false), nil) -> true
+45. del1_case1(X, zero, cons(zero, Y), false) -> cons(X, Y)
+46. del1(zero, del1_case1(zero, X, Y, false)) -> del1(X, Y)
+47. occurs_case1(suc(X), Y, eqNat(Z, X)) -> occurs(suc(X), cons(suc(Z), Y))
+48. occurs(suc(zero), cons(suc(zero), X)) -> suc(occurs(suc(zero), X))
+49. occurs(zero, del1_case1(zero, X, Y, false)) -> suc(occurs(zero, del1(X, Y)))
+50. not(opAnd(eqNat(X, Y), eqList_Nat(Z, W))) -> neqList_Nat(cons(X, Z), cons(Y, W))
+51. neqList_Nat(cons(zero, X), cons(zero, Y)) -> neqList_Nat(X, Y)
+52. neqList_Nat(cons(zero, X), cons(suc(Y), Z)) -> true
+53. neqList_Nat(cons(suc(X), Y), cons(zero, Z)) -> true
+54. neqList_Nat(cons(X, nil), cons(Y, nil)) -> not(opAnd(eqNat(X, Y), true))
+55. prop_occurs_del1_nonempty(zero, cons(zero, cons(zero, X))) -> prop_occurs_del1_nonempty(zero, cons(zero, X))
+56. occurs(suc(zero), cons(suc(suc(X)), Y)) -> occurs(suc(zero), Y)
+57. occurs(zero, del1_case1(suc(X), Y, Z, false)) -> occurs(zero, del1(Y, Z))
+58. occurs(suc(suc(X)), cons(suc(zero), Y)) -> occurs(suc(suc(X)), Y)
+59. occurs(suc(X), del1_case1(zero, Y, Z, false)) -> occurs(suc(X), del1(Y, Z))
+60. del1_case1(suc(X), suc(Y), Z, eqNat(X, Y)) -> del1(suc(Y), cons(suc(X), Z))
+61. del1(suc(zero), cons(suc(zero), X)) -> X
+62. eqNat(occurs(suc(zero), X), occurs(suc(zero), X)) -> prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), X))
+63. prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), nil)) -> true
+64. del1_case1(X, suc(zero), cons(suc(zero), Y), false) -> cons(X, Y)
+65. del1(suc(zero), del1_case1(suc(zero), X, Y, false)) -> del1(X, Y)
+66. prop_occurs_del1_nonempty(zero, cons(zero, cons(suc(X), Y))) -> prop_occurs_del1_nonempty(zero, cons(zero, Y))
+67. cons(X, del1_case1(zero, suc(Y), Z, false)) -> del1_case1(X, suc(Y), cons(zero, Z), false)
+68. del1_case1(X, suc(Y), cons(zero, nil), false) -> cons(X, cons(zero, nil))
+69. del1(suc(X), del1_case1(zero, Y, Z, false)) -> del1_case1(zero, suc(X), del1(Y, Z), false)
+70. cons(X, del1_case1(suc(Y), zero, Z, false)) -> del1_case1(X, zero, cons(suc(Y), Z), false)
+71. del1(zero, del1_case1(suc(X), Y, Z, false)) -> del1_case1(suc(X), zero, del1(Y, Z), false)
+72. del1(suc(suc(X)), cons(suc(zero), Y)) -> del1_case1(suc(zero), suc(suc(X)), Y, false)
+73. del1(suc(zero), cons(suc(suc(X)), Y)) -> del1_case1(suc(suc(X)), suc(zero), Y, false)
+74. del1_case1(X, zero, cons(suc(Y), nil), false) -> cons(X, cons(suc(Y), nil))
+75. eqList_Nat(del1_case1(X, Y, Z, false), cons(W, V)) -> opAnd(eqNat(X, W), eqList_Nat(del1(Y, Z), V))
+76. eqList_Nat(cons(X, Y), del1_case1(Z, W, V, false)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, del1(W, V)))
+77. neqList_Nat(cons(X, nil), cons(Y, cons(Z, W))) -> not(opAnd(eqNat(X, Y), false))
+78. neqList_Nat(cons(X, cons(Y, Z)), cons(W, nil)) -> not(opAnd(eqNat(X, W), false))
+79. occurs(suc(zero), del1_case1(suc(zero), X, Y, false)) -> suc(occurs(suc(zero), del1(X, Y)))
+80. neqList_Nat(cons(suc(X), Y), cons(suc(Z), W)) -> neqList_Nat(cons(X, Y), cons(Z, W))
+81. neqList_Nat(del1_case1(zero, X, Y, false), cons(suc(Z), W)) -> true
+82. neqList_Nat(del1_case1(suc(X), Y, Z, false), cons(zero, W)) -> true
+83. neqList_Nat(cons(zero, X), del1_case1(suc(Y), Z, W, false)) -> true
+84. neqList_Nat(cons(suc(X), Y), del1_case1(zero, Z, W, false)) -> true
+85. del1_case1(X, zero, del1_case1(zero, Y, Z, false), false) -> del1_case1(X, Y, Z, false)
+86. neqList_Nat(del1_case1(zero, X, Y, false), cons(zero, Z)) -> neqList_Nat(del1(X, Y), Z)
+87. neqList_Nat(cons(zero, X), del1_case1(zero, Y, Z, false)) -> neqList_Nat(X, del1(Y, Z))
+88. prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), cons(zero, X))) -> prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), X))
+89. prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), cons(suc(zero), X))) -> prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), X))
+90. occurs_case1(suc(suc(X)), Y, eqNat(Z, X)) -> occurs(suc(suc(X)), cons(suc(suc(Z)), Y))
+91. occurs(suc(suc(zero)), cons(suc(suc(zero)), X)) -> suc(occurs(suc(suc(zero)), X))
+92. prop_occurs_del1_nonempty(zero, cons(zero, del1_case1(zero, X, Y, false))) -> prop_occurs_del1_nonempty(zero, del1_case1(zero, X, Y, false))
+93. occurs(suc(suc(zero)), cons(suc(suc(suc(X))), Y)) -> occurs(suc(suc(zero)), Y)
+94. del1_case1(X, zero, cons(suc(Y), cons(zero, Z)), false) -> cons(X, cons(suc(Y), Z))
+95. occurs(suc(zero), del1_case1(suc(suc(X)), Y, Z, false)) -> occurs(suc(zero), del1(Y, Z))
+96. occurs(suc(suc(suc(X))), cons(suc(suc(zero)), Y)) -> occurs(suc(suc(suc(X))), Y)
+97. occurs(suc(suc(zero)), del1_case1(suc(suc(zero)), X, Y, false)) -> suc(occurs(suc(suc(zero)), del1(X, Y)))
+98. occurs(suc(suc(X)), del1_case1(suc(zero), Y, Z, false)) -> occurs(suc(suc(X)), del1(Y, Z))
+99. del1_case1(X, suc(zero), del1_case1(suc(zero), Y, Z, false), false) -> del1_case1(X, Y, Z, false)
+100. neqList_Nat(cons(X, nil), cons(Y, del1_case1(Z, W, V, false))) -> not(opAnd(eqNat(X, Y), false))
+101. neqList_Nat(cons(X, del1_case1(Y, Z, W, false)), cons(V, nil)) -> not(opAnd(eqNat(X, V), false))
+102. occurs_case1(occurs(zero, X), Y, prop_occurs_del1_nonempty(zero, cons(zero, X))) -> occurs(occurs(zero, X), cons(occurs(zero, X), Y))
+103. prop_occurs_del1_nonempty(zero, cons(zero, del1_case1(suc(X), Y, Z, false))) -> prop_occurs_del1_nonempty(zero, del1_case1(zero, Y, Z, false))
+104. del1_case1(X, suc(zero), cons(zero, cons(suc(zero), Y)), false) -> cons(X, cons(zero, Y))
+105. prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), cons(suc(suc(X)), Y))) -> prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), Y))
+106. neqList_Nat(cons(occurs(zero, X), Y), cons(occurs(zero, X), Z)) -> not(opAnd(prop_occurs_del1_nonempty(zero, cons(zero, X)), eqList_Nat(Y, Z)))
+107. eqNat(suc(occurs(X, del1(X, cons(Y, Z)))), occurs(X, cons(Y, Z))) -> prop_occurs_del1_nonempty(X, cons(Y, Z))
+108. eqNat(suc(occurs(zero, del1(zero, X))), occurs(zero, X)) -> prop_occurs_del1_nonempty(zero, cons(suc(?), X))
+109. prop_occurs_del1_nonempty(zero, cons(suc(X), Y)) ~> prop_occurs_del1_nonempty(zero, cons(suc(?), Y))
+110. prop_occurs_del1_nonempty(zero, cons(suc(?), nil)) -> false
+111. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (not_1): not(false) = true.
+Axiom 2 (implies_2): implies(true, X) = X.
+Axiom 3 (del1_1): del1(X, nil) = nil.
+Axiom 4 (occurs_1): occurs(X, nil) = zero.
+Axiom 5 (eqNat_3): eqNat(suc(X), zero) = false.
+Axiom 6 (occurs_2): occurs_case1(X, Y, false) = occurs(X, Y).
+Axiom 7 (neqList_Nat_1): neqList_Nat(X, Y) = not(eqList_Nat(X, Y)).
+Axiom 8 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
+Axiom 9 (del1_2): del1_case1(X, Y, Z, false) = cons(X, del1(Y, Z)).
+Axiom 10 (occurs_4): occurs(X, cons(Y, Z)) = occurs_case1(X, Z, eqNat(Y, X)).
+Axiom 11 (del1_4): del1(X, cons(Y, Z)) = del1_case1(Y, X, Z, eqNat(Y, X)).
+Axiom 12 (prop_occurs_del1_nonempty_1): prop_occurs_del1_nonempty(X, Y) = implies(neqList_Nat(Y, nil), eqNat(suc(occurs(X, del1(X, Y))), occurs(X, Y))).
+
+Lemma 13: occurs(zero, cons(suc(X), Y)) = occurs(zero, Y).
+Proof:
+  occurs(zero, cons(suc(X), Y))
+= { by axiom 10 (occurs_4) }
+  occurs_case1(zero, Y, eqNat(suc(X), zero))
+= { by axiom 5 (eqNat_3) }
+  occurs_case1(zero, Y, false)
+= { by axiom 6 (occurs_2) }
+  occurs(zero, Y)
+
+Goal 1 (prop_occurs_del1_nonempty): prop_occurs_del1_nonempty(X, Y) = false.
+The goal is true when:
+  X = zero
+  Y = cons(suc(X), nil)
+
+Proof:
+  prop_occurs_del1_nonempty(zero, cons(suc(X), nil))
+= { by axiom 12 (prop_occurs_del1_nonempty_1) }
+  implies(neqList_Nat(cons(suc(X), nil), nil), eqNat(suc(occurs(zero, del1(zero, cons(suc(X), nil)))), occurs(zero, cons(suc(X), nil))))
+= { by axiom 7 (neqList_Nat_1) }
+  implies(not(eqList_Nat(cons(suc(X), nil), nil)), eqNat(suc(occurs(zero, del1(zero, cons(suc(X), nil)))), occurs(zero, cons(suc(X), nil))))
+= { by axiom 8 (eqList_Nat_3) }
+  implies(not(false), eqNat(suc(occurs(zero, del1(zero, cons(suc(X), nil)))), occurs(zero, cons(suc(X), nil))))
+= { by axiom 1 (not_1) }
+  implies(true, eqNat(suc(occurs(zero, del1(zero, cons(suc(X), nil)))), occurs(zero, cons(suc(X), nil))))
+= { by axiom 2 (implies_2) }
+  eqNat(suc(occurs(zero, del1(zero, cons(suc(X), nil)))), occurs(zero, cons(suc(X), nil)))
+= { by lemma 13 }
+  eqNat(suc(occurs(zero, del1(zero, cons(suc(X), nil)))), occurs(zero, nil))
+= { by axiom 11 (del1_4) }
+  eqNat(suc(occurs(zero, del1_case1(suc(X), zero, nil, eqNat(suc(X), zero)))), occurs(zero, nil))
+= { by axiom 5 (eqNat_3) }
+  eqNat(suc(occurs(zero, del1_case1(suc(X), zero, nil, false))), occurs(zero, nil))
+= { by axiom 9 (del1_2) }
+  eqNat(suc(occurs(zero, cons(suc(X), del1(zero, nil)))), occurs(zero, nil))
+= { by lemma 13 }
+  eqNat(suc(occurs(zero, del1(zero, nil))), occurs(zero, nil))
+= { by axiom 3 (del1_1) }
+  eqNat(suc(occurs(zero, nil)), occurs(zero, nil))
+= { by axiom 4 (occurs_1) }
+  eqNat(suc(zero), occurs(zero, nil))
+= { by axiom 4 (occurs_1) }
+  eqNat(suc(zero), zero)
+= { by axiom 5 (eqNat_3) }
+  false
+
+RESULT: Theorem (the conjecture is true).

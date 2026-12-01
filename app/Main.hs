@@ -21,12 +21,13 @@ import HS2FOL.Match
 import HS2FOL.FOL
 import HS2FOL.Meta
 import HS2FOL.Back
+import HS2FOL.Repair
 import HS2FOL.PreludeText (preludeText)
 
 usage :: String
 usage = unlines
   [ "usage:"
-  , "  hs2fol translate FILE.hs [-o DIR] [--prop NAME ...] [--order bottomup|discovery] [--untyped-functions]"
+  , "  hs2fol translate FILE.hs [-o DIR] [--prop NAME ...] [--order bottomup|discovery] [--typed-functions]"
   , "                                                         write DIR/NAME.p for every property"
   , "  hs2fol cex PROBLEM.p PROVER_OUTPUT [--no-verify]       map a prover answer back to Haskell"
   , "  hs2fol props FILE.hs                                   list the properties of a file"
@@ -69,7 +70,7 @@ translate file opts = do
     r <- return $ do
       sp <- specialise typed p
       mfs <- mapM (compileFun tbl) (spFuns sp)
-      translateProp (orderOpt /= "discovery") ("--untyped-functions" `elem` opts) (lpMainModule lp) absFile tbl (tyData typed) mfs p
+      translateProp (orderOpt /= "discovery") ("--typed-functions" `notElem` opts) (lpMainModule lp) absFile tbl (tyData typed) mfs p
     case r of
       Left err -> hPutStrLn stderr ("hs2fol: " ++ p ++ ": " ++ err)
       Right pb -> do
@@ -99,16 +100,29 @@ cex prob outFile doVerify proverName = do
       exitWith (ExitFailure 2)
     Answer prover0 tms -> do
       let prover = maybe prover0 id proverName
-      let vals = counterexample meta src out tms
-      putStrLn ("Counterexample for " ++ metaProp meta ++ " (from " ++ prover ++ "):")
-      forM_ vals $ \(n, v) -> putStrLn ("  " ++ n ++ " = " ++ v)
-      putStrLn ("HS2FOL-CEX: " ++ unwords (metaProp meta : [ "(" ++ v ++ ")" | (_, v) <- vals ]))
-      when doVerify $ do
-        v <- verify meta vals
-        putStrLn ("HS2FOL-VERIFY: " ++ case v of
-          Verified -> "VERIFIED (the property evaluates to False)"
-          Exception e -> "EXCEPTION " ++ e
-          Discarded -> "DISCARDED (antecedent is False)"
-          NotCounterexample -> "NOT-A-COUNTEREXAMPLE (the property holds)"
-          VerifyError e -> "ERROR " ++ take 2000 e)
-        unless (v == Verified) $ exitWith (ExitFailure 3)
+      r <- repair meta src out tms
+      case r of
+        IllTyped why -> do
+          putStrLn ("No well-typed counterexample can be built from the answer of " ++ prover ++ ":")
+          putStrLn ("  " ++ why)
+          putStrLn ("HS2FOL-RESULT: ILL-TYPED " ++ why)
+          exitWith (ExitFailure 4)
+        Repaired hv -> do
+          let partial = [ (n, showPartial meta v) | (n, v) <- hv ]
+              total = [ (n, showTotal meta v) | (n, v) <- hv ]
+          putStrLn ("Counterexample for " ++ metaProp meta ++ " (from " ++ prover ++ "; undefined = any value):")
+          forM_ partial $ \(n, v) -> putStrLn ("  " ++ n ++ " = " ++ v)
+          putStrLn ("HS2FOL-CEX: " ++ unwords (metaProp meta : [ "(" ++ v ++ ")" | (_, v) <- partial ]))
+          putStrLn ("HS2FOL-CEX-TOTAL: " ++ unwords (metaProp meta : [ "(" ++ v ++ ")" | (_, v) <- total ]))
+          when doVerify $ do
+            v1 <- verify meta partial
+            v2 <- if total == partial then return v1 else verify meta total
+            let msg v = case v of
+                  Verified -> "VERIFIED (the property evaluates to False)"
+                  Exception e -> "EXCEPTION " ++ e
+                  Discarded -> "DISCARDED (antecedent is False)"
+                  NotCounterexample -> "NOT-A-COUNTEREXAMPLE (the property holds)"
+                  VerifyError e -> "ERROR " ++ take 2000 e
+            putStrLn ("HS2FOL-VERIFY-TOTAL: " ++ msg v2)
+            putStrLn ("HS2FOL-VERIFY: " ++ msg (if v1 == Verified then v2 else v1))
+            unless (v1 == Verified && v2 == Verified) $ exitWith (ExitFailure 3)

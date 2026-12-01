@@ -1,20 +1,22 @@
 ## Findings
 
-**Soundness.**  All 463 prover answers (507 runs: default order plus 3
-shuffled orders for each falsifiable property) map back to Haskell values
-on which GHC evaluates the property to `False`; the provers gave no answer
-for any of the 9 true properties.  An earlier version of the translation used
-untyped function builders (`fn_const`, `fn_id`, `fn_case_Nat` applied via
-the generic `app`).  With those, E, Vampire and Twee answered
-`prop_eqopt3/4/6` with a *wrongly typed* function, e.g. `f = (1 :)` and
-`y = []` for `f :: Nat -> [Nat]`, `y :: Nat`, which GHC rejected.  The
-untyped encoding lets a function-typed variable be instantiated with any
-closure.  Function arguments are now passed as typed codes
-(`fn_Nat_List_Nat(C)` with builders interpreted by `eval_Nat_List_Nat`;
-see README), and these answers became correct (`f = const [1]`).  For
-first-order arguments no such problem can arise: ill-typed parts of an
-answer are never inspected by the (typed) pattern matching, and the
-back-mapper replaces them.
+**Soundness and well-typedness.**  These results use the untyped encoding
+(the default).  A prover answer may be ill typed: for example, for
+`f :: Nat -> [Nat]` a prover may answer with the closure `(1 :)` and pass a
+list as the `Nat` argument.  hs2fol therefore does not translate answers
+literally.  It evaluates the property lazily on the answer and records which
+parts are inspected.  Parts that are never inspected become `undefined`;
+inspected parts keep their values; function arguments are rebuilt from
+their observed calls (e.g. `f = \_ -> [1]`).  The rebuilt counterexample,
+and a total version with `undefined` replaced by default values, are both
+checked in GHC.  All 464 prover answers (507 runs: default order plus 3
+shuffled orders for each falsifiable property) give a well-typed
+counterexample that GHC verifies.  372 of them contain `undefined`, i.e.
+parts of the input that do not matter.  None is ill typed, and the provers
+gave no answer for any of the 9 true properties.  An earlier version used
+typed function codes instead (`--typed-functions`, results in
+`results/isabelle_typed`).  The untyped encoding finds every pair the typed
+one found, plus `prop_lcm_upt` for E in the default order.
 
 **Coverage.**  In the default (bottom-up) axiom order the provers find
 all 40 falsifiable properties: Vampire 40, Twee 39, E 36.  Most answers

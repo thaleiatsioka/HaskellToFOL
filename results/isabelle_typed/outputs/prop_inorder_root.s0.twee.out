@@ -1,0 +1,91 @@
+Here is the input problem:
+  Axiom 1 (root_1): root(tip(X)) = X.
+  Axiom 2 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 3 (inOrder_1): inOrder(tip(X)) = cons(X, nil).
+  Axiom 4 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 5 (head_1): head(cons(X, Y)) = X.
+  Axiom 6 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 7 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 8 (root_2): root(node(X, Y, Z)) = X.
+  Axiom 9 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 10 (prop_inorder_root_1): prop_inorder_root(X) = eqNat(head(inOrder(X)), root(X)).
+  Axiom 11 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 12 (inOrder_2): inOrder(node(X, Y, Z)) = opAppend(inOrder(Y), opAppend(cons(X, nil), inOrder(Z))).
+  Axiom 13 (reflexivity): equals(X, X) = true.
+  Axiom 14 (prop_inorder_root): equals(prop_inorder_root(X), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. root(tip(X)) -> X
+2. opAppend(nil, X) -> X
+3. cons(X, nil) -> inOrder(tip(X))
+4. eqNat(zero, zero) -> true
+5. head(cons(X, Y)) -> X
+6. eqNat(zero, suc(X)) -> false
+7. eqNat(suc(X), zero) -> false
+8. root(node(X, Y, Z)) -> X
+9. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+10. eqNat(head(inOrder(X)), root(X)) -> prop_inorder_root(X)
+11. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+12. opAppend(inOrder(X), opAppend(inOrder(tip(Y)), inOrder(Z))) -> inOrder(node(Y, X, Z))
+13. equals(X, X) -> true
+14. equals(prop_inorder_root(X), false) -> false
+15. head(inOrder(tip(X))) -> X
+16. eqNat(X, X) -> prop_inorder_root(tip(X))
+17. prop_inorder_root(tip(zero)) -> true
+18. equals(true, false) -> false
+19. opAppend(inOrder(tip(X)), Y) -> cons(X, Y)
+20. prop_inorder_root(tip(suc(X))) -> prop_inorder_root(tip(X))
+21. head(opAppend(cons(X, Y), Z)) -> X
+22. head(opAppend(opAppend(cons(X, Y), Z), W)) -> X
+23. opAppend(cons(X, inOrder(tip(Y))), Z) -> cons(X, cons(Y, Z))
+24. opAppend(inOrder(X), cons(Y, inOrder(Z))) -> inOrder(node(Y, X, Z))
+25. inOrder(node(X, tip(Y), Z)) -> cons(Y, cons(X, inOrder(Z)))
+26. prop_inorder_root(node(X, tip(Y), Z)) -> eqNat(Y, X)
+27. equals(eqNat(X, Y), false) -> false
+28. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (opAppend_1): opAppend(nil, X) = X.
+Axiom 2 (inOrder_1): inOrder(tip(X)) = cons(X, nil).
+Axiom 3 (head_1): head(cons(X, Y)) = X.
+Axiom 4 (eqNat_2): eqNat(zero, suc(X)) = false.
+Axiom 5 (root_2): root(node(X, Y, Z)) = X.
+Axiom 6 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+Axiom 7 (prop_inorder_root_1): prop_inorder_root(X) = eqNat(head(inOrder(X)), root(X)).
+Axiom 8 (inOrder_2): inOrder(node(X, Y, Z)) = opAppend(inOrder(Y), opAppend(cons(X, nil), inOrder(Z))).
+
+Lemma 9: opAppend(inOrder(tip(X)), Y) = cons(X, Y).
+Proof:
+  opAppend(inOrder(tip(X)), Y)
+= { by axiom 2 (inOrder_1) }
+  opAppend(cons(X, nil), Y)
+= { by axiom 6 (opAppend_2) }
+  cons(X, opAppend(nil, Y))
+= { by axiom 1 (opAppend_1) }
+  cons(X, Y)
+
+Goal 1 (prop_inorder_root): prop_inorder_root(X) = false.
+The goal is true when:
+  X = node(suc(X), tip(zero), Y)
+
+Proof:
+  prop_inorder_root(node(suc(X), tip(zero), Y))
+= { by axiom 7 (prop_inorder_root_1) }
+  eqNat(head(inOrder(node(suc(X), tip(zero), Y))), root(node(suc(X), tip(zero), Y)))
+= { by axiom 8 (inOrder_2) }
+  eqNat(head(opAppend(inOrder(tip(zero)), opAppend(cons(suc(X), nil), inOrder(Y)))), root(node(suc(X), tip(zero), Y)))
+= { by axiom 2 (inOrder_1) R->L }
+  eqNat(head(opAppend(inOrder(tip(zero)), opAppend(inOrder(tip(suc(X))), inOrder(Y)))), root(node(suc(X), tip(zero), Y)))
+= { by lemma 9 }
+  eqNat(head(opAppend(inOrder(tip(zero)), cons(suc(X), inOrder(Y)))), root(node(suc(X), tip(zero), Y)))
+= { by lemma 9 }
+  eqNat(head(cons(zero, cons(suc(X), inOrder(Y)))), root(node(suc(X), tip(zero), Y)))
+= { by axiom 3 (head_1) }
+  eqNat(zero, root(node(suc(X), tip(zero), Y)))
+= { by axiom 5 (root_2) }
+  eqNat(zero, suc(X))
+= { by axiom 4 (eqNat_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).
