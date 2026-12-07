@@ -103,6 +103,9 @@ data DS = DS
   { dsCounter :: Int
   , dsLifted  :: [FunDecl]          -- ^ lambda-lifted local functions
   , dsGlobalNames :: S.Set Name     -- ^ names already used at top level
+  , dsNatPats :: Bool               -- ^ integer literal patterns are Nat patterns
+  , dsLitGuards :: Maybe [(Name, Integer)]  -- ^ literal patterns turned into guards (Int)
+  , dsRecords :: M.Map Name [Name]  -- ^ record constructors and their field names
   }
 
 type D a = StateT DS (Either String) a
@@ -136,8 +139,13 @@ isLocal = elem '%'
 -- Top level
 
 desugarAll :: [H.Decl ()] -> [[H.Decl ()]] -> Either String Program
-desugarAll preludeDecls modDecls = evalStateT go (DS 0 [] S.empty)
+desugarAll preludeDecls modDecls = evalStateT go (DS 0 [] S.empty hasNat Nothing records)
   where
+    -- literal patterns: Nat patterns if a module defines Nat, else guards (Int)
+    hasNat = or [ dheadName h == "Nat" | ds <- modDecls, H.DataDecl _ _ _ h _ _ <- ds ]
+    records = M.fromList [ (nameStr n, [ nameStr f | H.FieldDecl _ fns _ <- fds, f <- fns ])
+                         | ds <- preludeDecls : modDecls, H.DataDecl _ _ _ _ cons _ <- ds
+                         , H.QualConDecl _ _ _ (H.RecDecl _ n fds) <- cons ]
     go = do
       pre <- desugarDecls preludeDecls
       users <- mapM desugarDecls modDecls
@@ -184,17 +192,60 @@ desugarDecls decls = do
     _ = knownClassesUnused
     knownClassesUnused = ()
 
+-- | A local pattern binding  (a, b) = e  becomes  t = e; a = case t of (a, b) -> a; ...
+splitPatBind :: H.Decl () -> D [H.Decl ()]
+splitPatBind d = case d of
+  H.PatBind _ p rhs mb | not (isVarPat p) -> do
+    st <- get
+    put st { dsCounter = dsCounter st + 1 }
+    let t = "hs2fol_pat" ++ show (dsCounter st)
+        var n = H.Var () (H.UnQual () (H.Ident () n))
+        sel v = H.PatBind () (H.PVar () (H.Ident () v))
+                  (H.UnGuardedRhs () (H.Case () (var t) [H.Alt () p (H.UnGuardedRhs () (var v)) Nothing])) Nothing
+    return (H.PatBind () (H.PVar () (H.Ident () t)) rhs mb : map sel (hpatVars p))
+  _ -> return [d]
+  where
+    isVarPat = \case
+      H.PVar {} -> True
+      H.PParen _ q -> isVarPat q
+      H.PBangPat _ q -> isVarPat q
+      _ -> False
+
+fieldName :: H.QName () -> Name
+fieldName = \case
+  H.UnQual _ n -> nameStr n
+  H.Qual _ _ n -> nameStr n
+  q -> H.prettyPrint q
+
+hpatVars :: H.Pat () -> [Name]
+hpatVars = \case
+  H.PVar _ n -> [nameStr n]
+  H.PParen _ p -> hpatVars p
+  H.PBangPat _ p -> hpatVars p
+  H.PAsPat _ n p -> nameStr n : hpatVars p
+  H.PApp _ _ ps -> concatMap hpatVars ps
+  H.PInfixApp _ a _ b -> hpatVars a ++ hpatVars b
+  H.PTuple _ _ ps -> concatMap hpatVars ps
+  H.PList _ ps -> concatMap hpatVars ps
+  H.PIrrPat _ p -> hpatVars p
+  _ -> []
+
 -- | Group FunBind/PatBind declarations into functions.
 funDecls :: M.Map Name (H.Type ()) -> [H.Decl ()] -> D [FunDecl]
 funDecls sigs decls = do
   let binds = [ d | d <- decls, isBind d ]
-  forM binds $ \d -> do
+  let bound = S.fromList (concatMap declNames binds)
+      -- primitive functions: a signature without equations (prim*)
+      prims = [ FunDecl { funName = n, funClauses = [], funSig = Just (convScheme t), funOrigin = OUser }
+              | (n, t) <- M.toList sigs, "prim" `isPrefixOf` n, not (n `S.member` bound) ]
+  fs <- forM binds $ \d -> do
     let n = head (declNames d)
     cls <- bindClauses M.empty n d
     return FunDecl { funName = n
                    , funClauses = cls
                    , funSig = convScheme <$> M.lookup n sigs
                    , funOrigin = OUser }
+  return (prims ++ fs)
 
 isBind :: H.Decl () -> Bool
 isBind = \case
@@ -222,10 +273,30 @@ etaClause c = c
 
 clause :: Scope -> Name -> [H.Pat ()] -> H.Rhs () -> Maybe (H.Binds ()) -> D Clause
 clause scope outer ps rhs mbinds = do
-  (ps', scope1) <- pats scope ps
+  ((ps', scope1), lits) <- withLitGuards (pats scope ps)
   (wrap, scope2) <- localBinds scope1 outer mbinds
   rhs' <- desugarRhs scope2 outer rhs
-  return (Clause ps' (wrapRhs wrap rhs'))
+  return (Clause ps' (litGuard lits (wrapRhs wrap rhs')))
+
+-- | Run a pattern conversion, collecting the literal patterns that become
+-- guards (x == n).
+withLitGuards :: D a -> D (a, [(Name, Integer)])
+withLitGuards m = do
+  old <- gets dsLitGuards
+  modify $ \s -> s { dsLitGuards = Just [] }
+  r <- m
+  lits <- gets dsLitGuards
+  modify $ \s -> s { dsLitGuards = old }
+  return (r, maybe [] reverse lits)
+
+litGuard :: [(Name, Integer)] -> Rhs -> Rhs
+litGuard [] r = r
+litGuard lits r =
+  let g = foldr1 (\a b -> apps (EVar "&&" []) [a, b])
+            [ apps (EVar "==" []) [EVar u [], ELit n (TVar "?")] | (u, n) <- lits ]
+  in case r of
+       Plain e -> Guarded [(g, e)]
+       Guarded gs -> Guarded [ (apps (EVar "&&" []) [g, c], e) | (c, e) <- gs ]
 
 wrapRhs :: (Expr -> Expr) -> Rhs -> Rhs
 wrapRhs w (Plain e) = Plain (w e)
@@ -256,7 +327,8 @@ localBinds scope outer (Just (H.BDecls _ ds)) = localDecls scope outer ds
 localBinds _ _ (Just _) = dfail "implicit parameters are not supported"
 
 localDecls :: Scope -> Name -> [H.Decl ()] -> D (Expr -> Expr, Scope)
-localDecls scope outer ds = do
+localDecls scope outer ds0 = do
+  ds <- concat <$> mapM splitPatBind ds0
   let binds = filter isBind ds
       names = concatMap declNames binds
       isFun d = case d of
@@ -478,7 +550,18 @@ pat scope = \case
   H.PList _ ps -> do
     (ps', s) <- pats scope ps
     return (foldr (\a b -> PCon ":" [a, b]) (PCon "[]" []) ps', s)
-  H.PLit _ (H.Signless _) (H.Int _ n _) -> return (natPat n, scope)
+  H.PLit _ sign (H.Int _ n0 _) -> do
+    let n = case sign of H.Negative _ -> negate n0; _ -> n0
+    natp <- gets dsNatPats
+    lits <- gets dsLitGuards
+    case lits of
+      _ | natp && n >= 0 -> return (natPat n, scope)
+      Just ls -> do
+        u <- fresh "lit"
+        modify $ \s -> s { dsLitGuards = Just ((u, n) : ls) }
+        return (PVar u, scope)
+      Nothing -> dfail ("an integer literal pattern is only supported in equations and case alternatives: "
+                        ++ show n)
   p -> dfail ("unsupported pattern: " ++ H.prettyPrint p)
 
 natPat :: Integer -> Pat
@@ -505,7 +588,27 @@ expr scope outer = go
             a' <- go a; b' <- go b
             return (apps (opRef op) [a', b'])
       H.Paren _ e -> go e
-      H.NegApp _ _ -> dfail "negative numbers are not supported (use Nat)"
+      H.RecConstr _ q fus -> do
+        let c = qconName q
+        recs <- gets dsRecords
+        fields <- maybe (dfail ("not a record constructor: " ++ c)) return (M.lookup c recs)
+        vals <- mapM (\(f, e) -> (,) f <$> go e) [ (fieldName fq, e) | H.FieldUpdate _ fq e <- fus ]
+        args <- forM fields $ \f -> maybe (dfail ("record construction without field " ++ f)) return (lookup f vals)
+        return (apps (ECon c) args)
+      H.RecUpdate _ r fus -> do
+        recs <- gets dsRecords
+        r' <- go r
+        vals <- mapM (\(f, e) -> (,) f <$> go e) [ (fieldName fq, e) | H.FieldUpdate _ fq e <- fus ]
+        case [ (c, fs) | (c, fs) <- M.toList recs, all ((`elem` fs) . fst) vals ] of
+          [(c, fields)] -> do
+            xs <- mapM fresh fields
+            let body = apps (ECon c) [ maybe (EVar x []) id (lookup f vals) | (f, x) <- zip fields xs ]
+            return (ECase r' [Alt (PCon c (map PVar xs)) (Plain body)])
+          _ -> dfail "record update: the fields must belong to exactly one constructor"
+      H.NegApp _ (H.Lit _ (H.Int _ n _)) -> return (ELit (negate n) (TVar "?"))
+      H.NegApp _ a -> do
+        a' <- go a
+        return (EApp (EVar "negate" []) a')
       H.Lambda _ ps body -> lambda ps body
       H.LCase _ alts -> do
         u <- fresh "lc"
@@ -598,10 +701,10 @@ expr scope outer = go
 
 alt :: Scope -> Name -> H.Alt () -> D Alt
 alt scope outer (H.Alt _ p rhs mb) = do
-  (p', s1) <- pat scope p
+  ((p', s1), lits) <- withLitGuards (pat scope p)
   (w, s2) <- localBinds s1 outer mb
   r <- desugarRhs s2 outer rhs
-  return (Alt p' (wrapRhs w r))
+  return (Alt p' (litGuard lits (wrapRhs w r)))
 
 ifE :: Expr -> Expr -> Expr -> Expr
 ifE c t e = ECase c [Alt (PCon "True" []) (Plain t), Alt (PCon "False" []) (Plain e)]

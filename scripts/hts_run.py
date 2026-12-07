@@ -30,7 +30,12 @@ ap.add_argument("--no-paper", action="store_true",
                 help="do not treat the paper's failures as evidence of falsifiability for pass 2")
 ap.add_argument("--provers", default="vampire,twee,E",
                 help="run only these provers; results of the others are kept from OUTDIR/provers.json")
+ap.add_argument("--root", default=None, help="benchmark directory (default benchmarks/hts)")
+ap.add_argument("--translate-flags", default="", help="extra options for hs2fol translate")
+ap.add_argument("--evidence", default="", help="provers.json files of other runs on the same pairs (falsifiability evidence for pass 2)")
 a = ap.parse_args()
+if a.root:
+    ROOT = os.path.abspath(a.root)
 
 variants = ["v" + v for v in a.variants.split(",")]
 paper = json.load(open(os.path.join(ROOT, "paper_mttf.json")))
@@ -46,7 +51,8 @@ for v in variants:
     d = os.path.join(a.outdir, v)
     os.makedirs(os.path.join(d, "problems"), exist_ok=True)
     os.makedirs(os.path.join(d, "outputs"), exist_ok=True)
-    tr = subprocess.run([HS2FOL, "translate", os.path.join(ROOT, v, a.spec), "-o", os.path.join(d, "problems")],
+    tr = subprocess.run([HS2FOL, "translate", os.path.join(ROOT, v, a.spec), "-o", os.path.join(d, "problems")]
+                        + a.translate_flags.split(),
                         stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     sys.stderr.write(tr.stderr.decode())
     props[v] = [os.path.basename(p)[:-2] for p in tr.stdout.decode().split()]
@@ -77,7 +83,15 @@ for r in batch([(v, p, pv) for v in variants for p in props[v] for pv in RUN], a
     res[(r["variant"], r["prop"], r["prover"])] = r
 json.dump(list(res.values()), open(os.path.join(a.outdir, "provers.json"), "w"), indent=1)
 
+evid = set()
+for f in filter(None, a.evidence.split(",")):
+    for r in json.load(open(f)):
+        if r.get("verified") == "VERIFIED":
+            evid.add((r["variant"], r["prop"]))
+
 def falsifiable(v, p):
+    if (v, p) in evid:
+        return True
     return (not a.no_paper and (paper.get(p, {}).get(v, 0) or 0) > 0) or (v, p) in qc_fail or \
         any(res.get((v, p, pv), {}).get("verified") == "VERIFIED" for pv in PROVERS)
 

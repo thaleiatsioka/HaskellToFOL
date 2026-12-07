@@ -3,8 +3,10 @@
 -- This file is read by hs2fol only (it is embedded in the executable); GHC
 -- uses its own Prelude.  Every definition here must agree with the
 -- standard Haskell Prelude (or Test.QuickCheck), so that what the provers
--- compute is what GHC computes.  Int is deliberately absent (kept
--- abstract); use Nat (see lib/Nat.hs) for numbers.
+-- compute is what GHC computes.  Int is primitive: its operations are the
+-- prim* functions below, which have no equations; with --int-builtin they
+-- are interpreted by Vampire's integer arithmetic, otherwise they stay
+-- uninterpreted.  Nat (lib/Nat.hs) is the inductive alternative.
 module Prelude where
 
 infixr 0 ==>
@@ -254,3 +256,67 @@ maximum (x:xs) = max x (maximum xs)
 minimum :: Ord a => [a] -> a
 minimum [x] = x
 minimum (x:xs) = min x (minimum xs)
+
+------------------------------------------------------------------------
+-- Int (primitive)
+
+data Int
+
+primEqInt, primLtInt, primLeInt :: Int -> Int -> Bool
+primPlusInt, primMinusInt, primTimesInt, primDivInt, primModInt :: Int -> Int -> Int
+primNegateInt :: Int -> Int
+
+instance Eq Int where
+  x == y = primEqInt x y
+
+instance Ord Int where
+  x < y = primLtInt x y
+  x <= y = primLeInt x y
+  compare x y = if primEqInt x y then EQ else if primLtInt x y then LT else GT
+
+instance Num Int where
+  x + y = primPlusInt x y
+  x - y = primMinusInt x y
+  x * y = primTimesInt x y
+
+negate :: Int -> Int
+negate x = primNegateInt x
+
+abs :: Int -> Int
+abs x = if primLtInt x 0 then primNegateInt x else x
+
+div, mod :: Int -> Int -> Int
+div x y = primDivInt x y
+mod x y = primModInt x y
+
+even, odd :: Int -> Bool
+even x = primEqInt (primModInt x 2) 0
+odd x = not (even x)
+
+succ, pred :: Int -> Int
+succ x = x + 1
+pred x = x - 1
+
+enumFromTo :: Int -> Int -> [Int]
+enumFromTo a b = if b < a then [] else a : enumFromTo (a + 1) b
+
+-- list functions at Int (lib/Nat.hs defines the Nat versions, which take
+-- precedence when a program defines them)
+length :: [a] -> Int
+length [] = 0
+length (_:xs) = 1 + length xs
+
+take :: Int -> [a] -> [a]
+take n xs = if n <= 0 then [] else case xs of { [] -> []; (y:ys) -> y : take (n - 1) ys }
+
+drop :: Int -> [a] -> [a]
+drop n xs = if n <= 0 then xs else case xs of { [] -> []; (_:ys) -> drop (n - 1) ys }
+
+(!!) :: [a] -> Int -> a
+(x:xs) !! n = if n == 0 then x else xs !! (n - 1)
+
+replicate :: Int -> a -> [a]
+replicate n x = if n <= 0 then [] else x : replicate (n - 1) x
+
+splitAt :: Int -> [a] -> ([a], [a])
+splitAt n xs = (take n xs, drop n xs)

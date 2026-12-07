@@ -19,6 +19,7 @@ module HS2FOL.Match
 import Control.Monad
 import Control.Monad.State.Strict
 import qualified Data.Map as M
+import Data.List (isPrefixOf)
 
 import HS2FOL.Syntax
 import HS2FOL.Specialise (SFun(..))
@@ -54,10 +55,10 @@ freshM base = do
 compileFun :: ConTable -> SFun -> Either String MFun
 compileFun tbl f = evalStateT go 0
   where
-    go = do
+    go = if null (sfClauses f) then primFun else normal
+    normal = do
       let cls = sfClauses f
           arities = [ length ps | Clause ps _ <- cls ]
-      when (null cls) $ lift (Left ("function `" ++ sfName f ++ "' has no equations"))
       unless (all (== head arities) arities) $
         lift (Left ("equations of `" ++ sfName f ++ "' have different numbers of arguments"))
       let n = head arities
@@ -70,6 +71,18 @@ compileFun tbl f = evalStateT go 0
       body <- match tbl params rows EFail
       return MFun { mfName = sfName f, mfParams = params, mfBody = body
                   , mfHsName = sfHsName f, mfType = sfType f }
+
+    -- a primitive (prim*): no equations; its meaning comes from the prover
+    primFun = do
+      unless ("prim" `isPrefixOf` sfHsName f) $
+        lift (Left ("function `" ++ sfName f ++ "' has no equations"))
+      let arity = length (funArgs (sfType f))
+      params <- mapM freshM [ "x" | _ <- [1 .. arity] ]
+      return MFun { mfName = sfName f, mfParams = params, mfBody = EFail
+                  , mfHsName = sfHsName f, mfType = sfType f }
+    funArgs t = case t of
+      TFun a b -> a : funArgs b
+      _ -> []
 
     compileRhs (Plain e) = Plain <$> compileExpr e
     compileRhs (Guarded gs) = Guarded <$> mapM (\(g, e) -> (,) <$> compileExpr g <*> compileExpr e) gs

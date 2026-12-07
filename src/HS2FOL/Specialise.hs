@@ -21,7 +21,7 @@ module HS2FOL.Specialise
 
 import Control.Monad
 import Control.Monad.State.Strict
-import Data.List (intercalate, nub)
+import Data.List (isInfixOf, intercalate, nub)
 import qualified Data.Map as M
 import qualified Data.Set as S
 
@@ -74,19 +74,27 @@ mangleType t = case t of
   TFun a b -> "Fun_" ++ mangleType a ++ "_" ++ mangleType b
   TVar _ -> "Nat"
 
-defaultNat :: Type -> Type
-defaultNat t = substTy (M.fromList [ (v, tNat) | v <- tyVars t ]) t
+-- | Ambiguous type variables default to Nat (or to Int if the program has
+-- no Nat).
+defaultTo :: Type -> Type -> Type
+defaultTo d t = substTy (M.fromList [ (v, d) | v <- tyVars t ]) t
 
 specialise :: Typed -> Name -> Either String SProgram
 specialise typed root = do
-  info <- maybe (Left ("no property called `" ++ root ++ "'")) Right (M.lookup root (tyFuns typed))
+  let explain e = e ++ concat [ "; `" ++ x ++ "': " ++ e' | (x, e') <- M.toList (tyErrors typed)
+                                , ("`" ++ x ++ "'") `isInfixOf` e ]
+  info <- maybe (Left (case M.lookup root (tyErrors typed) of
+                         Just e -> "`" ++ root ++ "' cannot be translated: " ++ explain e
+                         Nothing -> "no property called `" ++ root ++ "'")) Right (M.lookup root (tyFuns typed))
   let Forall qvs _ _ = tfScheme info
-      s0 = M.fromList [ (v, tNat) | v <- qvs ]
+      s0 = M.fromList [ (v, dflt) | v <- qvs ]
   out <- execStateT (request root root s0 >> loop) (SS M.empty [] [])
   let funs = reverse (ssOut out)
       rootF = head [ f | f <- funs, sfName f == root ]
   return SProgram { spRoot = rootF, spFuns = funs, spData = tyData typed }
   where
+    dflt = if any ((== "Nat") . dataName) (tyData typed) then tNat else TCon "Int" []
+    defaultNat = defaultTo dflt
     funs = tyFuns typed
     methodClass = M.fromList [ (m, c) | (c, ci) <- M.toList (tyClasses typed), m <- M.keys (ciMethods ci) ]
 
@@ -129,9 +137,10 @@ specialise typed root = do
             n <- resolve x (map (defaultNat . substTy s) ts)
             return (EVar n [])
       ELit n t -> case defaultNat (substTy s t) of
-        TCon "Nat" [] -> return (natExpr n)
+        TCon "Nat" [] | n >= 0 -> return (natExpr n)
+        TCon "Int" [] -> return (ELit n (TCon "Int" []))
         t' -> lift (Left ("numeric literal " ++ show n ++ " at type " ++ showType t'
-                          ++ ": only Nat literals are supported (Int is kept abstract)"))
+                          ++ ": only Nat (non-negative) and Int literals are supported"))
       EApp a b -> EApp <$> specExpr s a <*> specExpr s b
       ELam x b i -> (\b' -> ELam x b' i) <$> specExpr s b
       ECase sc alts -> ECase <$> specExpr s sc <*> mapM (\(Alt p r) -> Alt p <$> specRhs s r) alts
@@ -150,7 +159,7 @@ specialise typed root = do
               s = M.fromList (zip qvs ts)
               cvs = nub [ v | Pred _ (TVar v) <- ps ]
               name | null cvs = x
-                   | otherwise = x ++ "_" ++ intercalate "_" [ mangleType (M.findWithDefault tNat v s) | v <- cvs ]
+                   | otherwise = x ++ "_" ++ intercalate "_" [ mangleType (M.findWithDefault dflt v s) | v <- cvs ]
           request name x s
 
     resolveMethod cls m t = do
@@ -165,7 +174,7 @@ specialise typed root = do
           Forall qvs _ _ = tfScheme info
           Just hd = tfHead info
           s0 = maybe M.empty id (matchTy' hd t)
-          s = M.union s0 (M.fromList [ (v, tNat) | v <- qvs ])
+          s = M.union s0 (M.fromList [ (v, dflt) | v <- qvs ])
       request (methodBase m ++ mangleType t) key s
 
     sameHead (TCon a _) (TCon b _) = a == b

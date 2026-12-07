@@ -140,6 +140,7 @@ checkAnswer meta args = evalState run (CS M.empty 0 [] [] [])
       Just (SIFun _ _) -> traverse instantiate (lookup f (metaTypes meta))
       Just SIConst -> Just <$> instantiate (TFun (TVar "b") (TFun (TVar "a") (TVar "b")))
       Just SIId -> Just <$> instantiate (TFun (TVar "a") (TVar "a"))
+      Just SIInt -> Just <$> instantiate (TFun (TVar "n") (TCon "Int" []))
       Just (SICase d) -> traverse instantiate (caseType d)
       Just SIApp -> Just <$> instantiate (TFun (TFun (TVar "a") (TVar "b")) (TFun (TVar "a") (TVar "b")))
       _ -> return Nothing

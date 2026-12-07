@@ -12,6 +12,7 @@ data SymInfo
   | SILam String [Name]            -- ^ lambda closure: source text, free variables
   | SIConst                        -- ^ untyped builder: const
   | SIId                           -- ^ untyped builder: id
+  | SIInt                          -- ^ int(N): the Int with value N (an integer numeral)
   | SICase Name                    -- ^ untyped builder: case analysis
   | SIFunCode Type                 -- ^ fn_T(C): the function of type T coded by C
   | SICodeConst                    -- ^ code: const v

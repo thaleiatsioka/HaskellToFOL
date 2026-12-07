@@ -32,7 +32,8 @@ module HS2FOL.Repair
 
 import Control.Monad
 import Data.IORef
-import Data.List (intercalate, nub)
+import Data.List (intercalate, nub, isPrefixOf)
+import Data.Char (toLower)
 import qualified Data.Map as M
 
 import HS2FOL.Syntax
@@ -146,9 +147,77 @@ whnf st marked n0 = do
     CApp f as -> reduce n f as
   where
     reduce n f as = case M.lookup f (stRules st) of
-      Nothing -> return (Right n)        -- constructor / closure / stuck: a value
+      Nothing -> builtin n as            -- constructor / closure / built-in Int / stuck
       Just rules -> tryRules n as rules
-    tryRules n _ [] = return (Right n)    -- no equation applies: stuck
+    -- Int primitives (interpreted by Vampire's arithmetic with --int-builtin)
+    builtin n as = do
+      CApp f _ <- readIORef (nCell n) >>= \c -> case c of
+        CApp {} -> return c
+        _ -> return (CApp "?" [])
+      case (primName (stMeta st) f, as) of
+        (Just op, [a, b]) | op `elem` ["primPlusInt", "primMinusInt", "primTimesInt", "primDivInt", "primModInt"] -> do
+          ra <- intOf a
+          rb <- intOf b
+          case (ra, rb) of
+            (Right x, Right y)
+              | op `elem` ["primDivInt", "primModInt"] && y == 0 -> return (Left (Stuck "division by zero"))
+              | otherwise -> do
+                  let r = case op of
+                        "primPlusInt" -> x + y
+                        "primMinusInt" -> x - y
+                        "primTimesInt" -> x * y
+                        "primDivInt" -> x `div` y
+                        _ -> x `mod` y
+                  setInt n r
+            (Left e, _) -> return (Left e)
+            (_, Left e) -> return (Left e)
+        (Just "primNegateInt", [a]) -> do
+          ra <- intOf a
+          either (return . Left) (setInt n . negate) ra
+        (Just op, [a, b]) | op `elem` ["primEqInt", "primLtInt", "primLeInt", "==", "/="] -> do
+          ra <- intOf a
+          case ra of
+            Left e | op `elem` ["==", "/="] -> return (Right n)   -- not an Int: stuck
+                   | otherwise -> return (Left e)
+            Right x -> do
+              rb <- intOf b
+              case rb of
+                Left e -> return (Left e)
+                Right y -> setBool n (case op of
+                  "primLtInt" -> x < y
+                  "primLeInt" -> x <= y
+                  "/=" -> x /= y
+                  _ -> x == y)
+        _ -> return (Right n)
+    intOf a = do
+      r <- whnf st marked a
+      case r of
+        Left e -> return (Left e)
+        Right v -> readIORef (nCell v) >>= \c -> case c of
+          CApp i [x] | Just SIInt <- symInfo (stMeta st) i -> do
+            when marked $ markAll x
+            Right <$> numeral x
+          _ -> return (Left (Stuck "an Int operation is applied to a value that is not an Int"))
+    markAll x = do
+      m <- deref x
+      writeIORef (nDemanded m) True
+      readIORef (nCell m) >>= \c -> case c of
+        CApp _ cs -> mapM_ markAll cs
+        _ -> return ()
+    setInt n r = do
+      i <- intSym
+      v <- build st M.empty (FApp i [FApp (show r) []])
+      writeIORef (nCell n) (CInd v)
+      whnf st marked v
+    setBool n b = do
+      let want = if b then "True" else "False"
+          s = head ([ x | (x, SICon c _) <- metaSyms (stMeta st), c == want ] ++ [map toLower want])
+      v <- newNode st (CApp s [])
+      writeIORef (nCell n) (CInd v)
+      whnf st marked v
+    intSym = return (head ([ x | (x, SIInt) <- metaSyms (stMeta st) ] ++ ["int"]))
+
+    tryRules n as [] = builtin n as       -- no equation applies: built-in Int, or stuck
     tryRules n as (Rule ps rhs : rest) = do
       m <- matchAll (zip ps as) M.empty
       case m of
@@ -173,6 +242,25 @@ whnf st marked n0 = do
           CApp h cs | h == c && length cs == length ps -> matchAll (zip ps cs) env
           _ -> return (Right Nothing)
 
+-- | The Haskell name of a primitive or of (polymorphic) equality.
+primName :: Meta -> String -> Maybe String
+primName meta f = case symInfo meta f of
+  Just (SIFun h _) | "prim" `isPrefixOf` h || h `elem` ["==", "/="] -> Just h
+  _ -> Nothing
+
+-- | The value of an integer term: a numeral, or Vampire arithmetic on
+-- numerals ($sum, $difference, $product, $uminus); a free variable is 0.
+numeral :: Node -> IO Integer
+numeral x0 = do
+  x <- deref x0
+  readIORef (nCell x) >>= \c -> case c of
+    CApp t [] | [(k, "")] <- reads t -> return k
+    CApp "$sum" [a, b] -> (+) <$> numeral a <*> numeral b
+    CApp "$difference" [a, b] -> (-) <$> numeral a <*> numeral b
+    CApp "$product" [a, b] -> (*) <$> numeral a <*> numeral b
+    CApp "$uminus" [a] -> negate <$> numeral a
+    _ -> return 0
+
 newFun :: St -> Type -> Node -> IO Node
 newFun st ty clo = do
   k <- atomicModifyIORef' (stCount st) (\n -> (n + 1, n))
@@ -187,6 +275,7 @@ data HVal
   | HCon Name Type [HVal]              -- ^ constructor at a type
   | HFun Type [(HVal, HVal)]           -- ^ table: argument pattern -> result; else bottom
   | HConst Type HVal                   -- ^ \_ -> result (only one distinct result)
+  | HInt Integer                       -- ^ an Int
   deriving (Eq, Show)
 
 data Repaired
@@ -312,6 +401,9 @@ readBack meta st ty n0 = do
               [r] -> HConst fty r
               _ -> HFun fty (nubBy' pairs)
     _ | not dem -> return (Right (HBot ty))
+    CApp h [x] | Just SIInt <- symInfo meta h -> case ty of
+      TCon "Int" [] -> Right . HInt <$> numeral x
+      _ -> return (Left ("a value of type Int is used where a value of type " ++ showType ty ++ " is expected"))
     CApp h cs -> case symInfo meta h of
       Just (SICon c _) -> case conTypes c of
         Nothing -> return (Left ("unknown constructor " ++ c))
@@ -356,6 +448,8 @@ pv :: Meta -> Bool -> Int -> HVal -> String
 pv meta total p v = case v of
   HBot ty | total -> defaultVal meta p ty
           | otherwise -> "undefined"
+  HInt k | k < 0 -> paren (p > 0) (show k)
+         | otherwise -> show k
   HCon "Zero" _ [] -> "0"
   HCon "Suc" _ [x] | Just k <- natOf x -> show (k + 1)
                    | otherwise -> paren (p > 0) ("Suc " ++ pv meta total 1 x)
@@ -392,4 +486,5 @@ pv meta total p v = case v of
       HCon c _ xs | isTupleName c -> "(" ++ intercalate ", " (map pat xs) ++ ")"
       HCon c _ [] -> hsVar c
       HCon c _ xs -> "(" ++ unwords (hsVar c : map pat xs) ++ ")"
+      HInt k -> if k < 0 then "(" ++ show k ++ ")" else show k
       _ -> "_"

@@ -18,11 +18,13 @@ module HS2FOL.FOL
   , Problem(..)
   , polyEq
   , logicalEq
+  , intBuiltin
   ) where
 
 import Control.Monad
 import Control.Monad.State.Strict
 import Data.Char (isAlphaNum, isUpper, toLower, toUpper, isDigit)
+import qualified Data.Char
 import Data.List (intercalate, nub)
 import qualified Data.List
 import Data.Graph (stronglyConnComp, flattenSCC)
@@ -363,6 +365,9 @@ translateProp bottomUp untypedFuns modName srcFile tbl datas mfuns root = evalSt
         args' <- mapM (term pre vmap) args
         fvTerms <- mapM (varTerm vmap) fvs
         return (appAll (FApp ls fvTerms) args')
+      (ELit n _, []) -> do
+        i <- allocSym "int" "int" SIInt
+        return (FApp i [FApp (show n) []])
       (EFail, args) -> do
         k <- counter "undef"
         s <- allocSym ("undef:" ++ show k) ("undef" ++ show k) SIUndef
@@ -664,12 +669,24 @@ polyEq pb = pb { pbItems = items', pbConj = conj', pbMeta = meta' }
   where
     meta = pbMeta pb
     groupOf s = case lookup s (metaSyms meta) of
-      Just (SIFun "==" 2) -> Just "eq"
-      Just (SIFun "/=" 2) -> Just "neq"
-      Just (SIClosure "==" 2 k False) -> Just ("eq_pa" ++ show k)
-      Just (SIClosure "/=" 2 k False) -> Just ("neq_pa" ++ show k)
+      Just (SIFun "==" 2) -> Just eqN
+      Just (SIFun "/=" 2) -> Just neqN
+      Just (SIFun "primEqInt" 2) -> Just eqN
+      Just (SIClosure "primEqInt" 2 k False) -> Just (eqN ++ "_pa" ++ show k)
+      Just (SIClosure "==" 2 k False) -> Just (eqN ++ "_pa" ++ show k)
+      Just (SIClosure "/=" 2 k False) -> Just (neqN ++ "_pa" ++ show k)
       _ -> Nothing
     ren s = fromMaybe s (groupOf s)
+    -- names not used by any other symbol (a constructor may be called Eq)
+    isEqSym i = case i of
+      SIFun h _ -> h `elem` ["==", "/=", "primEqInt"]
+      SIClosure h _ _ False -> h `elem` ["==", "/=", "primEqInt"]
+      _ -> False
+    taken = S.fromList [ x | (x, i) <- metaSyms meta, not (isEqSym i) ]
+    freshName b = head [ c | c <- b : [ b ++ "_" ++ show k | k <- [(1 :: Int) ..] ]
+                           , not (c `S.member` taken), not ((c ++ "_pa0") `S.member` taken) ]
+    eqN = freshName "eq"
+    neqN = freshName "neq"
     rt t = case t of
       FVar v -> FVar v
       FApp f as -> FApp (ren f) (map rt as)
@@ -746,7 +763,9 @@ logicalEq pb0 = pb { pbItems = items', pbConjText = Just conjF }
     (_, _, FApp "=" [FApp propSym _, _]) = pbConj pb
     isPropEq (IEq _ (FApp f _) _) = f == propSym
     isPropEq _ = False
-    isEqEq (IEq _ (FApp "eq" _) _) = True
+    eqN = head ([ x | (x, SIFun "==" 2) <- metaSyms meta ] ++ [ x | (x, SIFun "primEqInt" 2) <- metaSyms meta ] ++ ["eq"])
+    neqN = head ([ x | (x, SIFun "/=" 2) <- metaSyms meta ] ++ ["neq"])
+    isEqEq (IEq _ (FApp e _) _) = e == eqN
     isEqEq _ = False
     propRhs = head [ r | IEq _ _ r <- filter isPropEq (pbItems pb) ]
     kept = [ it | it <- pbItems pb, not (isPropEq it), not (isEqEq it) ]
@@ -755,13 +774,13 @@ logicalEq pb0 = pb { pbItems = items', pbConjText = Just conjF }
     trueS = head (symOf "True" ++ ["true"])
     falseS = head (symOf "False" ++ ["false"])
     formulaish t = case t of
-      FApp f _ -> f `elem` ["eq", "neq"] || any (`is` f) ["==>", "&&", "||", "not"] || f == trueS || f == falseS
+      FApp f _ -> f `elem` [eqN, neqN] || any (`is` f) ["==>", "&&", "||", "not"] || f == trueS || f == falseS
       _ -> False
     toF t = case t of
-      FApp f [a, b] | f == "eq", formulaish a || formulaish b -> "(" ++ toF a ++ " <=> " ++ toF b ++ ")"
-                    | f == "eq" -> "(" ++ renderTerm a ++ " = " ++ renderTerm b ++ ")"
-                    | f == "neq", formulaish a || formulaish b -> "~(" ++ toF a ++ " <=> " ++ toF b ++ ")"
-                    | f == "neq" -> "(" ++ renderTerm a ++ " != " ++ renderTerm b ++ ")"
+      FApp f [a, b] | f == eqN, formulaish a || formulaish b -> "(" ++ toF a ++ " <=> " ++ toF b ++ ")"
+                    | f == eqN -> "(" ++ renderTerm a ++ " = " ++ renderTerm b ++ ")"
+                    | f == neqN, formulaish a || formulaish b -> "~(" ++ toF a ++ " <=> " ++ toF b ++ ")"
+                    | f == neqN -> "(" ++ renderTerm a ++ " != " ++ renderTerm b ++ ")"
                     | "==>" `is` f -> "(" ++ toF a ++ " => " ++ toF b ++ ")"
                     | "&&" `is` f -> "(" ++ toF a ++ " & " ++ toF b ++ ")"
                     | "||" `is` f -> "(" ++ toF a ++ " | " ++ toF b ++ ")"
@@ -793,10 +812,10 @@ logicalEq pb0 = pb { pbItems = items', pbConjText = Just conjF }
                     ++ intercalate " & " [ x ++ " = " ++ y | (x, y) <- zip (vars "X" n) (vars "Y" n) ] ++ "))"))
              | g <- groups, (a, n) <- g, n > 0 ]
     eqDefs = [ IComment "== as a value: defined by logical equality"
-             , IRaw "eq_refl" ("![X]: eq(X, X) = " ++ trueS)
-             , IRaw "eq_diff" ("![X, Y]: (X = Y | eq(X, Y) = " ++ falseS ++ ")") ]
-    usesEq = "eq" `elem` concatMap itemSyms kept || "eq(" `Data.List.isInfixOf` (" " ++ conjF)
-                                                    && any (\w -> "eq(" `Data.List.isPrefixOf` w) (tailsAfterSep conjF)
+             , IRaw "eq_refl" ("![X]: " ++ eqN ++ "(X, X) = " ++ trueS)
+             , IRaw "eq_diff" ("![X, Y]: (X = Y | " ++ eqN ++ "(X, Y) = " ++ falseS ++ ")") ]
+    usesEq = eqN `elem` concatMap itemSyms kept || (eqN ++ "(") `Data.List.isInfixOf` (" " ++ conjF)
+                                                    && any (\w -> (eqN ++ "(") `Data.List.isPrefixOf` w) (tailsAfterSep conjF)
     tailsAfterSep str = [ drop 1 t | t <- Data.List.tails str, take 1 t `elem` ["(", " ", ",", "~"] ]
     items' = [ IComment "free constructors: distinct and injective" ] ++ distinct ++ inject
              ++ (if usesEq then eqDefs else []) ++ dropDangling' kept
@@ -806,3 +825,45 @@ logicalEq pb0 = pb { pbItems = items', pbConjText = Just conjF }
       (x : rest) -> x : dropDangling' rest
       [] -> []
 
+
+
+------------------------------------------------------------------------
+-- Built-in integer arithmetic (option --int-builtin, for Vampire)
+
+-- | Interpret the Int primitives with TPTP's integer arithmetic.  Values of
+-- type Int are  int(N)  with  int: $int > $i  (everything else stays in
+-- the untyped universe $i); the primitives get conditional axioms on the
+-- arithmetic values.  The problem must be printed as TFF (see Main).
+intBuiltin :: Problem -> Problem
+intBuiltin pb
+  | not usesInt = pb
+  | otherwise = pb { pbItems = axioms ++ pbItems pb
+                   , pbMeta = meta0 { metaSyms = metaSyms meta0 ++ [ ("int", SIInt) | not (any isInt (metaSyms meta0)) ] } }
+  where
+    meta0 = pbMeta pb
+    meta = meta0
+    isInt (_, SIInt) = True
+    isInt _ = False
+    syms = metaSyms meta
+    symFor h = [ s | (s, SIFun h' _) <- syms, h' == h ]
+    intS = head ([ s | (s, SIInt) <- syms ] ++ ["int"])
+    con c = head ([ s | (s, SICon c' _) <- syms, c' == c ] ++ [map Data.Char.toLower c])
+    trueS = con "True"
+    falseS = con "False"
+    i v = intS ++ "(" ++ v ++ ")"
+    xy = "![X: $int, Y: $int]: "
+    arith h op = [ IRaw (f ++ "_def") (xy ++ f ++ "(" ++ i "X" ++ ", " ++ i "Y" ++ ") = " ++ i (op ++ "(X, Y)")) | f <- symFor h ]
+    guarded h op = [ IRaw (f ++ "_def") (xy ++ "(Y != 0 => " ++ f ++ "(" ++ i "X" ++ ", " ++ i "Y" ++ ") = " ++ i (op ++ "(X, Y)") ++ ")") | f <- symFor h ]
+    test f c = IRaw (f ++ "_def") (xy ++ "((" ++ c ++ " => " ++ f ++ "(" ++ i "X" ++ ", " ++ i "Y" ++ ") = " ++ trueS ++ ") & (~("
+                                    ++ c ++ ") => " ++ f ++ "(" ++ i "X" ++ ", " ++ i "Y" ++ ") = " ++ falseS ++ "))")
+    eqSyms = nub (symFor "primEqInt")    -- the Int instance of ==  (eq with --poly-eq)
+    axioms =
+      [ IComment "built-in integer arithmetic: an Int is int(N), N: $int"
+      , IRaw "int_type" ("$type") ]
+      ++ arith "primPlusInt" "$sum" ++ arith "primMinusInt" "$difference" ++ arith "primTimesInt" "$product"
+      ++ guarded "primDivInt" "$quotient_f" ++ guarded "primModInt" "$remainder_f"
+      ++ [ IRaw (f ++ "_def") ("![X: $int]: " ++ f ++ "(" ++ i "X" ++ ") = " ++ i "$uminus(X)") | f <- symFor "primNegateInt" ]
+      ++ [ test f "$less(X, Y)" | f <- symFor "primLtInt" ]
+      ++ [ test f "$lesseq(X, Y)" | f <- symFor "primLeInt" ]
+      ++ [ test f "X = Y" | f <- eqSyms ]
+    usesInt = any isInt syms || any (\(_, x) -> case x of SIFun h _ -> "prim" `Data.List.isPrefixOf` h; _ -> False) syms

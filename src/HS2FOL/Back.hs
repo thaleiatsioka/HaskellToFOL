@@ -148,6 +148,7 @@ parseTerm s = case term s of
 term :: String -> Maybe (FTerm, String)
 term s0 = case skip s0 of
   ('\'' : r) -> let (n, r') = break (== '\'') r in Just (FApp n [], drop 1 r')
+  ('-' : s@(d : _)) | isDigit d -> let (n, r) = span isDigit s in Just (FApp ('-' : n) [], r)
   s@(c : _)
     | isUpper c || c == '_' -> let (n, r) = span identChar s in Just (FVar n, r)
     | isLower c || isDigit c || c == '$' -> do
@@ -201,7 +202,7 @@ data Rule = Rule [FTerm] FTerm
 -- | The equations of an hs2fol problem file (one per line).
 readRules :: String -> M.Map String [Rule]
 readRules src = M.fromListWith (flip (++))
-  [ (h, [Rule args r]) | l <- lines src, "fof(" `isPrefixOf` l, ", axiom, " `isInfixOf` l
+  [ (h, [Rule args r]) | l <- lines src, "fof(" `isPrefixOf` l || "tff(" `isPrefixOf` l, ", axiom, " `isInfixOf` l
                        , Just (FApp h args, r) <- [parseEq (snd (breakOn ", axiom, " l))] ]
   where
     parseEq x = do
@@ -540,6 +541,7 @@ defaultVal meta p ty = go (4 :: Int) p ty
     go 0 _ _ = "undefined"
     go d q t = case t of
       TCon "Nat" [] -> "0"
+      TCon "Int" [] -> "0"
       TCon "[]" _ -> "[]"
       TCon c ts | isTupleName c -> "(" ++ intercalate ", " (map (go (d - 1) 0) ts) ++ ")"
       TCon c ts -> case [ dd | dd <- metaData meta, dataName dd == c ] of
