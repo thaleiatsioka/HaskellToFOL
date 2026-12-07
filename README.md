@@ -171,6 +171,8 @@ HS2FOL-CEX-TOTAL: prop_eqopt3 (\_ -> [1]) (0) (1) ([])
 HS2FOL-VERIFY: VERIFIED (the property evaluates to False)
 ```
 
+The full specification, including function arguments and ill-typed answers, with worked examples, is in [`docs/FUNCTION_ARGUMENTS.md`](docs/FUNCTION_ARGUMENTS.md).
+
 The problem file carries the metadata needed for this in a
 `% HS2FOL-META` comment.
 
