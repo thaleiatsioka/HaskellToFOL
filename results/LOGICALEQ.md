@@ -22,8 +22,9 @@
   (`suc(X) = suc(Y) => X = Y`).  Without them no disequality is provable,
   since every axiom holds in a one-element model.
 
-Everything else is as in the main results: untyped function encoding,
-bottom-up order, default order plus 3 shuffled orders, 60 s.  To map an
+Everything else is as in the main results: untyped function encoding, the
+default (bottom-up) axiom order, 60 s.  The run also contains 3 shuffled
+orders per property; the figures below use the default order only.  To map an
 answer back, `hs2fol cex --rules P` evaluates the property with the
 equations of the ordinary translation `P`, i.e. with Haskell's `==`.  Before
 that, every free variable of the answer is replaced by a default value of
@@ -34,31 +35,33 @@ alternative by alternative.
 Results: `results/isabelle_logicaleq/` (`provers.json`, `literal.json`;
 `problems_rules/` holds the equation problems used for mapping back).
 
-## Summary (507 runs)
+## Summary (default order, 147 runs)
 
 | | `eq` per type (main results) | polymorphic `eq` | logical `=` |
 |---|---|---|---|
-| answers with a witness | 464 | 459 | 333 |
-| … verified counterexamples | 464 | 366 | 183 |
-| … rejected (no well-typed counterexample) | 0 | 93 | 150 |
+| answers with a witness | 116 | 116 | 88 |
+| … verified counterexamples | 116 | 89 | 47 |
+| … rejected (no well-typed counterexample) | 0 | 27 | 41 |
 | answers for the 9 **true** properties | 0 | 0 | **6** (all rejected) |
-| literally ill-typed answers | 36 | 101 | 149 |
-| answers with a shared variable | 0 | 0 | 81 |
-| … variable shared at incompatible types | 0 | 0 | **2** |
-| disjunctive answers (`[(A|B)|_]`) | 0 | 0 | 51 |
-| proofs without a witness (Twee) | 0 | 0 | 80 |
+| literally ill-typed answers | 9 | 28 | 40 |
+| answers with a shared variable | 0 | 0 | 20 |
+| … shared between arguments of different types | 0 | 0 | 11 |
+| … shared at incompatible types | 0 | 0 | 0 |
+| disjunctive answers (`[(A|B)|_]`) | 0 | 0 | 16 |
+| proofs without a witness (Twee) | 0 | 0 | 22 |
 
-Verified counterexamples, default order, of the 40 falsifiable properties:
+Verified counterexamples of the 40 falsifiable properties:
 
 | prover | `eq` per type | polymorphic `eq` | logical `=` |
 |---|---|---|---|
 | Vampire | 40 | 27 | 21 |
 | E | 37 | 31 | 24 |
 | Twee | 39 | 31 | 2 |
+| at least one prover | 40 | 34 | 30 |
 
 Twee handles unit equalities.  With the clausified conjecture and the
-injectivity axioms it only *proves* the conjecture (it reports "Theorem"
-without a witness, in 80 runs), and it gives up on the 16 problems that have a non-Horn clause
+injectivity axioms it often only *proves* the conjecture (it reports
+"Theorem" without a witness, in 22 runs), and it gives up on the 16 problems that have a non-Horn clause
 (the axiom `X = Y | eq(X, Y) = false`, or a disjunction from the
 property).
 
@@ -66,8 +69,9 @@ property).
 
 With logical equality, any two terms can be compared, so there is no
 barrier against values of the wrong type.  All 150 rejected answers fail for
-the same reason: under Haskell's `==` the comparison gets stuck on a
-value of the wrong type.
+the same reason: evaluated with Haskell's `==`, the property gets stuck
+(on a value of the wrong type, or on an undefined expression such as
+`head []`).
 
 * **Wrong types compared by `=`**:
   * `prop_forall_exists xs ys = xs === ys` (`[Nat]`): E answers
@@ -84,46 +88,49 @@ value of the wrong type.
   [] ==> head xs === x` is also true in Haskell.  Vampire answers
   `x = false` *or* `x = true`, and E answers `x = cons(X1,X2)` *or*
   `x = nil`.  Since the two constants are distinct, `head(nil)` must differ
-  from at least one of them, but the proof does not say which.  51 answers
-  are disjunctive.  Seven of them yield a verified counterexample through
-  one of their alternatives.
+  from at least one of them, but the proof does not say which.  16 answers
+  are disjunctive.  Two of them yield a verified counterexample through one
+  of their alternatives.
 
 All six answers for true properties (`prop_hd_nil_neq/eq/eq2`, Vampire and
 E) are of the last two kinds, and all are rejected by the mapping back.
-None of the 333 answers produced a wrong verified counterexample.
+None of the 88 answers produced a wrong verified counterexample.
 
 ## Observation 2: a variable shared between positions of different types
 
-This now occurs.  An equation in the antecedent can be satisfied by
-*unification*: the prover makes two parts of the input syntactically equal
-by giving them the same variable.  81 answers share a variable.  In 45 of
-them the variable occurs in arguments of different declared types.  Most of
-these are harmless, e.g. `prop_append_cons` (Vampire):
-`ys = cons(X0, …)`, `x = X0` shares `X0` between an element of `ys` and `x`,
-both `Nat`.  These are verified after instantiating `X0 := 0` (26 of the
-45).
+Shared variables now occur.  An equation in the antecedent can be satisfied
+by *unification*: the prover makes two parts of the input syntactically
+equal by giving them the same variable.  20 answers share a variable.  In 11
+of them the variable occurs in arguments of different declared types.
 
-Twice the shared variable is used at **incompatible** types, exactly as in
-your example.  `prop_eqopt3`, E, shuffled orders s0 and s2:
+* **Harmless sharing**, e.g. `prop_append_cons` (Vampire):
+  `ys = cons(X0, …)`, `x = X0` shares `X0` between an element of `ys` and
+  `x`, both `Nat`.  7 of the 11 are verified after instantiating `X0 := 0`.
+* **Sharing between an ill-typed argument and another argument**,
+  `prop_eqopt3` (E):
 
-```
-prop_eqopt3 f y zz zzs = f y == zz : zzs ==> zz == 0 && zzs == []
+  ```
+  prop_eqopt3 f y zz zzs = f y == zz : zzs ==> zz == 0 && zzs == []
 
-f   = app(cons_pa0, suc(X1))     -- (suc(X1) :)
-y   = X2                         -- y :: Nat
-zz  = suc(X1)
-zzs = X2                         -- zzs :: [Nat]
-```
+  f   = app(cons_pa0, X3)              -- (X3 :)
+  y   = app(app(cons_pa0, X1), X2)     -- X1 : X2, a list where a Nat is expected
+  zz  = X3
+  zzs = app(app(cons_pa0, X1), X2)     -- X1 : X2
+  ```
 
-`f y = suc(X1) : X2` equals `zz : zzs` by making `y` and `zzs` the same
-variable `X2`, although `y :: Nat` and `zzs :: [Nat]`.  The conclusion
-`zz = zero` is false by distinctness.  No single value of `X2` has both
-types, and the property inspects both occurrences.  So the answer is
-rejected.
+  `f y = X3 : (X1 : X2)` equals `zz : zzs` because `y` and `zzs` are the
+  same term.  `X1` and `X2` thus occur in `y :: Nat` and in `zzs :: [Nat]`.
+  Inside `y` they have no meaningful type, since `y` itself is a list.  The
+  repair rebuilds `f` from its call (`f = \_ -> [0, 0]`), so `y` is not
+  inspected, and the answer is verified.
 
-In E's default-order answer the variables `X1, X2` are shared between
-`y = cons(X1, X2)` (itself a list at type `Nat`) and `zzs = cons(X1, X2)`.
-This one is repaired: `y` is not inspected after `f` is rebuilt.
+**A variable used at incompatible types** (your example: `a = suc(X1)`,
+`b = cons(zero, X1)`) does not occur in the default order.  It did occur in
+the shuffled orders of the same run, in E's answer to `prop_eqopt3` (orders
+s0 and s2): `y = X2`, `zzs = X2` with `y :: Nat`, `zzs :: [Nat]`, and
+`f = (suc(X1) :)`, `zz = suc(X1)`.  `f y = suc(X1) : X2` equals `zz : zzs`
+by sharing `X2`.  No value of `X2` has both types, and both occurrences are
+inspected, so that answer was rejected.
 
 ## Why the `eq` encodings do not produce these
 

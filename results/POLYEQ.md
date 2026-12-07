@@ -14,8 +14,9 @@ eq(suc(X), suc(Y)) = eq(X, Y)         eq(cons(X, Xs), cons(Y, Ys)) = opAnd(eq(X,
 
 The equations stay left-linear and non-overlapping.  `eq` on constructors of
 two different types (e.g. `eq(zero, nil)`) has no equation.  Everything else
-is as in the main results: untyped function encoding, bottom-up order,
-default order plus 3 shuffled orders, 60 s.  Results:
+is as in the main results: untyped function encoding, the default
+(bottom-up) axiom order, 60 s.  The run also contains 3 shuffled orders per
+property; the figures below use the default order only.  Results:
 `results/isabelle_polyeq/` (`provers.json`, `literal.json`).  Baseline: the
 main untyped run with monomorphic `eq` (`results/isabelle/`).
 
@@ -26,31 +27,38 @@ builders and `app`.  Every occurrence of an answer variable gets its own type,
 so that a variable shared between positions of different types
 (`a = suc(X1)`, `b = cons(zero, X1)`) is reported separately.
 
-## Summary
+## Summary (default order, 49 properties × 3 provers = 147 runs)
 
 | | monomorphic `eq` | polymorphic `eq` |
 |---|---|---|
-| prover answers (507 runs) | 464 | 459 |
-| literally ill-typed answers | 36 | 101 |
-| … repaired and verified in GHC | 36 | 8 |
-| … **not repairable** (ill-typed where the property inspects) | 0 | **93** |
+| prover answers | 116 | 116 |
+| … verified counterexamples | 116 | 89 |
+| … **not repairable** (ill-typed where the property inspects) | 0 | **27** |
+| literally ill-typed answers | 9 | 28 |
+| … of which repaired and verified | 9 | 1 |
 | answers with a variable occurring more than once | 0 | 0 |
 | answers with a variable shared at different types | 0 | 0 |
 | answers to the 9 true properties | 0 | 0 |
 
-Falsifiable properties with a verified counterexample, default order (of 40):
+Verified counterexamples per prover, of the 40 falsifiable properties:
 
-| prover | monomorphic | polymorphic | polymorphic: ill-typed answer instead |
+| prover | monomorphic | polymorphic | polymorphic: unrepairable answer instead |
 |---|---|---|---|
 | Vampire | 40 | 27 | 13 |
 | Twee | 39 | 31 | 7 |
 | E | 37 | 31 | 7 |
 
+**Falsifiable properties solved by at least one prover: 40 of 40 with
+monomorphic `eq`, 34 of 40 with polymorphic `eq`.**  For the 6 unsolved
+ones (`prop_eqopt3`, `prop_eqopt4`, `prop_eqopt6`, `prop_forall_exists`,
+`prop_record_cpoint`, `prop_splice`), all three provers give an answer that
+uses values of the wrong type where the property inspects them.
+
 ## Observation 1: ill-typed witnesses
 
 These occur with both encodings, but they are of different kinds.
 
-* **Monomorphic `eq`.**  All 36 literally ill-typed answers are ill-typed
+* **Monomorphic `eq`.**  All 9 literally ill-typed answers are ill-typed
   only in positions the property does not inspect, or only through a
   function argument (`prop_eqopt3/4/6`, `prop_transpose_transpose`).  The
   repair turns all of them into verified counterexamples.
@@ -72,14 +80,15 @@ The repair reports these as `ILL-TYPED`, e.g. "a value Zero(...) of type Nat
 is used where a value of type [Nat] is expected".  Since a prover stops at
 its first answer, a property for which the first answer is of this kind
 counts as unsolved, even though a genuine counterexample exists.  This
-accounts for the whole drop in the table above.  In addition, Twee loses
-`prop_sorted_remdups` (39 s → timeout) and E finds an (ill-typed) answer for
-`prop_append_cons` where it previously timed out.
+accounts for the drop in the table above.  In addition, Twee loses
+`prop_sorted_remdups` (39 s → timeout), and E now gives an ill-typed answer
+for `prop_append_cons`, where it previously timed out.
 
 ## Observation 2: variables shared between positions of different types
 
 Not observed: in neither run does any answer contain a variable more than
-once, let alone at two different types (0 of 464 and 0 of 459 answers).
+once, let alone at two different types (0 of 116 answers in each run; the
+same holds for the shuffled orders).
 
 This is what the encoding predicts.  An answer variable stands for a part of
 the input that the derivation left open.  The same variable appears in two
