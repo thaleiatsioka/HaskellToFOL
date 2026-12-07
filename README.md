@@ -110,22 +110,90 @@ computation: if `prop_x(t) = false` is provable then `prop_x t` reduces to
 axioms are needed for this; proving a property *true* would need induction
 and is out of scope (for true properties the provers simply time out).
 
-Two subtleties of the untyped encoding are handled explicitly:
+### Ill-typed answers and the ⊥ trick
 
-1. **Ill-typed witnesses.**  The provers' variables range over all terms,
-   so an answer may contain a term of the wrong type or a stuck function
-   call (e.g. `head([])`).  Such a subterm was never inspected by pattern
-   matching (otherwise the computation would be stuck), so the back-mapper
-   replaces it by an arbitrary value of the right type.
-2. **Function-valued arguments.**  For a parameter `f :: Nat -> [Nat]` the
-   untyped variable `F` can be instantiated with a closure of a *different*
-   type, which `app` happily evaluates: for `prop_eqopt3` all three provers
-   answer `f = (1 :)` with `y = []`.  hs2fol keeps the untyped encoding
-   (the default) and repairs such answers when mapping back (see below):
-   `f` is rebuilt from its observed calls as `\_ -> [1]` and `y` becomes
-   `undefined`.  An alternative typed encoding, where function arguments
-   are passed as typed codes (`fn_Nat_List_Nat(C)` with builders interpreted
-   by a per-type `eval`), is available with `--typed-functions`.
+The encoding is untyped: the provers' variables range over all terms, and
+`app` applies any closure to any argument.  So a prover may answer with
+values that are not well-typed Haskell.  The minimal example is
+`examples/Null.hs`:
+
+```haskell
+prop_null :: (Nat -> [Nat]) -> Nat -> Bool
+prop_null f y = null (f y)
+```
+
+```
+fof(cons_pa0_1, axiom, ![Y]: app(cons_pa0, Y) = cons_pa1(Y)).          % (:)
+fof(cons_pa1_1, axiom, ![X1, Y]: app(cons_pa1(X1), Y) = cons(X1, Y)).   % (X1 :)
+fof(null_1, axiom, null(nil) = true).
+fof(null_2, axiom, ![Y, Y1]: null(cons(Y, Y1)) = false).
+fof(prop_null_1, axiom, ![F, Y]: prop_null(F, Y) = null(app(F, Y))).
+fof(prop_null, conjecture, ?[F, Y]: prop_null(F, Y) = false).
+```
+
+E answers `[[app(cons_pa0,X1), X2]|_]`, i.e. `f = (X1 :)`: `f` puts its
+argument `y`, a `Nat`, into the tail of a list, where a `[Nat]` belongs.  So
+`f :: [Nat] -> [Nat]` would be needed, and `y` would have to be a list.
+Read literally the answer is ill typed (`f = (x1 :)` does not have type
+`Nat -> [Nat]`).  Vampire (`fn_const(app(app(cons_pa0,X0),X1))`, i.e.
+`\_ -> X0 : X1`) and Twee (`cons_pa1(X)` for `f`) give answers of the same kind.
+
+The computation, however, is fine: `null (f y) = null (X1 : y) = False`.
+`null` only looks at the *outer* constructor of `f y`.  The head `X1` and the
+tail `y`, the parts that cause the type error, are never inspected.  This is
+the **⊥ trick**:
+
+> A part of the answer that the computation never inspects may be replaced
+> by `⊥` (`undefined`).  By laziness the property still evaluates to
+> `False`, and by monotonicity so does every total value obtained by
+> replacing `⊥` with anything.
+
+For `prop_null` the trick turns `\x -> X1 : x` into `\x -> ⊥ : ⊥`, and `y`,
+whose wrong type no longer matters, into `⊥`:
+
+```
+Counterexample for prop_null (from E; undefined = any value):
+  f = \_ -> undefined : undefined
+  y = undefined
+HS2FOL-CEX: prop_null (\_ -> undefined : undefined) (undefined)
+HS2FOL-CEX-TOTAL: prop_null (\_ -> [0]) (0)
+HS2FOL-VERIFY: VERIFIED (the property evaluates to False)
+```
+
+The answer is well typed because every ill-typed part was uninspected:
+the only inspected part, the `cons` of `f y`, has the right type.  The same
+holds for answers whose first-order arguments contain a term of the wrong
+type or a stuck call such as `head([])`: if that term were inspected, the
+computation would be stuck, so it is not, and it becomes `⊥`.
+
+**When ⊥ alone is not enough.**  The trick fails when an ill-typed part *is*
+inspected.  In `prop_eqopt3`
+
+```haskell
+prop_eqopt3 f y zz zzs = f y == zz : zzs ==> (zz == 0 && zzs == [])
+```
+
+all three provers answer `f = (1 :)` and `y = []`, so `f y = 1 : [] = [1]`.
+The antecedent `f y == [1]` compares the whole list, including the tail `[]`,
+and that tail is `y`, the ill-typed part.  Erasing it gives
+`f = \_ -> 1 : ⊥`, and the comparison `⊥ == []` crashes.
+
+hs2fol therefore uses a refinement of the trick (details below and in
+[`docs/FUNCTION_ARGUMENTS.md`](docs/FUNCTION_ARGUMENTS.md)).  A function
+argument is not kept as the prover's body but **rebuilt from the calls the
+property makes**: each result is copied, with its inspected parts, and
+checked at the function's result type.  The tail `[]` is then supplied by
+`f`'s result, where a list is well typed, and `y` becomes uninspected:
+`f = \_ -> [1]`, `y = undefined`.  When no inspected part of a result comes
+from an ill-typed part of the answer, as in `prop_null`, the rebuilt
+function is exactly what the ⊥ trick gives.
+
+An alternative typed encoding, where function arguments are passed as typed
+codes (`fn_Nat_List_Nat(C)` with builders interpreted by a per-type `eval`),
+is available with `--typed-functions`; there `f` cannot be instantiated with
+a closure of the wrong type.  It is not the default, since the untyped
+encoding together with the repair finds at least as many counterexamples
+(see `results/DISCUSSION.md`).
 
 All equations are unit equalities, so the problems are also accepted by
 Twee (which only takes Horn clauses).
@@ -189,6 +257,7 @@ The problem file carries the metadata needed for this in a
 | `src/HS2FOL/Repair.hs` | lazy evaluation of the property on an answer, demand tracking, reconstruction of (function) arguments |
 | `prelude/Prelude.hs` | the hs2fol Prelude (embedded in the binary; mirrors GHC's semantics) |
 | `lib/Nat.hs` | Peano naturals used instead of `Int` |
+| `examples/Null.hs` | `prop_null`, the minimal example of an ill-typed prover answer |
 | `benchmarks/isabelle/` | Isabelle examples in Haskell (`Isabelle.hs`) and the QuickCheck baselines (`QC.hs`) |
 | `benchmarks/hts/` | "How to Specify It!": `v0`–`v8/BST.hs` (correct + 8 bugs), `Spec.hs` (properties with `valid` preconditions), `SpecGen.hs` + `Gen.hs` (generator style), `QC.hs`, `paper_mttf.json` (the paper's measurements) |
 | `scripts/run_provers.py` | run all provers on all properties, map back and verify |
