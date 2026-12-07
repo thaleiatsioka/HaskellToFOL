@@ -1,0 +1,191 @@
+Here is the input problem:
+  Axiom 1 (length_1): length(nil) = zero.
+  Axiom 2 (implies_2): implies(true, X) = X.
+  Axiom 3 (implies_1): implies(false, X) = true.
+  Axiom 4 (opAnd_2): opAnd(true, X) = X.
+  Axiom 5 (opAnd_1): opAnd(false, X) = false.
+  Axiom 6 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 7 (take_1): take(zero, X) = nil.
+  Axiom 8 (take_2): take(suc(X), nil) = nil.
+  Axiom 9 (ltNat_1): ltNat(zero, zero) = false.
+  Axiom 10 (ltNat_2): ltNat(zero, suc(X)) = true.
+  Axiom 11 (ltNat_3): ltNat(suc(X), zero) = false.
+  Axiom 12 (ltNat_4): ltNat(suc(X), suc(Y)) = ltNat(X, Y).
+  Axiom 13 (eq_5): eq(nil, nil) = true.
+  Axiom 14 (eq_1): eq(zero, zero) = true.
+  Axiom 15 (eq_2): eq(zero, suc(X)) = false.
+  Axiom 16 (eq_3): eq(suc(X), zero) = false.
+  Axiom 17 (eq_4): eq(suc(X), suc(Y)) = eq(X, Y).
+  Axiom 18 (length_2): length(cons(X, Y)) = suc(length(Y)).
+  Axiom 19 (opIndex_1): opIndex(cons(X, Y), zero) = X.
+  Axiom 20 (opIndex_2): opIndex(cons(X, Y), suc(Z)) = opIndex(Y, Z).
+  Axiom 21 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 22 (take_3): take(suc(X), cons(Y, Z)) = cons(Y, take(X, Z)).
+  Axiom 23 (eq_6): eq(nil, cons(X, Y)) = false.
+  Axiom 24 (eq_7): eq(cons(X, Y), nil) = false.
+  Axiom 25 (eq_8): eq(cons(X, Y), cons(Z, W)) = opAnd(eq(X, Z), eq(Y, W)).
+  Axiom 26 (prop_take_suc1_1): prop_take_suc1(X, Y) = implies(ltNat(X, length(Y)), eq(take(suc(X), Y), opAppend(nil, cons(opIndex(Y, X), take(X, Y))))).
+  Axiom 27 (reflexivity): equals(X, X) = true.
+  Axiom 28 (prop_take_suc1): equals(prop_take_suc1(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. length(nil) -> zero
+2. implies(true, X) -> X
+3. implies(false, X) -> true
+4. opAnd(true, X) -> X
+5. opAnd(false, X) -> false
+6. opAppend(nil, X) -> X
+7. take(zero, X) -> nil
+8. take(suc(X), nil) -> nil
+9. ltNat(zero, zero) -> false
+10. ltNat(zero, suc(X)) -> true
+11. ltNat(suc(X), zero) -> false
+12. ltNat(suc(X), suc(Y)) -> ltNat(X, Y)
+13. eq(nil, nil) -> true
+14. eq(zero, zero) -> true
+15. eq(zero, suc(X)) -> false
+16. eq(suc(X), zero) -> false
+17. eq(suc(X), suc(Y)) -> eq(X, Y)
+18. length(cons(X, Y)) -> suc(length(Y))
+19. opIndex(cons(X, Y), zero) -> X
+20. opIndex(cons(X, Y), suc(Z)) -> opIndex(Y, Z)
+21. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+22. cons(X, take(Y, Z)) -> take(suc(Y), cons(X, Z))
+23. eq(nil, cons(X, Y)) -> false
+24. eq(cons(X, Y), nil) -> false
+25. eq(cons(X, Y), cons(Z, W)) -> opAnd(eq(X, Z), eq(Y, W))
+26. implies(ltNat(X, length(Y)), eq(take(suc(X), Y), take(suc(X), cons(opIndex(Y, X), Y)))) -> prop_take_suc1(X, Y)
+27. equals(X, X) -> true
+28. equals(prop_take_suc1(X, Y), false) -> false
+29. opAppend(cons(X, nil), Y) -> cons(X, Y)
+30. take(suc(zero), cons(X, Y)) -> cons(X, nil)
+31. opAnd(eq(X, X), true) -> prop_take_suc1(zero, cons(X, ?))
+32. prop_take_suc1(zero, cons(X, Y)) ~> prop_take_suc1(zero, cons(X, ?))
+33. prop_take_suc1(zero, cons(nil, ?)) -> true
+34. equals(true, false) -> false
+35. prop_take_suc1(zero, cons(zero, ?)) -> true
+36. length(opAppend(cons(X, Y), Z)) -> suc(length(opAppend(Y, Z)))
+37. opIndex(opAppend(cons(X, Y), Z), zero) -> X
+38. eq(nil, opAppend(cons(X, Y), Z)) -> false
+39. eq(opAppend(cons(X, Y), Z), nil) -> false
+40. take(suc(suc(X)), cons(Y, nil)) -> cons(Y, nil)
+41. prop_take_suc1(suc(X), nil) -> true
+42. length(take(suc(X), cons(Y, Z))) -> suc(length(take(X, Z)))
+43. opIndex(take(suc(X), cons(Y, Z)), zero) -> Y
+44. eq(nil, take(suc(X), cons(Y, Z))) -> false
+45. eq(take(suc(X), cons(Y, Z)), nil) -> false
+46. prop_take_suc1(zero, cons(suc(X), ?)) -> prop_take_suc1(zero, cons(X, ?))
+47. opAppend(cons(X, cons(Y, nil)), Z) -> cons(X, cons(Y, Z))
+48. opIndex(opAppend(cons(X, Y), Z), suc(W)) -> opIndex(opAppend(Y, Z), W)
+49. take(suc(zero), opAppend(cons(X, Y), Z)) -> cons(X, nil)
+50. prop_take_suc1(zero, opAppend(cons(X, Y), Z)) -> prop_take_suc1(zero, cons(X, ?))
+51. opIndex(opAppend(opAppend(cons(X, Y), Z), W), zero) -> X
+52. eq(nil, opAppend(opAppend(cons(X, Y), Z), W)) -> false
+53. eq(opAppend(opAppend(cons(X, Y), Z), W), nil) -> false
+54. opIndex(take(suc(X), cons(Y, Z)), suc(W)) -> opIndex(take(X, Z), W)
+55. length(opAppend(opAppend(cons(X, Y), Z), W)) -> suc(length(opAppend(opAppend(Y, Z), W)))
+56. take(suc(zero), take(suc(X), cons(Y, Z))) -> cons(Y, nil)
+57. prop_take_suc1(zero, take(suc(X), cons(Y, Z))) -> prop_take_suc1(zero, cons(Y, ?))
+58. opIndex(opAppend(take(suc(X), cons(Y, Z)), W), zero) -> Y
+59. opIndex(take(suc(X), opAppend(cons(Y, Z), W)), zero) -> Y
+60. eq(nil, opAppend(take(suc(X), cons(Y, Z)), W)) -> false
+61. eq(nil, take(suc(X), opAppend(cons(Y, Z), W))) -> false
+62. eq(opAppend(take(suc(X), cons(Y, Z)), W), nil) -> false
+63. eq(take(suc(X), opAppend(cons(Y, Z), W)), nil) -> false
+64. take(suc(suc(zero)), cons(X, cons(Y, Z))) -> cons(X, cons(Y, nil))
+65. eq(opAppend(cons(X, Y), Z), cons(W, V)) -> opAnd(eq(X, W), eq(opAppend(Y, Z), V))
+66. eq(cons(X, Y), opAppend(cons(Z, W), V)) -> opAnd(eq(X, Z), eq(Y, opAppend(W, V)))
+67. length(opAppend(take(suc(X), cons(Y, Z)), W)) -> suc(length(opAppend(take(X, Z), W)))
+68. length(take(suc(X), opAppend(cons(Y, Z), W))) -> suc(length(take(X, opAppend(Z, W))))
+69. opAppend(cons(X, cons(Y, cons(Z, nil))), W) -> cons(X, cons(Y, cons(Z, W)))
+70. opAnd(opAnd(eq(X, X), eq(Y, Y)), true) -> prop_take_suc1(zero, cons(cons(X, Y), ?))
+71. prop_take_suc1(zero, cons(cons(nil, X), ?)) -> prop_take_suc1(zero, cons(X, ?))
+72. prop_take_suc1(zero, cons(cons(zero, X), ?)) -> prop_take_suc1(zero, cons(X, ?))
+73. opAnd(prop_take_suc1(zero, cons(X, ?)), true) -> prop_take_suc1(zero, cons(cons(X, nil), ?))
+74. prop_take_suc1(zero, cons(cons(X, zero), ?)) -> prop_take_suc1(zero, cons(cons(X, nil), ?))
+75. prop_take_suc1(zero, cons(cons(suc(X), Y), ?)) -> prop_take_suc1(zero, cons(cons(X, Y), ?))
+76. prop_take_suc1(zero, cons(cons(X, suc(Y)), ?)) -> prop_take_suc1(zero, cons(cons(X, Y), ?))
+77. opIndex(take(suc(X), take(suc(Y), cons(Z, W))), zero) -> Z
+78. take(suc(zero), opAppend(opAppend(cons(X, Y), Z), W)) -> cons(X, nil)
+79. prop_take_suc1(zero, opAppend(opAppend(cons(X, Y), Z), W)) -> prop_take_suc1(zero, cons(X, ?))
+80. eq(nil, take(suc(X), take(suc(Y), cons(Z, W)))) -> false
+81. eq(take(suc(X), take(suc(Y), cons(Z, W))), nil) -> false
+82. take(suc(suc(suc(X))), cons(Y, cons(Z, nil))) -> cons(Y, cons(Z, nil))
+83. prop_take_suc1(suc(suc(X)), cons(Y, nil)) -> true
+84. opAnd(eq(X, Y), opAnd(eq(Y, X), true)) -> prop_take_suc1(suc(zero), cons(X, cons(Y, ?)))
+85. prop_take_suc1(suc(zero), cons(X, cons(Y, Z))) ~> prop_take_suc1(suc(zero), cons(X, cons(Y, ?)))
+86. prop_take_suc1(suc(zero), cons(nil, cons(nil, ?))) -> true
+87. prop_take_suc1(suc(zero), cons(zero, cons(zero, ?))) -> true
+88. prop_take_suc1(suc(zero), cons(zero, cons(suc(X), ?))) -> false
+89. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (implies_2): implies(true, X) = X.
+Axiom 2 (opAnd_1): opAnd(false, X) = false.
+Axiom 3 (opAppend_1): opAppend(nil, X) = X.
+Axiom 4 (take_1): take(zero, X) = nil.
+Axiom 5 (ltNat_2): ltNat(zero, suc(X)) = true.
+Axiom 6 (ltNat_4): ltNat(suc(X), suc(Y)) = ltNat(X, Y).
+Axiom 7 (eq_5): eq(nil, nil) = true.
+Axiom 8 (eq_2): eq(zero, suc(X)) = false.
+Axiom 9 (length_2): length(cons(X, Y)) = suc(length(Y)).
+Axiom 10 (opIndex_1): opIndex(cons(X, Y), zero) = X.
+Axiom 11 (opIndex_2): opIndex(cons(X, Y), suc(Z)) = opIndex(Y, Z).
+Axiom 12 (take_3): take(suc(X), cons(Y, Z)) = cons(Y, take(X, Z)).
+Axiom 13 (eq_8): eq(cons(X, Y), cons(Z, W)) = opAnd(eq(X, Z), eq(Y, W)).
+Axiom 14 (prop_take_suc1_1): prop_take_suc1(X, Y) = implies(ltNat(X, length(Y)), eq(take(suc(X), Y), opAppend(nil, cons(opIndex(Y, X), take(X, Y))))).
+
+Lemma 15: take(suc(suc(zero)), cons(X, cons(Y, Z))) = cons(X, cons(Y, nil)).
+Proof:
+  take(suc(suc(zero)), cons(X, cons(Y, Z)))
+= { by axiom 12 (take_3) }
+  cons(X, take(suc(zero), cons(Y, Z)))
+= { by axiom 12 (take_3) }
+  cons(X, cons(Y, take(zero, Z)))
+= { by axiom 4 (take_1) }
+  cons(X, cons(Y, nil))
+
+Goal 1 (prop_take_suc1): prop_take_suc1(X, Y) = false.
+The goal is true when:
+  X = suc(zero)
+  Y = cons(zero, cons(suc(X), Y))
+
+Proof:
+  prop_take_suc1(suc(zero), cons(zero, cons(suc(X), Y)))
+= { by axiom 14 (prop_take_suc1_1) }
+  implies(ltNat(suc(zero), length(cons(zero, cons(suc(X), Y)))), eq(take(suc(suc(zero)), cons(zero, cons(suc(X), Y))), opAppend(nil, cons(opIndex(cons(zero, cons(suc(X), Y)), suc(zero)), take(suc(zero), cons(zero, cons(suc(X), Y)))))))
+= { by axiom 3 (opAppend_1) }
+  implies(ltNat(suc(zero), length(cons(zero, cons(suc(X), Y)))), eq(take(suc(suc(zero)), cons(zero, cons(suc(X), Y))), cons(opIndex(cons(zero, cons(suc(X), Y)), suc(zero)), take(suc(zero), cons(zero, cons(suc(X), Y))))))
+= { by axiom 12 (take_3) R->L }
+  implies(ltNat(suc(zero), length(cons(zero, cons(suc(X), Y)))), eq(take(suc(suc(zero)), cons(zero, cons(suc(X), Y))), take(suc(suc(zero)), cons(opIndex(cons(zero, cons(suc(X), Y)), suc(zero)), cons(zero, cons(suc(X), Y))))))
+= { by lemma 15 }
+  implies(ltNat(suc(zero), length(cons(zero, cons(suc(X), Y)))), eq(cons(zero, cons(suc(X), nil)), take(suc(suc(zero)), cons(opIndex(cons(zero, cons(suc(X), Y)), suc(zero)), cons(zero, cons(suc(X), Y))))))
+= { by axiom 9 (length_2) }
+  implies(ltNat(suc(zero), suc(length(cons(suc(X), Y)))), eq(cons(zero, cons(suc(X), nil)), take(suc(suc(zero)), cons(opIndex(cons(zero, cons(suc(X), Y)), suc(zero)), cons(zero, cons(suc(X), Y))))))
+= { by axiom 6 (ltNat_4) }
+  implies(ltNat(zero, length(cons(suc(X), Y))), eq(cons(zero, cons(suc(X), nil)), take(suc(suc(zero)), cons(opIndex(cons(zero, cons(suc(X), Y)), suc(zero)), cons(zero, cons(suc(X), Y))))))
+= { by axiom 9 (length_2) }
+  implies(ltNat(zero, suc(length(Y))), eq(cons(zero, cons(suc(X), nil)), take(suc(suc(zero)), cons(opIndex(cons(zero, cons(suc(X), Y)), suc(zero)), cons(zero, cons(suc(X), Y))))))
+= { by axiom 5 (ltNat_2) }
+  implies(true, eq(cons(zero, cons(suc(X), nil)), take(suc(suc(zero)), cons(opIndex(cons(zero, cons(suc(X), Y)), suc(zero)), cons(zero, cons(suc(X), Y))))))
+= { by axiom 1 (implies_2) }
+  eq(cons(zero, cons(suc(X), nil)), take(suc(suc(zero)), cons(opIndex(cons(zero, cons(suc(X), Y)), suc(zero)), cons(zero, cons(suc(X), Y)))))
+= { by lemma 15 }
+  eq(cons(zero, cons(suc(X), nil)), cons(opIndex(cons(zero, cons(suc(X), Y)), suc(zero)), cons(zero, nil)))
+= { by axiom 13 (eq_8) }
+  opAnd(eq(zero, opIndex(cons(zero, cons(suc(X), Y)), suc(zero))), eq(cons(suc(X), nil), cons(zero, nil)))
+= { by axiom 11 (opIndex_2) }
+  opAnd(eq(zero, opIndex(cons(suc(X), Y), zero)), eq(cons(suc(X), nil), cons(zero, nil)))
+= { by axiom 10 (opIndex_1) }
+  opAnd(eq(zero, suc(X)), eq(cons(suc(X), nil), cons(zero, nil)))
+= { by axiom 13 (eq_8) }
+  opAnd(eq(zero, suc(X)), opAnd(eq(suc(X), zero), eq(nil, nil)))
+= { by axiom 7 (eq_5) }
+  opAnd(eq(zero, suc(X)), opAnd(eq(suc(X), zero), true))
+= { by axiom 8 (eq_2) }
+  opAnd(false, opAnd(eq(suc(X), zero), true))
+= { by axiom 2 (opAnd_1) }
+  false
+
+RESULT: Theorem (the conjecture is true).

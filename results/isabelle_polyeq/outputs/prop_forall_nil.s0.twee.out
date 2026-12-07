@@ -1,0 +1,64 @@
+Here is the input problem:
+  Axiom 1 (implies_2): implies(true, X) = X.
+  Axiom 2 (implies_1): implies(false, X) = true.
+  Axiom 3 (opAnd_2): opAnd(true, X) = X.
+  Axiom 4 (opAnd_1): opAnd(false, X) = false.
+  Axiom 5 (eq_1): eq(zero, zero) = true.
+  Axiom 6 (eq_2): eq(zero, suc(X)) = false.
+  Axiom 7 (eq_5): eq(nil, nil) = true.
+  Axiom 8 (eq_3): eq(suc(X), zero) = false.
+  Axiom 9 (eq_4): eq(suc(X), suc(Y)) = eq(X, Y).
+  Axiom 10 (eq_6): eq(nil, cons(X, Y)) = false.
+  Axiom 11 (eq_7): eq(cons(X, Y), nil) = false.
+  Axiom 12 (prop_forall_nil_1): prop_forall_nil(X, Y) = implies(eq(X, nil), eq(X, Y)).
+  Axiom 13 (eq_8): eq(cons(X, Y), cons(Z, W)) = opAnd(eq(X, Z), eq(Y, W)).
+  Axiom 14 (reflexivity): equals(X, X) = true.
+  Axiom 15 (prop_forall_nil): equals(prop_forall_nil(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. implies(true, X) -> X
+2. implies(false, X) -> true
+3. opAnd(true, X) -> X
+4. opAnd(false, X) -> false
+5. eq(zero, zero) -> true
+6. eq(zero, suc(X)) -> false
+7. eq(nil, nil) -> true
+8. eq(suc(X), zero) -> false
+9. eq(suc(X), suc(Y)) -> eq(X, Y)
+10. eq(nil, cons(X, Y)) -> false
+11. eq(cons(X, Y), nil) -> false
+12. implies(eq(X, nil), eq(X, Y)) -> prop_forall_nil(X, Y)
+13. eq(cons(X, Y), cons(Z, W)) -> opAnd(eq(X, Z), eq(Y, W))
+14. equals(X, X) -> true
+15. equals(prop_forall_nil(X, Y), false) -> false
+16. prop_forall_nil(nil, nil) -> true
+17. eq(nil, X) -> prop_forall_nil(nil, X)
+18. equals(true, false) -> false
+19. prop_forall_nil(cons(X, Y), Z) -> true
+20. prop_forall_nil(nil, cons(X, Y)) -> false
+21. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (implies_2): implies(true, X) = X.
+Axiom 2 (eq_5): eq(nil, nil) = true.
+Axiom 3 (eq_6): eq(nil, cons(X, Y)) = false.
+Axiom 4 (prop_forall_nil_1): prop_forall_nil(X, Y) = implies(eq(X, nil), eq(X, Y)).
+
+Goal 1 (prop_forall_nil): prop_forall_nil(X, Y) = false.
+The goal is true when:
+  X = nil
+  Y = cons(X, Y)
+
+Proof:
+  prop_forall_nil(nil, cons(X, Y))
+= { by axiom 4 (prop_forall_nil_1) }
+  implies(eq(nil, nil), eq(nil, cons(X, Y)))
+= { by axiom 3 (eq_6) }
+  implies(eq(nil, nil), false)
+= { by axiom 2 (eq_5) }
+  implies(true, false)
+= { by axiom 1 (implies_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

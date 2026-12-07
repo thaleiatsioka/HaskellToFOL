@@ -1,0 +1,231 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=478600985:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_map_add for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-8318-8320"...
+% SZS answers Tuple [∀X0.[just_pa0,fn_const(sF2(sF2(X0))),nothing,nothing]|_] for prop_map_add
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_map_add
+% SZS output start Proof for prop_map_add
+fof(f1,axiom,(
+  ! [X0, X1] : (app(fn_const(X0),X1) = X0)),
+  file('results/isabelle_polyeq/problems/prop_map_add.p','fn_const_1')).
+fof(f4,axiom,(
+  ! [X0] : (app(just_pa0,X0) = just(X0))),
+  file('results/isabelle_polyeq/problems/prop_map_add.p','just_pa0_1')).
+fof(f9,axiom,(
+  eq(nothing,nothing) = true),
+  file('results/isabelle_polyeq/problems/prop_map_add.p','eq_5')).
+fof(f11,axiom,(
+  ! [X0] : (eq(just(X0),nothing) = false)),
+  file('results/isabelle_polyeq/problems/prop_map_add.p','eq_7')).
+fof(f12,axiom,(
+  ! [X0, X1] : (eq(just(X0),just(X1)) = eq(X0,X1))),
+  file('results/isabelle_polyeq/problems/prop_map_add.p','eq_8')).
+fof(f14,axiom,(
+  ! [X0] : (implies(true,X0) = X0)),
+  file('results/isabelle_polyeq/problems/prop_map_add.p','implies_2')).
+fof(f15,axiom,(
+  ! [X0, X1] : (mapAdd_case1(X0,X1,nothing) = app(X0,X1))),
+  file('results/isabelle_polyeq/problems/prop_map_add.p','mapAdd_1')).
+fof(f16,axiom,(
+  ! [X0, X1, X2] : (mapAdd_case1(X0,X1,just(X2)) = just(X2))),
+  file('results/isabelle_polyeq/problems/prop_map_add.p','mapAdd_2')).
+fof(f17,axiom,(
+  ! [X0, X1, X2] : (mapAdd(X0,X1,X2) = mapAdd_case1(X0,X2,app(X1,X2)))),
+  file('results/isabelle_polyeq/problems/prop_map_add.p','mapAdd_3')).
+fof(f18,axiom,(
+  ! [X0, X1, X2, X3] : (prop_map_add(X0,X1,X2,X3) = implies(eq(app(X0,X2),just(X3)),eq(mapAdd(X0,X1,X2),just(X3))))),
+  file('results/isabelle_polyeq/problems/prop_map_add.p','prop_map_add_1')).
+fof(f19,conjecture,(
+  ? [X0, X1, X2, X3] : (prop_map_add(X0,X1,X2,X3) = false)),
+  file('results/isabelle_polyeq/problems/prop_map_add.p','prop_map_add')).
+fof(f20,negated_conjecture,(
+  ~ ? [X0, X1, X2, X3] : (prop_map_add(X0,X1,X2,X3) = false)),
+  inference(conjecture_negation,[status(cth)],[f19])).
+fof(f21,plain,(
+  ~ ? [X0, X1, X2, X3] : ((prop_map_add(X0,X1,X2,X3) = false) & ans0(X0,X1,X2,X3))),
+  inference(answer_literal_injection,[],[f20])).
+fof(f22,plain,(
+  ! [X0, X1, X2, X3] : ((false != prop_map_add(X0,X1,X2,X3)) | ~ans0(X0,X1,X2,X3))),
+  inference(ennf_transformation,[],[f21])).
+fof(f23,plain,(
+  (! [X0,X1] : (app(fn_const(X0),X1) = X0))),
+  inference(cnf_transformation,[],[f1])).
+fof(f26,plain,(
+  (! [X0] : (app(just_pa0,X0) = just(X0)))),
+  inference(cnf_transformation,[],[f4])).
+fof(f31,plain,(
+  true = eq(nothing,nothing)),
+  inference(cnf_transformation,[],[f9])).
+fof(f33,plain,(
+  (! [X0] : (false = eq(just(X0),nothing)))),
+  inference(cnf_transformation,[],[f11])).
+fof(f34,plain,(
+  (! [X0,X1] : (eq(X0,X1) = eq(just(X0),just(X1))))),
+  inference(cnf_transformation,[],[f12])).
+fof(f36,plain,(
+  (! [X0] : (implies(true,X0) = X0))),
+  inference(cnf_transformation,[],[f14])).
+fof(f37,plain,(
+  (! [X0,X1] : (mapAdd_case1(X0,X1,nothing) = app(X0,X1)))),
+  inference(cnf_transformation,[],[f15])).
+fof(f38,plain,(
+  (! [X0,X1,X2] : (just(X2) = mapAdd_case1(X0,X1,just(X2))))),
+  inference(cnf_transformation,[],[f16])).
+fof(f39,plain,(
+  (! [X0,X1,X2] : (mapAdd(X0,X1,X2) = mapAdd_case1(X0,X2,app(X1,X2))))),
+  inference(cnf_transformation,[],[f17])).
+fof(f40,plain,(
+  (! [X0,X1,X2,X3] : (prop_map_add(X0,X1,X2,X3) = implies(eq(app(X0,X2),just(X3)),eq(mapAdd(X0,X1,X2),just(X3)))))),
+  inference(cnf_transformation,[],[f18])).
+fof(f41,plain,(
+  (! [X0,X1,X2,X3] : (false != prop_map_add(X0,X1,X2,X3) | ~ans0(X0,X1,X2,X3)))),
+  inference(cnf_transformation,[],[f22])).
+fof(f42,plain,(
+  (! [X0,X1,X2] : (mapAdd(X0,X1,X2) = mapAdd_case1(X0,X2,mapAdd_case1(X1,X2,nothing))))),
+  inference(definition_unfolding,[],[f39,f37])).
+fof(f43,plain,(
+  (! [X0] : (just(X0) = mapAdd_case1(just_pa0,X0,nothing)))),
+  inference(definition_unfolding,[],[f26,f37])).
+fof(f44,plain,(
+  (! [X0,X1,X2,X3] : (prop_map_add(X0,X1,X2,X3) = implies(eq(mapAdd_case1(X0,X2,nothing),mapAdd_case1(just_pa0,X3,nothing)),eq(mapAdd_case1(X0,X2,mapAdd_case1(X1,X2,nothing)),mapAdd_case1(just_pa0,X3,nothing)))))),
+  inference(definition_unfolding,[],[f40,f37,f43,f42,f43])).
+fof(f45,plain,(
+  (! [X0,X1] : (mapAdd_case1(fn_const(X0),X1,nothing) = X0))),
+  inference(definition_unfolding,[],[f23,f37])).
+fof(f49,plain,(
+  (! [X0] : (false = eq(mapAdd_case1(just_pa0,X0,nothing),nothing)))),
+  inference(definition_unfolding,[],[f33,f43])).
+fof(f50,plain,(
+  (! [X0,X1] : (eq(X0,X1) = eq(mapAdd_case1(just_pa0,X0,nothing),mapAdd_case1(just_pa0,X1,nothing))))),
+  inference(definition_unfolding,[],[f34,f43,f43])).
+fof(f51,plain,(
+  (! [X0,X1,X2] : (mapAdd_case1(just_pa0,X2,nothing) = mapAdd_case1(X0,X1,mapAdd_case1(just_pa0,X2,nothing))))),
+  inference(definition_unfolding,[],[f38,f43,f43])).
+fof(f52,plain,(
+  (! [X0,X1,X2,X3] : (false != implies(eq(mapAdd_case1(X0,X2,nothing),mapAdd_case1(just_pa0,X3,nothing)),eq(mapAdd_case1(X0,X2,mapAdd_case1(X1,X2,nothing)),mapAdd_case1(just_pa0,X3,nothing))) | ~ans0(X0,X1,X2,X3)))),
+  inference(definition_unfolding,[],[f41,f44])).
+fof(f53,definition,(
+  (! [X0,X2] : (sF1(X0,X2) = mapAdd_case1(X0,X2,nothing)))),
+  introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
+fof(f54,plain,(
+  (! [X0,X2] : (mapAdd_case1(X0,X2,nothing) = sF1(X0,X2)))),
+  inference(reorient_equations,[],[f53])).
+fof(f55,definition,(
+  (! [X3] : (sF2(X3) = mapAdd_case1(just_pa0,X3,nothing)))),
+  introduced(definition,[new_symbols(definition,[sF2])],[function_definition])).
+fof(f56,plain,(
+  (! [X3] : (mapAdd_case1(just_pa0,X3,nothing) = sF2(X3)))),
+  inference(reorient_equations,[],[f55])).
+fof(f57,definition,(
+  (! [X0,X2,X3] : (sF3(X0,X2,X3) = eq(sF1(X0,X2),sF2(X3))))),
+  introduced(definition,[new_symbols(definition,[sF3])],[function_definition])).
+fof(f58,plain,(
+  (! [X0,X2,X3] : (eq(sF1(X0,X2),sF2(X3)) = sF3(X0,X2,X3)))),
+  inference(reorient_equations,[],[f57])).
+fof(f59,definition,(
+  (! [X0,X1,X2] : (sF4(X0,X2,X1) = mapAdd_case1(X0,X2,sF1(X1,X2))))),
+  introduced(definition,[new_symbols(definition,[sF4])],[function_definition])).
+fof(f60,plain,(
+  (! [X0,X1,X2] : (mapAdd_case1(X0,X2,sF1(X1,X2)) = sF4(X0,X2,X1)))),
+  inference(reorient_equations,[],[f59])).
+fof(f61,definition,(
+  (! [X0,X1,X2,X3] : (sF5(X0,X2,X1,X3) = eq(sF4(X0,X2,X1),sF2(X3))))),
+  introduced(definition,[new_symbols(definition,[sF5])],[function_definition])).
+fof(f62,plain,(
+  (! [X0,X1,X2,X3] : (eq(sF4(X0,X2,X1),sF2(X3)) = sF5(X0,X2,X1,X3)))),
+  inference(reorient_equations,[],[f61])).
+fof(f63,definition,(
+  (! [X0,X1,X2,X3] : (sF6(X0,X2,X3,X1) = implies(sF3(X0,X2,X3),sF5(X0,X2,X1,X3))))),
+  introduced(definition,[new_symbols(definition,[sF6])],[function_definition])).
+fof(f64,plain,(
+  (! [X0,X1,X2,X3] : (implies(sF3(X0,X2,X3),sF5(X0,X2,X1,X3)) = sF6(X0,X2,X3,X1)))),
+  inference(reorient_equations,[],[f63])).
+fof(f65,plain,(
+  (! [X0,X1,X2,X3] : (false != sF6(X0,X2,X3,X1) | ~ans0(X0,X1,X2,X3)))),
+  inference(definition_folding,[],[f52,f64,f62,f56,f60,f54,f58,f56,f54])).
+fof(f66,plain,(
+  (! [X3] : (sF2(X3) = sF1(just_pa0,X3)))),
+  inference(forward_demodulation,[],[f56,f54])).
+fof(f69,plain,(
+  (! [X0,X1] : (sF1(fn_const(X0),X1) = X0))),
+  inference(superposition,[],[f45,f54])).
+fof(f71,plain,(
+  (! [X0] : (false = eq(sF1(just_pa0,X0),nothing)))),
+  inference(superposition,[],[f49,f54])).
+fof(f74,plain,(
+  (! [X0] : (false = eq(sF2(X0),nothing)))),
+  inference(forward_demodulation,[],[f71,f66])).
+fof(f75,plain,(
+  (! [X0,X1] : (sF3(just_pa0,X0,X1) = eq(sF2(X0),sF2(X1))))),
+  inference(superposition,[],[f58,f66])).
+fof(f79,plain,(
+  (! [X0,X1,X2] : (sF4(X1,X2,fn_const(X0)) = mapAdd_case1(X1,X2,X0)))),
+  inference(superposition,[],[f60,f69])).
+fof(f88,plain,(
+  (! [X0,X1,X2] : (sF1(just_pa0,X0) = mapAdd_case1(X1,X2,sF1(just_pa0,X0))))),
+  inference(superposition,[],[f51,f54])).
+fof(f89,plain,(
+  (! [X0,X1,X2] : (sF2(X0) = mapAdd_case1(X1,X2,sF2(X0))))),
+  inference(forward_demodulation,[],[f88,f66])).
+fof(f93,plain,(
+  (! [X0,X1] : (eq(X1,X0) = eq(mapAdd_case1(just_pa0,X1,nothing),sF1(just_pa0,X0))))),
+  inference(superposition,[],[f50,f54])).
+fof(f94,plain,(
+  (! [X0,X1] : (eq(X1,X0) = eq(mapAdd_case1(just_pa0,X1,nothing),sF2(X0))))),
+  inference(forward_demodulation,[],[f93,f66])).
+fof(f96,plain,(
+  (! [X0,X1] : (eq(X1,X0) = eq(sF1(just_pa0,X1),sF2(X0))))),
+  inference(forward_demodulation,[],[f94,f54])).
+fof(f98,plain,(
+  (! [X0,X1] : (eq(X1,X0) = sF3(just_pa0,X1,X0)))),
+  inference(forward_demodulation,[],[f96,f58])).
+fof(f100,plain,(
+  (! [X0,X1,X2,X3] : (sF5(X0,X1,fn_const(X2),X3) = eq(mapAdd_case1(X0,X1,X2),sF2(X3))))),
+  inference(superposition,[],[f62,f79])).
+fof(f112,plain,(
+  (! [X0,X1,X2,X3] : (sF5(X1,X2,fn_const(sF2(X0)),X3) = eq(sF2(X0),sF2(X3))))),
+  inference(superposition,[],[f100,f89])).
+fof(f113,plain,(
+  (! [X0,X1,X2,X3] : (sF5(X1,X2,fn_const(sF2(X0)),X3) = sF3(just_pa0,X0,X3)))),
+  inference(forward_demodulation,[],[f112,f75])).
+fof(f119,plain,(
+  (! [X0,X1,X2,X3] : (sF5(X1,X2,fn_const(sF2(X0)),X3) = eq(X0,X3)))),
+  inference(forward_demodulation,[],[f113,f98])).
+fof(f180,plain,(
+  (! [X0,X1,X2] : (sF6(just_pa0,X0,X1,X2) = implies(eq(X0,X1),sF5(just_pa0,X0,X2,X1))))),
+  inference(superposition,[],[f64,f98])).
+fof(f220,plain,(
+  (! [X0] : (sF6(just_pa0,nothing,nothing,X0) = implies(true,sF5(just_pa0,nothing,X0,nothing))))),
+  inference(superposition,[],[f180,f31])).
+fof(f247,plain,(
+  (! [X0] : (sF6(just_pa0,nothing,nothing,X0) = sF5(just_pa0,nothing,X0,nothing)))),
+  inference(forward_demodulation,[],[f220,f36])).
+fof(f772,plain,(
+  (! [X0] : (false != sF5(just_pa0,nothing,X0,nothing) | ~ans0(just_pa0,X0,nothing,nothing)))),
+  inference(superposition,[],[f65,f247])).
+fof(f911,plain,(
+  (! [X0] : (false != eq(X0,nothing) | ~ans0(just_pa0,fn_const(sF2(X0)),nothing,nothing)))),
+  inference(superposition,[],[f772,f119])).
+fof(f918,plain,(
+  (! [X0] : (false != false | ~ans0(just_pa0,fn_const(sF2(sF2(X0))),nothing,nothing)))),
+  inference(superposition,[],[f911,f74])).
+fof(f919,plain,(
+  (! [X0] : (~ans0(just_pa0,fn_const(sF2(sF2(X0))),nothing,nothing)))),
+  inference(trivial_inequality_removal,[],[f918])).
+fof(f920,plain,(
+  (! [X0,X1,X2,X3] : (ans0(X0,X1,X2,X3)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f921,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f919,f920])).
+% SZS output end Proof for prop_map_add
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.010 s
+% Peak memory usage: 9 MB
+% Success in time 0.013 s

@@ -1,0 +1,280 @@
+Here is the input problem:
+  Axiom 1 (not_2): not(true) = false.
+  Axiom 2 (not_1): not(false) = true.
+  Axiom 3 (opAnd_2): opAnd(true, X) = X.
+  Axiom 4 (opAnd_1): opAnd(false, X) = false.
+  Axiom 5 (implies_2): implies(true, X) = X.
+  Axiom 6 (implies_1): implies(false, X) = true.
+  Axiom 7 (del1_1): del1(X, nil) = nil.
+  Axiom 8 (occurs_1): occurs(X, nil) = zero.
+  Axiom 9 (eq_1): eq(zero, zero) = true.
+  Axiom 10 (eq_2): eq(zero, suc(X)) = false.
+  Axiom 11 (eq_5): eq(nil, nil) = true.
+  Axiom 12 (eq_3): eq(suc(X), zero) = false.
+  Axiom 13 (eq_4): eq(suc(X), suc(Y)) = eq(X, Y).
+  Axiom 14 (occurs_3): occurs_case1(X, Y, true) = suc(occurs(X, Y)).
+  Axiom 15 (occurs_2): occurs_case1(X, Y, false) = occurs(X, Y).
+  Axiom 16 (neq_1): neq(X, Y) = not(eq(X, Y)).
+  Axiom 17 (del1_3): del1_case1(X, Y, Z, true) = Z.
+  Axiom 18 (del1_2): del1_case1(X, Y, Z, false) = cons(X, del1(Y, Z)).
+  Axiom 19 (eq_6): eq(nil, cons(X, Y)) = false.
+  Axiom 20 (eq_7): eq(cons(X, Y), nil) = false.
+  Axiom 21 (occurs_4): occurs(X, cons(Y, Z)) = occurs_case1(X, Z, eq(Y, X)).
+  Axiom 22 (del1_4): del1(X, cons(Y, Z)) = del1_case1(Y, X, Z, eq(Y, X)).
+  Axiom 23 (eq_8): eq(cons(X, Y), cons(Z, W)) = opAnd(eq(X, Z), eq(Y, W)).
+  Axiom 24 (prop_occurs_del1_nonempty_1): prop_occurs_del1_nonempty(X, Y) = implies(neq(Y, nil), eq(suc(occurs(X, del1(X, Y))), occurs(X, Y))).
+  Axiom 25 (reflexivity): equals(X, X) = true.
+  Axiom 26 (prop_occurs_del1_nonempty): equals(prop_occurs_del1_nonempty(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. not(true) -> false
+2. not(false) -> true
+3. opAnd(true, X) -> X
+4. opAnd(false, X) -> false
+5. implies(true, X) -> X
+6. implies(false, X) -> true
+7. del1(X, nil) -> nil
+8. occurs(X, nil) -> zero
+9. eq(zero, zero) -> true
+10. eq(zero, suc(X)) -> false
+11. eq(nil, nil) -> true
+12. eq(suc(X), zero) -> false
+13. eq(suc(X), suc(Y)) -> eq(X, Y)
+14. occurs_case1(X, Y, true) -> suc(occurs(X, Y))
+15. occurs_case1(X, Y, false) -> occurs(X, Y)
+16. not(eq(X, Y)) -> neq(X, Y)
+17. del1_case1(X, Y, Z, true) -> Z
+18. cons(X, del1(Y, Z)) -> del1_case1(X, Y, Z, false)
+19. eq(nil, cons(X, Y)) -> false
+20. eq(cons(X, Y), nil) -> false
+21. occurs_case1(X, Y, eq(Z, X)) -> occurs(X, cons(Z, Y))
+22. del1_case1(X, Y, Z, eq(X, Y)) -> del1(Y, cons(X, Z))
+23. eq(cons(X, Y), cons(Z, W)) -> opAnd(eq(X, Z), eq(Y, W))
+24. implies(neq(X, nil), eq(suc(occurs(Y, del1(Y, X))), occurs(Y, X))) -> prop_occurs_del1_nonempty(Y, X)
+25. equals(X, X) -> true
+26. equals(prop_occurs_del1_nonempty(X, Y), false) -> false
+27. neq(zero, zero) -> false
+28. neq(nil, nil) -> false
+29. prop_occurs_del1_nonempty(X, nil) -> true
+30. neq(zero, suc(X)) -> true
+31. neq(suc(X), zero) -> true
+32. equals(true, false) -> false
+33. neq(nil, cons(X, Y)) -> true
+34. neq(cons(X, Y), nil) -> true
+35. del1(zero, cons(zero, X)) -> X
+36. del1(nil, cons(nil, X)) -> X
+37. neq(suc(X), suc(Y)) -> neq(X, Y)
+38. del1_case1(X, Y, nil, false) -> cons(X, nil)
+39. occurs(zero, cons(zero, X)) -> suc(occurs(zero, X))
+40. occurs(nil, cons(nil, X)) -> suc(occurs(nil, X))
+41. occurs(zero, cons(suc(X), Y)) -> occurs(zero, Y)
+42. eq(occurs(zero, X), occurs(zero, X)) -> prop_occurs_del1_nonempty(zero, cons(zero, X))
+43. prop_occurs_del1_nonempty(zero, cons(zero, nil)) -> true
+44. eq(occurs(nil, X), occurs(nil, X)) -> prop_occurs_del1_nonempty(nil, cons(nil, X))
+45. prop_occurs_del1_nonempty(nil, cons(nil, nil)) -> true
+46. occurs(suc(X), cons(zero, Y)) -> occurs(suc(X), Y)
+47. eq(nil, del1_case1(X, Y, Z, false)) -> false
+48. eq(del1_case1(X, Y, Z, false), nil) -> false
+49. del1(suc(X), cons(zero, Y)) -> del1_case1(zero, suc(X), Y, false)
+50. del1(zero, cons(suc(X), Y)) -> del1_case1(suc(X), zero, Y, false)
+51. occurs(nil, cons(cons(X, Y), Z)) -> occurs(nil, Z)
+52. neq(nil, del1_case1(X, Y, Z, false)) -> true
+53. neq(del1_case1(X, Y, Z, false), nil) -> true
+54. occurs(cons(X, Y), cons(nil, Z)) -> occurs(cons(X, Y), Z)
+55. del1(zero, del1_case1(zero, X, Y, false)) -> del1(X, Y)
+56. del1_case1(X, zero, cons(zero, Y), false) -> cons(X, Y)
+57. del1_case1(X, nil, cons(nil, Y), false) -> cons(X, Y)
+58. del1(nil, del1_case1(nil, X, Y, false)) -> del1(X, Y)
+59. neq(occurs(zero, X), occurs(zero, X)) -> not(prop_occurs_del1_nonempty(zero, cons(zero, X)))
+60. neq(occurs(nil, X), occurs(nil, X)) -> not(prop_occurs_del1_nonempty(nil, cons(nil, X)))
+61. occurs_case1(suc(X), Y, eq(Z, X)) -> occurs(suc(X), cons(suc(Z), Y))
+62. occurs(suc(zero), cons(suc(zero), X)) -> suc(occurs(suc(zero), X))
+63. occurs(suc(nil), cons(suc(nil), X)) -> suc(occurs(suc(nil), X))
+64. del1(cons(X, Y), cons(nil, Z)) -> del1_case1(nil, cons(X, Y), Z, false)
+65. del1(nil, cons(cons(X, Y), Z)) -> del1_case1(cons(X, Y), nil, Z, false)
+66. occurs(zero, del1_case1(zero, X, Y, false)) -> suc(occurs(zero, del1(X, Y)))
+67. occurs(nil, del1_case1(nil, X, Y, false)) -> suc(occurs(nil, del1(X, Y)))
+68. not(opAnd(eq(X, Y), eq(Z, W))) -> neq(cons(X, Z), cons(Y, W))
+69. neq(cons(zero, X), cons(zero, Y)) -> neq(X, Y)
+70. neq(cons(nil, X), cons(nil, Y)) -> neq(X, Y)
+71. neq(cons(zero, X), cons(suc(Y), Z)) -> true
+72. neq(cons(suc(X), Y), cons(zero, Z)) -> true
+73. neq(cons(X, zero), cons(Y, zero)) -> not(opAnd(eq(X, Y), true))
+74. neq(cons(X, nil), cons(Y, nil)) -> not(opAnd(eq(X, Y), true))
+75. prop_occurs_del1_nonempty(zero, cons(zero, cons(zero, X))) -> prop_occurs_del1_nonempty(zero, cons(zero, X))
+76. prop_occurs_del1_nonempty(nil, cons(nil, cons(nil, X))) -> prop_occurs_del1_nonempty(nil, cons(nil, X))
+77. occurs(suc(zero), cons(suc(suc(X)), Y)) -> occurs(suc(zero), Y)
+78. neq(cons(nil, X), cons(cons(Y, Z), W)) -> true
+79. neq(cons(cons(X, Y), Z), cons(nil, W)) -> true
+80. occurs(zero, del1_case1(suc(X), Y, Z, false)) -> occurs(zero, del1(Y, Z))
+81. occurs(suc(suc(X)), cons(suc(zero), Y)) -> occurs(suc(suc(X)), Y)
+82. occurs(suc(X), del1_case1(zero, Y, Z, false)) -> occurs(suc(X), del1(Y, Z))
+83. neq(cons(X, zero), cons(Y, suc(Z))) -> not(opAnd(eq(X, Y), false))
+84. neq(cons(X, suc(Y)), cons(Z, zero)) -> not(opAnd(eq(X, Z), false))
+85. occurs(nil, cons(del1_case1(X, Y, Z, false), W)) -> occurs(nil, W)
+86. del1_case1(suc(X), suc(Y), Z, eq(X, Y)) -> del1(suc(Y), cons(suc(X), Z))
+87. del1(suc(zero), cons(suc(zero), X)) -> X
+88. del1(suc(nil), cons(suc(nil), X)) -> X
+89. eq(occurs(suc(zero), X), occurs(suc(zero), X)) -> prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), X))
+90. prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), nil)) -> true
+91. eq(occurs(suc(nil), X), occurs(suc(nil), X)) -> prop_occurs_del1_nonempty(suc(nil), cons(suc(nil), X))
+92. prop_occurs_del1_nonempty(suc(nil), cons(suc(nil), nil)) -> true
+93. del1_case1(X, suc(zero), cons(suc(zero), Y), false) -> cons(X, Y)
+94. del1(suc(zero), del1_case1(suc(zero), X, Y, false)) -> del1(X, Y)
+95. del1_case1(X, suc(nil), cons(suc(nil), Y), false) -> cons(X, Y)
+96. del1(suc(nil), del1_case1(suc(nil), X, Y, false)) -> del1(X, Y)
+97. neq(occurs(suc(zero), X), occurs(suc(zero), X)) -> not(prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), X)))
+98. neq(occurs(suc(nil), X), occurs(suc(nil), X)) -> not(prop_occurs_del1_nonempty(suc(nil), cons(suc(nil), X)))
+99. prop_occurs_del1_nonempty(zero, cons(zero, cons(suc(X), Y))) -> prop_occurs_del1_nonempty(zero, cons(zero, Y))
+100. cons(X, del1_case1(zero, suc(Y), Z, false)) -> del1_case1(X, suc(Y), cons(zero, Z), false)
+101. del1_case1(X, suc(Y), cons(zero, nil), false) -> cons(X, cons(zero, nil))
+102. del1(suc(X), del1_case1(zero, Y, Z, false)) -> del1_case1(zero, suc(X), del1(Y, Z), false)
+103. cons(X, del1_case1(suc(Y), zero, Z, false)) -> del1_case1(X, zero, cons(suc(Y), Z), false)
+104. del1(zero, del1_case1(suc(X), Y, Z, false)) -> del1_case1(suc(X), zero, del1(Y, Z), false)
+105. occurs(suc(nil), cons(suc(cons(X, Y)), Z)) -> occurs(suc(nil), Z)
+106. occurs(nil, del1_case1(cons(X, Y), Z, W, false)) -> occurs(nil, del1(Z, W))
+107. del1(suc(suc(X)), cons(suc(zero), Y)) -> del1_case1(suc(zero), suc(suc(X)), Y, false)
+108. del1(suc(zero), cons(suc(suc(X)), Y)) -> del1_case1(suc(suc(X)), suc(zero), Y, false)
+109. del1_case1(X, zero, cons(suc(Y), nil), false) -> cons(X, cons(suc(Y), nil))
+110. eq(del1_case1(X, Y, Z, false), cons(W, V)) -> opAnd(eq(X, W), eq(del1(Y, Z), V))
+111. eq(cons(X, Y), del1_case1(Z, W, V, false)) -> opAnd(eq(X, Z), eq(Y, del1(W, V)))
+112. neq(cons(X, nil), cons(Y, cons(Z, W))) -> not(opAnd(eq(X, Y), false))
+113. neq(cons(X, cons(Y, Z)), cons(W, nil)) -> not(opAnd(eq(X, W), false))
+114. occurs(suc(zero), del1_case1(suc(zero), X, Y, false)) -> suc(occurs(suc(zero), del1(X, Y)))
+115. occurs(suc(nil), del1_case1(suc(nil), X, Y, false)) -> suc(occurs(suc(nil), del1(X, Y)))
+116. occurs(suc(cons(X, Y)), cons(suc(nil), Z)) -> occurs(suc(cons(X, Y)), Z)
+117. occurs(del1_case1(X, Y, Z, false), cons(nil, W)) -> occurs(del1_case1(X, Y, Z, false), W)
+118. occurs(cons(X, Y), del1_case1(nil, Z, W, false)) -> occurs(cons(X, Y), del1(Z, W))
+119. neq(cons(suc(X), Y), cons(suc(Z), W)) -> neq(cons(X, Y), cons(Z, W))
+120. neq(cons(X, suc(Y)), cons(Z, suc(W))) -> neq(cons(X, Y), cons(Z, W))
+121. neq(del1_case1(zero, X, Y, false), cons(suc(Z), W)) -> true
+122. neq(del1_case1(suc(X), Y, Z, false), cons(zero, W)) -> true
+123. neq(cons(zero, X), del1_case1(suc(Y), Z, W, false)) -> true
+124. neq(cons(suc(X), Y), del1_case1(zero, Z, W, false)) -> true
+125. del1_case1(X, zero, del1_case1(zero, Y, Z, false), false) -> del1_case1(X, Y, Z, false)
+126. del1_case1(X, nil, del1_case1(nil, Y, Z, false), false) -> del1_case1(X, Y, Z, false)
+127. neq(del1_case1(zero, X, Y, false), cons(zero, Z)) -> neq(del1(X, Y), Z)
+128. neq(cons(zero, X), del1_case1(zero, Y, Z, false)) -> neq(X, del1(Y, Z))
+129. neq(del1_case1(nil, X, Y, false), cons(nil, Z)) -> neq(del1(X, Y), Z)
+130. neq(cons(nil, X), del1_case1(nil, Y, Z, false)) -> neq(X, del1(Y, Z))
+131. prop_occurs_del1_nonempty(nil, cons(nil, cons(cons(X, Y), Z))) -> prop_occurs_del1_nonempty(nil, cons(nil, Z))
+132. prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), cons(zero, X))) -> prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), X))
+133. prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), cons(suc(zero), X))) -> prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), X))
+134. prop_occurs_del1_nonempty(suc(nil), cons(suc(nil), cons(zero, X))) -> prop_occurs_del1_nonempty(suc(nil), cons(suc(nil), X))
+135. prop_occurs_del1_nonempty(suc(nil), cons(suc(nil), cons(suc(nil), X))) -> prop_occurs_del1_nonempty(suc(nil), cons(suc(nil), X))
+136. occurs_case1(suc(suc(X)), Y, eq(Z, X)) -> occurs(suc(suc(X)), cons(suc(suc(Z)), Y))
+137. occurs(suc(suc(zero)), cons(suc(suc(zero)), X)) -> suc(occurs(suc(suc(zero)), X))
+138. occurs(suc(suc(nil)), cons(suc(suc(nil)), X)) -> suc(occurs(suc(suc(nil)), X))
+139. neq(cons(nil, X), cons(del1_case1(Y, Z, W, false), V)) -> true
+140. neq(cons(del1_case1(X, Y, Z, false), W), cons(nil, V)) -> true
+141. del1(del1_case1(X, Y, Z, false), cons(nil, W)) -> del1_case1(nil, del1_case1(X, Y, Z, false), W, false)
+142. del1(nil, cons(del1_case1(X, Y, Z, false), W)) -> del1_case1(del1_case1(X, Y, Z, false), nil, W, false)
+143. cons(X, del1_case1(nil, cons(Y, Z), W, false)) -> del1_case1(X, cons(Y, Z), cons(nil, W), false)
+144. del1_case1(X, cons(Y, Z), cons(nil, nil), false) -> cons(X, cons(nil, nil))
+145. del1(cons(X, Y), del1_case1(nil, Z, W, false)) -> del1_case1(nil, cons(X, Y), del1(Z, W), false)
+146. del1(nil, del1_case1(cons(X, Y), Z, W, false)) -> del1_case1(cons(X, Y), nil, del1(Z, W), false)
+147. cons(X, del1_case1(cons(Y, Z), nil, W, false)) -> del1_case1(X, nil, cons(cons(Y, Z), W), false)
+148. del1(suc(cons(X, Y)), cons(suc(nil), Z)) -> del1_case1(suc(nil), suc(cons(X, Y)), Z, false)
+149. del1(suc(nil), cons(suc(cons(X, Y)), Z)) -> del1_case1(suc(cons(X, Y)), suc(nil), Z, false)
+150. del1_case1(X, nil, cons(cons(Y, Z), nil), false) -> cons(X, cons(cons(Y, Z), nil))
+151. prop_occurs_del1_nonempty(zero, cons(zero, del1_case1(zero, X, Y, false))) -> prop_occurs_del1_nonempty(zero, del1_case1(zero, X, Y, false))
+152. prop_occurs_del1_nonempty(nil, cons(nil, del1_case1(nil, X, Y, false))) -> prop_occurs_del1_nonempty(nil, del1_case1(nil, X, Y, false))
+153. neq(del1_case1(nil, X, Y, false), cons(cons(Z, W), V)) -> true
+154. neq(cons(nil, X), del1_case1(cons(Y, Z), W, V, false)) -> true
+155. neq(del1_case1(cons(X, Y), Z, W, false), cons(nil, V)) -> true
+156. neq(cons(cons(X, Y), Z), del1_case1(nil, W, V, false)) -> true
+157. occurs(suc(nil), cons(suc(del1_case1(X, Y, Z, false)), W)) -> occurs(suc(nil), W)
+158. occurs(suc(suc(zero)), cons(suc(suc(suc(X))), Y)) -> occurs(suc(suc(zero)), Y)
+159. del1_case1(X, zero, cons(suc(Y), cons(zero, Z)), false) -> cons(X, cons(suc(Y), Z))
+160. occurs(suc(zero), del1_case1(suc(suc(X)), Y, Z, false)) -> occurs(suc(zero), del1(Y, Z))
+161. occurs(suc(suc(suc(X))), cons(suc(suc(zero)), Y)) -> occurs(suc(suc(suc(X))), Y)
+162. occurs(suc(suc(zero)), del1_case1(suc(suc(zero)), X, Y, false)) -> suc(occurs(suc(suc(zero)), del1(X, Y)))
+163. occurs(suc(suc(nil)), del1_case1(suc(suc(nil)), X, Y, false)) -> suc(occurs(suc(suc(nil)), del1(X, Y)))
+164. occurs(suc(suc(X)), del1_case1(suc(zero), Y, Z, false)) -> occurs(suc(suc(X)), del1(Y, Z))
+165. del1_case1(X, suc(zero), del1_case1(suc(zero), Y, Z, false), false) -> del1_case1(X, Y, Z, false)
+166. del1_case1(X, suc(nil), del1_case1(suc(nil), Y, Z, false), false) -> del1_case1(X, Y, Z, false)
+167. neq(cons(X, nil), cons(Y, del1_case1(Z, W, V, false))) -> not(opAnd(eq(X, Y), false))
+168. neq(cons(X, del1_case1(Y, Z, W, false)), cons(V, nil)) -> not(opAnd(eq(X, V), false))
+169. occurs_case1(occurs(zero, X), Y, prop_occurs_del1_nonempty(zero, cons(zero, X))) -> occurs(occurs(zero, X), cons(occurs(zero, X), Y))
+170. occurs_case1(occurs(nil, X), Y, prop_occurs_del1_nonempty(nil, cons(nil, X))) -> occurs(occurs(nil, X), cons(occurs(nil, X), Y))
+171. prop_occurs_del1_nonempty(zero, cons(zero, del1_case1(suc(X), Y, Z, false))) -> prop_occurs_del1_nonempty(zero, del1_case1(zero, Y, Z, false))
+172. del1_case1(X, suc(zero), cons(zero, cons(suc(zero), Y)), false) -> cons(X, cons(zero, Y))
+173. del1_case1(X, suc(nil), cons(zero, cons(suc(nil), Y)), false) -> cons(X, cons(zero, Y))
+174. occurs(nil, del1_case1(del1_case1(X, Y, Z, false), W, V, false)) -> occurs(nil, del1(W, V))
+175. prop_occurs_del1_nonempty(nil, cons(nil, cons(del1_case1(X, Y, Z, false), W))) -> prop_occurs_del1_nonempty(nil, cons(nil, W))
+176. prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), cons(suc(suc(X)), Y))) -> prop_occurs_del1_nonempty(suc(zero), cons(suc(zero), Y))
+177. neq(cons(occurs(zero, X), Y), cons(occurs(zero, X), Z)) -> not(opAnd(prop_occurs_del1_nonempty(zero, cons(zero, X)), eq(Y, Z)))
+178. neq(cons(X, occurs(zero, Y)), cons(Z, occurs(zero, Y))) -> not(opAnd(eq(X, Z), prop_occurs_del1_nonempty(zero, cons(zero, Y))))
+179. neq(cons(occurs(nil, X), Y), cons(occurs(nil, X), Z)) -> not(opAnd(prop_occurs_del1_nonempty(nil, cons(nil, X)), eq(Y, Z)))
+180. neq(cons(X, occurs(nil, Y)), cons(Z, occurs(nil, Y))) -> not(opAnd(eq(X, Z), prop_occurs_del1_nonempty(nil, cons(nil, Y))))
+181. occurs(suc(suc(nil)), cons(suc(suc(cons(X, Y))), Z)) -> occurs(suc(suc(nil)), Z)
+182. occurs(suc(del1_case1(X, Y, Z, false)), cons(suc(nil), W)) -> occurs(suc(del1_case1(X, Y, Z, false)), W)
+183. occurs(suc(nil), del1_case1(suc(cons(X, Y)), Z, W, false)) -> occurs(suc(nil), del1(Z, W))
+184. eq(suc(occurs(X, del1(X, cons(Y, Z)))), occurs(X, cons(Y, Z))) -> prop_occurs_del1_nonempty(X, cons(Y, Z))
+185. eq(suc(occurs(zero, del1(zero, X))), occurs(zero, X)) -> prop_occurs_del1_nonempty(zero, cons(suc(?), X))
+186. prop_occurs_del1_nonempty(zero, cons(suc(X), Y)) ~> prop_occurs_del1_nonempty(zero, cons(suc(?), Y))
+187. prop_occurs_del1_nonempty(zero, cons(suc(?), nil)) -> false
+188. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (not_1): not(false) = true.
+Axiom 2 (implies_2): implies(true, X) = X.
+Axiom 3 (del1_1): del1(X, nil) = nil.
+Axiom 4 (occurs_1): occurs(X, nil) = zero.
+Axiom 5 (eq_3): eq(suc(X), zero) = false.
+Axiom 6 (occurs_2): occurs_case1(X, Y, false) = occurs(X, Y).
+Axiom 7 (neq_1): neq(X, Y) = not(eq(X, Y)).
+Axiom 8 (del1_2): del1_case1(X, Y, Z, false) = cons(X, del1(Y, Z)).
+Axiom 9 (eq_7): eq(cons(X, Y), nil) = false.
+Axiom 10 (occurs_4): occurs(X, cons(Y, Z)) = occurs_case1(X, Z, eq(Y, X)).
+Axiom 11 (del1_4): del1(X, cons(Y, Z)) = del1_case1(Y, X, Z, eq(Y, X)).
+Axiom 12 (prop_occurs_del1_nonempty_1): prop_occurs_del1_nonempty(X, Y) = implies(neq(Y, nil), eq(suc(occurs(X, del1(X, Y))), occurs(X, Y))).
+
+Lemma 13: occurs(zero, cons(suc(X), Y)) = occurs(zero, Y).
+Proof:
+  occurs(zero, cons(suc(X), Y))
+= { by axiom 10 (occurs_4) }
+  occurs_case1(zero, Y, eq(suc(X), zero))
+= { by axiom 5 (eq_3) }
+  occurs_case1(zero, Y, false)
+= { by axiom 6 (occurs_2) }
+  occurs(zero, Y)
+
+Goal 1 (prop_occurs_del1_nonempty): prop_occurs_del1_nonempty(X, Y) = false.
+The goal is true when:
+  X = zero
+  Y = cons(suc(X), nil)
+
+Proof:
+  prop_occurs_del1_nonempty(zero, cons(suc(X), nil))
+= { by axiom 12 (prop_occurs_del1_nonempty_1) }
+  implies(neq(cons(suc(X), nil), nil), eq(suc(occurs(zero, del1(zero, cons(suc(X), nil)))), occurs(zero, cons(suc(X), nil))))
+= { by axiom 7 (neq_1) }
+  implies(not(eq(cons(suc(X), nil), nil)), eq(suc(occurs(zero, del1(zero, cons(suc(X), nil)))), occurs(zero, cons(suc(X), nil))))
+= { by axiom 9 (eq_7) }
+  implies(not(false), eq(suc(occurs(zero, del1(zero, cons(suc(X), nil)))), occurs(zero, cons(suc(X), nil))))
+= { by axiom 1 (not_1) }
+  implies(true, eq(suc(occurs(zero, del1(zero, cons(suc(X), nil)))), occurs(zero, cons(suc(X), nil))))
+= { by axiom 2 (implies_2) }
+  eq(suc(occurs(zero, del1(zero, cons(suc(X), nil)))), occurs(zero, cons(suc(X), nil)))
+= { by lemma 13 }
+  eq(suc(occurs(zero, del1(zero, cons(suc(X), nil)))), occurs(zero, nil))
+= { by axiom 11 (del1_4) }
+  eq(suc(occurs(zero, del1_case1(suc(X), zero, nil, eq(suc(X), zero)))), occurs(zero, nil))
+= { by axiom 5 (eq_3) }
+  eq(suc(occurs(zero, del1_case1(suc(X), zero, nil, false))), occurs(zero, nil))
+= { by axiom 8 (del1_2) }
+  eq(suc(occurs(zero, cons(suc(X), del1(zero, nil)))), occurs(zero, nil))
+= { by lemma 13 }
+  eq(suc(occurs(zero, del1(zero, nil))), occurs(zero, nil))
+= { by axiom 3 (del1_1) }
+  eq(suc(occurs(zero, nil)), occurs(zero, nil))
+= { by axiom 4 (occurs_1) }
+  eq(suc(zero), occurs(zero, nil))
+= { by axiom 4 (occurs_1) }
+  eq(suc(zero), zero)
+= { by axiom 5 (eq_3) }
+  false
+
+RESULT: Theorem (the conjecture is true).

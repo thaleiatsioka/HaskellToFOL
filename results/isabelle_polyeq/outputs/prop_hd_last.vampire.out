@@ -1,0 +1,177 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=730114808:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_hd_last for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-4871-4873"...
+% SZS answers Tuple [∀X2,X1,X0.[cons(nil,cons(cons(X0,X1),nil)),X2]|_] for prop_hd_last
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_hd_last
+% SZS output start Proof for prop_hd_last
+fof(f5,axiom,(
+  ! [X0, X1] : (head(cons(X0,X1)) = X0)),
+  file('results/isabelle_polyeq/problems/prop_hd_last.p','head_1')).
+fof(f7,axiom,(
+  ! [X0] : (implies(true,X0) = X0)),
+  file('results/isabelle_polyeq/problems/prop_hd_last.p','implies_2')).
+fof(f8,axiom,(
+  ! [X0] : (last(cons(X0,nil)) = X0)),
+  file('results/isabelle_polyeq/problems/prop_hd_last.p','last_1')).
+fof(f9,axiom,(
+  ! [X0, X1, X2] : (last(cons(X0,cons(X1,X2))) = last(cons(X1,X2)))),
+  file('results/isabelle_polyeq/problems/prop_hd_last.p','last_2')).
+fof(f10,axiom,(
+  not(false) = true),
+  file('results/isabelle_polyeq/problems/prop_hd_last.p','not_1')).
+fof(f15,axiom,(
+  ! [X0, X1] : (eq(nil,cons(X0,X1)) = false)),
+  file('results/isabelle_polyeq/problems/prop_hd_last.p','eq_6')).
+fof(f18,axiom,(
+  ! [X0, X1] : (neq(X0,X1) = not(eq(X0,X1)))),
+  file('results/isabelle_polyeq/problems/prop_hd_last.p','neq_1')).
+fof(f19,axiom,(
+  ! [X0, X1] : (prop_hd_last(X0,X1) = implies(neq(nil,X0),eq(head(X0),last(cons(X1,X0)))))),
+  file('results/isabelle_polyeq/problems/prop_hd_last.p','prop_hd_last_1')).
+fof(f20,conjecture,(
+  ? [X0, X1] : (prop_hd_last(X0,X1) = false)),
+  file('results/isabelle_polyeq/problems/prop_hd_last.p','prop_hd_last')).
+fof(f21,negated_conjecture,(
+  ~ ? [X0, X1] : (prop_hd_last(X0,X1) = false)),
+  inference(conjecture_negation,[status(cth)],[f20])).
+fof(f22,plain,(
+  ~ ? [X0, X1] : ((prop_hd_last(X0,X1) = false) & ans0(X0,X1))),
+  inference(answer_literal_injection,[],[f21])).
+fof(f23,plain,(
+  ! [X0, X1] : ((false != prop_hd_last(X0,X1)) | ~ans0(X0,X1))),
+  inference(ennf_transformation,[],[f22])).
+fof(f28,plain,(
+  (! [X0,X1] : (head(cons(X0,X1)) = X0))),
+  inference(cnf_transformation,[],[f5])).
+fof(f30,plain,(
+  (! [X0] : (implies(true,X0) = X0))),
+  inference(cnf_transformation,[],[f7])).
+fof(f31,plain,(
+  (! [X0] : (last(cons(X0,nil)) = X0))),
+  inference(cnf_transformation,[],[f8])).
+fof(f32,plain,(
+  (! [X0,X1,X2] : (last(cons(X0,cons(X1,X2))) = last(cons(X1,X2))))),
+  inference(cnf_transformation,[],[f9])).
+fof(f33,plain,(
+  true = not(false)),
+  inference(cnf_transformation,[],[f10])).
+fof(f38,plain,(
+  (! [X0,X1] : (false = eq(nil,cons(X0,X1))))),
+  inference(cnf_transformation,[],[f15])).
+fof(f41,plain,(
+  (! [X0,X1] : (neq(X0,X1) = not(eq(X0,X1))))),
+  inference(cnf_transformation,[],[f18])).
+fof(f42,plain,(
+  (! [X0,X1] : (prop_hd_last(X0,X1) = implies(neq(nil,X0),eq(head(X0),last(cons(X1,X0))))))),
+  inference(cnf_transformation,[],[f19])).
+fof(f43,plain,(
+  (! [X0,X1] : (false != prop_hd_last(X0,X1) | ~ans0(X0,X1)))),
+  inference(cnf_transformation,[],[f23])).
+fof(f44,plain,(
+  (! [X0,X1] : (prop_hd_last(X0,X1) = implies(not(eq(nil,X0)),eq(head(X0),last(cons(X1,X0))))))),
+  inference(definition_unfolding,[],[f42,f41])).
+fof(f45,plain,(
+  (! [X0,X1] : (false != implies(not(eq(nil,X0)),eq(head(X0),last(cons(X1,X0)))) | ~ans0(X0,X1)))),
+  inference(definition_unfolding,[],[f43,f44])).
+fof(f46,definition,(
+  (! [X0] : (sF1(X0) = eq(nil,X0)))),
+  introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
+fof(f47,plain,(
+  (! [X0] : (eq(nil,X0) = sF1(X0)))),
+  inference(reorient_equations,[],[f46])).
+fof(f48,definition,(
+  (! [X0] : (sF2(X0) = not(sF1(X0))))),
+  introduced(definition,[new_symbols(definition,[sF2])],[function_definition])).
+fof(f49,plain,(
+  (! [X0] : (not(sF1(X0)) = sF2(X0)))),
+  inference(reorient_equations,[],[f48])).
+fof(f50,definition,(
+  (! [X0,X1] : (sF3(X1,X0) = last(cons(X1,X0))))),
+  introduced(definition,[new_symbols(definition,[sF3])],[function_definition])).
+fof(f51,plain,(
+  (! [X0,X1] : (last(cons(X1,X0)) = sF3(X1,X0)))),
+  inference(reorient_equations,[],[f50])).
+fof(f52,definition,(
+  (! [X0,X1] : (sF4(X0,X1) = eq(head(X0),sF3(X1,X0))))),
+  introduced(definition,[new_symbols(definition,[sF4])],[function_definition])).
+fof(f53,plain,(
+  (! [X0,X1] : (eq(head(X0),sF3(X1,X0)) = sF4(X0,X1)))),
+  inference(reorient_equations,[],[f52])).
+fof(f54,definition,(
+  (! [X0,X1] : (sF5(X0,X1) = implies(sF2(X0),sF4(X0,X1))))),
+  introduced(definition,[new_symbols(definition,[sF5])],[function_definition])).
+fof(f55,plain,(
+  (! [X0,X1] : (implies(sF2(X0),sF4(X0,X1)) = sF5(X0,X1)))),
+  inference(reorient_equations,[],[f54])).
+fof(f56,plain,(
+  (! [X0,X1] : (false != sF5(X0,X1) | ~ans0(X0,X1)))),
+  inference(definition_folding,[],[f45,f55,f53,f51,f49,f47])).
+fof(f62,plain,(
+  (! [X0,X1] : (false = sF1(cons(X0,X1))))),
+  inference(superposition,[],[f47,f38])).
+fof(f63,plain,(
+  (! [X0,X1] : (not(false) = sF2(cons(X0,X1))))),
+  inference(superposition,[],[f49,f62])).
+fof(f64,plain,(
+  (! [X0,X1] : (true = sF2(cons(X0,X1))))),
+  inference(forward_demodulation,[],[f63,f33])).
+fof(f66,plain,(
+  (! [X0] : (sF3(X0,nil) = X0))),
+  inference(superposition,[],[f31,f51])).
+fof(f72,plain,(
+  (! [X0,X1,X2] : (sF5(cons(X0,X1),X2) = implies(true,sF4(cons(X0,X1),X2))))),
+  inference(superposition,[],[f55,f64])).
+fof(f73,plain,(
+  (! [X0,X1,X2] : (sF4(cons(X0,X1),X2) = sF5(cons(X0,X1),X2)))),
+  inference(forward_demodulation,[],[f72,f30])).
+fof(f84,plain,(
+  (! [X0,X1] : (ans0(X0,X1)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f88,plain,(
+  (! [X0,X1,X2] : (last(cons(X0,X1)) = sF3(X2,cons(X0,X1))))),
+  inference(superposition,[],[f51,f32])).
+fof(f89,plain,(
+  (! [X0,X1,X2] : (sF3(X0,X1) = sF3(X2,cons(X0,X1))))),
+  inference(forward_demodulation,[],[f88,f51])).
+fof(f91,plain,(
+  (! [X0,X1,X2] : (sF4(cons(X0,X1),X2) = eq(head(cons(X0,X1)),sF3(X0,X1))))),
+  inference(superposition,[],[f53,f89])).
+fof(f92,plain,(
+  (! [X0,X1,X2] : (sF4(cons(X0,X1),X2) = eq(X0,sF3(X0,X1))))),
+  inference(forward_demodulation,[],[f91,f28])).
+fof(f181,plain,(
+  (! [X0,X1,X2] : (false != sF4(cons(X0,X1),X2) | ~ans0(cons(X0,X1),X2)))),
+  inference(superposition,[],[f56,f73])).
+fof(f182,plain,(
+  (! [X0,X1,X2] : (false != eq(X0,sF3(X0,X1)) | ~ans0(cons(X0,X1),X2)))),
+  inference(superposition,[],[f181,f92])).
+fof(f218,plain,(
+  (! [X0,X1] : (false != sF1(sF3(nil,X0)) | ~ans0(cons(nil,X0),X1)))),
+  inference(superposition,[],[f182,f47])).
+fof(f220,plain,(
+  (! [X0,X1,X2] : (false != sF1(sF3(X0,X1)) | ~ans0(cons(nil,cons(X0,X1)),X2)))),
+  inference(superposition,[],[f218,f89])).
+fof(f270,plain,(
+  (! [X0,X1] : (false != sF1(X0) | ~ans0(cons(nil,cons(X0,nil)),X1)))),
+  inference(superposition,[],[f220,f66])).
+fof(f273,plain,(
+  (! [X0,X1,X2] : (false != false | ~ans0(cons(nil,cons(cons(X0,X1),nil)),X2)))),
+  inference(superposition,[],[f270,f62])).
+fof(f274,plain,(
+  (! [X0,X1,X2] : (~ans0(cons(nil,cons(cons(X0,X1),nil)),X2)))),
+  inference(trivial_inequality_removal,[],[f273])).
+fof(f275,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f274,f84])).
+% SZS output end Proof for prop_hd_last
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.004 s
+% Peak memory usage: 9 MB
+% Success in time 0.006 s

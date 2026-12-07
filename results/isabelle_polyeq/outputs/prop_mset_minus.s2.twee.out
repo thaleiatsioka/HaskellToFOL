@@ -1,0 +1,94 @@
+Here is the input problem:
+  Axiom 1 (null_1): null(nil) = true.
+  Axiom 2 (opOr_2): opOr(true, X) = true.
+  Axiom 3 (opOr_1): opOr(false, X) = X.
+  Axiom 4 (opAnd_2): opAnd(true, X) = X.
+  Axiom 5 (opAnd_1): opAnd(false, X) = false.
+  Axiom 6 (isPerm_1): isPerm(nil, X) = null(X).
+  Axiom 7 (elem_Nat_1): elem_Nat(X, nil) = false.
+  Axiom 8 (mdiff_1): mdiff(X, nil) = X.
+  Axiom 9 (del1_1): del1(X, nil) = nil.
+  Axiom 10 (eq_1): eq(zero, zero) = true.
+  Axiom 11 (eq_2): eq(zero, suc(X)) = false.
+  Axiom 12 (eq_3): eq(suc(X), zero) = false.
+  Axiom 13 (eq_4): eq(suc(X), suc(Y)) = eq(X, Y).
+  Axiom 14 (null_2): null(cons(X, Y)) = false.
+  Axiom 15 (del1_3): del1_case1(X, Y, Z, true) = Z.
+  Axiom 16 (mdiff_2): mdiff(X, cons(Y, Z)) = mdiff(del1(Y, X), Z).
+  Axiom 17 (del1_2): del1_case1(X, Y, Z, false) = cons(X, del1(Y, Z)).
+  Axiom 18 (del1_4): del1(X, cons(Y, Z)) = del1_case1(Y, X, Z, eq(Y, X)).
+  Axiom 19 (elem_Nat_2): elem_Nat(X, cons(Y, Z)) = opOr(eq(X, Y), elem_Nat(X, Z)).
+  Axiom 20 (prop_mset_minus_1): prop_mset_minus(X, Y, Z) = isPerm(mdiff(X, Y), mdiff(Y, Z)).
+  Axiom 21 (isPerm_2): isPerm(cons(X, Y), Z) = opAnd(elem_Nat(X, Z), isPerm(Y, del1(X, Z))).
+  Axiom 22 (reflexivity): equals(X, X) = true.
+  Axiom 23 (prop_mset_minus): equals(prop_mset_minus(X, Y, Z), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. null(nil) -> true
+2. opOr(true, X) -> true
+3. opOr(false, X) -> X
+4. opAnd(true, X) -> X
+5. opAnd(false, X) -> false
+6. isPerm(nil, X) -> null(X)
+7. elem_Nat(X, nil) -> false
+8. mdiff(X, nil) -> X
+9. del1(X, nil) -> nil
+10. eq(zero, zero) -> true
+11. eq(zero, suc(X)) -> false
+12. eq(suc(X), zero) -> false
+13. eq(suc(X), suc(Y)) -> eq(X, Y)
+14. null(cons(X, Y)) -> false
+15. del1_case1(X, Y, Z, true) -> Z
+16. mdiff(del1(X, Y), Z) -> mdiff(Y, cons(X, Z))
+17. cons(X, del1(Y, Z)) -> del1_case1(X, Y, Z, false)
+18. del1_case1(X, Y, Z, eq(X, Y)) -> del1(Y, cons(X, Z))
+19. opOr(eq(X, Y), elem_Nat(X, Z)) -> elem_Nat(X, cons(Y, Z))
+20. isPerm(mdiff(X, Y), mdiff(Y, Z)) -> prop_mset_minus(X, Y, Z)
+21. opAnd(elem_Nat(X, Y), isPerm(Z, del1(X, Y))) -> isPerm(cons(X, Z), Y)
+22. equals(X, X) -> true
+23. equals(prop_mset_minus(X, Y, Z), false) -> false
+24. isPerm(cons(X, Y), nil) -> false
+25. del1(zero, cons(zero, X)) -> X
+26. elem_Nat(zero, cons(zero, X)) -> true
+27. mdiff(X, cons(Y, nil)) -> del1(Y, X)
+28. mdiff(nil, cons(X, Y)) -> mdiff(nil, Y)
+29. del1_case1(X, Y, nil, false) -> cons(X, nil)
+30. isPerm(mdiff(X, Y), Y) -> prop_mset_minus(X, Y, nil)
+31. prop_mset_minus(X, nil, nil) -> isPerm(X, nil)
+32. isPerm(X, mdiff(nil, Y)) -> prop_mset_minus(X, nil, Y)
+33. null(mdiff(nil, X)) -> prop_mset_minus(nil, nil, X)
+34. null(del1_case1(X, Y, Z, false)) -> false
+35. elem_Nat(X, cons(Y, nil)) -> opOr(eq(X, Y), false)
+36. equals(isPerm(X, nil), false) -> false
+37. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (opAnd_1): opAnd(false, X) = false.
+Axiom 2 (elem_Nat_1): elem_Nat(X, nil) = false.
+Axiom 3 (mdiff_1): mdiff(X, nil) = X.
+Axiom 4 (prop_mset_minus_1): prop_mset_minus(X, Y, Z) = isPerm(mdiff(X, Y), mdiff(Y, Z)).
+Axiom 5 (isPerm_2): isPerm(cons(X, Y), Z) = opAnd(elem_Nat(X, Z), isPerm(Y, del1(X, Z))).
+
+Goal 1 (prop_mset_minus): prop_mset_minus(X, Y, Z) = false.
+The goal is true when:
+  X = cons(Y, X)
+  Y = nil
+  Z = nil
+
+Proof:
+  prop_mset_minus(cons(Y, X), nil, nil)
+= { by axiom 4 (prop_mset_minus_1) }
+  isPerm(mdiff(cons(Y, X), nil), mdiff(nil, nil))
+= { by axiom 3 (mdiff_1) }
+  isPerm(mdiff(cons(Y, X), nil), nil)
+= { by axiom 3 (mdiff_1) }
+  isPerm(cons(Y, X), nil)
+= { by axiom 5 (isPerm_2) }
+  opAnd(elem_Nat(Y, nil), isPerm(X, del1(Y, nil)))
+= { by axiom 2 (elem_Nat_1) }
+  opAnd(false, isPerm(X, del1(Y, nil)))
+= { by axiom 1 (opAnd_1) }
+  false
+
+RESULT: Theorem (the conjecture is true).

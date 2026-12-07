@@ -1,0 +1,130 @@
+Here is the input problem:
+  Axiom 1 (implies_2): implies(true, X) = X.
+  Axiom 2 (implies_1): implies(false, X) = true.
+  Axiom 3 (opAnd_2): opAnd(true, X) = X.
+  Axiom 4 (opAnd_1): opAnd(false, X) = false.
+  Axiom 5 (cons_pa0_1): app(cons_pa0, X) = cons_pa1(X).
+  Axiom 6 (eq_5): eq(nil, nil) = true.
+  Axiom 7 (eq_1): eq(zero, zero) = true.
+  Axiom 8 (eq_2): eq(zero, suc(X)) = false.
+  Axiom 9 (eq_3): eq(suc(X), zero) = false.
+  Axiom 10 (eq_4): eq(suc(X), suc(Y)) = eq(X, Y).
+  Axiom 11 (fn_const_1): app(fn_const(X), Y) = X.
+  Axiom 12 (cons_pa1_1): app(cons_pa1(X), Y) = cons(X, Y).
+  Axiom 13 (fn_case_Nat_1): app(fn_case_Nat(X, Y), zero) = X.
+  Axiom 14 (fn_case_Nat_2): app(fn_case_Nat(X, Y), suc(Z)) = app(Y, Z).
+  Axiom 15 (eq_6): eq(nil, cons(X, Y)) = false.
+  Axiom 16 (eq_7): eq(cons(X, Y), nil) = false.
+  Axiom 17 (eq_8): eq(cons(X, Y), cons(Z, W)) = opAnd(eq(X, Z), eq(Y, W)).
+  Axiom 18 (prop_eqopt3_1): prop_eqopt3(X, Y, Z, W) = implies(eq(app(X, Y), cons(Z, W)), opAnd(eq(Z, zero), eq(W, nil))).
+  Axiom 19 (reflexivity): equals(X, X) = true.
+  Axiom 20 (prop_eqopt3): equals(prop_eqopt3(X, Y, Z, W), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. implies(true, X) -> X
+2. implies(false, X) -> true
+3. opAnd(true, X) -> X
+4. opAnd(false, X) -> false
+5. app(cons_pa0, X) -> cons_pa1(X)
+6. eq(nil, nil) -> true
+7. eq(zero, zero) -> true
+8. eq(zero, suc(X)) -> false
+9. eq(suc(X), zero) -> false
+10. eq(suc(X), suc(Y)) -> eq(X, Y)
+11. app(fn_const(X), Y) -> X
+12. app(cons_pa1(X), Y) -> cons(X, Y)
+13. app(fn_case_Nat(X, Y), zero) -> X
+14. app(fn_case_Nat(X, Y), suc(Z)) -> app(Y, Z)
+15. eq(nil, cons(X, Y)) -> false
+16. eq(cons(X, Y), nil) -> false
+17. eq(cons(X, Y), cons(Z, W)) -> opAnd(eq(X, Z), eq(Y, W))
+18. implies(eq(app(X, Y), cons(Z, W)), opAnd(eq(Z, zero), eq(W, nil))) -> prop_eqopt3(X, Y, Z, W)
+19. equals(X, X) -> true
+20. equals(prop_eqopt3(X, Y, Z, W), false) -> false
+21. prop_eqopt3(fn_case_Nat(X, Y), suc(Z), W, V) -> prop_eqopt3(Y, Z, W, V)
+22. implies(eq(app(X, Y), cons(suc(Z), W)), false) -> prop_eqopt3(X, Y, suc(Z), W)
+23. implies(eq(X, cons(suc(Y), Z)), false) -> prop_eqopt3(fn_const(X), ?, suc(Y), Z)
+24. prop_eqopt3(fn_const(X), Y, suc(Z), W) ~> prop_eqopt3(fn_const(X), ?, suc(Z), W)
+25. prop_eqopt3(fn_const(nil), ?, suc(X), Y) -> true
+26. equals(true, false) -> false
+27. prop_eqopt3(fn_case_Nat(X, Y), zero, suc(Z), W) -> prop_eqopt3(fn_const(X), ?, suc(Z), W)
+28. prop_eqopt3(fn_const(cons_pa1(X)), ?, suc(Y), Z) -> prop_eqopt3(cons_pa0, X, suc(Y), Z)
+29. prop_eqopt3(fn_const(app(X, Y)), ?, suc(Z), W) -> prop_eqopt3(X, Y, suc(Z), W)
+30. prop_eqopt3(fn_const(cons(X, Y)), ?, suc(Z), W) -> prop_eqopt3(cons_pa1(X), Y, suc(Z), W)
+31. implies(eq(app(X, Y), cons(zero, Z)), eq(Z, nil)) -> prop_eqopt3(X, Y, zero, Z)
+32. implies(eq(app(X, Y), cons(zero, nil)), true) -> prop_eqopt3(X, Y, zero, nil)
+33. implies(eq(X, cons(zero, nil)), true) -> prop_eqopt3(fn_const(X), ?, zero, nil)
+34. prop_eqopt3(fn_const(X), Y, zero, nil) ~> prop_eqopt3(fn_const(X), ?, zero, nil)
+35. prop_eqopt3(fn_const(nil), ?, zero, nil) -> true
+36. prop_eqopt3(fn_case_Nat(X, Y), zero, zero, nil) -> prop_eqopt3(fn_const(X), ?, zero, nil)
+37. prop_eqopt3(fn_const(cons_pa1(X)), ?, zero, nil) -> prop_eqopt3(cons_pa0, X, zero, nil)
+38. prop_eqopt3(fn_const(app(X, Y)), ?, zero, nil) -> prop_eqopt3(X, Y, zero, nil)
+39. implies(eq(X, cons(zero, Y)), eq(Y, nil)) -> prop_eqopt3(fn_const(X), ?, zero, Y)
+40. prop_eqopt3(fn_const(X), Y, zero, Z) ~> prop_eqopt3(fn_const(X), ?, zero, Z)
+41. prop_eqopt3(fn_const(nil), ?, zero, X) -> true
+42. prop_eqopt3(fn_const(app(X, Y)), ?, zero, Z) -> prop_eqopt3(X, Y, zero, Z)
+43. prop_eqopt3(fn_const(cons_pa1(X)), ?, zero, Y) -> prop_eqopt3(cons_pa0, X, zero, Y)
+44. prop_eqopt3(fn_case_Nat(X, Y), zero, zero, Z) -> prop_eqopt3(fn_const(X), ?, zero, Z)
+45. prop_eqopt3(fn_const(cons(X, Y)), ?, zero, Z) -> prop_eqopt3(cons_pa1(X), Y, zero, Z)
+46. implies(eq(X, cons(zero, cons(Y, Z))), false) -> prop_eqopt3(fn_const(X), ?, zero, cons(Y, Z))
+47. implies(opAnd(eq(X, zero), eq(Y, nil)), true) -> prop_eqopt3(cons_pa1(X), Y, zero, nil)
+48. prop_eqopt3(cons_pa1(suc(X)), Y, zero, nil) -> true
+49. prop_eqopt3(cons_pa1(zero), X, zero, nil) -> implies(eq(X, nil), true)
+50. equals(implies(eq(X, nil), true), false) -> false
+51. implies(opAnd(eq(X, zero), true), true) -> prop_eqopt3(cons_pa1(X), nil, zero, nil)
+52. prop_eqopt3(cons_pa1(X), cons(Y, Z), zero, nil) -> implies(opAnd(eq(X, zero), false), true)
+53. equals(implies(opAnd(eq(X, zero), false), true), false) -> false
+54. implies(opAnd(eq(X, suc(Y)), eq(Z, W)), false) -> prop_eqopt3(cons_pa1(X), Z, suc(Y), W)
+55. prop_eqopt3(cons_pa1(zero), X, suc(Y), Z) -> true
+56. implies(opAnd(eq(X, suc(Y)), true), false) -> prop_eqopt3(cons_pa1(X), nil, suc(Y), nil)
+57. prop_eqopt3(cons_pa1(X), zero, suc(Y), zero) -> prop_eqopt3(cons_pa1(X), nil, suc(Y), nil)
+58. implies(opAnd(eq(X, suc(Y)), false), false) -> prop_eqopt3(cons_pa1(X), zero, suc(Y), suc(?))
+59. prop_eqopt3(cons_pa1(X), zero, suc(Y), suc(Z)) ~> prop_eqopt3(cons_pa1(X), zero, suc(Y), suc(?))
+60. prop_eqopt3(cons_pa1(X), suc(Y), suc(Z), zero) -> prop_eqopt3(cons_pa1(X), zero, suc(Z), suc(?))
+61. implies(opAnd(eq(X, Y), true), false) -> prop_eqopt3(cons_pa1(suc(X)), nil, suc(Y), nil)
+62. prop_eqopt3(cons_pa1(suc(nil)), nil, suc(nil), nil) -> false
+63. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (implies_2): implies(true, X) = X.
+Axiom 2 (opAnd_2): opAnd(true, X) = X.
+Axiom 3 (opAnd_1): opAnd(false, X) = false.
+Axiom 4 (eq_5): eq(nil, nil) = true.
+Axiom 5 (eq_3): eq(suc(X), zero) = false.
+Axiom 6 (eq_4): eq(suc(X), suc(Y)) = eq(X, Y).
+Axiom 7 (cons_pa1_1): app(cons_pa1(X), Y) = cons(X, Y).
+Axiom 8 (eq_8): eq(cons(X, Y), cons(Z, W)) = opAnd(eq(X, Z), eq(Y, W)).
+Axiom 9 (prop_eqopt3_1): prop_eqopt3(X, Y, Z, W) = implies(eq(app(X, Y), cons(Z, W)), opAnd(eq(Z, zero), eq(W, nil))).
+
+Goal 1 (prop_eqopt3): prop_eqopt3(X, Y, Z, W) = false.
+The goal is true when:
+  X = cons_pa1(suc(nil))
+  Y = nil
+  Z = suc(nil)
+  W = nil
+
+Proof:
+  prop_eqopt3(cons_pa1(suc(nil)), nil, suc(nil), nil)
+= { by axiom 9 (prop_eqopt3_1) }
+  implies(eq(app(cons_pa1(suc(nil)), nil), cons(suc(nil), nil)), opAnd(eq(suc(nil), zero), eq(nil, nil)))
+= { by axiom 5 (eq_3) }
+  implies(eq(app(cons_pa1(suc(nil)), nil), cons(suc(nil), nil)), opAnd(false, eq(nil, nil)))
+= { by axiom 3 (opAnd_1) }
+  implies(eq(app(cons_pa1(suc(nil)), nil), cons(suc(nil), nil)), false)
+= { by axiom 7 (cons_pa1_1) }
+  implies(eq(cons(suc(nil), nil), cons(suc(nil), nil)), false)
+= { by axiom 8 (eq_8) }
+  implies(opAnd(eq(suc(nil), suc(nil)), eq(nil, nil)), false)
+= { by axiom 4 (eq_5) }
+  implies(opAnd(eq(suc(nil), suc(nil)), true), false)
+= { by axiom 6 (eq_4) }
+  implies(opAnd(eq(nil, nil), true), false)
+= { by axiom 4 (eq_5) }
+  implies(opAnd(true, true), false)
+= { by axiom 2 (opAnd_2) }
+  implies(true, false)
+= { by axiom 1 (implies_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

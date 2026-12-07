@@ -1,0 +1,147 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=1131202897:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_mset_minus for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-6024-6026"...
+% SZS answers Tuple [∀X9,X8,X7,X6,X5,X4,X3,X2,X1,X0.[cons(X0,X1),nil,cons(X2,cons(X3,cons(X4,cons(X5,cons(X6,cons(X7,cons(X8,cons(X9,nil))))))))]|_] for prop_mset_minus
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_mset_minus
+% SZS output start Proof for prop_mset_minus
+fof(f5,axiom,(
+  ! [X0] : (del1(X0,nil) = nil)),
+  file('results/isabelle_polyeq/problems/prop_mset_minus.p','del1_1')).
+fof(f9,axiom,(
+  ! [X0] : (mdiff(X0,nil) = X0)),
+  file('results/isabelle_polyeq/problems/prop_mset_minus.p','mdiff_1')).
+fof(f10,axiom,(
+  ! [X0, X1, X2] : (mdiff(X0,cons(X1,X2)) = mdiff(del1(X1,X0),X2))),
+  file('results/isabelle_polyeq/problems/prop_mset_minus.p','mdiff_2')).
+fof(f13,axiom,(
+  ! [X0] : (opAnd(false,X0) = false)),
+  file('results/isabelle_polyeq/problems/prop_mset_minus.p','opAnd_1')).
+fof(f17,axiom,(
+  ! [X0] : (elem_Nat(X0,nil) = false)),
+  file('results/isabelle_polyeq/problems/prop_mset_minus.p','elem_Nat_1')).
+fof(f20,axiom,(
+  ! [X0, X1, X2] : (isPerm(cons(X0,X1),X2) = opAnd(elem_Nat(X0,X2),isPerm(X1,del1(X0,X2))))),
+  file('results/isabelle_polyeq/problems/prop_mset_minus.p','isPerm_2')).
+fof(f21,axiom,(
+  ! [X0, X1, X2] : (prop_mset_minus(X0,X1,X2) = isPerm(mdiff(X0,X1),mdiff(X1,X2)))),
+  file('results/isabelle_polyeq/problems/prop_mset_minus.p','prop_mset_minus_1')).
+fof(f22,conjecture,(
+  ? [X0, X1, X2] : (prop_mset_minus(X0,X1,X2) = false)),
+  file('results/isabelle_polyeq/problems/prop_mset_minus.p','prop_mset_minus')).
+fof(f23,negated_conjecture,(
+  ~ ? [X0, X1, X2] : (prop_mset_minus(X0,X1,X2) = false)),
+  inference(conjecture_negation,[status(cth)],[f22])).
+fof(f24,plain,(
+  ~ ? [X0, X1, X2] : ((prop_mset_minus(X0,X1,X2) = false) & ans0(X0,X1,X2))),
+  inference(answer_literal_injection,[],[f23])).
+fof(f25,plain,(
+  ! [X0, X1, X2] : ((false != prop_mset_minus(X0,X1,X2)) | ~ans0(X0,X1,X2))),
+  inference(ennf_transformation,[],[f24])).
+fof(f30,plain,(
+  (! [X0] : (nil = del1(X0,nil)))),
+  inference(cnf_transformation,[],[f5])).
+fof(f34,plain,(
+  (! [X0] : (mdiff(X0,nil) = X0))),
+  inference(cnf_transformation,[],[f9])).
+fof(f35,plain,(
+  (! [X0,X1,X2] : (mdiff(X0,cons(X1,X2)) = mdiff(del1(X1,X0),X2)))),
+  inference(cnf_transformation,[],[f10])).
+fof(f38,plain,(
+  (! [X0] : (false = opAnd(false,X0)))),
+  inference(cnf_transformation,[],[f13])).
+fof(f42,plain,(
+  (! [X0] : (false = elem_Nat(X0,nil)))),
+  inference(cnf_transformation,[],[f17])).
+fof(f45,plain,(
+  (! [X0,X1,X2] : (isPerm(cons(X0,X1),X2) = opAnd(elem_Nat(X0,X2),isPerm(X1,del1(X0,X2)))))),
+  inference(cnf_transformation,[],[f20])).
+fof(f46,plain,(
+  (! [X0,X1,X2] : (prop_mset_minus(X0,X1,X2) = isPerm(mdiff(X0,X1),mdiff(X1,X2))))),
+  inference(cnf_transformation,[],[f21])).
+fof(f47,plain,(
+  (! [X0,X1,X2] : (false != prop_mset_minus(X0,X1,X2) | ~ans0(X0,X1,X2)))),
+  inference(cnf_transformation,[],[f25])).
+fof(f50,plain,(
+  (! [X0,X1,X2] : (false != isPerm(mdiff(X0,X1),mdiff(X1,X2)) | ~ans0(X0,X1,X2)))),
+  inference(definition_unfolding,[],[f47,f46])).
+fof(f51,definition,(
+  (! [X0,X1,X2] : (sF1(X0,X1,X2) = isPerm(mdiff(X0,X1),mdiff(X1,X2))))),
+  introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
+fof(f52,plain,(
+  (! [X0,X1,X2] : (isPerm(mdiff(X0,X1),mdiff(X1,X2)) = sF1(X0,X1,X2)))),
+  inference(reorient_equations,[],[f51])).
+fof(f53,plain,(
+  (! [X0,X1,X2] : (false != sF1(X0,X1,X2) | ~ans0(X0,X1,X2)))),
+  inference(definition_folding,[],[f50,f52])).
+fof(f54,plain,(
+  (! [X0,X1] : (mdiff(nil,cons(X0,X1)) = mdiff(nil,X1)))),
+  inference(superposition,[],[f35,f30])).
+fof(f63,plain,(
+  (! [X0,X1] : (sF1(X0,nil,X1) = isPerm(X0,mdiff(nil,X1))))),
+  inference(superposition,[],[f52,f34])).
+fof(f70,plain,(
+  (! [X0,X1,X2] : (sF1(X1,nil,cons(X2,X0)) = isPerm(mdiff(X1,nil),mdiff(nil,X0))))),
+  inference(superposition,[],[f52,f54])).
+fof(f71,plain,(
+  (! [X0,X1,X2] : (sF1(X1,nil,cons(X2,X0)) = sF1(X1,nil,X0)))),
+  inference(forward_demodulation,[],[f70,f52])).
+fof(f73,plain,(
+  (! [X0] : (sF1(X0,nil,nil) = isPerm(X0,nil)))),
+  inference(superposition,[],[f63,f34])).
+fof(f91,plain,(
+  (! [X0,X1,X2] : (ans0(X0,X1,X2)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f283,plain,(
+  (! [X0,X1,X2] : (false != sF1(X0,nil,X1) | ~ans0(X0,nil,cons(X2,X1))))),
+  inference(superposition,[],[f53,f71])).
+fof(f285,plain,(
+  (! [X0,X1,X2,X3] : (false != sF1(X0,nil,X1) | ~ans0(X0,nil,cons(X3,cons(X2,X1)))))),
+  inference(superposition,[],[f283,f71])).
+fof(f293,plain,(
+  (! [X0,X1,X2,X3,X4] : (false != sF1(X0,nil,X1) | ~ans0(X0,nil,cons(X3,cons(X4,cons(X2,X1))))))),
+  inference(superposition,[],[f285,f71])).
+fof(f304,plain,(
+  (! [X0,X1,X2,X3,X4,X5] : (false != sF1(X0,nil,X1) | ~ans0(X0,nil,cons(X3,cons(X4,cons(X5,cons(X2,X1)))))))),
+  inference(superposition,[],[f293,f71])).
+fof(f318,plain,(
+  (! [X0,X1,X2,X3,X4,X5,X6] : (false != sF1(X0,nil,X1) | ~ans0(X0,nil,cons(X3,cons(X4,cons(X5,cons(X6,cons(X2,X1))))))))),
+  inference(superposition,[],[f304,f71])).
+fof(f328,plain,(
+  (! [X0,X1] : (isPerm(cons(X0,X1),nil) = opAnd(false,isPerm(X1,del1(X0,nil)))))),
+  inference(superposition,[],[f45,f42])).
+fof(f340,plain,(
+  (! [X0,X1] : (false = isPerm(cons(X0,X1),nil)))),
+  inference(forward_demodulation,[],[f328,f38])).
+fof(f351,plain,(
+  (! [X0,X1,X2,X3,X4,X5,X6,X7] : (false != sF1(X0,nil,X1) | ~ans0(X0,nil,cons(X3,cons(X4,cons(X5,cons(X6,cons(X7,cons(X2,X1)))))))))),
+  inference(superposition,[],[f318,f71])).
+fof(f371,plain,(
+  (! [X0,X1,X2,X3,X4,X5,X6,X7,X8] : (false != sF1(X0,nil,X1) | ~ans0(X0,nil,cons(X3,cons(X4,cons(X5,cons(X6,cons(X7,cons(X8,cons(X2,X1))))))))))),
+  inference(superposition,[],[f351,f71])).
+fof(f394,plain,(
+  (! [X0,X1,X2,X3,X4,X5,X6,X7,X8,X9] : (false != sF1(X0,nil,X1) | ~ans0(X0,nil,cons(X3,cons(X4,cons(X5,cons(X6,cons(X7,cons(X8,cons(X9,cons(X2,X1)))))))))))),
+  inference(superposition,[],[f371,f71])).
+fof(f419,plain,(
+  (! [X0,X1,X2,X3,X4,X5,X6,X7,X8] : (false != isPerm(X0,nil) | ~ans0(X0,nil,cons(X1,cons(X2,cons(X3,cons(X4,cons(X5,cons(X6,cons(X7,cons(X8,nil)))))))))))),
+  inference(superposition,[],[f394,f73])).
+fof(f526,plain,(
+  (! [X0,X1,X2,X3,X4,X5,X6,X7,X8,X9] : (false != false | ~ans0(cons(X0,X1),nil,cons(X2,cons(X3,cons(X4,cons(X5,cons(X6,cons(X7,cons(X8,cons(X9,nil)))))))))))),
+  inference(superposition,[],[f419,f340])).
+fof(f527,plain,(
+  (! [X0,X1,X2,X3,X4,X5,X6,X7,X8,X9] : (~ans0(cons(X0,X1),nil,cons(X2,cons(X3,cons(X4,cons(X5,cons(X6,cons(X7,cons(X8,cons(X9,nil)))))))))))),
+  inference(trivial_inequality_removal,[],[f526])).
+fof(f528,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f527,f91])).
+% SZS output end Proof for prop_mset_minus
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.004 s
+% Peak memory usage: 9 MB
+% Success in time 0.006 s

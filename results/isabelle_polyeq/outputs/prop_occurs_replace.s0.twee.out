@@ -1,0 +1,191 @@
+Here is the input problem:
+  Axiom 1 (occurs_1): occurs(X, nil) = zero.
+  Axiom 2 (eq_1): eq(zero, zero) = true.
+  Axiom 3 (eq_2): eq(zero, suc(X)) = false.
+  Axiom 4 (eq_3): eq(suc(X), zero) = false.
+  Axiom 5 (eq_4): eq(suc(X), suc(Y)) = eq(X, Y).
+  Axiom 6 (occurs_3): occurs_case1(X, Y, true) = suc(occurs(X, Y)).
+  Axiom 7 (occurs_2): occurs_case1(X, Y, false) = occurs(X, Y).
+  Axiom 8 (replace_1): replace(X, Y, nil) = nil.
+  Axiom 9 (occurs_4): occurs(X, cons(Y, Z)) = occurs_case1(X, Z, eq(Y, X)).
+  Axiom 10 (replace_3): replace_case1(X, Y, Z, W, true) = cons(Z, replace(Y, Z, W)).
+  Axiom 11 (replace_2): replace_case1(X, Y, Z, W, false) = cons(X, replace(Y, Z, W)).
+  Axiom 12 (replace_4): replace(X, Y, cons(Z, W)) = replace_case1(Z, X, Y, W, eq(Z, X)).
+  Axiom 13 (prop_occurs_replace_1): prop_occurs_replace(X, Y, Z) = eq(occurs(X, Z), occurs(Y, replace(X, Y, Z))).
+  Axiom 14 (reflexivity): equals(X, X) = true.
+  Axiom 15 (prop_occurs_replace): equals(prop_occurs_replace(X, Y, Z), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. occurs(X, nil) -> zero
+2. eq(zero, zero) -> true
+3. eq(zero, suc(X)) -> false
+4. eq(suc(X), zero) -> false
+5. eq(suc(X), suc(Y)) -> eq(X, Y)
+6. occurs_case1(X, Y, true) -> suc(occurs(X, Y))
+7. occurs_case1(X, Y, false) -> occurs(X, Y)
+8. replace(X, Y, nil) -> nil
+9. occurs_case1(X, Y, eq(Z, X)) -> occurs(X, cons(Z, Y))
+10. cons(X, replace(Y, X, Z)) -> replace_case1(?, Y, X, Z, true)
+11. replace_case1(X, Y, Z, W, true) ~> replace_case1(?, Y, Z, W, true)
+12. cons(X, replace(Y, Z, W)) -> replace_case1(X, Y, Z, W, false)
+13. replace_case1(X, Y, Z, W, eq(X, Y)) -> replace(Y, Z, cons(X, W))
+14. eq(occurs(X, Y), occurs(Z, replace(X, Z, Y))) -> prop_occurs_replace(X, Z, Y)
+15. equals(X, X) -> true
+16. equals(prop_occurs_replace(X, Y, Z), false) -> false
+17. prop_occurs_replace(X, Y, nil) -> true
+18. equals(true, false) -> false
+19. occurs(zero, cons(zero, X)) -> suc(occurs(zero, X))
+20. replace_case1(X, Y, Z, nil, false) -> cons(X, nil)
+21. occurs(zero, cons(suc(X), Y)) -> occurs(zero, Y)
+22. replace_case1(?, X, Y, nil, true) -> cons(Y, nil)
+23. occurs(suc(X), cons(zero, Y)) -> occurs(suc(X), Y)
+24. replace_case1(X, Y, X, Z, false) -> replace_case1(?, Y, X, Z, true)
+25. replace(zero, X, cons(zero, Y)) -> replace_case1(?, zero, X, Y, true)
+26. occurs_case1(suc(X), Y, eq(Z, X)) -> occurs(suc(X), cons(suc(Z), Y))
+27. occurs(suc(zero), cons(suc(zero), X)) -> suc(occurs(suc(zero), X))
+28. replace(suc(X), Y, cons(zero, Z)) -> replace_case1(zero, suc(X), Y, Z, false)
+29. replace(zero, X, cons(suc(Y), Z)) -> replace_case1(suc(Y), zero, X, Z, false)
+30. occurs(suc(zero), cons(suc(suc(X)), Y)) -> occurs(suc(zero), Y)
+31. occurs(suc(suc(X)), cons(suc(zero), Y)) -> occurs(suc(suc(X)), Y)
+32. occurs(zero, replace_case1(zero, X, Y, Z, false)) -> suc(occurs(zero, replace(X, Y, Z)))
+33. occurs(zero, replace_case1(?, X, zero, Y, true)) -> suc(occurs(zero, replace(X, zero, Y)))
+34. cons(X, replace_case1(?, zero, Y, Z, true)) -> replace_case1(X, zero, Y, cons(zero, Z), false)
+35. replace_case1(X, zero, Y, cons(zero, nil), false) -> cons(X, cons(Y, nil))
+36. occurs(zero, replace_case1(suc(X), Y, Z, W, false)) -> occurs(zero, replace(Y, Z, W))
+37. cons(X, cons(X, nil)) = replace_case1(?, zero, X, cons(zero, nil), true)
+38. occurs(suc(X), replace_case1(zero, Y, Z, W, false)) -> occurs(suc(X), replace(Y, Z, W))
+39. occurs(zero, replace_case1(?, X, suc(Y), Z, true)) -> occurs(zero, replace(X, suc(Y), Z))
+40. occurs(suc(X), replace_case1(?, Y, zero, Z, true)) -> occurs(suc(X), replace(Y, zero, Z))
+41. occurs_case1(suc(suc(X)), Y, eq(Z, X)) -> occurs(suc(suc(X)), cons(suc(suc(Z)), Y))
+42. occurs(suc(suc(zero)), cons(suc(suc(zero)), X)) -> suc(occurs(suc(suc(zero)), X))
+43. replace_case1(suc(X), suc(Y), Z, W, eq(X, Y)) -> replace(suc(Y), Z, cons(suc(X), W))
+44. replace(suc(zero), X, cons(suc(zero), Y)) -> replace_case1(?, suc(zero), X, Y, true)
+45. replace(zero, X, replace_case1(zero, Y, Z, W, false)) -> replace_case1(?, zero, X, replace(Y, Z, W), true)
+46. cons(X, replace_case1(zero, suc(Y), Z, W, false)) -> replace_case1(X, suc(Y), Z, cons(zero, W), false)
+47. replace_case1(X, suc(Y), Z, cons(zero, nil), false) -> cons(X, cons(zero, nil))
+48. cons(X, replace_case1(suc(Y), zero, Z, W, false)) -> replace_case1(X, zero, Z, cons(suc(Y), W), false)
+49. replace_case1(X, zero, Y, cons(suc(Z), nil), false) -> cons(X, cons(suc(Z), nil))
+50. replace(zero, X, replace_case1(?, Y, zero, Z, true)) -> replace_case1(?, zero, X, replace(Y, zero, Z), true)
+51. replace(suc(suc(X)), Y, cons(suc(zero), Z)) -> replace_case1(suc(zero), suc(suc(X)), Y, Z, false)
+52. replace(suc(zero), X, cons(suc(suc(Y)), Z)) -> replace_case1(suc(suc(Y)), suc(zero), X, Z, false)
+53. replace_case1(?, suc(X), Y, cons(zero, nil), true) -> cons(Y, cons(zero, nil))
+54. occurs(suc(zero), replace_case1(suc(zero), X, Y, Z, false)) -> suc(occurs(suc(zero), replace(X, Y, Z)))
+55. occurs(suc(zero), replace_case1(?, X, suc(zero), Y, true)) -> suc(occurs(suc(zero), replace(X, suc(zero), Y)))
+56. replace_case1(?, zero, X, cons(suc(Y), nil), true) -> cons(X, cons(suc(Y), nil))
+57. cons(X, replace_case1(?, suc(zero), Y, Z, true)) -> replace_case1(X, suc(zero), Y, cons(suc(zero), Z), false)
+58. replace_case1(X, suc(zero), Y, cons(suc(zero), nil), false) -> cons(X, cons(Y, nil))
+59. cons(X, replace_case1(?, suc(Y), zero, Z, true)) -> replace_case1(X, suc(Y), zero, cons(zero, Z), false)
+60. replace_case1(X, zero, suc(Y), cons(suc(Y), Z), false) -> replace_case1(X, zero, suc(Y), cons(zero, Z), false)
+61. occurs(suc(suc(zero)), cons(suc(suc(suc(X))), Y)) -> occurs(suc(suc(zero)), Y)
+62. cons(X, cons(X, nil)) = replace_case1(?, suc(zero), X, cons(suc(zero), nil), true)
+63. replace(suc(X), Y, replace_case1(zero, Z, W, V, false)) -> replace_case1(zero, suc(X), Y, replace(Z, W, V), false)
+64. replace(zero, X, replace_case1(suc(Y), Z, W, V, false)) -> replace_case1(suc(Y), zero, X, replace(Z, W, V), false)
+65. occurs(suc(suc(suc(X))), cons(suc(suc(zero)), Y)) -> occurs(suc(suc(suc(X))), Y)
+66. replace(suc(X), Y, replace_case1(?, Z, zero, W, true)) -> replace_case1(zero, suc(X), Y, replace(Z, zero, W), false)
+67. replace_case1(suc(X), zero, Y, replace(Z, suc(X), W), false) = replace(zero, Y, replace_case1(?, Z, suc(X), W, true))
+68. replace_case1(X, suc(zero), zero, cons(suc(zero), Y), false) -> replace_case1(X, suc(zero), zero, cons(zero, Y), false)
+69. replace_case1(?, zero, suc(X), cons(suc(X), Y), true) -> replace_case1(?, zero, suc(X), cons(zero, Y), true)
+70. replace(suc(zero), X, replace_case1(suc(zero), Y, Z, W, false)) -> replace_case1(?, suc(zero), X, replace(Y, Z, W), true)
+71. replace(suc(zero), X, replace_case1(?, Y, suc(zero), Z, true)) -> replace_case1(?, suc(zero), X, replace(Y, suc(zero), Z), true)
+72. replace(zero, suc(X), replace_case1(?, Y, suc(X), Z, true)) -> replace_case1(?, zero, suc(X), replace(Y, suc(X), Z), true)
+73. occurs(suc(zero), replace_case1(suc(suc(X)), Y, Z, W, false)) -> occurs(suc(zero), replace(Y, Z, W))
+74. replace_case1(?, suc(zero), zero, cons(suc(zero), X), true) -> replace_case1(?, suc(zero), zero, cons(zero, X), true)
+75. occurs(suc(suc(zero)), replace_case1(suc(suc(zero)), X, Y, Z, false)) -> suc(occurs(suc(suc(zero)), replace(X, Y, Z)))
+76. occurs(suc(suc(X)), replace_case1(suc(zero), Y, Z, W, false)) -> occurs(suc(suc(X)), replace(Y, Z, W))
+77. replace_case1(?, suc(zero), X, cons(suc(zero), nil), true) -> replace_case1(?, zero, X, cons(zero, nil), true)
+78. replace_case1(X, zero, Y, cons(zero, cons(zero, nil)), false) = cons(X, cons(Y, cons(Y, nil)))
+79. occurs(suc(suc(zero)), replace_case1(?, X, suc(suc(zero)), Y, true)) -> suc(occurs(suc(suc(zero)), replace(X, suc(suc(zero)), Y)))
+80. occurs_case1(suc(suc(suc(X))), Y, eq(Z, X)) -> occurs(suc(suc(suc(X))), cons(suc(suc(suc(Z))), Y))
+81. occurs(suc(suc(suc(zero))), cons(suc(suc(suc(zero))), X)) -> suc(occurs(suc(suc(suc(zero))), X))
+82. occurs(occurs(X, replace(Y, X, Z)), cons(occurs(Y, Z), W)) = occurs_case1(occurs(X, replace(Y, X, Z)), W, prop_occurs_replace(Y, X, Z))
+83. occurs(suc(zero), replace_case1(?, X, suc(suc(Y)), Z, true)) -> occurs(suc(zero), replace(X, suc(suc(Y)), Z))
+84. occurs(suc(suc(X)), replace_case1(?, Y, suc(zero), Z, true)) -> occurs(suc(suc(X)), replace(Y, suc(zero), Z))
+85. replace_case1(X, suc(Y), Z, cons(zero, cons(zero, nil)), false) -> cons(X, cons(zero, cons(zero, nil)))
+86. replace_case1(X, zero, Y, cons(suc(Z), cons(zero, nil)), false) -> cons(X, cons(suc(Z), cons(Y, nil)))
+87. replace_case1(suc(suc(X)), suc(suc(Y)), Z, W, eq(X, Y)) -> replace(suc(suc(Y)), Z, cons(suc(suc(X)), W))
+88. replace(suc(suc(zero)), X, cons(suc(suc(zero)), Y)) -> replace_case1(?, suc(suc(zero)), X, Y, true)
+89. cons(X, replace_case1(?, suc(suc(zero)), Y, Z, true)) -> replace_case1(X, suc(suc(zero)), Y, cons(suc(suc(zero)), Z), false)
+90. replace_case1(X, suc(suc(zero)), Y, cons(suc(suc(zero)), nil), false) -> cons(X, cons(Y, nil))
+91. replace_case1(?, suc(suc(zero)), X, cons(suc(suc(zero)), nil), true) = cons(X, cons(X, nil))
+92. replace_case1(?, zero, X, cons(zero, cons(zero, nil)), true) = cons(X, cons(X, cons(X, nil)))
+93. cons(X, replace_case1(suc(zero), suc(suc(Y)), Z, W, false)) -> replace_case1(X, suc(suc(Y)), Z, cons(suc(zero), W), false)
+94. replace_case1(X, suc(suc(Y)), Z, cons(suc(zero), nil), false) -> cons(X, cons(suc(zero), nil))
+95. cons(X, replace_case1(suc(suc(Y)), suc(zero), Z, W, false)) -> replace_case1(X, suc(zero), Z, cons(suc(suc(Y)), W), false)
+96. replace_case1(X, suc(zero), Y, cons(suc(suc(Z)), nil), false) -> cons(X, cons(suc(suc(Z)), nil))
+97. replace_case1(X, suc(suc(zero)), zero, cons(suc(suc(zero)), Y), false) -> replace_case1(X, suc(suc(zero)), zero, cons(zero, Y), false)
+98. replace_case1(?, suc(suc(X)), Y, cons(suc(zero), nil), true) -> cons(Y, cons(suc(zero), nil))
+99. replace(suc(suc(suc(X))), Y, cons(suc(suc(zero)), Z)) -> replace_case1(suc(suc(zero)), suc(suc(suc(X))), Y, Z, false)
+100. replace(suc(suc(zero)), X, cons(suc(suc(suc(Y))), Z)) -> replace_case1(suc(suc(suc(Y))), suc(suc(zero)), X, Z, false)
+101. eq(suc(occurs(zero, X)), occurs(Y, replace_case1(?, zero, Y, X, true))) -> prop_occurs_replace(zero, Y, cons(zero, X))
+102. prop_occurs_replace(zero, zero, cons(zero, X)) -> prop_occurs_replace(zero, zero, X)
+103. prop_occurs_replace(zero, suc(zero), cons(zero, X)) -> prop_occurs_replace(zero, suc(zero), X)
+104. eq(suc(zero), occurs(X, cons(X, nil))) -> prop_occurs_replace(zero, X, cons(zero, nil))
+105. prop_occurs_replace(zero, suc(suc(zero)), cons(zero, nil)) -> true
+106. prop_occurs_replace(zero, suc(suc(suc(zero))), cons(zero, nil)) -> true
+107. prop_occurs_replace(zero, suc(suc(zero)), cons(zero, X)) -> prop_occurs_replace(zero, suc(suc(zero)), X)
+108. prop_occurs_replace(zero, zero, replace_case1(zero, X, Y, Z, false)) -> prop_occurs_replace(zero, zero, replace(X, Y, Z))
+109. prop_occurs_replace(zero, zero, replace_case1(?, X, zero, Y, true)) -> prop_occurs_replace(zero, zero, replace(X, zero, Y))
+110. prop_occurs_replace(zero, suc(zero), replace_case1(zero, X, Y, Z, false)) -> prop_occurs_replace(zero, suc(zero), replace(X, Y, Z))
+111. prop_occurs_replace(zero, suc(zero), replace_case1(?, X, zero, Y, true)) -> prop_occurs_replace(zero, suc(zero), replace(X, zero, Y))
+112. replace_case1(X, suc(zero), Y, cons(suc(zero), cons(zero, nil)), false) -> cons(X, cons(Y, cons(zero, nil)))
+113. replace_case1(X, suc(zero), Y, cons(zero, cons(suc(zero), nil)), false) -> cons(X, cons(zero, cons(Y, nil)))
+114. replace_case1(?, suc(zero), X, cons(suc(suc(Y)), nil), true) -> cons(X, cons(suc(suc(Y)), nil))
+115. eq(occurs(zero, X), occurs(Y, replace_case1(suc(Z), zero, Y, X, false))) -> prop_occurs_replace(zero, Y, cons(suc(Z), X))
+116. prop_occurs_replace(zero, zero, cons(suc(X), Y)) -> prop_occurs_replace(zero, zero, Y)
+117. eq(zero, occurs(X, cons(suc(Y), nil))) -> prop_occurs_replace(zero, X, cons(suc(Y), nil))
+118. prop_occurs_replace(zero, suc(zero), cons(suc(zero), nil)) -> false
+119. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (occurs_1): occurs(X, nil) = zero.
+Axiom 2 (eq_1): eq(zero, zero) = true.
+Axiom 3 (eq_2): eq(zero, suc(X)) = false.
+Axiom 4 (eq_3): eq(suc(X), zero) = false.
+Axiom 5 (eq_4): eq(suc(X), suc(Y)) = eq(X, Y).
+Axiom 6 (occurs_3): occurs_case1(X, Y, true) = suc(occurs(X, Y)).
+Axiom 7 (occurs_2): occurs_case1(X, Y, false) = occurs(X, Y).
+Axiom 8 (replace_1): replace(X, Y, nil) = nil.
+Axiom 9 (occurs_4): occurs(X, cons(Y, Z)) = occurs_case1(X, Z, eq(Y, X)).
+Axiom 10 (replace_2): replace_case1(X, Y, Z, W, false) = cons(X, replace(Y, Z, W)).
+Axiom 11 (replace_4): replace(X, Y, cons(Z, W)) = replace_case1(Z, X, Y, W, eq(Z, X)).
+Axiom 12 (prop_occurs_replace_1): prop_occurs_replace(X, Y, Z) = eq(occurs(X, Z), occurs(Y, replace(X, Y, Z))).
+
+Goal 1 (prop_occurs_replace): prop_occurs_replace(X, Y, Z) = false.
+The goal is true when:
+  X = zero
+  Y = suc(zero)
+  Z = cons(suc(zero), nil)
+
+Proof:
+  prop_occurs_replace(zero, suc(zero), cons(suc(zero), nil))
+= { by axiom 12 (prop_occurs_replace_1) }
+  eq(occurs(zero, cons(suc(zero), nil)), occurs(suc(zero), replace(zero, suc(zero), cons(suc(zero), nil))))
+= { by axiom 9 (occurs_4) }
+  eq(occurs_case1(zero, nil, eq(suc(zero), zero)), occurs(suc(zero), replace(zero, suc(zero), cons(suc(zero), nil))))
+= { by axiom 4 (eq_3) }
+  eq(occurs_case1(zero, nil, false), occurs(suc(zero), replace(zero, suc(zero), cons(suc(zero), nil))))
+= { by axiom 7 (occurs_2) }
+  eq(occurs(zero, nil), occurs(suc(zero), replace(zero, suc(zero), cons(suc(zero), nil))))
+= { by axiom 11 (replace_4) }
+  eq(occurs(zero, nil), occurs(suc(zero), replace_case1(suc(zero), zero, suc(zero), nil, eq(suc(zero), zero))))
+= { by axiom 4 (eq_3) }
+  eq(occurs(zero, nil), occurs(suc(zero), replace_case1(suc(zero), zero, suc(zero), nil, false)))
+= { by axiom 1 (occurs_1) }
+  eq(zero, occurs(suc(zero), replace_case1(suc(zero), zero, suc(zero), nil, false)))
+= { by axiom 10 (replace_2) }
+  eq(zero, occurs(suc(zero), cons(suc(zero), replace(zero, suc(zero), nil))))
+= { by axiom 8 (replace_1) }
+  eq(zero, occurs(suc(zero), cons(suc(zero), nil)))
+= { by axiom 9 (occurs_4) }
+  eq(zero, occurs_case1(suc(zero), nil, eq(suc(zero), suc(zero))))
+= { by axiom 5 (eq_4) }
+  eq(zero, occurs_case1(suc(zero), nil, eq(zero, zero)))
+= { by axiom 2 (eq_1) }
+  eq(zero, occurs_case1(suc(zero), nil, true))
+= { by axiom 6 (occurs_3) }
+  eq(zero, suc(occurs(suc(zero), nil)))
+= { by axiom 3 (eq_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

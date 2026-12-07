@@ -1,0 +1,117 @@
+Here is the input problem:
+  Axiom 1 (not_2): not(true) = false.
+  Axiom 2 (not_1): not(false) = true.
+  Axiom 3 (opAnd_2): opAnd(true, X) = X.
+  Axiom 4 (opAnd_1): opAnd(false, X) = false.
+  Axiom 5 (implies_2): implies(true, X) = X.
+  Axiom 6 (implies_1): implies(false, X) = true.
+  Axiom 7 (eq_1): eq(zero, zero) = true.
+  Axiom 8 (eq_2): eq(zero, suc(X)) = false.
+  Axiom 9 (eq_5): eq(nil, nil) = true.
+  Axiom 10 (eq_3): eq(suc(X), zero) = false.
+  Axiom 11 (eq_4): eq(suc(X), suc(Y)) = eq(X, Y).
+  Axiom 12 (head_1): head(cons(X, Y)) = X.
+  Axiom 13 (neq_1): neq(X, Y) = not(eq(X, Y)).
+  Axiom 14 (last_1): last(cons(X, nil)) = X.
+  Axiom 15 (eq_6): eq(nil, cons(X, Y)) = false.
+  Axiom 16 (eq_7): eq(cons(X, Y), nil) = false.
+  Axiom 17 (last_2): last(cons(X, cons(Y, Z))) = last(cons(Y, Z)).
+  Axiom 18 (eq_8): eq(cons(X, Y), cons(Z, W)) = opAnd(eq(X, Z), eq(Y, W)).
+  Axiom 19 (prop_hd_last_1): prop_hd_last(X, Y) = implies(neq(nil, X), eq(head(X), last(cons(Y, X)))).
+  Axiom 20 (reflexivity): equals(X, X) = true.
+  Axiom 21 (prop_hd_last): equals(prop_hd_last(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. not(true) -> false
+2. not(false) -> true
+3. opAnd(true, X) -> X
+4. opAnd(false, X) -> false
+5. implies(true, X) -> X
+6. implies(false, X) -> true
+7. eq(zero, zero) -> true
+8. eq(zero, suc(X)) -> false
+9. eq(nil, nil) -> true
+10. eq(suc(X), zero) -> false
+11. eq(suc(X), suc(Y)) -> eq(X, Y)
+12. head(cons(X, Y)) -> X
+13. not(eq(X, Y)) -> neq(X, Y)
+14. last(cons(X, nil)) -> X
+15. eq(nil, cons(X, Y)) -> false
+16. eq(cons(X, Y), nil) -> false
+17. last(cons(X, cons(Y, Z))) -> last(cons(Y, Z))
+18. eq(cons(X, Y), cons(Z, W)) -> opAnd(eq(X, Z), eq(Y, W))
+19. implies(neq(nil, X), eq(head(X), last(cons(Y, X)))) -> prop_hd_last(X, Y)
+20. equals(X, X) -> true
+21. equals(prop_hd_last(X, Y), false) -> false
+22. neq(zero, zero) -> false
+23. neq(nil, nil) -> false
+24. prop_hd_last(nil, X) -> true
+25. neq(zero, suc(X)) -> true
+26. neq(suc(X), zero) -> true
+27. equals(true, false) -> false
+28. neq(nil, cons(X, Y)) -> true
+29. neq(cons(X, Y), nil) -> true
+30. neq(suc(X), suc(Y)) -> neq(X, Y)
+31. eq(X, last(cons(X, Y))) -> prop_hd_last(cons(X, Y), ?)
+32. prop_hd_last(cons(X, Y), Z) ~> prop_hd_last(cons(X, Y), ?)
+33. prop_hd_last(cons(X, nil), ?) = eq(X, X)
+34. equals(eq(X, X), false) -> false
+35. eq(X, X) = prop_hd_last(cons(suc(X), nil), ?)
+36. neq(X, X) = not(prop_hd_last(cons(X, nil), ?))
+37. neq(X, last(cons(X, Y))) = not(prop_hd_last(cons(X, Y), ?))
+38. prop_hd_last(cons(X, cons(Y, Z)), ?) -> eq(X, last(cons(Y, Z)))
+39. not(opAnd(eq(X, Y), eq(Z, W))) -> neq(cons(X, Z), cons(Y, W))
+40. neq(cons(zero, X), cons(zero, Y)) -> neq(X, Y)
+41. neq(cons(nil, X), cons(nil, Y)) -> neq(X, Y)
+42. neq(cons(zero, X), cons(suc(Y), Z)) -> true
+43. neq(cons(suc(X), Y), cons(zero, Z)) -> true
+44. neq(cons(X, zero), cons(Y, zero)) -> not(opAnd(eq(X, Y), true))
+45. neq(cons(X, nil), cons(Y, nil)) -> not(opAnd(eq(X, Y), true))
+46. prop_hd_last(cons(suc(X), nil), ?) -> prop_hd_last(cons(X, nil), ?)
+47. neq(cons(nil, X), cons(cons(Y, Z), W)) -> true
+48. neq(cons(cons(X, Y), Z), cons(nil, W)) -> true
+49. equals(eq(X, last(cons(Y, Z))), false) -> false
+50. equals(eq(X, Y), false) -> false
+51. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (not_1): not(false) = true.
+Axiom 2 (implies_2): implies(true, X) = X.
+Axiom 3 (eq_2): eq(zero, suc(X)) = false.
+Axiom 4 (head_1): head(cons(X, Y)) = X.
+Axiom 5 (neq_1): neq(X, Y) = not(eq(X, Y)).
+Axiom 6 (last_1): last(cons(X, nil)) = X.
+Axiom 7 (eq_6): eq(nil, cons(X, Y)) = false.
+Axiom 8 (last_2): last(cons(X, cons(Y, Z))) = last(cons(Y, Z)).
+Axiom 9 (prop_hd_last_1): prop_hd_last(X, Y) = implies(neq(nil, X), eq(head(X), last(cons(Y, X)))).
+
+Goal 1 (prop_hd_last): prop_hd_last(X, Y) = false.
+The goal is true when:
+  X = cons(zero, cons(suc(X), nil))
+  Y = Y
+
+Proof:
+  prop_hd_last(cons(zero, cons(suc(X), nil)), Y)
+= { by axiom 9 (prop_hd_last_1) }
+  implies(neq(nil, cons(zero, cons(suc(X), nil))), eq(head(cons(zero, cons(suc(X), nil))), last(cons(Y, cons(zero, cons(suc(X), nil))))))
+= { by axiom 5 (neq_1) }
+  implies(not(eq(nil, cons(zero, cons(suc(X), nil)))), eq(head(cons(zero, cons(suc(X), nil))), last(cons(Y, cons(zero, cons(suc(X), nil))))))
+= { by axiom 7 (eq_6) }
+  implies(not(false), eq(head(cons(zero, cons(suc(X), nil))), last(cons(Y, cons(zero, cons(suc(X), nil))))))
+= { by axiom 1 (not_1) }
+  implies(true, eq(head(cons(zero, cons(suc(X), nil))), last(cons(Y, cons(zero, cons(suc(X), nil))))))
+= { by axiom 2 (implies_2) }
+  eq(head(cons(zero, cons(suc(X), nil))), last(cons(Y, cons(zero, cons(suc(X), nil)))))
+= { by axiom 4 (head_1) }
+  eq(zero, last(cons(Y, cons(zero, cons(suc(X), nil)))))
+= { by axiom 8 (last_2) }
+  eq(zero, last(cons(zero, cons(suc(X), nil))))
+= { by axiom 8 (last_2) }
+  eq(zero, last(cons(suc(X), nil)))
+= { by axiom 6 (last_1) }
+  eq(zero, suc(X))
+= { by axiom 3 (eq_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

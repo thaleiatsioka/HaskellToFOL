@@ -16,6 +16,7 @@ module HS2FOL.FOL
   , FTerm(..)
   , renderProblem
   , Problem(..)
+  , polyEq
   ) where
 
 import Control.Monad
@@ -640,3 +641,76 @@ renderProblem header pb = unlines $
       let vs = nub (termVars l ++ termVars r)
           q = if null vs then "" else "![" ++ intercalate ", " vs ++ "]: "
       in "fof(" ++ n ++ ", axiom, " ++ q ++ renderTerm l ++ " = " ++ renderTerm r ++ ")."
+
+
+------------------------------------------------------------------------
+-- Polymorphic equality (option --poly-eq)
+
+-- | Replace the monomorphised instances of @==@ (eqNat, eqList_Nat, ...) and
+-- @/=@ by one symbol each (@eq@, @neq@) shared by all types.  The equations
+-- of the instances are renamed and merged; equations that become identical
+-- (up to variable names) are kept once.  Since the instances of different
+-- types match on constructors of different types, the merged equations do
+-- not overlap; @eq@ applied to values of two different types has no
+-- equation (it is stuck), as in Haskell, where it cannot occur.
+polyEq :: Problem -> Problem
+polyEq pb = pb { pbItems = items', pbConj = conj', pbMeta = meta' }
+  where
+    meta = pbMeta pb
+    groupOf s = case lookup s (metaSyms meta) of
+      Just (SIFun "==" 2) -> Just "eq"
+      Just (SIFun "/=" 2) -> Just "neq"
+      Just (SIClosure "==" 2 k False) -> Just ("eq_pa" ++ show k)
+      Just (SIClosure "/=" 2 k False) -> Just ("neq_pa" ++ show k)
+      _ -> Nothing
+    ren s = fromMaybe s (groupOf s)
+    rt t = case t of
+      FVar v -> FVar v
+      FApp f as -> FApp (ren f) (map rt as)
+    -- alpha-normal form for de-duplication
+    norm (l, r) = let vs = nub (termVars l ++ termVars r)
+                      m = M.fromList (zip vs [ "V" ++ show i | i <- [0 :: Int ..] ])
+                      go t = case t of
+                        FVar v -> FVar (m M.! v)
+                        FApp f as -> FApp f (map go as)
+                  in (go l, go r)
+    headSym (FApp f _) = Just f
+    headSym _ = Nothing
+    isGroupItem (IEq _ l _) = maybe False (\h -> h `elem` merged) (headSym l)
+    isGroupItem _ = False
+    merged = nub [ g | (s, _) <- metaSyms meta, Just g <- [groupOf s] ]
+    isEqComment (IComment c) = any (`Data.List.isPrefixOf` c) ["== ::", "/= ::"]
+    isEqComment _ = False
+    step (seen, cnt, acc) it = case it of
+      IEq n l r ->
+        let l' = rt l; r' = rt r in
+        case headSym l' of
+          Just h | h `elem` merged ->
+            let k = norm (l', r') in
+            if k `elem` seen then (seen, cnt, acc) else
+              let i = M.findWithDefault 0 h cnt + 1
+              in (k : seen, M.insert h i cnt, IEq (h ++ "_" ++ show i) l' r' : acc)
+          _ -> (seen, cnt, IEq n l' r' : acc)
+      IComment c | isEqComment it -> (seen, cnt, IComment (relabel c) : acc)
+      _ -> (seen, cnt, it : acc)
+    (_, _, revItems) = foldl step ([], M.empty, []) (pbItems pb)
+    relabel c = takeWhile (/= '(') c ++ "(the shared eq/neq at this type)"
+    -- drop comments whose equations were all merged away
+    items' = dropDangling (reverse revItems)
+    dropDangling xs = case xs of
+      (IComment _ : rest@(IComment _ : _)) -> dropDangling rest
+      [IComment _] -> []
+      (x : rest) -> x : dropDangling rest
+      [] -> []
+    _unused = isGroupItem
+    conj' = let (n, vs, t) = pbConj pb in (n, vs, rt t)
+    a = TVar "a"
+    meta' = meta
+      { metaSyms = nub [ (ren s, i') | (s, i) <- metaSyms meta
+                       , let i' = case (groupOf s, i) of
+                                    (Just _, SIFun h n) -> SIFun h n
+                                    _ -> i ]
+      , metaTypes = nub ([ (ren s, t) | (s, t) <- metaTypes meta, groupOf s == Nothing ]
+                         ++ [ (g, TFun a (TFun a tBool)) | g <- merged ])
+      , metaArgs = map rt (metaArgs meta)
+      }

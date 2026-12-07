@@ -1,0 +1,126 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=1454312828:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_eqopt1.s2 for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-16505-16507"...
+% SZS answers Tuple [[suc_pa0,zero,app(suc_pa0,zero)]|_] for prop_eqopt1.s2
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_eqopt1.s2
+% SZS output start Proof for prop_eqopt1.s2
+fof(f2,axiom,(
+  ! [X0, X1, X2] : (prop_eqopt1(X0,X1,X2) = implies(eq(app(X0,X1),X2),eq(X2,zero)))),
+  file('results/isabelle_polyeq/problems/shuffled/prop_eqopt1.s2.p','prop_eqopt1_1')).
+fof(f4,axiom,(
+  ! [X0] : (app(suc_pa0,X0) = suc(X0))),
+  file('results/isabelle_polyeq/problems/shuffled/prop_eqopt1.s2.p','suc_pa0_1')).
+fof(f5,axiom,(
+  ! [X0] : (eq(suc(X0),zero) = false)),
+  file('results/isabelle_polyeq/problems/shuffled/prop_eqopt1.s2.p','eq_3')).
+fof(f7,axiom,(
+  ! [X0, X1] : (eq(suc(X0),suc(X1)) = eq(X0,X1))),
+  file('results/isabelle_polyeq/problems/shuffled/prop_eqopt1.s2.p','eq_4')).
+fof(f9,axiom,(
+  eq(zero,zero) = true),
+  file('results/isabelle_polyeq/problems/shuffled/prop_eqopt1.s2.p','eq_1')).
+fof(f10,axiom,(
+  ! [X0] : (implies(true,X0) = X0)),
+  file('results/isabelle_polyeq/problems/shuffled/prop_eqopt1.s2.p','implies_2')).
+fof(f13,conjecture,(
+  ? [X0, X1, X2] : (prop_eqopt1(X0,X1,X2) = false)),
+  file('results/isabelle_polyeq/problems/shuffled/prop_eqopt1.s2.p','prop_eqopt1')).
+fof(f14,negated_conjecture,(
+  ~ ? [X0, X1, X2] : (prop_eqopt1(X0,X1,X2) = false)),
+  inference(conjecture_negation,[status(cth)],[f13])).
+fof(f15,plain,(
+  ~ ? [X0, X1, X2] : ((prop_eqopt1(X0,X1,X2) = false) & ans0(X0,X1,X2))),
+  inference(answer_literal_injection,[],[f14])).
+fof(f16,plain,(
+  ! [X0, X1, X2] : ((false != prop_eqopt1(X0,X1,X2)) | ~ans0(X0,X1,X2))),
+  inference(ennf_transformation,[],[f15])).
+fof(f18,plain,(
+  (! [X0,X1,X2] : (prop_eqopt1(X0,X1,X2) = implies(eq(app(X0,X1),X2),eq(X2,zero))))),
+  inference(cnf_transformation,[],[f2])).
+fof(f20,plain,(
+  (! [X0] : (app(suc_pa0,X0) = suc(X0)))),
+  inference(cnf_transformation,[],[f4])).
+fof(f21,plain,(
+  (! [X0] : (false = eq(suc(X0),zero)))),
+  inference(cnf_transformation,[],[f5])).
+fof(f23,plain,(
+  (! [X0,X1] : (eq(suc(X0),suc(X1)) = eq(X0,X1)))),
+  inference(cnf_transformation,[],[f7])).
+fof(f25,plain,(
+  true = eq(zero,zero)),
+  inference(cnf_transformation,[],[f9])).
+fof(f26,plain,(
+  (! [X0] : (implies(true,X0) = X0))),
+  inference(cnf_transformation,[],[f10])).
+fof(f29,plain,(
+  (! [X0,X1,X2] : (false != prop_eqopt1(X0,X1,X2) | ~ans0(X0,X1,X2)))),
+  inference(cnf_transformation,[],[f16])).
+fof(f31,plain,(
+  (! [X0] : (false = eq(app(suc_pa0,X0),zero)))),
+  inference(definition_unfolding,[],[f21,f20])).
+fof(f33,plain,(
+  (! [X0,X1] : (eq(X0,X1) = eq(app(suc_pa0,X0),app(suc_pa0,X1))))),
+  inference(definition_unfolding,[],[f23,f20,f20])).
+fof(f34,plain,(
+  (! [X0,X1,X2] : (false != implies(eq(app(X0,X1),X2),eq(X2,zero)) | ~ans0(X0,X1,X2)))),
+  inference(definition_unfolding,[],[f29,f18])).
+fof(f35,definition,(
+  (! [X0,X1,X2] : (sF1(X0,X1,X2) = eq(app(X0,X1),X2)))),
+  introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
+fof(f36,plain,(
+  (! [X0,X1,X2] : (eq(app(X0,X1),X2) = sF1(X0,X1,X2)))),
+  inference(reorient_equations,[],[f35])).
+fof(f37,definition,(
+  (! [X2] : (sF2(X2) = eq(X2,zero)))),
+  introduced(definition,[new_symbols(definition,[sF2])],[function_definition])).
+fof(f38,plain,(
+  (! [X2] : (eq(X2,zero) = sF2(X2)))),
+  inference(reorient_equations,[],[f37])).
+fof(f39,definition,(
+  (! [X0,X1,X2] : (sF3(X0,X1,X2) = implies(sF1(X0,X1,X2),sF2(X2))))),
+  introduced(definition,[new_symbols(definition,[sF3])],[function_definition])).
+fof(f40,plain,(
+  (! [X0,X1,X2] : (implies(sF1(X0,X1,X2),sF2(X2)) = sF3(X0,X1,X2)))),
+  inference(reorient_equations,[],[f39])).
+fof(f41,plain,(
+  (! [X0,X1,X2] : (false != sF3(X0,X1,X2) | ~ans0(X0,X1,X2)))),
+  inference(definition_folding,[],[f34,f40,f38,f36])).
+fof(f45,plain,(
+  (! [X0] : (false = sF2(app(suc_pa0,X0))))),
+  inference(superposition,[],[f38,f31])).
+fof(f66,plain,(
+  (! [X0,X1] : (eq(X0,X1) = sF1(suc_pa0,X0,app(suc_pa0,X1))))),
+  inference(superposition,[],[f36,f33])).
+fof(f68,plain,(
+  (! [X0,X1] : (sF3(suc_pa0,X0,app(suc_pa0,X1)) = implies(eq(X0,X1),sF2(app(suc_pa0,X1)))))),
+  inference(superposition,[],[f40,f66])).
+fof(f75,plain,(
+  (! [X0,X1] : (sF3(suc_pa0,X0,app(suc_pa0,X1)) = implies(eq(X0,X1),false)))),
+  inference(forward_demodulation,[],[f68,f45])).
+fof(f86,plain,(
+  (! [X0,X1,X2] : (ans0(X0,X1,X2)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f730,plain,(
+  (! [X0,X1] : (false != implies(eq(X0,X1),false) | ~ans0(suc_pa0,X0,app(suc_pa0,X1))))),
+  inference(superposition,[],[f41,f75])).
+fof(f731,plain,(
+  false != implies(true,false) | ~ans0(suc_pa0,zero,app(suc_pa0,zero))),
+  inference(superposition,[],[f730,f25])).
+fof(f739,plain,(
+  ~ans0(suc_pa0,zero,app(suc_pa0,zero))),
+  inference(forward_subsumption_resolution,[],[f731,f26])).
+fof(f740,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f739,f86])).
+% SZS output end Proof for prop_eqopt1.s2
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.007 s
+% Peak memory usage: 9 MB
+% Success in time 0.009 s

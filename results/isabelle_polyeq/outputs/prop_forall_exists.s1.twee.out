@@ -1,0 +1,49 @@
+Here is the input problem:
+  Axiom 1 (opAnd_2): opAnd(true, X) = X.
+  Axiom 2 (opAnd_1): opAnd(false, X) = false.
+  Axiom 3 (prop_forall_exists_1): prop_forall_exists(X, Y) = eq(X, Y).
+  Axiom 4 (eq_5): eq(nil, nil) = true.
+  Axiom 5 (eq_1): eq(zero, zero) = true.
+  Axiom 6 (eq_2): eq(zero, suc(X)) = false.
+  Axiom 7 (eq_3): eq(suc(X), zero) = false.
+  Axiom 8 (eq_4): eq(suc(X), suc(Y)) = eq(X, Y).
+  Axiom 9 (eq_6): eq(nil, cons(X, Y)) = false.
+  Axiom 10 (eq_7): eq(cons(X, Y), nil) = false.
+  Axiom 11 (eq_8): eq(cons(X, Y), cons(Z, W)) = opAnd(eq(X, Z), eq(Y, W)).
+  Axiom 12 (reflexivity): equals(X, X) = true.
+  Axiom 13 (prop_forall_exists): equals(prop_forall_exists(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. opAnd(true, X) -> X
+2. opAnd(false, X) -> false
+3. eq(X, Y) -> prop_forall_exists(X, Y)
+4. prop_forall_exists(nil, nil) -> true
+5. prop_forall_exists(zero, zero) -> true
+6. prop_forall_exists(zero, suc(X)) -> false
+7. prop_forall_exists(suc(X), zero) -> false
+8. prop_forall_exists(suc(X), suc(Y)) -> prop_forall_exists(X, Y)
+9. prop_forall_exists(nil, cons(X, Y)) -> false
+10. prop_forall_exists(cons(X, Y), nil) -> false
+11. opAnd(prop_forall_exists(X, Y), prop_forall_exists(Z, W)) -> prop_forall_exists(cons(X, Z), cons(Y, W))
+12. equals(X, X) -> true
+13. equals(prop_forall_exists(X, Y), false) -> false
+14. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (prop_forall_exists_1): prop_forall_exists(X, Y) = eq(X, Y).
+Axiom 2 (eq_2): eq(zero, suc(X)) = false.
+
+Goal 1 (prop_forall_exists): prop_forall_exists(X, Y) = false.
+The goal is true when:
+  X = zero
+  Y = suc(X)
+
+Proof:
+  prop_forall_exists(zero, suc(X))
+= { by axiom 1 (prop_forall_exists_1) }
+  eq(zero, suc(X))
+= { by axiom 2 (eq_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

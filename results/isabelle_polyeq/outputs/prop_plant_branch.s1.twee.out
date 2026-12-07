@@ -1,0 +1,103 @@
+Here is the input problem:
+  Axiom 1 (plant_1): plant(nil) = twig.
+  Axiom 2 (leaves_1): leaves(twig) = nil.
+  Axiom 3 (opAnd_2): opAnd(true, X) = X.
+  Axiom 4 (opAnd_1): opAnd(false, X) = false.
+  Axiom 5 (leaves_2): leaves(leaf(X)) = cons(X, nil).
+  Axiom 6 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 7 (eq_1): eq(zero, zero) = true.
+  Axiom 8 (eq_5): eq(twig, twig) = true.
+  Axiom 9 (eq_6): eq(twig, leaf(X)) = false.
+  Axiom 10 (eq_8): eq(leaf(X), twig) = false.
+  Axiom 11 (eq_9): eq(leaf(X), leaf(Y)) = eq(X, Y).
+  Axiom 12 (plant_2): plant(cons(X, Y)) = branch(leaf(X), plant(Y)).
+  Axiom 13 (eq_2): eq(zero, suc(X)) = false.
+  Axiom 14 (eq_3): eq(suc(X), zero) = false.
+  Axiom 15 (leaves_3): leaves(branch(X, Y)) = opAppend(leaves(X), leaves(Y)).
+  Axiom 16 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 17 (eq_7): eq(twig, branch(X, Y)) = false.
+  Axiom 18 (eq_10): eq(leaf(X), branch(Y, Z)) = false.
+  Axiom 19 (eq_4): eq(suc(X), suc(Y)) = eq(X, Y).
+  Axiom 20 (eq_11): eq(branch(X, Y), twig) = false.
+  Axiom 21 (eq_12): eq(branch(X, Y), leaf(Z)) = false.
+  Axiom 22 (eq_13): eq(branch(X, Y), branch(Z, W)) = opAnd(eq(X, Z), eq(Y, W)).
+  Axiom 23 (prop_plant_branch_1): prop_plant_branch(X, Y) = eq(plant(opAppend(leaves(X), leaves(Y))), branch(X, Y)).
+  Axiom 24 (reflexivity): equals(X, X) = true.
+  Axiom 25 (prop_plant_branch): equals(prop_plant_branch(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. plant(nil) -> twig
+2. leaves(twig) -> nil
+3. opAnd(true, X) -> X
+4. opAnd(false, X) -> false
+5. cons(X, nil) -> leaves(leaf(X))
+6. opAppend(nil, X) -> X
+7. eq(zero, zero) -> true
+8. eq(twig, twig) -> true
+9. eq(twig, leaf(X)) -> false
+10. eq(leaf(X), twig) -> false
+11. eq(leaf(X), leaf(Y)) -> eq(X, Y)
+12. branch(leaf(X), plant(Y)) -> plant(cons(X, Y))
+13. eq(zero, suc(X)) -> false
+14. eq(suc(X), zero) -> false
+15. opAppend(leaves(X), leaves(Y)) -> leaves(branch(X, Y))
+16. opAppend(cons(X, Y), Z) -> cons(X, opAppend(Y, Z))
+17. eq(twig, branch(X, Y)) -> false
+18. eq(leaf(X), branch(Y, Z)) -> false
+19. eq(suc(X), suc(Y)) -> eq(X, Y)
+20. eq(branch(X, Y), twig) -> false
+21. eq(branch(X, Y), leaf(Z)) -> false
+22. eq(branch(X, Y), branch(Z, W)) -> opAnd(eq(X, Z), eq(Y, W))
+23. eq(plant(leaves(branch(X, Y))), branch(X, Y)) -> prop_plant_branch(X, Y)
+24. equals(X, X) -> true
+25. equals(prop_plant_branch(X, Y), false) -> false
+26. leaves(branch(twig, X)) -> leaves(X)
+27. branch(leaf(X), twig) -> plant(leaves(leaf(X)))
+28. leaves(branch(X, twig)) -> opAppend(leaves(X), nil)
+29. opAppend(leaves(leaf(X)), Y) -> cons(X, Y)
+30. eq(twig, plant(cons(X, Y))) -> false
+31. eq(plant(cons(X, Y)), twig) -> false
+32. leaves(branch(leaf(X), Y)) -> cons(X, leaves(Y))
+33. leaves(plant(leaves(leaf(X)))) -> leaves(leaf(X))
+34. eq(twig, plant(leaves(leaf(X)))) -> false
+35. eq(plant(leaves(leaf(X))), twig) -> false
+36. eq(leaf(X), plant(cons(Y, Z))) -> false
+37. eq(plant(cons(X, Y)), leaf(Z)) -> false
+38. leaves(plant(cons(X, Y))) -> cons(X, leaves(plant(Y)))
+39. leaves(branch(branch(twig, X), Y)) -> leaves(branch(X, Y))
+40. leaves(branch(X, branch(twig, Y))) -> leaves(branch(X, Y))
+41. eq(leaf(X), plant(leaves(leaf(Y)))) -> false
+42. eq(plant(leaves(leaf(X))), leaf(Y)) -> false
+43. eq(plant(leaves(X)), branch(twig, X)) -> prop_plant_branch(twig, X)
+44. prop_plant_branch(twig, twig) -> false
+45. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (plant_1): plant(nil) = twig.
+Axiom 2 (leaves_1): leaves(twig) = nil.
+Axiom 3 (opAppend_1): opAppend(nil, X) = X.
+Axiom 4 (eq_7): eq(twig, branch(X, Y)) = false.
+Axiom 5 (prop_plant_branch_1): prop_plant_branch(X, Y) = eq(plant(opAppend(leaves(X), leaves(Y))), branch(X, Y)).
+
+Goal 1 (prop_plant_branch): prop_plant_branch(X, Y) = false.
+The goal is true when:
+  X = twig
+  Y = twig
+
+Proof:
+  prop_plant_branch(twig, twig)
+= { by axiom 5 (prop_plant_branch_1) }
+  eq(plant(opAppend(leaves(twig), leaves(twig))), branch(twig, twig))
+= { by axiom 2 (leaves_1) }
+  eq(plant(opAppend(nil, leaves(twig))), branch(twig, twig))
+= { by axiom 3 (opAppend_1) }
+  eq(plant(leaves(twig)), branch(twig, twig))
+= { by axiom 2 (leaves_1) }
+  eq(plant(nil), branch(twig, twig))
+= { by axiom 1 (plant_1) }
+  eq(twig, branch(twig, twig))
+= { by axiom 4 (eq_7) }
+  false
+
+RESULT: Theorem (the conjecture is true).

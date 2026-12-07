@@ -1,0 +1,144 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=1003202248:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_rev_id for (1ds/107Mi)
+% Time limit reached! 
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Time limit
+% Termination phase: Saturation
+% Time elapsed: 0.100 s
+% Peak memory usage: 13 MB
+% ------------------------------
+% ------------------------------
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+10_2:3_to=lpo:sil=16000:sp=arity:random_seed=822119475:i=114:bd=all:qa=plain:ss=on:sgt=4_1 on prop_rev_id for (1ds/114Mi)
+% Time limit reached! 
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Time limit
+% Termination phase: Saturation
+% Time elapsed: 0.100 s
+% Peak memory usage: 10 MB
+% ------------------------------
+% ------------------------------
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% ott+1011_2_sil=4000:lsd=20:rp=on:sac=on:newcnf=on:random_seed=2924462874:i=132:kws=arity:qa=plain:er=filter_1 on prop_rev_id for (1ds/132Mi)
+%  found proof, printing to "/tmp/vampire-proof-3084-3090"...
+% SZS answers Tuple [∀X1,X0.[cons(nil,cons(cons(X0,X1),nil))]|_] for prop_rev_id
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_rev_id
+% SZS output start Proof for prop_rev_id
+fof(f5,axiom,(
+  ! [X0] : (opAnd(false,X0) = false)),
+  file('results/isabelle_polyeq/problems/prop_rev_id.p','opAnd_1')).
+fof(f9,axiom,(
+  ! [X0, X1] : (eq(cons(X0,X1),nil) = false)),
+  file('results/isabelle_polyeq/problems/prop_rev_id.p','eq_7')).
+fof(f10,axiom,(
+  ! [X0, X1, X2, X3] : (eq(cons(X0,X1),cons(X2,X3)) = opAnd(eq(X0,X2),eq(X1,X3)))),
+  file('results/isabelle_polyeq/problems/prop_rev_id.p','eq_8')).
+fof(f11,axiom,(
+  ! [X0] : (opAppend(nil,X0) = X0)),
+  file('results/isabelle_polyeq/problems/prop_rev_id.p','opAppend_1')).
+fof(f12,axiom,(
+  ! [X0, X1, X2] : (opAppend(cons(X0,X1),X2) = cons(X0,opAppend(X1,X2)))),
+  file('results/isabelle_polyeq/problems/prop_rev_id.p','opAppend_2')).
+fof(f13,axiom,(
+  reverse(nil) = nil),
+  file('results/isabelle_polyeq/problems/prop_rev_id.p','reverse_1')).
+fof(f14,axiom,(
+  ! [X0, X1] : (reverse(cons(X0,X1)) = opAppend(reverse(X1),cons(X0,nil)))),
+  file('results/isabelle_polyeq/problems/prop_rev_id.p','reverse_2')).
+fof(f15,axiom,(
+  ! [X0] : (prop_rev_id(X0) = eq(reverse(X0),X0))),
+  file('results/isabelle_polyeq/problems/prop_rev_id.p','prop_rev_id_1')).
+fof(f16,conjecture,(
+  ? [X0] : (prop_rev_id(X0) = false)),
+  file('results/isabelle_polyeq/problems/prop_rev_id.p','prop_rev_id')).
+fof(f17,negated_conjecture,(
+  ~ ? [X0] : (prop_rev_id(X0) = false)),
+  inference(conjecture_negation,[status(cth)],[f16])).
+fof(f18,plain,(
+  ~ ? [X0] : ((prop_rev_id(X0) = false) & ans0(X0))),
+  inference(answer_literal_injection,[],[f17])).
+fof(f19,plain,(
+  ! [X0] : ((false != prop_rev_id(X0)) | ~ans0(X0))),
+  inference(ennf_transformation,[],[f18])).
+fof(f24,plain,(
+  (! [X0] : (false = opAnd(false,X0)))),
+  inference(cnf_transformation,[],[f5])).
+fof(f28,plain,(
+  (! [X0,X1] : (false = eq(cons(X0,X1),nil)))),
+  inference(cnf_transformation,[],[f9])).
+fof(f29,plain,(
+  (! [X0,X1,X2,X3] : (eq(cons(X0,X1),cons(X2,X3)) = opAnd(eq(X0,X2),eq(X1,X3))))),
+  inference(cnf_transformation,[],[f10])).
+fof(f30,plain,(
+  (! [X0] : (opAppend(nil,X0) = X0))),
+  inference(cnf_transformation,[],[f11])).
+fof(f31,plain,(
+  (! [X0,X1,X2] : (opAppend(cons(X0,X1),X2) = cons(X0,opAppend(X1,X2))))),
+  inference(cnf_transformation,[],[f12])).
+fof(f32,plain,(
+  nil = reverse(nil)),
+  inference(cnf_transformation,[],[f13])).
+fof(f33,plain,(
+  (! [X0,X1] : (reverse(cons(X0,X1)) = opAppend(reverse(X1),cons(X0,nil))))),
+  inference(cnf_transformation,[],[f14])).
+fof(f34,plain,(
+  (! [X0] : (prop_rev_id(X0) = eq(reverse(X0),X0)))),
+  inference(cnf_transformation,[],[f15])).
+fof(f35,plain,(
+  (! [X0] : (~ans0(X0) | false != prop_rev_id(X0)))),
+  inference(cnf_transformation,[],[f19])).
+fof(f36,plain,(
+  (! [X0] : (false != eq(reverse(X0),X0) | ~ans0(X0)))),
+  inference(definition_unfolding,[],[f35,f34])).
+fof(f48,plain,(
+  (! [X0] : (ans0(X0)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f51,plain,(
+  (! [X0] : (reverse(cons(X0,nil)) = opAppend(nil,cons(X0,nil))))),
+  inference(superposition,[],[f33,f32])).
+fof(f52,plain,(
+  (! [X0] : (cons(X0,nil) = reverse(cons(X0,nil))))),
+  inference(forward_demodulation,[],[f51,f30])).
+fof(f53,plain,(
+  (! [X0,X1] : (reverse(cons(X1,cons(X0,nil))) = opAppend(cons(X0,nil),cons(X1,nil))))),
+  inference(superposition,[],[f33,f52])).
+fof(f55,plain,(
+  (! [X0,X1] : (reverse(cons(X1,cons(X0,nil))) = cons(X0,opAppend(nil,cons(X1,nil)))))),
+  inference(forward_demodulation,[],[f53,f31])).
+fof(f56,plain,(
+  (! [X0,X1] : (reverse(cons(X1,cons(X0,nil))) = cons(X0,cons(X1,nil))))),
+  inference(forward_demodulation,[],[f55,f30])).
+fof(f63,plain,(
+  (! [X0,X1,X2,X3] : (eq(cons(cons(X0,X1),X2),cons(nil,X3)) = opAnd(false,eq(X2,X3))))),
+  inference(superposition,[],[f29,f28])).
+fof(f72,plain,(
+  (! [X0,X1,X2,X3] : (false = eq(cons(cons(X0,X1),X2),cons(nil,X3))))),
+  inference(forward_demodulation,[],[f63,f24])).
+fof(f104,plain,(
+  (! [X0,X1] : (false != eq(cons(X0,cons(X1,nil)),cons(X1,cons(X0,nil))) | ~ans0(cons(X1,cons(X0,nil)))))),
+  inference(superposition,[],[f36,f56])).
+fof(f113,plain,(
+  (! [X0,X1] : (false != false | ~ans0(cons(nil,cons(cons(X0,X1),nil)))))),
+  inference(superposition,[],[f104,f72])).
+fof(f114,plain,(
+  (! [X0,X1] : (~ans0(cons(nil,cons(cons(X0,X1),nil)))))),
+  inference(trivial_inequality_removal,[],[f113])).
+fof(f115,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f114,f48])).
+% SZS output end Proof for prop_rev_id
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.001 s
+% Peak memory usage: 9 MB
+% Success in time 0.207 s

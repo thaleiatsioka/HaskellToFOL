@@ -106,6 +106,8 @@ def main():
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--only", default="")
     ap.add_argument("--provers", default="vampire,twee,E")
+    ap.add_argument("--translate-flags", default="",
+                    help="extra options for hs2fol translate, e.g. --poly-eq")
     ap.add_argument("--shuffles", type=int, default=0,
                     help="also run each falsifiable property on N random axiom orders")
     a = ap.parse_args()
@@ -113,7 +115,8 @@ def main():
     os.makedirs(os.path.join(a.outdir, "problems"), exist_ok=True)
     os.makedirs(os.path.join(a.outdir, "outputs"), exist_ok=True)
     os.makedirs(os.path.join(a.outdir, "problems", "shuffled"), exist_ok=True)
-    tr = subprocess.run([HS2FOL, "translate", a.bench, "-o", os.path.join(a.outdir, "problems")],
+    tr = subprocess.run([HS2FOL, "translate", a.bench, "-o", os.path.join(a.outdir, "problems")]
+                        + a.translate_flags.split(),
                         stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     sys.stderr.write(tr.stderr.decode())
     exp, isa = expectations(a.bench)

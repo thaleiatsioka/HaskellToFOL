@@ -1,0 +1,69 @@
+Here is the input problem:
+  Axiom 1 (opAnd_2): opAnd(true, X) = X.
+  Axiom 2 (opAnd_1): opAnd(false, X) = false.
+  Axiom 3 (implies_2): implies(true, X) = X.
+  Axiom 4 (implies_1): implies(false, X) = true.
+  Axiom 5 (eq_1): eq(zero, zero) = true.
+  Axiom 6 (eq_2): eq(zero, suc(X)) = false.
+  Axiom 7 (eq_5): eq(nil, nil) = true.
+  Axiom 8 (eq_3): eq(suc(X), zero) = false.
+  Axiom 9 (eq_4): eq(suc(X), suc(Y)) = eq(X, Y).
+  Axiom 10 (eq_6): eq(nil, cons(X, Y)) = false.
+  Axiom 11 (eq_7): eq(cons(X, Y), nil) = false.
+  Axiom 12 (eq_8): eq(cons(X, Y), cons(Z, W)) = opAnd(eq(X, Z), eq(Y, W)).
+  Axiom 13 (prop_forall_nil_cons_1): prop_forall_nil_cons(X, Y, Z) = implies(eq(X, nil), implies(eq(Z, nil), eq(Z, cons(Y, X)))).
+  Axiom 14 (reflexivity): equals(X, X) = true.
+  Axiom 15 (prop_forall_nil_cons): equals(prop_forall_nil_cons(X, Y, Z), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. opAnd(true, X) -> X
+2. opAnd(false, X) -> false
+3. implies(true, X) -> X
+4. implies(false, X) -> true
+5. eq(zero, zero) -> true
+6. eq(zero, suc(X)) -> false
+7. eq(nil, nil) -> true
+8. eq(suc(X), zero) -> false
+9. eq(suc(X), suc(Y)) -> eq(X, Y)
+10. eq(nil, cons(X, Y)) -> false
+11. eq(cons(X, Y), nil) -> false
+12. eq(cons(X, Y), cons(Z, W)) -> opAnd(eq(X, Z), eq(Y, W))
+13. implies(eq(X, nil), implies(eq(Y, nil), eq(Y, cons(Z, X)))) -> prop_forall_nil_cons(X, Z, Y)
+14. equals(X, X) -> true
+15. equals(prop_forall_nil_cons(X, Y, Z), false) -> false
+16. prop_forall_nil_cons(cons(X, Y), Z, W) -> true
+17. equals(true, false) -> false
+18. implies(eq(X, nil), false) -> prop_forall_nil_cons(X, ?, nil)
+19. prop_forall_nil_cons(X, Y, nil) ~> prop_forall_nil_cons(X, ?, nil)
+20. prop_forall_nil_cons(nil, ?, nil) -> false
+21. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (implies_2): implies(true, X) = X.
+Axiom 2 (eq_5): eq(nil, nil) = true.
+Axiom 3 (eq_6): eq(nil, cons(X, Y)) = false.
+Axiom 4 (prop_forall_nil_cons_1): prop_forall_nil_cons(X, Y, Z) = implies(eq(X, nil), implies(eq(Z, nil), eq(Z, cons(Y, X)))).
+
+Goal 1 (prop_forall_nil_cons): prop_forall_nil_cons(X, Y, Z) = false.
+The goal is true when:
+  X = nil
+  Y = X
+  Z = nil
+
+Proof:
+  prop_forall_nil_cons(nil, X, nil)
+= { by axiom 4 (prop_forall_nil_cons_1) }
+  implies(eq(nil, nil), implies(eq(nil, nil), eq(nil, cons(X, nil))))
+= { by axiom 2 (eq_5) }
+  implies(eq(nil, nil), implies(true, eq(nil, cons(X, nil))))
+= { by axiom 1 (implies_2) }
+  implies(eq(nil, nil), eq(nil, cons(X, nil)))
+= { by axiom 3 (eq_6) }
+  implies(eq(nil, nil), false)
+= { by axiom 2 (eq_5) }
+  implies(true, false)
+= { by axiom 1 (implies_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

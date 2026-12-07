@@ -1,0 +1,254 @@
+Here is the input problem:
+  Axiom 1 (opAnd_2): opAnd(true, X) = X.
+  Axiom 2 (opAnd_1): opAnd(false, X) = false.
+  Axiom 3 (map_1): map(X, nil) = nil.
+  Axiom 4 (fn_id_1): app(fn_id, X) = X.
+  Axiom 5 (suc_pa0_1): app(suc_pa0, X) = suc(X).
+  Axiom 6 (eq_1): eq(zero, zero) = true.
+  Axiom 7 (eq_2): eq(zero, suc(X)) = false.
+  Axiom 8 (eq_5): eq(nil, nil) = true.
+  Axiom 9 (eq_3): eq(suc(X), zero) = false.
+  Axiom 10 (eq_4): eq(suc(X), suc(Y)) = eq(X, Y).
+  Axiom 11 (fn_const_1): app(fn_const(X), Y) = X.
+  Axiom 12 (opCompose_1): opCompose(X, Y, Z) = app(X, app(Y, Z)).
+  Axiom 13 (fn_case_Nat_1): app(fn_case_Nat(X, Y), zero) = X.
+  Axiom 14 (fn_case_Nat_2): app(fn_case_Nat(X, Y), suc(Z)) = app(Y, Z).
+  Axiom 15 (opCompose_pa2_1): app(opCompose_pa2(X, Y), Z) = opCompose(X, Y, Z).
+  Axiom 16 (eq_6): eq(nil, cons(X, Y)) = false.
+  Axiom 17 (eq_7): eq(cons(X, Y), nil) = false.
+  Axiom 18 (map_2): map(X, cons(Y, Z)) = cons(app(X, Y), map(X, Z)).
+  Axiom 19 (eq_8): eq(cons(X, Y), cons(Z, W)) = opAnd(eq(X, Z), eq(Y, W)).
+  Axiom 20 (prop_map_comp_wrong_1): prop_map_comp_wrong(X, Y, Z) = eq(map(Y, map(X, Z)), map(opCompose_pa2(X, Y), Z)).
+  Axiom 21 (reflexivity): equals(X, X) = true.
+  Axiom 22 (prop_map_comp_wrong): equals(prop_map_comp_wrong(X, Y, Z), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. opAnd(true, X) -> X
+2. opAnd(false, X) -> false
+3. map(X, nil) -> nil
+4. app(fn_id, X) -> X
+5. app(suc_pa0, X) -> suc(X)
+6. eq(zero, zero) -> true
+7. eq(zero, suc(X)) -> false
+8. eq(nil, nil) -> true
+9. eq(suc(X), zero) -> false
+10. eq(suc(X), suc(Y)) -> eq(X, Y)
+11. app(fn_const(X), Y) -> X
+12. app(X, app(Y, Z)) -> opCompose(X, Y, Z)
+13. app(fn_case_Nat(X, Y), zero) -> X
+14. app(fn_case_Nat(X, Y), suc(Z)) -> app(Y, Z)
+15. app(opCompose_pa2(X, Y), Z) -> opCompose(X, Y, Z)
+16. eq(nil, cons(X, Y)) -> false
+17. eq(cons(X, Y), nil) -> false
+18. cons(app(X, Y), map(X, Z)) -> map(X, cons(Y, Z))
+19. eq(cons(X, Y), cons(Z, W)) -> opAnd(eq(X, Z), eq(Y, W))
+20. eq(map(X, map(Y, Z)), map(opCompose_pa2(Y, X), Z)) -> prop_map_comp_wrong(Y, X, Z)
+21. equals(X, X) -> true
+22. equals(prop_map_comp_wrong(X, Y, Z), false) -> false
+23. prop_map_comp_wrong(X, Y, nil) -> true
+24. equals(true, false) -> false
+25. opCompose(fn_id, X, Y) -> app(X, Y)
+26. opCompose(X, fn_id, Y) -> app(X, Y)
+27. opCompose(suc_pa0, X, Y) -> suc(app(X, Y))
+28. opCompose(X, suc_pa0, Y) -> app(X, suc(Y))
+29. opCompose(fn_const(X), Y, Z) -> X
+30. opCompose(X, fn_const(Y), Z) -> app(X, Y)
+31. cons(app(X, Y), nil) -> map(X, cons(Y, nil))
+32. cons(X, map(fn_id, Y)) -> map(fn_id, cons(X, Y))
+33. map(fn_id, cons(X, nil)) -> cons(X, nil)
+34. opCompose(X, fn_case_Nat(Y, Z), zero) -> app(X, Y)
+35. map(suc_pa0, cons(X, nil)) -> cons(suc(X), nil)
+36. app(X, opCompose(Y, Z, W)) -> opCompose(X, Y, app(Z, W))
+37. opCompose(opCompose_pa2(X, Y), Z, W) -> opCompose(X, Y, app(Z, W))
+38. opCompose(X, opCompose_pa2(Y, Z), W) -> opCompose(X, Y, app(Z, W))
+39. eq(nil, map(X, cons(Y, Z))) -> false
+40. eq(map(X, cons(Y, Z)), nil) -> false
+41. cons(suc(X), map(suc_pa0, Y)) -> map(suc_pa0, cons(X, Y))
+42. map(fn_const(X), cons(Y, nil)) -> cons(X, nil)
+43. cons(X, map(fn_const(X), Y)) -> map(fn_const(X), cons(?, Y))
+44. map(fn_const(X), cons(Y, Z)) ~> map(fn_const(X), cons(?, Z))
+45. opCompose(X, fn_case_Nat(Y, Z), suc(W)) -> opCompose(X, Z, W)
+46. map(fn_case_Nat(X, Y), cons(zero, nil)) -> cons(X, nil)
+47. cons(X, map(fn_case_Nat(X, Y), Z)) -> map(fn_case_Nat(X, Y), cons(zero, Z))
+48. map(X, map(Y, cons(Z, nil))) -> cons(opCompose(X, Y, Z), nil)
+49. map(opCompose_pa2(X, Y), cons(Z, nil)) -> cons(opCompose(X, Y, Z), nil)
+50. map(fn_id, cons(X, cons(Y, nil))) -> cons(X, cons(Y, nil))
+51. cons(opCompose(X, Y, Z), map(X, W)) -> map(X, cons(app(Y, Z), W))
+52. eq(nil, map(X, map(Y, cons(Z, W)))) -> false
+53. eq(map(X, map(Y, cons(Z, W))), nil) -> false
+54. map(fn_case_Nat(X, Y), cons(suc(Z), nil)) -> map(Y, cons(Z, nil))
+55. map(suc_pa0, cons(X, cons(Y, nil))) -> cons(suc(X), cons(suc(Y), nil))
+56. map(fn_const(X), cons(?, cons(?, nil))) = cons(X, cons(X, nil))
+57. map(fn_const(X), cons(?, cons(Y, nil))) ~> map(fn_const(X), cons(?, cons(?, nil)))
+58. cons(opCompose(X, Y, app(Z, W)), nil) -> map(X, cons(opCompose(Y, Z, W), nil))
+59. map(fn_const(X), cons(?, map(Y, Z))) -> map(fn_const(X), map(Y, cons(?, Z)))
+60. map(fn_const(X), map(Y, cons(Z, W))) ~> map(fn_const(X), map(Y, cons(?, W)))
+61. map(fn_const(X), cons(?, cons(Y, Z))) ~> map(fn_const(X), cons(?, cons(?, Z)))
+62. cons(app(X, Y), map(fn_case_Nat(Z, X), W)) -> map(fn_case_Nat(Z, X), cons(suc(Y), W))
+63. cons(X, map(fn_case_Nat(Y, fn_id), Z)) -> map(fn_case_Nat(Y, fn_id), cons(suc(X), Z))
+64. cons(suc(X), map(fn_case_Nat(Y, suc_pa0), Z)) -> map(fn_case_Nat(Y, suc_pa0), cons(suc(X), Z))
+65. map(fn_case_Nat(X, fn_id), cons(suc(X), Y)) -> map(fn_case_Nat(X, fn_id), cons(zero, Y))
+66. map(fn_case_Nat(suc(X), suc_pa0), cons(suc(X), Y)) -> map(fn_case_Nat(suc(X), suc_pa0), cons(zero, Y))
+67. cons(opCompose(X, Y, Z), map(opCompose_pa2(X, Y), W)) -> map(opCompose_pa2(X, Y), cons(Z, W))
+68. cons(X, map(opCompose_pa2(fn_const(X), Y), Z)) -> map(opCompose_pa2(fn_const(X), Y), cons(?, Z))
+69. map(opCompose_pa2(fn_const(X), Y), cons(Z, W)) ~> map(opCompose_pa2(fn_const(X), Y), cons(?, W))
+70. prop_map_comp_wrong(fn_const(X), Y, cons(Z, W)) ~> prop_map_comp_wrong(fn_const(X), Y, cons(?, W))
+71. cons(app(X, Y), map(opCompose_pa2(fn_id, X), Z)) -> map(opCompose_pa2(fn_id, X), cons(Y, Z))
+72. cons(X, map(opCompose_pa2(fn_id, fn_id), Y)) -> map(opCompose_pa2(fn_id, fn_id), cons(X, Y))
+73. cons(suc(X), map(opCompose_pa2(fn_id, suc_pa0), Y)) -> map(opCompose_pa2(fn_id, suc_pa0), cons(X, Y))
+74. cons(X, map(opCompose_pa2(fn_id, fn_const(X)), Y)) -> map(opCompose_pa2(fn_id, fn_const(X)), cons(?, Y))
+75. map(opCompose_pa2(fn_id, fn_const(X)), cons(Y, Z)) ~> map(opCompose_pa2(fn_id, fn_const(X)), cons(?, Z))
+76. prop_map_comp_wrong(fn_id, fn_const(X), cons(Y, Z)) ~> prop_map_comp_wrong(fn_id, fn_const(X), cons(?, Z))
+77. cons(app(X, Y), map(opCompose_pa2(X, fn_id), Z)) -> map(opCompose_pa2(X, fn_id), cons(Y, Z))
+78. cons(suc(X), map(opCompose_pa2(suc_pa0, fn_id), Y)) -> map(opCompose_pa2(suc_pa0, fn_id), cons(X, Y))
+79. cons(X, map(fn_case_Nat(Y, fn_const(X)), Z)) -> map(fn_case_Nat(Y, fn_const(X)), cons(suc(?), Z))
+80. map(fn_case_Nat(X, fn_const(Y)), cons(suc(Z), W)) ~> map(fn_case_Nat(X, fn_const(Y)), cons(suc(?), W))
+81. map(fn_case_Nat(X, ?), cons(zero, cons(zero, nil))) = cons(X, cons(X, nil))
+82. map(fn_case_Nat(X, Y), cons(zero, cons(zero, nil))) ~> map(fn_case_Nat(X, ?), cons(zero, cons(zero, nil)))
+83. eq(map(X, cons(Y, nil)), cons(Z, W)) -> opAnd(eq(app(X, Y), Z), eq(nil, W))
+84. eq(cons(X, Y), map(Z, cons(W, nil))) -> opAnd(eq(X, app(Z, W)), eq(Y, nil))
+85. eq(map(fn_id, cons(X, Y)), cons(Z, W)) -> opAnd(eq(X, Z), eq(map(fn_id, Y), W))
+86. eq(cons(X, Y), map(fn_id, cons(Z, W))) -> opAnd(eq(X, Z), eq(Y, map(fn_id, W)))
+87. map(fn_id, cons(X, map(Y, cons(Z, nil)))) -> cons(X, map(Y, cons(Z, nil)))
+88. map(opCompose_pa2(fn_id, X), cons(Y, cons(Z, nil))) -> map(X, cons(Y, cons(Z, nil)))
+89. map(opCompose_pa2(X, fn_id), cons(Y, cons(Z, nil))) -> map(X, cons(Y, cons(Z, nil)))
+90. map(fn_case_Nat(X, fn_const(X)), cons(suc(?), Y)) -> map(fn_case_Nat(X, fn_const(X)), cons(zero, Y))
+91. eq(nil, map(X, map(Y, map(Z, cons(W, V))))) -> false
+92. eq(map(X, map(Y, map(Z, cons(W, V)))), nil) -> false
+93. cons(suc(app(X, Y)), map(opCompose_pa2(suc_pa0, X), Z)) -> map(opCompose_pa2(suc_pa0, X), cons(Y, Z))
+94. cons(suc(suc(X)), map(opCompose_pa2(suc_pa0, suc_pa0), Y)) -> map(opCompose_pa2(suc_pa0, suc_pa0), cons(X, Y))
+95. cons(suc(X), map(opCompose_pa2(suc_pa0, fn_const(X)), Y)) -> map(opCompose_pa2(suc_pa0, fn_const(X)), cons(?, Y))
+96. map(opCompose_pa2(suc_pa0, fn_const(X)), cons(Y, Z)) ~> map(opCompose_pa2(suc_pa0, fn_const(X)), cons(?, Z))
+97. prop_map_comp_wrong(suc_pa0, fn_const(X), cons(Y, Z)) ~> prop_map_comp_wrong(suc_pa0, fn_const(X), cons(?, Z))
+98. cons(app(X, suc(Y)), map(opCompose_pa2(X, suc_pa0), Z)) -> map(opCompose_pa2(X, suc_pa0), cons(Y, Z))
+99. prop_map_comp_wrong(fn_const(X), Y, map(Z, cons(W, nil))) -> prop_map_comp_wrong(fn_const(X), Y, cons(?, nil))
+100. cons(app(X, Y), map(opCompose_pa2(X, fn_const(Y)), Z)) -> map(opCompose_pa2(X, fn_const(Y)), cons(?, Z))
+101. map(opCompose_pa2(X, fn_const(Y)), cons(Z, W)) ~> map(opCompose_pa2(X, fn_const(Y)), cons(?, W))
+102. prop_map_comp_wrong(X, fn_const(Y), cons(Z, W)) ~> prop_map_comp_wrong(X, fn_const(Y), cons(?, W))
+103. prop_map_comp_wrong(X, fn_const(Y), map(Z, cons(W, nil))) -> prop_map_comp_wrong(X, fn_const(Y), cons(?, nil))
+104. cons(app(fn_case_Nat(X, Y), Z), cons(X, nil)) -> map(fn_case_Nat(X, Y), cons(Z, cons(zero, nil)))
+105. cons(X, map(opCompose_pa2(fn_id, fn_case_Nat(X, Y)), Z)) -> map(opCompose_pa2(fn_id, fn_case_Nat(X, Y)), cons(zero, Z))
+106. cons(X, map(opCompose_pa2(fn_case_Nat(X, Y), fn_id), Z)) -> map(opCompose_pa2(fn_case_Nat(X, Y), fn_id), cons(zero, Z))
+107. map(suc_pa0, cons(X, map(Y, cons(Z, nil)))) -> cons(suc(X), cons(suc(app(Y, Z)), nil))
+108. map(fn_id, cons(X, cons(Y, cons(Z, nil)))) -> cons(X, cons(Y, cons(Z, nil)))
+109. map(fn_id, map(X, cons(Y, cons(Z, nil)))) -> map(X, cons(Y, cons(Z, nil)))
+110. map(opCompose_pa2(X, suc_pa0), cons(Y, cons(Z, nil))) -> map(X, cons(suc(Y), cons(suc(Z), nil)))
+111. map(fn_const(X), map(?, cons(?, cons(?, nil)))) = cons(X, cons(X, nil))
+112. map(fn_const(X), map(Y, cons(?, cons(Z, nil)))) ~> map(fn_const(X), map(?, cons(?, cons(?, nil))))
+113. map(opCompose_pa2(fn_const(X), ?), cons(?, cons(?, nil))) = cons(X, cons(X, nil))
+114. map(opCompose_pa2(fn_const(X), Y), cons(?, cons(Z, nil))) ~> map(opCompose_pa2(fn_const(X), ?), cons(?, cons(?, nil)))
+115. map(fn_case_Nat(X, fn_id), cons(suc(Y), cons(zero, nil))) -> cons(Y, cons(X, nil))
+116. map(fn_case_Nat(app(X, Y), X), cons(suc(Y), Z)) -> map(fn_case_Nat(app(X, Y), X), cons(zero, Z))
+117. eq(map(X, cons(Y, cons(Z, nil))), map(X, cons(Y, cons(Z, nil)))) -> prop_map_comp_wrong(fn_id, X, cons(Y, cons(Z, nil)))
+118. cons(X, map(fn_case_Nat(Y, fn_case_Nat(X, Z)), W)) -> map(fn_case_Nat(Y, fn_case_Nat(X, Z)), cons(suc(zero), W))
+119. prop_map_comp_wrong(fn_const(X), Y, cons(?, map(Z, W))) -> prop_map_comp_wrong(fn_const(X), Y, map(Z, cons(?, W)))
+120. prop_map_comp_wrong(fn_const(X), Y, map(Z, cons(W, V))) ~> prop_map_comp_wrong(fn_const(X), Y, map(Z, cons(?, V)))
+121. prop_map_comp_wrong(X, fn_const(Y), cons(?, map(Z, W))) -> prop_map_comp_wrong(X, fn_const(Y), map(Z, cons(?, W)))
+122. prop_map_comp_wrong(X, fn_const(Y), map(Z, cons(W, V))) ~> prop_map_comp_wrong(X, fn_const(Y), map(Z, cons(?, V)))
+123. eq(map(suc_pa0, cons(X, Y)), cons(Z, W)) -> opAnd(eq(suc(X), Z), eq(map(suc_pa0, Y), W))
+124. eq(cons(X, Y), map(suc_pa0, cons(Z, W))) -> opAnd(eq(X, suc(Z)), eq(Y, map(suc_pa0, W)))
+125. cons(opCompose(X, Y, Z), map(fn_case_Nat(W, X), V)) -> map(fn_case_Nat(W, X), cons(suc(app(Y, Z)), V))
+126. map(fn_case_Nat(X, suc_pa0), cons(suc(Y), cons(zero, nil))) -> cons(suc(Y), cons(X, nil))
+127. opAnd(eq(app(X, Y), Z), eq(map(X, W), V)) -> eq(map(X, cons(Y, W)), cons(Z, V))
+128. opAnd(eq(X, app(Y, Z)), eq(W, map(Y, V))) -> eq(cons(X, W), map(Y, cons(Z, V)))
+129. map(fn_case_Nat(X, Y), cons(zero, cons(suc(Z), nil))) -> cons(X, map(Y, cons(Z, nil)))
+130. map(fn_case_Nat(X, Y), cons(suc(Z), cons(zero, nil))) -> cons(app(Y, Z), cons(X, nil))
+131. map(fn_case_Nat(X, fn_id), cons(suc(app(fn_case_Nat(X, fn_id), Y)), Z)) -> map(fn_case_Nat(X, fn_id), cons(Y, Z))
+132. map(opCompose_pa2(X, fn_const(Y)), cons(?, cons(?, nil))) = map(X, cons(Y, cons(Y, nil)))
+133. map(opCompose_pa2(X, fn_const(Y)), cons(?, cons(Z, nil))) ~> map(opCompose_pa2(X, fn_const(Y)), cons(?, cons(?, nil)))
+134. opAnd(eq(X, Y), eq(map(fn_const(X), Z), W)) = eq(map(fn_const(X), cons(?, Z)), cons(Y, W))
+135. eq(map(fn_const(suc(X)), cons(?, Y)), cons(zero, Z)) -> false
+136. opAnd(eq(X, Y), eq(Z, map(fn_const(Y), W))) = eq(cons(X, Z), map(fn_const(Y), cons(?, W)))
+137. eq(cons(zero, X), map(fn_const(suc(Y)), cons(?, Z))) -> false
+138. map(fn_case_Nat(X, ?), cons(zero, cons(zero, nil))) -> map(fn_const(X), cons(?, cons(?, nil)))
+139. map(fn_case_Nat(X, fn_id), cons(zero, map(suc_pa0, Y))) = map(fn_case_Nat(X, fn_id), map(suc_pa0, cons(X, Y)))
+140. opAnd(eq(X, X), opAnd(eq(Y, Y), true)) -> prop_map_comp_wrong(fn_id, fn_id, cons(X, cons(Y, nil)))
+141. prop_map_comp_wrong(fn_id, fn_id, cons(zero, cons(X, nil))) = opAnd(eq(X, X), true)
+142. equals(opAnd(eq(X, X), true), false) -> false
+143. prop_map_comp_wrong(fn_id, fn_id, cons(X, cons(zero, nil))) = opAnd(eq(X, X), true)
+144. prop_map_comp_wrong(fn_id, fn_id, cons(nil, cons(X, nil))) = opAnd(eq(X, X), true)
+145. prop_map_comp_wrong(fn_id, fn_id, cons(X, cons(nil, nil))) = opAnd(eq(X, X), true)
+146. prop_map_comp_wrong(fn_id, suc_pa0, cons(X, cons(Y, nil))) -> prop_map_comp_wrong(fn_id, fn_id, cons(X, cons(Y, nil)))
+147. cons(app(X, Y), cons(opCompose(X, Z, W), nil)) -> map(X, cons(Y, map(Z, cons(W, nil))))
+148. cons(opCompose(X, Y, Z), map(opCompose_pa2(fn_id, X), W)) -> map(opCompose_pa2(fn_id, X), cons(app(Y, Z), W))
+149. cons(opCompose(X, Y, Z), map(opCompose_pa2(X, fn_id), W)) -> map(opCompose_pa2(X, fn_id), cons(app(Y, Z), W))
+150. eq(cons(X, nil), map(Y, cons(Z, cons(W, V)))) -> opAnd(eq(X, app(Y, Z)), false)
+151. eq(map(X, cons(Y, cons(Z, W))), cons(V, nil)) -> opAnd(eq(app(X, Y), V), false)
+152. prop_map_comp_wrong(X, fn_id, cons(Y, cons(Z, nil))) = prop_map_comp_wrong(fn_id, X, cons(Y, cons(Z, nil)))
+153. opAnd(eq(opCompose(X, Y, Z), opCompose(Y, X, Z)), true) -> prop_map_comp_wrong(Y, X, cons(Z, nil))
+154. opAnd(eq(app(X, Y), app(X, Y)), true) -> prop_map_comp_wrong(X, fn_id, cons(Y, nil))
+155. prop_map_comp_wrong(fn_id, fn_id, cons(X, nil)) = opAnd(eq(X, X), true)
+156. prop_map_comp_wrong(suc_pa0, fn_id, cons(X, nil)) = opAnd(eq(X, X), true)
+157. prop_map_comp_wrong(fn_id, X, cons(Y, nil)) = prop_map_comp_wrong(X, fn_id, cons(Y, nil))
+158. opAnd(eq(X, X), true) = prop_map_comp_wrong(fn_id, suc_pa0, cons(X, nil))
+159. prop_map_comp_wrong(fn_id, suc_pa0, cons(X, nil)) -> prop_map_comp_wrong(fn_id, fn_id, cons(X, nil))
+160. opAnd(eq(X, app(Y, X)), true) -> prop_map_comp_wrong(Y, fn_const(X), cons(?, nil))
+161. opAnd(eq(app(X, Y), Y), true) -> prop_map_comp_wrong(fn_const(Y), X, cons(?, nil))
+162. prop_map_comp_wrong(fn_id, fn_const(X), cons(?, nil)) = opAnd(eq(X, X), true)
+163. prop_map_comp_wrong(suc_pa0, fn_const(X), cons(?, nil)) = opAnd(eq(X, suc(X)), true)
+164. prop_map_comp_wrong(fn_const(X), suc_pa0, cons(?, nil)) = opAnd(eq(suc(X), X), true)
+165. equals(opAnd(eq(X, suc(X)), true), false) -> false
+166. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (opAnd_1): opAnd(false, X) = false.
+Axiom 2 (map_1): map(X, nil) = nil.
+Axiom 3 (suc_pa0_1): app(suc_pa0, X) = suc(X).
+Axiom 4 (eq_2): eq(zero, suc(X)) = false.
+Axiom 5 (eq_5): eq(nil, nil) = true.
+Axiom 6 (fn_const_1): app(fn_const(X), Y) = X.
+Axiom 7 (opCompose_1): opCompose(X, Y, Z) = app(X, app(Y, Z)).
+Axiom 8 (opCompose_pa2_1): app(opCompose_pa2(X, Y), Z) = opCompose(X, Y, Z).
+Axiom 9 (map_2): map(X, cons(Y, Z)) = cons(app(X, Y), map(X, Z)).
+Axiom 10 (eq_8): eq(cons(X, Y), cons(Z, W)) = opAnd(eq(X, Z), eq(Y, W)).
+Axiom 11 (prop_map_comp_wrong_1): prop_map_comp_wrong(X, Y, Z) = eq(map(Y, map(X, Z)), map(opCompose_pa2(X, Y), Z)).
+
+Lemma 12: cons(app(X, Y), nil) = map(X, cons(Y, nil)).
+Proof:
+  cons(app(X, Y), nil)
+= { by axiom 2 (map_1) R->L }
+  cons(app(X, Y), map(X, nil))
+= { by axiom 9 (map_2) R->L }
+  map(X, cons(Y, nil))
+
+Goal 1 (prop_map_comp_wrong): prop_map_comp_wrong(X, Y, Z) = false.
+The goal is true when:
+  X = suc_pa0
+  Y = fn_const(zero)
+  Z = cons(X, nil)
+
+Proof:
+  prop_map_comp_wrong(suc_pa0, fn_const(zero), cons(X, nil))
+= { by axiom 11 (prop_map_comp_wrong_1) }
+  eq(map(fn_const(zero), map(suc_pa0, cons(X, nil))), map(opCompose_pa2(suc_pa0, fn_const(zero)), cons(X, nil)))
+= { by lemma 12 R->L }
+  eq(map(fn_const(zero), map(suc_pa0, cons(X, nil))), cons(app(opCompose_pa2(suc_pa0, fn_const(zero)), X), nil))
+= { by axiom 8 (opCompose_pa2_1) }
+  eq(map(fn_const(zero), map(suc_pa0, cons(X, nil))), cons(opCompose(suc_pa0, fn_const(zero), X), nil))
+= { by lemma 12 R->L }
+  eq(map(fn_const(zero), cons(app(suc_pa0, X), nil)), cons(opCompose(suc_pa0, fn_const(zero), X), nil))
+= { by lemma 12 R->L }
+  eq(cons(app(fn_const(zero), app(suc_pa0, X)), nil), cons(opCompose(suc_pa0, fn_const(zero), X), nil))
+= { by axiom 7 (opCompose_1) R->L }
+  eq(cons(opCompose(fn_const(zero), suc_pa0, X), nil), cons(opCompose(suc_pa0, fn_const(zero), X), nil))
+= { by axiom 10 (eq_8) }
+  opAnd(eq(opCompose(fn_const(zero), suc_pa0, X), opCompose(suc_pa0, fn_const(zero), X)), eq(nil, nil))
+= { by axiom 5 (eq_5) }
+  opAnd(eq(opCompose(fn_const(zero), suc_pa0, X), opCompose(suc_pa0, fn_const(zero), X)), true)
+= { by axiom 7 (opCompose_1) }
+  opAnd(eq(app(fn_const(zero), app(suc_pa0, X)), opCompose(suc_pa0, fn_const(zero), X)), true)
+= { by axiom 6 (fn_const_1) }
+  opAnd(eq(zero, opCompose(suc_pa0, fn_const(zero), X)), true)
+= { by axiom 7 (opCompose_1) }
+  opAnd(eq(zero, app(suc_pa0, app(fn_const(zero), X))), true)
+= { by axiom 6 (fn_const_1) }
+  opAnd(eq(zero, app(suc_pa0, zero)), true)
+= { by axiom 3 (suc_pa0_1) }
+  opAnd(eq(zero, suc(zero)), true)
+= { by axiom 4 (eq_2) }
+  opAnd(false, true)
+= { by axiom 1 (opAnd_1) }
+  false
+
+RESULT: Theorem (the conjecture is true).

@@ -1,0 +1,91 @@
+Here is the input problem:
+  Axiom 1 (implies_2): implies(true, X) = X.
+  Axiom 2 (implies_1): implies(false, X) = true.
+  Axiom 3 (eq_1): eq(zero, zero) = true.
+  Axiom 4 (eq_2): eq(zero, suc(X)) = false.
+  Axiom 5 (eq_3): eq(suc(X), zero) = false.
+  Axiom 6 (eq_4): eq(suc(X), suc(Y)) = eq(X, Y).
+  Axiom 7 (suc_pa0_1): app(suc_pa0, X) = suc(X).
+  Axiom 8 (fn_id_1): app(fn_id, X) = X.
+  Axiom 9 (fn_const_1): app(fn_const(X), Y) = X.
+  Axiom 10 (fn_case_Nat_1): app(fn_case_Nat(X, Y), zero) = X.
+  Axiom 11 (fn_case_Nat_2): app(fn_case_Nat(X, Y), suc(Z)) = app(Y, Z).
+  Axiom 12 (prop_eqopt2_1): prop_eqopt2(X, Y, Z) = implies(eq(Z, app(X, Y)), eq(Z, zero)).
+  Axiom 13 (reflexivity): equals(X, X) = true.
+  Axiom 14 (prop_eqopt2): equals(prop_eqopt2(X, Y, Z), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. implies(true, X) -> X
+2. implies(false, X) -> true
+3. eq(zero, zero) -> true
+4. eq(zero, suc(X)) -> false
+5. eq(suc(X), zero) -> false
+6. eq(suc(X), suc(Y)) -> eq(X, Y)
+7. app(suc_pa0, X) -> suc(X)
+8. app(fn_id, X) -> X
+9. app(fn_const(X), Y) -> X
+10. app(fn_case_Nat(X, Y), zero) -> X
+11. app(fn_case_Nat(X, Y), suc(Z)) -> app(Y, Z)
+12. implies(eq(X, app(Y, Z)), eq(X, zero)) -> prop_eqopt2(Y, Z, X)
+13. equals(X, X) -> true
+14. equals(prop_eqopt2(X, Y, Z), false) -> false
+15. prop_eqopt2(fn_case_Nat(X, Y), suc(Z), W) -> prop_eqopt2(Y, Z, W)
+16. implies(eq(X, Y), eq(X, zero)) -> prop_eqopt2(fn_id, Y, X)
+17. prop_eqopt2(fn_id, zero, zero) -> true
+18. equals(true, false) -> false
+19. prop_eqopt2(fn_id, suc(X), zero) -> true
+20. prop_eqopt2(fn_id, zero, suc(X)) -> true
+21. implies(eq(zero, X), true) -> prop_eqopt2(fn_id, X, zero)
+22. prop_eqopt2(fn_id, app(X, Y), Z) -> prop_eqopt2(X, Y, Z)
+23. prop_eqopt2(fn_const(X), Y, Z) -> prop_eqopt2(fn_id, X, Z)
+24. prop_eqopt2(fn_id, suc(X), Y) -> prop_eqopt2(suc_pa0, X, Y)
+25. prop_eqopt2(suc_pa0, X, zero) -> true
+26. implies(eq(suc(X), Y), false) -> prop_eqopt2(fn_id, Y, suc(X))
+27. implies(eq(X, Y), false) -> prop_eqopt2(suc_pa0, Y, suc(X))
+28. prop_eqopt2(suc_pa0, zero, suc(zero)) -> false
+29. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (implies_2): implies(true, X) = X.
+Axiom 2 (eq_1): eq(zero, zero) = true.
+Axiom 3 (eq_3): eq(suc(X), zero) = false.
+Axiom 4 (eq_4): eq(suc(X), suc(Y)) = eq(X, Y).
+Axiom 5 (suc_pa0_1): app(suc_pa0, X) = suc(X).
+Axiom 6 (fn_id_1): app(fn_id, X) = X.
+Axiom 7 (prop_eqopt2_1): prop_eqopt2(X, Y, Z) = implies(eq(Z, app(X, Y)), eq(Z, zero)).
+
+Lemma 8: implies(eq(X, Y), eq(X, zero)) = prop_eqopt2(fn_id, Y, X).
+Proof:
+  implies(eq(X, Y), eq(X, zero))
+= { by axiom 6 (fn_id_1) R->L }
+  implies(eq(X, app(fn_id, Y)), eq(X, zero))
+= { by axiom 7 (prop_eqopt2_1) R->L }
+  prop_eqopt2(fn_id, Y, X)
+
+Goal 1 (prop_eqopt2): prop_eqopt2(X, Y, Z) = false.
+The goal is true when:
+  X = suc_pa0
+  Y = zero
+  Z = suc(zero)
+
+Proof:
+  prop_eqopt2(suc_pa0, zero, suc(zero))
+= { by axiom 7 (prop_eqopt2_1) }
+  implies(eq(suc(zero), app(suc_pa0, zero)), eq(suc(zero), zero))
+= { by lemma 8 }
+  prop_eqopt2(fn_id, app(suc_pa0, zero), suc(zero))
+= { by axiom 5 (suc_pa0_1) }
+  prop_eqopt2(fn_id, suc(zero), suc(zero))
+= { by lemma 8 R->L }
+  implies(eq(suc(zero), suc(zero)), eq(suc(zero), zero))
+= { by axiom 3 (eq_3) }
+  implies(eq(suc(zero), suc(zero)), false)
+= { by axiom 4 (eq_4) }
+  implies(eq(zero, zero), false)
+= { by axiom 2 (eq_1) }
+  implies(true, false)
+= { by axiom 1 (implies_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

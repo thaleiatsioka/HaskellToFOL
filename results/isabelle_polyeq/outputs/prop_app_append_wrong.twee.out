@@ -1,0 +1,100 @@
+Here is the input problem:
+  Axiom 1 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 2 (app_1_1): app_1(nil, X) = X.
+  Axiom 3 (eq_1): eq(zero, zero) = true.
+  Axiom 4 (eq_2): eq(zero, suc(X)) = false.
+  Axiom 5 (eq_3): eq(suc(X), zero) = false.
+  Axiom 6 (eq_4): eq(suc(X), suc(Y)) = eq(X, Y).
+  Axiom 7 (fn_id_1): app(fn_id, X) = X.
+  Axiom 8 (suc_pa0_1): app(suc_pa0, X) = suc(X).
+  Axiom 9 (fn_const_1): app(fn_const(X), Y) = X.
+  Axiom 10 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 11 (app_1_2): app_1(cons(X, Y), Z) = app_1(Y, app(X, Z)).
+  Axiom 12 (fn_case_Nat_1): app(fn_case_Nat(X, Y), zero) = X.
+  Axiom 13 (fn_case_Nat_2): app(fn_case_Nat(X, Y), suc(Z)) = app(Y, Z).
+  Axiom 14 (prop_app_append_wrong_1): prop_app_append_wrong(X, Y, Z) = eq(app_1(opAppend(X, Y), Z), app_1(X, app_1(Y, Z))).
+  Axiom 15 (reflexivity): equals(X, X) = true.
+  Axiom 16 (prop_app_append_wrong): equals(prop_app_append_wrong(X, Y, Z), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. opAppend(nil, X) -> X
+2. app_1(nil, X) -> X
+3. eq(zero, zero) -> true
+4. eq(zero, suc(X)) -> false
+5. eq(suc(X), zero) -> false
+6. eq(suc(X), suc(Y)) -> eq(X, Y)
+7. app(fn_id, X) -> X
+8. app(suc_pa0, X) -> suc(X)
+9. app(fn_const(X), Y) -> X
+10. opAppend(cons(X, Y), Z) -> cons(X, opAppend(Y, Z))
+11. app_1(cons(X, Y), Z) -> app_1(Y, app(X, Z))
+12. app(fn_case_Nat(X, Y), zero) -> X
+13. app(fn_case_Nat(X, Y), suc(Z)) -> app(Y, Z)
+14. eq(app_1(opAppend(X, Y), Z), app_1(X, app_1(Y, Z))) -> prop_app_append_wrong(X, Y, Z)
+15. equals(X, X) -> true
+16. equals(prop_app_append_wrong(X, Y, Z), false) -> false
+17. eq(app_1(X, Y), app_1(X, Y)) -> prop_app_append_wrong(nil, X, Y)
+18. prop_app_append_wrong(nil, nil, X) = eq(X, X)
+19. equals(eq(X, X), false) -> false
+20. equals(true, false) -> false
+21. eq(X, X) = prop_app_append_wrong(nil, nil, suc(X))
+22. prop_app_append_wrong(nil, nil, suc(X)) -> prop_app_append_wrong(nil, nil, X)
+23. prop_app_append_wrong(nil, cons(X, Y), Z) -> prop_app_append_wrong(nil, Y, app(X, Z))
+24. prop_app_append_wrong(nil, nil, app_1(X, Y)) -> prop_app_append_wrong(nil, X, Y)
+25. eq(app_1(opAppend(X, nil), Y), app_1(X, Y)) -> prop_app_append_wrong(X, nil, Y)
+26. prop_app_append_wrong(cons(X, Y), nil, Z) -> prop_app_append_wrong(Y, nil, app(X, Z))
+27. eq(app_1(opAppend(X, Y), app(Z, W)), app_1(X, app(Z, app_1(Y, W)))) -> prop_app_append_wrong(cons(Z, X), Y, W)
+28. prop_app_append_wrong(cons(fn_id, X), Y, Z) -> prop_app_append_wrong(X, Y, Z)
+29. eq(app_1(opAppend(X, Y), Z), app_1(X, Z)) -> prop_app_append_wrong(cons(fn_const(Z), X), Y, ?)
+30. prop_app_append_wrong(cons(fn_const(X), Y), Z, W) ~> prop_app_append_wrong(cons(fn_const(X), Y), Z, ?)
+31. prop_app_append_wrong(cons(fn_const(X), nil), Y, ?) = eq(app_1(Y, X), X)
+32. equals(eq(app_1(X, Y), Y), false) -> false
+33. equals(eq(app_1(X, app(Y, Z)), Z), false) -> false
+34. equals(eq(app(X, Y), Y), false) -> false
+35. equals(eq(X, Y), false) -> false
+36. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (opAppend_1): opAppend(nil, X) = X.
+Axiom 2 (app_1_1): app_1(nil, X) = X.
+Axiom 3 (eq_2): eq(zero, suc(X)) = false.
+Axiom 4 (fn_const_1): app(fn_const(X), Y) = X.
+Axiom 5 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+Axiom 6 (app_1_2): app_1(cons(X, Y), Z) = app_1(Y, app(X, Z)).
+Axiom 7 (prop_app_append_wrong_1): prop_app_append_wrong(X, Y, Z) = eq(app_1(opAppend(X, Y), Z), app_1(X, app_1(Y, Z))).
+
+Goal 1 (prop_app_append_wrong): prop_app_append_wrong(X, Y, Z) = false.
+The goal is true when:
+  X = cons(fn_const(suc(X)), nil)
+  Y = cons(fn_const(zero), nil)
+  Z = Y
+
+Proof:
+  prop_app_append_wrong(cons(fn_const(suc(X)), nil), cons(fn_const(zero), nil), Y)
+= { by axiom 7 (prop_app_append_wrong_1) }
+  eq(app_1(opAppend(cons(fn_const(suc(X)), nil), cons(fn_const(zero), nil)), Y), app_1(cons(fn_const(suc(X)), nil), app_1(cons(fn_const(zero), nil), Y)))
+= { by axiom 5 (opAppend_2) }
+  eq(app_1(cons(fn_const(suc(X)), opAppend(nil, cons(fn_const(zero), nil))), Y), app_1(cons(fn_const(suc(X)), nil), app_1(cons(fn_const(zero), nil), Y)))
+= { by axiom 6 (app_1_2) }
+  eq(app_1(opAppend(nil, cons(fn_const(zero), nil)), app(fn_const(suc(X)), Y)), app_1(cons(fn_const(suc(X)), nil), app_1(cons(fn_const(zero), nil), Y)))
+= { by axiom 6 (app_1_2) }
+  eq(app_1(opAppend(nil, cons(fn_const(zero), nil)), app(fn_const(suc(X)), Y)), app_1(nil, app(fn_const(suc(X)), app_1(cons(fn_const(zero), nil), Y))))
+= { by axiom 4 (fn_const_1) }
+  eq(app_1(opAppend(nil, cons(fn_const(zero), nil)), suc(X)), app_1(nil, app(fn_const(suc(X)), app_1(cons(fn_const(zero), nil), Y))))
+= { by axiom 4 (fn_const_1) }
+  eq(app_1(opAppend(nil, cons(fn_const(zero), nil)), suc(X)), app_1(nil, suc(X)))
+= { by axiom 1 (opAppend_1) }
+  eq(app_1(cons(fn_const(zero), nil), suc(X)), app_1(nil, suc(X)))
+= { by axiom 2 (app_1_1) }
+  eq(app_1(cons(fn_const(zero), nil), suc(X)), suc(X))
+= { by axiom 6 (app_1_2) }
+  eq(app_1(nil, app(fn_const(zero), suc(X))), suc(X))
+= { by axiom 2 (app_1_1) }
+  eq(app(fn_const(zero), suc(X)), suc(X))
+= { by axiom 4 (fn_const_1) }
+  eq(zero, suc(X))
+= { by axiom 3 (eq_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).
