@@ -1,0 +1,62 @@
+Here is the input problem:
+  Axiom 1 (del1_1): del1(X, nil) = nil.
+  Axiom 2 (occurs_1): occurs(X, nil) = zero.
+  Axiom 3 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 4 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 5 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 6 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 7 (occurs_3): occurs_case1(X, Y, true) = suc(occurs(X, Y)).
+  Axiom 8 (occurs_2): occurs_case1(X, Y, false) = occurs(X, Y).
+  Axiom 9 (del1_3): del1_case1(X, Y, Z, true) = Z.
+  Axiom 10 (del1_2): del1_case1(X, Y, Z, false) = cons(X, del1(Y, Z)).
+  Axiom 11 (occurs_4): occurs(X, cons(Y, Z)) = occurs_case1(X, Z, eqNat(Y, X)).
+  Axiom 12 (del1_4): del1(X, cons(Y, Z)) = del1_case1(Y, X, Z, eqNat(Y, X)).
+  Axiom 13 (prop_occurs_del1_1): prop_occurs_del1(X, Y) = eqNat(suc(occurs(X, del1(X, Y))), occurs(X, Y)).
+  Axiom 14 (reflexivity): equals(X, X) = true.
+  Axiom 15 (prop_occurs_del1): equals(prop_occurs_del1(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. del1(X, nil) -> nil
+2. occurs(X, nil) -> zero
+3. eqNat(zero, zero) -> true
+4. eqNat(zero, suc(X)) -> false
+5. eqNat(suc(X), zero) -> false
+6. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+7. occurs_case1(X, Y, true) -> suc(occurs(X, Y))
+8. occurs_case1(X, Y, false) -> occurs(X, Y)
+9. del1_case1(X, Y, Z, true) -> Z
+10. cons(X, del1(Y, Z)) -> del1_case1(X, Y, Z, false)
+11. occurs_case1(X, Y, eqNat(Z, X)) -> occurs(X, cons(Z, Y))
+12. del1_case1(X, Y, Z, eqNat(X, Y)) -> del1(Y, cons(X, Z))
+13. eqNat(suc(occurs(X, del1(X, Y))), occurs(X, Y)) -> prop_occurs_del1(X, Y)
+14. equals(X, X) -> true
+15. equals(prop_occurs_del1(X, Y), false) -> false
+16. prop_occurs_del1(X, nil) -> false
+17. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (del1_1): del1(X, nil) = nil.
+Axiom 2 (occurs_1): occurs(X, nil) = zero.
+Axiom 3 (eqNat_3): eqNat(suc(X), zero) = false.
+Axiom 4 (prop_occurs_del1_1): prop_occurs_del1(X, Y) = eqNat(suc(occurs(X, del1(X, Y))), occurs(X, Y)).
+
+Goal 1 (prop_occurs_del1): prop_occurs_del1(X, Y) = false.
+The goal is true when:
+  X = X
+  Y = nil
+
+Proof:
+  prop_occurs_del1(X, nil)
+= { by axiom 4 (prop_occurs_del1_1) }
+  eqNat(suc(occurs(X, del1(X, nil))), occurs(X, nil))
+= { by axiom 1 (del1_1) }
+  eqNat(suc(occurs(X, nil)), occurs(X, nil))
+= { by axiom 2 (occurs_1) }
+  eqNat(suc(zero), occurs(X, nil))
+= { by axiom 2 (occurs_1) }
+  eqNat(suc(zero), zero)
+= { by axiom 3 (eqNat_3) }
+  false
+
+RESULT: Theorem (the conjecture is true).

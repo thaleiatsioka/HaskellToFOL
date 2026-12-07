@@ -1,0 +1,195 @@
+Here is the input problem:
+  Axiom 1 (opAnd_2): opAnd(true, X) = X.
+  Axiom 2 (opAnd_1): opAnd(false, X) = false.
+  Axiom 3 (fn_id_Nat_Nat_1): eval_Nat_Nat(fn_id_Nat_Nat, X) = X.
+  Axiom 4 (fn_suc_Nat_Nat_1): eval_Nat_Nat(fn_suc_Nat_Nat, X) = suc(X).
+  Axiom 5 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 6 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 7 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 8 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 9 (map_1): map(X, nil) = nil.
+  Axiom 10 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
+  Axiom 11 (fn_Nat_Nat_1): app(fn_Nat_Nat(X), Y) = eval_Nat_Nat(X, Y).
+  Axiom 12 (fn_const_Nat_Nat_1): eval_Nat_Nat(fn_const_Nat_Nat(X), Y) = X.
+  Axiom 13 (opCompose_1): opCompose(X, Y, Z) = app(X, app(Y, Z)).
+  Axiom 14 (opCompose_pa2_1): app(opCompose_pa2(X, Y), Z) = opCompose(X, Y, Z).
+  Axiom 15 (fn_case_Nat_Nat_1): eval_Nat_Nat(fn_case_Nat_Nat(X, Y), zero) = X.
+  Axiom 16 (fn_case_Nat_Nat_2): eval_Nat_Nat(fn_case_Nat_Nat(X, Y), suc(Z)) = app(fn_Nat_Nat(Y), Z).
+  Axiom 17 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
+  Axiom 18 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
+  Axiom 19 (map_2): map(X, cons(Y, Z)) = cons(app(X, Y), map(X, Z)).
+  Axiom 20 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
+  Axiom 21 (prop_map_comp_wrong_1): prop_map_comp_wrong(X, Y, Z) = eqList_Nat(map(Y, map(X, Z)), map(opCompose_pa2(X, Y), Z)).
+  Axiom 22 (reflexivity): equals(X, X) = true.
+  Axiom 23 (prop_map_comp_wrong): equals(prop_map_comp_wrong(fn_Nat_Nat(X), fn_Nat_Nat(Y), Z), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. opAnd(true, X) -> X
+2. opAnd(false, X) -> false
+3. eval_Nat_Nat(fn_id_Nat_Nat, X) -> X
+4. eval_Nat_Nat(fn_suc_Nat_Nat, X) -> suc(X)
+5. eqNat(zero, zero) -> true
+6. eqNat(zero, suc(X)) -> false
+7. eqNat(suc(X), zero) -> false
+8. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+9. map(X, nil) -> nil
+10. eqList_Nat(nil, nil) -> true
+11. app(fn_Nat_Nat(X), Y) -> eval_Nat_Nat(X, Y)
+12. eval_Nat_Nat(fn_const_Nat_Nat(X), Y) -> X
+13. app(X, app(Y, Z)) -> opCompose(X, Y, Z)
+14. app(opCompose_pa2(X, Y), Z) -> opCompose(X, Y, Z)
+15. eval_Nat_Nat(fn_case_Nat_Nat(X, Y), zero) -> X
+16. eval_Nat_Nat(fn_case_Nat_Nat(X, Y), suc(Z)) -> eval_Nat_Nat(Y, Z)
+17. eqList_Nat(nil, cons(X, Y)) -> false
+18. eqList_Nat(cons(X, Y), nil) -> false
+19. cons(app(X, Y), map(X, Z)) -> map(X, cons(Y, Z))
+20. eqList_Nat(cons(X, Y), cons(Z, W)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, W))
+21. eqList_Nat(map(X, map(Y, Z)), map(opCompose_pa2(Y, X), Z)) -> prop_map_comp_wrong(Y, X, Z)
+22. equals(X, X) -> true
+23. equals(prop_map_comp_wrong(fn_Nat_Nat(X), fn_Nat_Nat(Y), Z), false) -> false
+24. prop_map_comp_wrong(X, Y, nil) -> true
+25. equals(true, false) -> false
+26. eval_Nat_Nat(X, app(Y, Z)) -> opCompose(fn_Nat_Nat(X), Y, Z)
+27. app(X, eval_Nat_Nat(Y, Z)) -> opCompose(X, fn_Nat_Nat(Y), Z)
+28. cons(app(X, Y), nil) -> map(X, cons(Y, nil))
+29. opCompose(fn_Nat_Nat(fn_id_Nat_Nat), X, Y) -> app(X, Y)
+30. opCompose(X, fn_Nat_Nat(fn_id_Nat_Nat), Y) -> app(X, Y)
+31. opCompose(fn_Nat_Nat(fn_suc_Nat_Nat), X, Y) -> suc(app(X, Y))
+32. opCompose(X, fn_Nat_Nat(fn_suc_Nat_Nat), Y) -> app(X, suc(Y))
+33. opCompose(fn_Nat_Nat(fn_const_Nat_Nat(X)), Y, Z) -> X
+34. opCompose(X, fn_Nat_Nat(fn_const_Nat_Nat(Y)), Z) -> app(X, Y)
+35. app(X, opCompose(Y, Z, W)) -> opCompose(X, Y, app(Z, W))
+36. opCompose(opCompose_pa2(X, Y), Z, W) -> opCompose(X, Y, app(Z, W))
+37. opCompose(X, opCompose_pa2(Y, Z), W) -> opCompose(X, Y, app(Z, W))
+38. eqList_Nat(nil, map(X, cons(Y, Z))) -> false
+39. eqList_Nat(map(X, cons(Y, Z)), nil) -> false
+40. opCompose(fn_Nat_Nat(X), fn_Nat_Nat(Y), Z) -> eval_Nat_Nat(X, eval_Nat_Nat(Y, Z))
+41. map(fn_Nat_Nat(X), cons(Y, nil)) -> cons(eval_Nat_Nat(X, Y), nil)
+42. opCompose(X, fn_Nat_Nat(fn_case_Nat_Nat(Y, Z)), zero) -> app(X, Y)
+43. opCompose(fn_Nat_Nat(X), Y, app(Z, W)) -> eval_Nat_Nat(X, opCompose(Y, Z, W))
+44. map(X, map(Y, cons(Z, nil))) -> cons(opCompose(X, Y, Z), nil)
+45. map(opCompose_pa2(X, Y), cons(Z, nil)) -> cons(opCompose(X, Y, Z), nil)
+46. eval_Nat_Nat(X, opCompose(Y, fn_Nat_Nat(Z), W)) -> opCompose(fn_Nat_Nat(X), Y, eval_Nat_Nat(Z, W))
+47. cons(opCompose(X, fn_Nat_Nat(Y), Z), nil) -> map(X, cons(eval_Nat_Nat(Y, Z), nil))
+48. cons(eval_Nat_Nat(X, Y), map(fn_Nat_Nat(X), Z)) -> map(fn_Nat_Nat(X), cons(Y, Z))
+49. cons(X, map(fn_Nat_Nat(fn_id_Nat_Nat), Y)) -> map(fn_Nat_Nat(fn_id_Nat_Nat), cons(X, Y))
+50. cons(suc(X), map(fn_Nat_Nat(fn_suc_Nat_Nat), Y)) -> map(fn_Nat_Nat(fn_suc_Nat_Nat), cons(X, Y))
+51. cons(X, map(fn_Nat_Nat(fn_const_Nat_Nat(X)), Y)) -> map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, Y))
+52. map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(Y, Z)) ~> map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, Z))
+53. cons(opCompose(X, Y, Z), map(X, W)) -> map(X, cons(app(Y, Z), W))
+54. opCompose(X, fn_Nat_Nat(fn_case_Nat_Nat(Y, Z)), suc(W)) -> opCompose(X, fn_Nat_Nat(Z), W)
+55. eqList_Nat(nil, map(X, map(Y, cons(Z, W)))) -> false
+56. eqList_Nat(map(X, map(Y, cons(Z, W))), nil) -> false
+57. eval_Nat_Nat(X, opCompose(Y, Z, app(W, V))) -> opCompose(fn_Nat_Nat(X), Y, opCompose(Z, W, V))
+58. cons(opCompose(X, Y, app(Z, W)), nil) -> map(X, cons(opCompose(Y, Z, W), nil))
+59. map(fn_Nat_Nat(fn_id_Nat_Nat), cons(X, cons(Y, nil))) -> cons(X, cons(Y, nil))
+60. cons(X, map(fn_Nat_Nat(fn_case_Nat_Nat(X, Y)), Z)) -> map(fn_Nat_Nat(fn_case_Nat_Nat(X, Y)), cons(zero, Z))
+61. map(fn_Nat_Nat(fn_suc_Nat_Nat), cons(X, cons(Y, nil))) -> cons(suc(X), cons(suc(Y), nil))
+62. cons(opCompose(X, Y, Z), map(opCompose_pa2(X, Y), W)) -> map(opCompose_pa2(X, Y), cons(Z, W))
+63. map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, cons(?, nil))) = cons(X, cons(X, nil))
+64. map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, cons(Y, nil))) ~> map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, cons(?, nil)))
+65. eqList_Nat(map(X, cons(Y, nil)), cons(Z, W)) -> opAnd(eqNat(app(X, Y), Z), eqList_Nat(nil, W))
+66. eqList_Nat(cons(X, Y), map(Z, cons(W, nil))) -> opAnd(eqNat(X, app(Z, W)), eqList_Nat(Y, nil))
+67. opCompose(fn_Nat_Nat(X), Y, opCompose(Z, fn_Nat_Nat(W), V)) -> eval_Nat_Nat(X, opCompose(Y, Z, eval_Nat_Nat(W, V)))
+68. cons(eval_Nat_Nat(X, Y), cons(eval_Nat_Nat(X, Z), nil)) -> map(fn_Nat_Nat(X), cons(Y, cons(Z, nil)))
+69. eqList_Nat(nil, map(X, map(Y, map(Z, cons(W, V))))) -> false
+70. eqList_Nat(map(X, map(Y, map(Z, cons(W, V)))), nil) -> false
+71. cons(X, map(opCompose_pa2(fn_Nat_Nat(fn_const_Nat_Nat(X)), Y), Z)) -> map(opCompose_pa2(fn_Nat_Nat(fn_const_Nat_Nat(X)), Y), cons(?, Z))
+72. map(opCompose_pa2(fn_Nat_Nat(fn_const_Nat_Nat(X)), Y), cons(Z, W)) ~> map(opCompose_pa2(fn_Nat_Nat(fn_const_Nat_Nat(X)), Y), cons(?, W))
+73. prop_map_comp_wrong(fn_Nat_Nat(fn_const_Nat_Nat(X)), Y, cons(Z, W)) ~> prop_map_comp_wrong(fn_Nat_Nat(fn_const_Nat_Nat(X)), Y, cons(?, W))
+74. map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, map(Y, Z))) -> map(fn_Nat_Nat(fn_const_Nat_Nat(X)), map(Y, cons(?, Z)))
+75. map(fn_Nat_Nat(fn_const_Nat_Nat(X)), map(Y, cons(Z, W))) ~> map(fn_Nat_Nat(fn_const_Nat_Nat(X)), map(Y, cons(?, W)))
+76. map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, cons(Y, Z))) ~> map(fn_Nat_Nat(fn_const_Nat_Nat(X)), cons(?, cons(?, Z)))
+77. cons(eval_Nat_Nat(X, Y), map(fn_Nat_Nat(fn_case_Nat_Nat(Z, X)), W)) -> map(fn_Nat_Nat(fn_case_Nat_Nat(Z, X)), cons(suc(Y), W))
+78. cons(X, map(fn_Nat_Nat(fn_case_Nat_Nat(Y, fn_id_Nat_Nat)), Z)) -> map(fn_Nat_Nat(fn_case_Nat_Nat(Y, fn_id_Nat_Nat)), cons(suc(X), Z))
+79. cons(suc(X), map(fn_Nat_Nat(fn_case_Nat_Nat(Y, fn_suc_Nat_Nat)), Z)) -> map(fn_Nat_Nat(fn_case_Nat_Nat(Y, fn_suc_Nat_Nat)), cons(suc(X), Z))
+80. map(fn_Nat_Nat(fn_case_Nat_Nat(X, fn_id_Nat_Nat)), cons(suc(X), Y)) -> map(fn_Nat_Nat(fn_case_Nat_Nat(X, fn_id_Nat_Nat)), cons(zero, Y))
+81. opCompose(fn_Nat_Nat(X), Y, opCompose(Z, W, app(V, U))) -> eval_Nat_Nat(X, opCompose(Y, Z, opCompose(W, V, U)))
+82. opAnd(eqNat(app(X, Y), Z), eqList_Nat(map(X, W), V)) -> eqList_Nat(map(X, cons(Y, W)), cons(Z, V))
+83. opAnd(eqNat(X, app(Y, Z)), eqList_Nat(W, map(Y, V))) -> eqList_Nat(cons(X, W), map(Y, cons(Z, V)))
+84. map(fn_Nat_Nat(fn_id_Nat_Nat), cons(X, map(Y, cons(Z, nil)))) -> cons(X, map(Y, cons(Z, nil)))
+85. cons(app(X, Y), map(opCompose_pa2(fn_Nat_Nat(fn_id_Nat_Nat), X), Z)) -> map(opCompose_pa2(fn_Nat_Nat(fn_id_Nat_Nat), X), cons(Y, Z))
+86. cons(app(X, Y), map(opCompose_pa2(X, fn_Nat_Nat(fn_id_Nat_Nat)), Z)) -> map(opCompose_pa2(X, fn_Nat_Nat(fn_id_Nat_Nat)), cons(Y, Z))
+87. map(fn_Nat_Nat(fn_case_Nat_Nat(suc(X), fn_suc_Nat_Nat)), cons(suc(X), Y)) -> map(fn_Nat_Nat(fn_case_Nat_Nat(suc(X), fn_suc_Nat_Nat)), cons(zero, Y))
+88. cons(app(X, Y), cons(opCompose(X, Z, W), nil)) -> map(X, cons(Y, map(Z, cons(W, nil))))
+89. eqList_Nat(cons(X, nil), map(Y, cons(Z, cons(W, V)))) -> opAnd(eqNat(X, app(Y, Z)), false)
+90. eval_Nat_Nat(X, opCompose(Y, Z, opCompose(W, fn_Nat_Nat(V), U))) -> opCompose(fn_Nat_Nat(X), Y, opCompose(Z, W, eval_Nat_Nat(V, U)))
+91. eqList_Nat(map(X, cons(Y, cons(Z, W))), cons(V, nil)) -> opAnd(eqNat(app(X, Y), V), false)
+92. opAnd(eqNat(opCompose(X, Y, Z), opCompose(Y, X, Z)), true) -> prop_map_comp_wrong(Y, X, cons(Z, nil))
+93. opAnd(eqNat(app(X, Y), app(X, Y)), true) -> prop_map_comp_wrong(X, fn_Nat_Nat(fn_id_Nat_Nat), cons(Y, nil))
+94. prop_map_comp_wrong(fn_Nat_Nat(fn_id_Nat_Nat), X, cons(Y, nil)) = prop_map_comp_wrong(X, fn_Nat_Nat(fn_id_Nat_Nat), cons(Y, nil))
+95. prop_map_comp_wrong(X, fn_Nat_Nat(fn_const_Nat_Nat(Y)), cons(?, nil)) = opAnd(eqNat(Y, app(X, Y)), true)
+96. prop_map_comp_wrong(X, fn_Nat_Nat(fn_const_Nat_Nat(Y)), cons(Z, nil)) ~> prop_map_comp_wrong(X, fn_Nat_Nat(fn_const_Nat_Nat(Y)), cons(?, nil))
+97. equals(opAnd(eqNat(X, eval_Nat_Nat(Y, X)), true), false) -> false
+98. equals(opAnd(eqNat(X, X), true), false) -> false
+99. equals(opAnd(eqNat(X, Y), true), false) -> false
+100. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (opAnd_1): opAnd(false, X) = false.
+Axiom 2 (eqNat_2): eqNat(zero, suc(X)) = false.
+Axiom 3 (map_1): map(X, nil) = nil.
+Axiom 4 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
+Axiom 5 (fn_Nat_Nat_1): app(fn_Nat_Nat(X), Y) = eval_Nat_Nat(X, Y).
+Axiom 6 (fn_const_Nat_Nat_1): eval_Nat_Nat(fn_const_Nat_Nat(X), Y) = X.
+Axiom 7 (opCompose_1): opCompose(X, Y, Z) = app(X, app(Y, Z)).
+Axiom 8 (opCompose_pa2_1): app(opCompose_pa2(X, Y), Z) = opCompose(X, Y, Z).
+Axiom 9 (map_2): map(X, cons(Y, Z)) = cons(app(X, Y), map(X, Z)).
+Axiom 10 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
+Axiom 11 (prop_map_comp_wrong_1): prop_map_comp_wrong(X, Y, Z) = eqList_Nat(map(Y, map(X, Z)), map(opCompose_pa2(X, Y), Z)).
+
+Lemma 12: cons(app(X, Y), nil) = map(X, cons(Y, nil)).
+Proof:
+  cons(app(X, Y), nil)
+= { by axiom 3 (map_1) R->L }
+  cons(app(X, Y), map(X, nil))
+= { by axiom 9 (map_2) R->L }
+  map(X, cons(Y, nil))
+
+Goal 1 (prop_map_comp_wrong): prop_map_comp_wrong(fn_Nat_Nat(X), fn_Nat_Nat(Y), Z) = false.
+The goal is true when:
+  X = fn_const_Nat_Nat(suc(X))
+  Y = fn_const_Nat_Nat(zero)
+  Z = cons(Y, nil)
+
+Proof:
+  prop_map_comp_wrong(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), fn_Nat_Nat(fn_const_Nat_Nat(zero)), cons(Y, nil))
+= { by axiom 11 (prop_map_comp_wrong_1) }
+  eqList_Nat(map(fn_Nat_Nat(fn_const_Nat_Nat(zero)), map(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), cons(Y, nil))), map(opCompose_pa2(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), fn_Nat_Nat(fn_const_Nat_Nat(zero))), cons(Y, nil)))
+= { by lemma 12 R->L }
+  eqList_Nat(map(fn_Nat_Nat(fn_const_Nat_Nat(zero)), map(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), cons(Y, nil))), cons(app(opCompose_pa2(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), fn_Nat_Nat(fn_const_Nat_Nat(zero))), Y), nil))
+= { by axiom 8 (opCompose_pa2_1) }
+  eqList_Nat(map(fn_Nat_Nat(fn_const_Nat_Nat(zero)), map(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), cons(Y, nil))), cons(opCompose(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), fn_Nat_Nat(fn_const_Nat_Nat(zero)), Y), nil))
+= { by lemma 12 R->L }
+  eqList_Nat(map(fn_Nat_Nat(fn_const_Nat_Nat(zero)), cons(app(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), Y), nil)), cons(opCompose(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), fn_Nat_Nat(fn_const_Nat_Nat(zero)), Y), nil))
+= { by lemma 12 R->L }
+  eqList_Nat(cons(app(fn_Nat_Nat(fn_const_Nat_Nat(zero)), app(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), Y)), nil), cons(opCompose(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), fn_Nat_Nat(fn_const_Nat_Nat(zero)), Y), nil))
+= { by axiom 7 (opCompose_1) R->L }
+  eqList_Nat(cons(opCompose(fn_Nat_Nat(fn_const_Nat_Nat(zero)), fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), Y), nil), cons(opCompose(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), fn_Nat_Nat(fn_const_Nat_Nat(zero)), Y), nil))
+= { by axiom 10 (eqList_Nat_4) }
+  opAnd(eqNat(opCompose(fn_Nat_Nat(fn_const_Nat_Nat(zero)), fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), Y), opCompose(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), fn_Nat_Nat(fn_const_Nat_Nat(zero)), Y)), eqList_Nat(nil, nil))
+= { by axiom 4 (eqList_Nat_1) }
+  opAnd(eqNat(opCompose(fn_Nat_Nat(fn_const_Nat_Nat(zero)), fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), Y), opCompose(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), fn_Nat_Nat(fn_const_Nat_Nat(zero)), Y)), true)
+= { by axiom 7 (opCompose_1) }
+  opAnd(eqNat(app(fn_Nat_Nat(fn_const_Nat_Nat(zero)), app(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), Y)), opCompose(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), fn_Nat_Nat(fn_const_Nat_Nat(zero)), Y)), true)
+= { by axiom 5 (fn_Nat_Nat_1) }
+  opAnd(eqNat(eval_Nat_Nat(fn_const_Nat_Nat(zero), app(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), Y)), opCompose(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), fn_Nat_Nat(fn_const_Nat_Nat(zero)), Y)), true)
+= { by axiom 6 (fn_const_Nat_Nat_1) }
+  opAnd(eqNat(zero, opCompose(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), fn_Nat_Nat(fn_const_Nat_Nat(zero)), Y)), true)
+= { by axiom 7 (opCompose_1) }
+  opAnd(eqNat(zero, app(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), app(fn_Nat_Nat(fn_const_Nat_Nat(zero)), Y))), true)
+= { by axiom 5 (fn_Nat_Nat_1) }
+  opAnd(eqNat(zero, app(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), eval_Nat_Nat(fn_const_Nat_Nat(zero), Y))), true)
+= { by axiom 6 (fn_const_Nat_Nat_1) }
+  opAnd(eqNat(zero, app(fn_Nat_Nat(fn_const_Nat_Nat(suc(X))), zero)), true)
+= { by axiom 5 (fn_Nat_Nat_1) }
+  opAnd(eqNat(zero, eval_Nat_Nat(fn_const_Nat_Nat(suc(X)), zero)), true)
+= { by axiom 6 (fn_const_Nat_Nat_1) }
+  opAnd(eqNat(zero, suc(X)), true)
+= { by axiom 2 (eqNat_2) }
+  opAnd(false, true)
+= { by axiom 1 (opAnd_1) }
+  false
+
+RESULT: Theorem (the conjecture is true).

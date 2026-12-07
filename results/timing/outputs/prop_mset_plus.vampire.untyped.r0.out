@@ -1,0 +1,93 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=324658061:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_mset_plus for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-10417-10425"...
+% SZS answers Tuple [∀X1,X0.[nil,nil,cons(X0,X1)]|_] for prop_mset_plus
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_mset_plus
+% SZS output start Proof for prop_mset_plus
+fof(f10,axiom,(
+  ! [X0, X1] : (null(cons(X0,X1)) = false)),
+  file('results/timing/problems/untyped/prop_mset_plus.p','null_2')).
+fof(f13,axiom,(
+  ! [X0] : (opAppend(nil,X0) = X0)),
+  file('results/timing/problems/untyped/prop_mset_plus.p','opAppend_1')).
+fof(f19,axiom,(
+  ! [X0] : (isPerm(nil,X0) = null(X0))),
+  file('results/timing/problems/untyped/prop_mset_plus.p','isPerm_1')).
+fof(f21,axiom,(
+  ! [X0, X1, X2] : (prop_mset_plus(X0,X1,X2) = isPerm(opAppend(X0,X1),opAppend(X1,X2)))),
+  file('results/timing/problems/untyped/prop_mset_plus.p','prop_mset_plus_1')).
+fof(f22,conjecture,(
+  ? [X0, X1, X2] : (prop_mset_plus(X0,X1,X2) = false)),
+  file('results/timing/problems/untyped/prop_mset_plus.p','prop_mset_plus')).
+fof(f23,negated_conjecture,(
+  ~ ? [X0, X1, X2] : (prop_mset_plus(X0,X1,X2) = false)),
+  inference(conjecture_negation,[status(cth)],[f22])).
+fof(f24,plain,(
+  ~ ? [X0, X1, X2] : ((prop_mset_plus(X0,X1,X2) = false) & ans0(X0,X1,X2))),
+  inference(answer_literal_injection,[],[f23])).
+fof(f25,plain,(
+  ! [X0, X1, X2] : ((false != prop_mset_plus(X0,X1,X2)) | ~ans0(X0,X1,X2))),
+  inference(ennf_transformation,[],[f24])).
+fof(f35,plain,(
+  (! [X0,X1] : (false = null(cons(X0,X1))))),
+  inference(cnf_transformation,[],[f10])).
+fof(f38,plain,(
+  (! [X0] : (opAppend(nil,X0) = X0))),
+  inference(cnf_transformation,[],[f13])).
+fof(f44,plain,(
+  (! [X0] : (isPerm(nil,X0) = null(X0)))),
+  inference(cnf_transformation,[],[f19])).
+fof(f46,plain,(
+  (! [X0,X1,X2] : (prop_mset_plus(X0,X1,X2) = isPerm(opAppend(X0,X1),opAppend(X1,X2))))),
+  inference(cnf_transformation,[],[f21])).
+fof(f47,plain,(
+  (! [X0,X1,X2] : (false != prop_mset_plus(X0,X1,X2) | ~ans0(X0,X1,X2)))),
+  inference(cnf_transformation,[],[f25])).
+fof(f49,plain,(
+  (! [X0,X1] : (false = isPerm(nil,cons(X0,X1))))),
+  inference(definition_unfolding,[],[f35,f44])).
+fof(f50,plain,(
+  (! [X0,X1,X2] : (false != isPerm(opAppend(X0,X1),opAppend(X1,X2)) | ~ans0(X0,X1,X2)))),
+  inference(definition_unfolding,[],[f47,f46])).
+fof(f51,definition,(
+  (! [X0,X1,X2] : (sF1(X0,X1,X2) = isPerm(opAppend(X0,X1),opAppend(X1,X2))))),
+  introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
+fof(f52,plain,(
+  (! [X0,X1,X2] : (isPerm(opAppend(X0,X1),opAppend(X1,X2)) = sF1(X0,X1,X2)))),
+  inference(reorient_equations,[],[f51])).
+fof(f53,plain,(
+  (! [X0,X1,X2] : (false != sF1(X0,X1,X2) | ~ans0(X0,X1,X2)))),
+  inference(definition_folding,[],[f50,f52])).
+fof(f54,plain,(
+  (! [X0,X1] : (sF1(nil,X0,X1) = isPerm(X0,opAppend(X0,X1))))),
+  inference(superposition,[],[f52,f38])).
+fof(f58,plain,(
+  (! [X0] : (isPerm(nil,X0) = sF1(nil,nil,X0)))),
+  inference(superposition,[],[f54,f38])).
+fof(f60,plain,(
+  (! [X0] : (false != isPerm(nil,X0) | ~ans0(nil,nil,X0)))),
+  inference(superposition,[],[f53,f58])).
+fof(f62,plain,(
+  (! [X0,X1] : (false != false | ~ans0(nil,nil,cons(X0,X1))))),
+  inference(superposition,[],[f60,f49])).
+fof(f64,plain,(
+  (! [X0,X1] : (~ans0(nil,nil,cons(X0,X1))))),
+  inference(trivial_inequality_removal,[],[f62])).
+fof(f65,plain,(
+  (! [X0,X1,X2] : (ans0(X0,X1,X2)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f66,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f64,f65])).
+% SZS output end Proof for prop_mset_plus
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.001 s
+% Peak memory usage: 8 MB
+% Success in time 0.004 s

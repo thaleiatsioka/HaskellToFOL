@@ -1,0 +1,249 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=1341460146:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_map_add for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-14333-14339"...
+% SZS answers Tuple [∀X0.[fn_just_Nat_Maybe_Nat,fn_const_Nat_Maybe_Nat(sF3(suc(X0))),zero,zero]|_] for prop_map_add
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_map_add
+% SZS output start Proof for prop_map_add
+fof(f1,axiom,(
+  ! [X0, X1] : (app(fn_Nat_Maybe_Nat(X0),X1) = eval_Nat_Maybe_Nat(X0,X1))),
+  file('results/timing/problems/typed/prop_map_add.p','fn_Nat_Maybe_Nat_1')).
+fof(f2,axiom,(
+  ! [X0, X1] : (eval_Nat_Maybe_Nat(fn_const_Nat_Maybe_Nat(X0),X1) = X0)),
+  file('results/timing/problems/typed/prop_map_add.p','fn_const_Nat_Maybe_Nat_1')).
+fof(f3,axiom,(
+  ! [X0] : (eval_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat,X0) = just(X0))),
+  file('results/timing/problems/typed/prop_map_add.p','fn_just_Nat_Maybe_Nat_1')).
+fof(f6,axiom,(
+  eqNat(zero,zero) = true),
+  file('results/timing/problems/typed/prop_map_add.p','eqNat_1')).
+fof(f8,axiom,(
+  ! [X0] : (eqNat(suc(X0),zero) = false)),
+  file('results/timing/problems/typed/prop_map_add.p','eqNat_3')).
+fof(f13,axiom,(
+  ! [X0, X1] : (eqMaybe_Nat(just(X0),just(X1)) = eqNat(X0,X1))),
+  file('results/timing/problems/typed/prop_map_add.p','eqMaybe_Nat_4')).
+fof(f15,axiom,(
+  ! [X0] : (implies(true,X0) = X0)),
+  file('results/timing/problems/typed/prop_map_add.p','implies_2')).
+fof(f16,axiom,(
+  ! [X0, X1] : (mapAdd_case1(X0,X1,nothing) = app(X0,X1))),
+  file('results/timing/problems/typed/prop_map_add.p','mapAdd_1')).
+fof(f17,axiom,(
+  ! [X0, X1, X2] : (mapAdd_case1(X0,X1,just(X2)) = just(X2))),
+  file('results/timing/problems/typed/prop_map_add.p','mapAdd_2')).
+fof(f18,axiom,(
+  ! [X0, X1, X2] : (mapAdd(X0,X1,X2) = mapAdd_case1(X0,X2,app(X1,X2)))),
+  file('results/timing/problems/typed/prop_map_add.p','mapAdd_3')).
+fof(f19,axiom,(
+  ! [X0, X1, X2, X3] : (prop_map_add(X0,X1,X2,X3) = implies(eqMaybe_Nat(app(X0,X2),just(X3)),eqMaybe_Nat(mapAdd(X0,X1,X2),just(X3))))),
+  file('results/timing/problems/typed/prop_map_add.p','prop_map_add_1')).
+fof(f20,conjecture,(
+  ? [X0, X1, X2, X3] : (prop_map_add(fn_Nat_Maybe_Nat(X0),fn_Nat_Maybe_Nat(X1),X2,X3) = false)),
+  file('results/timing/problems/typed/prop_map_add.p','prop_map_add')).
+fof(f21,negated_conjecture,(
+  ~ ? [X0, X1, X2, X3] : (prop_map_add(fn_Nat_Maybe_Nat(X0),fn_Nat_Maybe_Nat(X1),X2,X3) = false)),
+  inference(conjecture_negation,[status(cth)],[f20])).
+fof(f22,plain,(
+  ~ ? [X0, X1, X2, X3] : ((prop_map_add(fn_Nat_Maybe_Nat(X0),fn_Nat_Maybe_Nat(X1),X2,X3) = false) & ans0(X0,X1,X2,X3))),
+  inference(answer_literal_injection,[],[f21])).
+fof(f23,plain,(
+  ! [X0, X1, X2, X3] : ((false != prop_map_add(fn_Nat_Maybe_Nat(X0),fn_Nat_Maybe_Nat(X1),X2,X3)) | ~ans0(X0,X1,X2,X3))),
+  inference(ennf_transformation,[],[f22])).
+fof(f24,plain,(
+  (! [X0,X1] : (app(fn_Nat_Maybe_Nat(X0),X1) = eval_Nat_Maybe_Nat(X0,X1)))),
+  inference(cnf_transformation,[],[f1])).
+fof(f25,plain,(
+  (! [X0,X1] : (eval_Nat_Maybe_Nat(fn_const_Nat_Maybe_Nat(X0),X1) = X0))),
+  inference(cnf_transformation,[],[f2])).
+fof(f26,plain,(
+  (! [X0] : (eval_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat,X0) = just(X0)))),
+  inference(cnf_transformation,[],[f3])).
+fof(f29,plain,(
+  eqNat(zero,zero) = true),
+  inference(cnf_transformation,[],[f6])).
+fof(f31,plain,(
+  (! [X0] : (false = eqNat(suc(X0),zero)))),
+  inference(cnf_transformation,[],[f8])).
+fof(f36,plain,(
+  (! [X0,X1] : (eqNat(X0,X1) = eqMaybe_Nat(just(X0),just(X1))))),
+  inference(cnf_transformation,[],[f13])).
+fof(f38,plain,(
+  (! [X0] : (implies(true,X0) = X0))),
+  inference(cnf_transformation,[],[f15])).
+fof(f39,plain,(
+  (! [X0,X1] : (mapAdd_case1(X0,X1,nothing) = app(X0,X1)))),
+  inference(cnf_transformation,[],[f16])).
+fof(f40,plain,(
+  (! [X0,X1,X2] : (just(X2) = mapAdd_case1(X0,X1,just(X2))))),
+  inference(cnf_transformation,[],[f17])).
+fof(f41,plain,(
+  (! [X0,X1,X2] : (mapAdd(X0,X1,X2) = mapAdd_case1(X0,X2,app(X1,X2))))),
+  inference(cnf_transformation,[],[f18])).
+fof(f42,plain,(
+  (! [X0,X1,X2,X3] : (prop_map_add(X0,X1,X2,X3) = implies(eqMaybe_Nat(app(X0,X2),just(X3)),eqMaybe_Nat(mapAdd(X0,X1,X2),just(X3)))))),
+  inference(cnf_transformation,[],[f19])).
+fof(f43,plain,(
+  (! [X0,X1,X2,X3] : (false != prop_map_add(fn_Nat_Maybe_Nat(X0),fn_Nat_Maybe_Nat(X1),X2,X3) | ~ans0(X0,X1,X2,X3)))),
+  inference(cnf_transformation,[],[f23])).
+fof(f44,plain,(
+  (! [X0,X1] : (eval_Nat_Maybe_Nat(X0,X1) = mapAdd_case1(fn_Nat_Maybe_Nat(X0),X1,nothing)))),
+  inference(definition_unfolding,[],[f24,f39])).
+fof(f45,plain,(
+  (! [X0,X1,X2] : (mapAdd(X0,X1,X2) = mapAdd_case1(X0,X2,mapAdd_case1(X1,X2,nothing))))),
+  inference(definition_unfolding,[],[f41,f39])).
+fof(f46,plain,(
+  (! [X0] : (just(X0) = mapAdd_case1(fn_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat),X0,nothing)))),
+  inference(definition_unfolding,[],[f26,f44])).
+fof(f47,plain,(
+  (! [X0,X1,X2,X3] : (prop_map_add(X0,X1,X2,X3) = implies(eqMaybe_Nat(mapAdd_case1(X0,X2,nothing),mapAdd_case1(fn_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat),X3,nothing)),eqMaybe_Nat(mapAdd_case1(X0,X2,mapAdd_case1(X1,X2,nothing)),mapAdd_case1(fn_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat),X3,nothing)))))),
+  inference(definition_unfolding,[],[f42,f39,f46,f45,f46])).
+fof(f48,plain,(
+  (! [X0,X1] : (eqNat(X0,X1) = eqMaybe_Nat(mapAdd_case1(fn_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat),X0,nothing),mapAdd_case1(fn_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat),X1,nothing))))),
+  inference(definition_unfolding,[],[f36,f46,f46])).
+fof(f49,plain,(
+  (! [X0,X1] : (mapAdd_case1(fn_Nat_Maybe_Nat(fn_const_Nat_Maybe_Nat(X0)),X1,nothing) = X0))),
+  inference(definition_unfolding,[],[f25,f44])).
+fof(f52,plain,(
+  true = eqMaybe_Nat(mapAdd_case1(fn_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat),zero,nothing),mapAdd_case1(fn_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat),zero,nothing))),
+  inference(definition_unfolding,[],[f29,f48])).
+fof(f54,plain,(
+  (! [X0] : (false = eqMaybe_Nat(mapAdd_case1(fn_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat),suc(X0),nothing),mapAdd_case1(fn_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat),zero,nothing))))),
+  inference(definition_unfolding,[],[f31,f48])).
+fof(f58,plain,(
+  (! [X0,X1,X2] : (mapAdd_case1(fn_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat),X2,nothing) = mapAdd_case1(X0,X1,mapAdd_case1(fn_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat),X2,nothing))))),
+  inference(definition_unfolding,[],[f40,f46,f46])).
+fof(f59,plain,(
+  (! [X0,X1,X2,X3] : (false != implies(eqMaybe_Nat(mapAdd_case1(fn_Nat_Maybe_Nat(X0),X2,nothing),mapAdd_case1(fn_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat),X3,nothing)),eqMaybe_Nat(mapAdd_case1(fn_Nat_Maybe_Nat(X0),X2,mapAdd_case1(fn_Nat_Maybe_Nat(X1),X2,nothing)),mapAdd_case1(fn_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat),X3,nothing))) | ~ans0(X0,X1,X2,X3)))),
+  inference(definition_unfolding,[],[f43,f47])).
+fof(f60,definition,(
+  (! [X0,X2] : (sF1(X0,X2) = mapAdd_case1(fn_Nat_Maybe_Nat(X0),X2,nothing)))),
+  introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
+fof(f61,plain,(
+  (! [X0,X2] : (mapAdd_case1(fn_Nat_Maybe_Nat(X0),X2,nothing) = sF1(X0,X2)))),
+  inference(reorient_equations,[],[f60])).
+fof(f62,definition,(
+  sF2 = fn_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat)),
+  introduced(definition,[new_symbols(definition,[sF2])],[function_definition])).
+fof(f63,plain,(
+  fn_Nat_Maybe_Nat(fn_just_Nat_Maybe_Nat) = sF2),
+  inference(reorient_equations,[],[f62])).
+fof(f64,definition,(
+  (! [X3] : (sF3(X3) = mapAdd_case1(sF2,X3,nothing)))),
+  introduced(definition,[new_symbols(definition,[sF3])],[function_definition])).
+fof(f65,plain,(
+  (! [X3] : (mapAdd_case1(sF2,X3,nothing) = sF3(X3)))),
+  inference(reorient_equations,[],[f64])).
+fof(f66,definition,(
+  (! [X0,X2,X3] : (sF4(X0,X2,X3) = eqMaybe_Nat(sF1(X0,X2),sF3(X3))))),
+  introduced(definition,[new_symbols(definition,[sF4])],[function_definition])).
+fof(f67,plain,(
+  (! [X0,X2,X3] : (eqMaybe_Nat(sF1(X0,X2),sF3(X3)) = sF4(X0,X2,X3)))),
+  inference(reorient_equations,[],[f66])).
+fof(f68,definition,(
+  (! [X0,X1,X2] : (sF5(X0,X2,X1) = mapAdd_case1(fn_Nat_Maybe_Nat(X0),X2,sF1(X1,X2))))),
+  introduced(definition,[new_symbols(definition,[sF5])],[function_definition])).
+fof(f69,plain,(
+  (! [X0,X1,X2] : (mapAdd_case1(fn_Nat_Maybe_Nat(X0),X2,sF1(X1,X2)) = sF5(X0,X2,X1)))),
+  inference(reorient_equations,[],[f68])).
+fof(f70,definition,(
+  (! [X0,X1,X2,X3] : (sF6(X0,X2,X1,X3) = eqMaybe_Nat(sF5(X0,X2,X1),sF3(X3))))),
+  introduced(definition,[new_symbols(definition,[sF6])],[function_definition])).
+fof(f71,plain,(
+  (! [X0,X1,X2,X3] : (eqMaybe_Nat(sF5(X0,X2,X1),sF3(X3)) = sF6(X0,X2,X1,X3)))),
+  inference(reorient_equations,[],[f70])).
+fof(f72,definition,(
+  (! [X0,X1,X2,X3] : (sF7(X0,X2,X3,X1) = implies(sF4(X0,X2,X3),sF6(X0,X2,X1,X3))))),
+  introduced(definition,[new_symbols(definition,[sF7])],[function_definition])).
+fof(f73,plain,(
+  (! [X0,X1,X2,X3] : (implies(sF4(X0,X2,X3),sF6(X0,X2,X1,X3)) = sF7(X0,X2,X3,X1)))),
+  inference(reorient_equations,[],[f72])).
+fof(f74,plain,(
+  (! [X0,X1,X2,X3] : (false != sF7(X0,X2,X3,X1) | ~ans0(X0,X1,X2,X3)))),
+  inference(definition_folding,[],[f59,f73,f71,f65,f63,f69,f61,f67,f65,f63,f61])).
+fof(f79,plain,(
+  (! [X0] : (mapAdd_case1(sF2,X0,nothing) = sF1(fn_just_Nat_Maybe_Nat,X0)))),
+  inference(superposition,[],[f61,f63])).
+fof(f82,plain,(
+  (! [X0,X1] : (sF1(fn_const_Nat_Maybe_Nat(X0),X1) = X0))),
+  inference(superposition,[],[f49,f61])).
+fof(f86,plain,(
+  (! [X0] : (sF3(X0) = sF1(fn_just_Nat_Maybe_Nat,X0)))),
+  inference(forward_demodulation,[],[f79,f65])).
+fof(f90,plain,(
+  (! [X0,X1] : (sF4(fn_just_Nat_Maybe_Nat,X0,X1) = eqMaybe_Nat(sF3(X0),sF3(X1))))),
+  inference(superposition,[],[f67,f86])).
+fof(f93,plain,(
+  (! [X0,X1,X2] : (sF5(X1,X2,fn_const_Nat_Maybe_Nat(X0)) = mapAdd_case1(fn_Nat_Maybe_Nat(X1),X2,X0)))),
+  inference(superposition,[],[f69,f82])).
+fof(f103,plain,(
+  true = eqMaybe_Nat(sF1(fn_just_Nat_Maybe_Nat,zero),sF1(fn_just_Nat_Maybe_Nat,zero))),
+  inference(superposition,[],[f52,f61])).
+fof(f104,plain,(
+  true = eqMaybe_Nat(sF3(zero),sF3(zero))),
+  inference(forward_demodulation,[],[f103,f86])).
+fof(f106,plain,(
+  true = sF4(fn_just_Nat_Maybe_Nat,zero,zero)),
+  inference(forward_demodulation,[],[f104,f90])).
+fof(f108,plain,(
+  (! [X0,X1,X2,X3] : (sF6(X0,X1,fn_const_Nat_Maybe_Nat(X2),X3) = eqMaybe_Nat(mapAdd_case1(fn_Nat_Maybe_Nat(X0),X1,X2),sF3(X3))))),
+  inference(superposition,[],[f71,f93])).
+fof(f130,plain,(
+  (! [X0] : (false = eqMaybe_Nat(mapAdd_case1(sF2,suc(X0),nothing),mapAdd_case1(sF2,zero,nothing))))),
+  inference(superposition,[],[f54,f63])).
+fof(f133,plain,(
+  (! [X0] : (false = eqMaybe_Nat(mapAdd_case1(sF2,suc(X0),nothing),sF3(zero))))),
+  inference(forward_demodulation,[],[f130,f65])).
+fof(f136,plain,(
+  (! [X0] : (false = eqMaybe_Nat(sF3(suc(X0)),sF3(zero))))),
+  inference(forward_demodulation,[],[f133,f65])).
+fof(f138,plain,(
+  (! [X0] : (false = sF4(fn_just_Nat_Maybe_Nat,suc(X0),zero)))),
+  inference(forward_demodulation,[],[f136,f90])).
+fof(f141,plain,(
+  (! [X0,X1,X2] : (sF1(fn_just_Nat_Maybe_Nat,X0) = mapAdd_case1(X1,X2,sF1(fn_just_Nat_Maybe_Nat,X0))))),
+  inference(superposition,[],[f58,f61])).
+fof(f142,plain,(
+  (! [X0,X1,X2] : (sF3(X0) = mapAdd_case1(X1,X2,sF3(X0))))),
+  inference(forward_demodulation,[],[f141,f86])).
+fof(f173,plain,(
+  (! [X0,X1,X2,X3] : (sF6(X1,X2,fn_const_Nat_Maybe_Nat(sF3(X0)),X3) = eqMaybe_Nat(sF3(X0),sF3(X3))))),
+  inference(superposition,[],[f108,f142])).
+fof(f174,plain,(
+  (! [X0,X1,X2,X3] : (sF6(X1,X2,fn_const_Nat_Maybe_Nat(sF3(X0)),X3) = sF4(fn_just_Nat_Maybe_Nat,X0,X3)))),
+  inference(forward_demodulation,[],[f173,f90])).
+fof(f235,plain,(
+  (! [X0] : (sF7(fn_just_Nat_Maybe_Nat,zero,zero,X0) = implies(true,sF6(fn_just_Nat_Maybe_Nat,zero,X0,zero))))),
+  inference(superposition,[],[f73,f106])).
+fof(f257,plain,(
+  (! [X0] : (sF6(fn_just_Nat_Maybe_Nat,zero,X0,zero) = sF7(fn_just_Nat_Maybe_Nat,zero,zero,X0)))),
+  inference(forward_demodulation,[],[f235,f38])).
+fof(f269,plain,(
+  (! [X0,X1,X2,X3] : (ans0(X0,X1,X2,X3)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f273,plain,(
+  (! [X0] : (false != sF6(fn_just_Nat_Maybe_Nat,zero,X0,zero) | ~ans0(fn_just_Nat_Maybe_Nat,X0,zero,zero)))),
+  inference(superposition,[],[f74,f257])).
+fof(f277,plain,(
+  (! [X0] : (false != sF4(fn_just_Nat_Maybe_Nat,X0,zero) | ~ans0(fn_just_Nat_Maybe_Nat,fn_const_Nat_Maybe_Nat(sF3(X0)),zero,zero)))),
+  inference(superposition,[],[f273,f174])).
+fof(f282,plain,(
+  (! [X0] : (false != false | ~ans0(fn_just_Nat_Maybe_Nat,fn_const_Nat_Maybe_Nat(sF3(suc(X0))),zero,zero)))),
+  inference(superposition,[],[f277,f138])).
+fof(f283,plain,(
+  (! [X0] : (~ans0(fn_just_Nat_Maybe_Nat,fn_const_Nat_Maybe_Nat(sF3(suc(X0))),zero,zero)))),
+  inference(trivial_inequality_removal,[],[f282])).
+fof(f284,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f283,f269])).
+% SZS output end Proof for prop_map_add
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.002 s
+% Peak memory usage: 9 MB
+% Success in time 0.004 s

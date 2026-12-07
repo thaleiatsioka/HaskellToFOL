@@ -1,0 +1,77 @@
+Here is the input problem:
+  Axiom 1 (implies_2): implies(true, X) = X.
+  Axiom 2 (implies_1): implies(false, X) = true.
+  Axiom 3 (fn_id_1): app(fn_id, X) = X.
+  Axiom 4 (suc_pa0_1): app(suc_pa0, X) = suc(X).
+  Axiom 5 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 6 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 7 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 8 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 9 (fn_const_1): app(fn_const(X), Y) = X.
+  Axiom 10 (fn_case_Nat_1): app(fn_case_Nat(X, Y), zero) = X.
+  Axiom 11 (fn_case_Nat_2): app(fn_case_Nat(X, Y), suc(Z)) = app(Y, Z).
+  Axiom 12 (prop_eqopt1_1): prop_eqopt1(X, Y, Z) = implies(eqNat(app(X, Y), Z), eqNat(Z, zero)).
+  Axiom 13 (reflexivity): equals(X, X) = true.
+  Axiom 14 (prop_eqopt1): equals(prop_eqopt1(X, Y, Z), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. implies(true, X) -> X
+2. implies(false, X) -> true
+3. app(fn_id, X) -> X
+4. app(suc_pa0, X) -> suc(X)
+5. eqNat(zero, zero) -> true
+6. eqNat(zero, suc(X)) -> false
+7. eqNat(suc(X), zero) -> false
+8. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+9. app(fn_const(X), Y) -> X
+10. app(fn_case_Nat(X, Y), zero) -> X
+11. app(fn_case_Nat(X, Y), suc(Z)) -> app(Y, Z)
+12. implies(eqNat(app(X, Y), Z), eqNat(Z, zero)) -> prop_eqopt1(X, Y, Z)
+13. equals(X, X) -> true
+14. equals(prop_eqopt1(X, Y, Z), false) -> false
+15. prop_eqopt1(fn_case_Nat(X, Y), suc(Z), W) -> prop_eqopt1(Y, Z, W)
+16. implies(eqNat(X, Y), eqNat(Y, zero)) -> prop_eqopt1(fn_id, X, Y)
+17. prop_eqopt1(fn_id, zero, zero) -> true
+18. equals(true, false) -> false
+19. prop_eqopt1(fn_id, zero, suc(X)) -> true
+20. prop_eqopt1(fn_id, suc(X), zero) -> true
+21. implies(eqNat(X, zero), true) -> prop_eqopt1(fn_id, X, zero)
+22. prop_eqopt1(fn_id, app(X, Y), Z) -> prop_eqopt1(X, Y, Z)
+23. prop_eqopt1(fn_const(X), Y, Z) -> prop_eqopt1(fn_id, X, Z)
+24. prop_eqopt1(suc_pa0, X, Y) -> prop_eqopt1(fn_id, suc(X), Y)
+25. implies(eqNat(X, suc(Y)), false) -> prop_eqopt1(fn_id, X, suc(Y))
+26. implies(eqNat(X, Y), false) -> prop_eqopt1(fn_id, suc(X), suc(Y))
+27. prop_eqopt1(fn_id, suc(zero), suc(zero)) -> false
+28. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (implies_2): implies(true, X) = X.
+Axiom 2 (fn_id_1): app(fn_id, X) = X.
+Axiom 3 (eqNat_1): eqNat(zero, zero) = true.
+Axiom 4 (eqNat_3): eqNat(suc(X), zero) = false.
+Axiom 5 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+Axiom 6 (prop_eqopt1_1): prop_eqopt1(X, Y, Z) = implies(eqNat(app(X, Y), Z), eqNat(Z, zero)).
+
+Goal 1 (prop_eqopt1): prop_eqopt1(X, Y, Z) = false.
+The goal is true when:
+  X = fn_id
+  Y = suc(zero)
+  Z = suc(zero)
+
+Proof:
+  prop_eqopt1(fn_id, suc(zero), suc(zero))
+= { by axiom 6 (prop_eqopt1_1) }
+  implies(eqNat(app(fn_id, suc(zero)), suc(zero)), eqNat(suc(zero), zero))
+= { by axiom 2 (fn_id_1) }
+  implies(eqNat(suc(zero), suc(zero)), eqNat(suc(zero), zero))
+= { by axiom 5 (eqNat_4) }
+  implies(eqNat(zero, zero), eqNat(suc(zero), zero))
+= { by axiom 4 (eqNat_3) }
+  implies(eqNat(zero, zero), false)
+= { by axiom 3 (eqNat_1) }
+  implies(true, false)
+= { by axiom 1 (implies_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).
