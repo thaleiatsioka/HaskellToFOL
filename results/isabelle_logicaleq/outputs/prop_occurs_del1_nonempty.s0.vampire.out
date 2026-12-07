@@ -1,0 +1,141 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=3200615404:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_occurs_del1_nonempty.s0 for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-6224-6226"...
+% SZS answers Tuple [∀X0.[zero,cons(suc(X0),nil)]|_] for prop_occurs_del1_nonempty.s0
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_occurs_del1_nonempty.s0
+% SZS output start Proof for prop_occurs_del1_nonempty.s0
+fof(f3,axiom,(
+  ! [X0, X1, X2] : (occurs(X0,cons(X1,X2)) = occurs_case1(X0,X2,eq(X1,X0)))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_occurs_del1_nonempty.s0.p','occurs_4')).
+fof(f4,axiom,(
+  ! [X0, X1] : ((X0 = X1) | (eq(X0,X1) = false))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_occurs_del1_nonempty.s0.p','eq_diff')).
+fof(f5,axiom,(
+  ! [X0, X1] : (cons(X0,X1) != nil)),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_occurs_del1_nonempty.s0.p','distinct_cons_nil')).
+fof(f8,axiom,(
+  ! [X0] : (suc(X0) != zero)),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_occurs_del1_nonempty.s0.p','distinct_suc_zero')).
+fof(f17,axiom,(
+  ! [X0] : (occurs(X0,nil) = zero)),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_occurs_del1_nonempty.s0.p','occurs_1')).
+fof(f18,axiom,(
+  ! [X0, X1] : (occurs_case1(X0,X1,false) = occurs(X0,X1))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_occurs_del1_nonempty.s0.p','occurs_2')).
+fof(f23,conjecture,(
+  ? [X0, X1] : ~ ((X1 != nil) => (suc(occurs(X0,del1(X0,X1))) = occurs(X0,X1)))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_occurs_del1_nonempty.s0.p','prop_occurs_del1_nonempty')).
+fof(f24,negated_conjecture,(
+  ~ ? [X0, X1] : ~ ((X1 != nil) => (suc(occurs(X0,del1(X0,X1))) = occurs(X0,X1)))),
+  inference(conjecture_negation,[status(cth)],[f23])).
+fof(f25,plain,(
+  ~ ? [X0, X1] : (~ ((X1 != nil) => (suc(occurs(X0,del1(X0,X1))) = occurs(X0,X1))) & ans0(X0,X1))),
+  inference(answer_literal_injection,[],[f24])).
+fof(f28,plain,(
+  ! [X0, X1] : (((suc(occurs(X0,del1(X0,X1))) = occurs(X0,X1)) | (nil = X1)) | ~ans0(X0,X1))),
+  inference(ennf_transformation,[],[f25])).
+fof(f29,plain,(
+  ! [X0, X1] : ((suc(occurs(X0,del1(X0,X1))) = occurs(X0,X1)) | (nil = X1) | ~ans0(X0,X1))),
+  inference(flattening,[],[f28])).
+fof(f32,plain,(
+  (! [X0,X1,X2] : (occurs(X0,cons(X1,X2)) = occurs_case1(X0,X2,eq(X1,X0))))),
+  inference(cnf_transformation,[],[f3])).
+fof(f33,plain,(
+  (! [X0,X1] : (eq(X0,X1) = false | X0 = X1))),
+  inference(cnf_transformation,[],[f4])).
+fof(f34,plain,(
+  (! [X0,X1] : (cons(X0,X1) != nil))),
+  inference(cnf_transformation,[],[f5])).
+fof(f37,plain,(
+  (! [X0] : (suc(X0) != zero))),
+  inference(cnf_transformation,[],[f8])).
+fof(f47,plain,(
+  (! [X0] : (zero = occurs(X0,nil)))),
+  inference(cnf_transformation,[],[f17])).
+fof(f48,plain,(
+  (! [X0,X1] : (occurs(X0,X1) = occurs_case1(X0,X1,false)))),
+  inference(cnf_transformation,[],[f18])).
+fof(f53,plain,(
+  (! [X0,X1] : (occurs(X0,X1) = suc(occurs(X0,del1(X0,X1))) | nil = X1 | ~ans0(X0,X1)))),
+  inference(cnf_transformation,[],[f29])).
+fof(f54,plain,(
+  (! [X0,X1,X2] : (occurs_case1(X0,X2,eq(X1,X0)) = occurs_case1(X0,cons(X1,X2),false)))),
+  inference(definition_unfolding,[],[f32,f48])).
+fof(f56,plain,(
+  (! [X0] : (zero = occurs_case1(X0,nil,false)))),
+  inference(definition_unfolding,[],[f47,f48])).
+fof(f57,plain,(
+  (! [X0,X1] : (occurs_case1(X0,X1,false) = suc(occurs_case1(X0,del1(X0,X1),false)) | nil = X1 | ~ans0(X0,X1)))),
+  inference(definition_unfolding,[],[f53,f48,f48])).
+fof(f58,definition,(
+  (! [X0,X1] : (sF1(X0,X1) = occurs_case1(X0,X1,false)))),
+  introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
+fof(f59,plain,(
+  (! [X0,X1] : (occurs_case1(X0,X1,false) = sF1(X0,X1)))),
+  inference(reorient_equations,[],[f58])).
+fof(f60,definition,(
+  (! [X0,X1] : (sF2(X0,X1) = occurs_case1(X0,del1(X0,X1),false)))),
+  introduced(definition,[new_symbols(definition,[sF2])],[function_definition])).
+fof(f61,plain,(
+  (! [X0,X1] : (occurs_case1(X0,del1(X0,X1),false) = sF2(X0,X1)))),
+  inference(reorient_equations,[],[f60])).
+fof(f62,definition,(
+  (! [X0,X1] : (sF3(X0,X1) = suc(sF2(X0,X1))))),
+  introduced(definition,[new_symbols(definition,[sF3])],[function_definition])).
+fof(f63,plain,(
+  (! [X0,X1] : (suc(sF2(X0,X1)) = sF3(X0,X1)))),
+  inference(reorient_equations,[],[f62])).
+fof(f64,plain,(
+  (! [X0,X1] : (sF1(X0,X1) = sF3(X0,X1) | nil = X1 | ~ans0(X0,X1)))),
+  inference(definition_folding,[],[f57,f63,f61,f59])).
+fof(f68,plain,(
+  (! [X0] : (zero = sF1(X0,nil)))),
+  inference(superposition,[],[f56,f59])).
+fof(f71,plain,(
+  (! [X0,X1] : (zero != sF3(X0,X1)))),
+  inference(superposition,[],[f37,f63])).
+fof(f72,plain,(
+  (! [X0,X1] : (zero != sF1(X0,X1) | nil = X1 | ~ans0(X0,X1)))),
+  inference(superposition,[],[f71,f64])).
+fof(f262,plain,(
+  (! [X0,X1,X2] : (occurs_case1(X0,X1,false) = occurs_case1(X0,cons(X2,X1),false) | X0 = X2))),
+  inference(superposition,[],[f54,f33])).
+fof(f267,plain,(
+  (! [X0,X1,X2] : (occurs_case1(X0,X1,false) = sF1(X0,cons(X2,X1)) | X0 = X2))),
+  inference(forward_demodulation,[],[f262,f59])).
+fof(f269,plain,(
+  (! [X0,X1,X2] : (sF1(X0,X1) = sF1(X0,cons(X2,X1)) | X0 = X2))),
+  inference(forward_demodulation,[],[f267,f59])).
+fof(f1348,plain,(
+  (! [X0,X1,X2] : (zero != sF1(X0,X1) | nil = cons(X2,X1) | ~ans0(X0,cons(X2,X1)) | X0 = X2))),
+  inference(superposition,[],[f72,f269])).
+fof(f1599,plain,(
+  (! [X0,X1,X2] : (zero != sF1(X0,X1) | X0 = X2 | ~ans0(X0,cons(X2,X1))))),
+  inference(forward_subsumption_resolution,[],[f1348,f34])).
+fof(f1600,plain,(
+  (! [X0,X1] : (zero != zero | X0 = X1 | ~ans0(X0,cons(X1,nil))))),
+  inference(superposition,[],[f1599,f68])).
+fof(f1604,plain,(
+  (! [X0,X1] : (X0 = X1 | ~ans0(X0,cons(X1,nil))))),
+  inference(trivial_inequality_removal,[],[f1600])).
+fof(f1932,plain,(
+  (! [X0] : (~ans0(zero,cons(suc(X0),nil))))),
+  inference(extensionality_resolution,[],[f1604,f37])).
+fof(f1947,plain,(
+  (! [X0,X1] : (ans0(X0,X1)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f1948,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f1932,f1947])).
+% SZS output end Proof for prop_occurs_del1_nonempty.s0
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.020 s
+% Peak memory usage: 9 MB
+% Success in time 0.022 s

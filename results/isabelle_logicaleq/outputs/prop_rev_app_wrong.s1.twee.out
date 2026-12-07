@@ -1,0 +1,102 @@
+Here is the input problem:
+  Axiom 1 (reverse_1): reverse(nil) = nil.
+  Axiom 2 (opAnd_2): opAnd(true, X) = X.
+  Axiom 3 (opAnd_1): opAnd(false, X) = false.
+  Axiom 4 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 5 (prop_rev_app_wrong): reverse(opAppend(X, Y)) = opAppend(reverse(X), reverse(Y)).
+  Axiom 6 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+  Axiom 7 (reverse_2): reverse(cons(X, Y)) = opAppend(reverse(Y), cons(X, nil)).
+  Axiom 8 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 9 (injective_cons): ifeq(cons(X, Y), cons(Z, W), X, Z) = Z.
+  Axiom 10 (injective_cons_1): ifeq(cons(X, Y), cons(Z, W), Y, W) = W.
+  Axiom 11 (reflexivity): equals(X, X) = true.
+  Axiom 12 (distinct_cons_nil): equals(cons(X, Y), nil) = false.
+  Goal 1 (distinct_false_true): false = true.
+  Goal 2 (true_equals_false): true = false.
+
+1. reverse(nil) -> nil
+2. opAnd(true, X) -> X
+3. opAnd(false, X) -> false
+4. opAppend(nil, X) -> X
+5. reverse(opAppend(X, Y)) -> opAppend(reverse(X), reverse(Y))
+6. ifeq(X, X, Y, Z) -> Y
+7. opAppend(reverse(X), cons(Y, nil)) -> reverse(cons(Y, X))
+8. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+9. ifeq(cons(X, Y), cons(Z, W), X, Z) -> Z
+10. ifeq(cons(X, Y), cons(Z, W), Y, W) -> W
+11. equals(X, X) -> true
+12. equals(cons(X, Y), nil) -> false
+13. reverse(cons(X, nil)) -> cons(X, nil)
+14. opAppend(cons(X, nil), Y) -> cons(X, Y)
+15. reverse(cons(X, Y)) -> cons(X, reverse(Y))
+16. equals(opAppend(cons(X, Y), Z), nil) -> false
+17. opAppend(cons(X, cons(Y, nil)), Z) -> cons(X, cons(Y, Z))
+18. cons(X, cons(Y, nil)) <-> cons(Y, cons(X, nil))
+19. ifeq(cons(X, cons(Y, nil)), cons(Z, W), Y, Z) -> Z
+20. X ~> ?
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (reverse_1): reverse(nil) = nil.
+Axiom 2 (opAppend_1): opAppend(nil, X) = X.
+Axiom 3 (prop_rev_app_wrong): reverse(opAppend(X, Y)) = opAppend(reverse(X), reverse(Y)).
+Axiom 4 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+Axiom 5 (reverse_2): reverse(cons(X, Y)) = opAppend(reverse(Y), cons(X, nil)).
+Axiom 6 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+Axiom 7 (injective_cons): ifeq(cons(X, Y), cons(Z, W), X, Z) = Z.
+
+Lemma 8: opAppend(cons(X, nil), Y) = cons(X, Y).
+Proof:
+  opAppend(cons(X, nil), Y)
+= { by axiom 6 (opAppend_2) }
+  cons(X, opAppend(nil, Y))
+= { by axiom 2 (opAppend_1) }
+  cons(X, Y)
+
+Lemma 9: reverse(cons(X, nil)) = cons(X, nil).
+Proof:
+  reverse(cons(X, nil))
+= { by axiom 5 (reverse_2) }
+  opAppend(reverse(nil), cons(X, nil))
+= { by axiom 1 (reverse_1) }
+  opAppend(nil, cons(X, nil))
+= { by axiom 2 (opAppend_1) }
+  cons(X, nil)
+
+Lemma 10: X = Y.
+Proof:
+  X
+= { by axiom 4 (ifeq_axiom) R->L }
+  ifeq(cons(Y, cons(X, nil)), cons(Y, cons(X, nil)), X, Y)
+= { by lemma 8 R->L }
+  ifeq(opAppend(cons(Y, nil), cons(X, nil)), cons(Y, cons(X, nil)), X, Y)
+= { by lemma 9 R->L }
+  ifeq(opAppend(reverse(cons(Y, nil)), cons(X, nil)), cons(Y, cons(X, nil)), X, Y)
+= { by axiom 5 (reverse_2) R->L }
+  ifeq(reverse(cons(X, cons(Y, nil))), cons(Y, cons(X, nil)), X, Y)
+= { by lemma 8 R->L }
+  ifeq(reverse(opAppend(cons(X, nil), cons(Y, nil))), cons(Y, cons(X, nil)), X, Y)
+= { by axiom 3 (prop_rev_app_wrong) }
+  ifeq(opAppend(reverse(cons(X, nil)), reverse(cons(Y, nil))), cons(Y, cons(X, nil)), X, Y)
+= { by lemma 9 }
+  ifeq(opAppend(cons(X, nil), reverse(cons(Y, nil))), cons(Y, cons(X, nil)), X, Y)
+= { by lemma 8 }
+  ifeq(cons(X, reverse(cons(Y, nil))), cons(Y, cons(X, nil)), X, Y)
+= { by lemma 9 }
+  ifeq(cons(X, cons(Y, nil)), cons(Y, cons(X, nil)), X, Y)
+= { by axiom 7 (injective_cons) }
+  Y
+
+Goal 1 (true_equals_false): true = false.
+Proof:
+  true
+= { by lemma 10 R->L }
+  false
+
+Goal 2 (distinct_false_true): false = true.
+Proof:
+  false
+= { by lemma 10 R->L }
+  true
+
+RESULT: Theorem (the conjecture is true).

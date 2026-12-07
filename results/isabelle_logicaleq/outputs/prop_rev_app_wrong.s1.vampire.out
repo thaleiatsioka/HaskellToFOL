@@ -1,0 +1,147 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=3103103899:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_rev_app_wrong.s1 for (1ds/107Mi)
+% Time limit reached! 
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Time limit
+% Termination phase: Saturation
+% Time elapsed: 0.104 s
+% Peak memory usage: 13 MB
+% ------------------------------
+% ------------------------------
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+10_2:3_to=lpo:sil=16000:sp=arity:random_seed=4251556358:i=114:bd=all:qa=plain:ss=on:sgt=4_1 on prop_rev_app_wrong.s1 for (1ds/114Mi)
+% Time limit reached! 
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Time limit
+% Termination phase: Saturation
+% Time elapsed: 0.100 s
+% Peak memory usage: 12 MB
+% ------------------------------
+% ------------------------------
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% ott+1011_2_sil=4000:lsd=20:rp=on:sac=on:newcnf=on:random_seed=295009992:i=132:kws=arity:qa=plain:er=filter_1 on prop_rev_app_wrong.s1 for (1ds/132Mi)
+%  found proof, printing to "/tmp/vampire-proof-5832-5838"...
+% SZS answers Tuple [[cons(false,nil),cons(true,nil)]|_] for prop_rev_app_wrong.s1
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_rev_app_wrong.s1
+% SZS output start Proof for prop_rev_app_wrong.s1
+fof(f1,axiom,(
+  ! [X0] : (opAppend(nil,X0) = X0)),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_rev_app_wrong.s1.p','opAppend_1')).
+fof(f2,axiom,(
+  ! [X0, X1, X2] : (opAppend(cons(X0,X1),X2) = cons(X0,opAppend(X1,X2)))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_rev_app_wrong.s1.p','opAppend_2')).
+fof(f3,axiom,(
+  reverse(nil) = nil),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_rev_app_wrong.s1.p','reverse_1')).
+fof(f7,axiom,(
+  ! [X0, X1] : (reverse(cons(X0,X1)) = opAppend(reverse(X1),cons(X0,nil)))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_rev_app_wrong.s1.p','reverse_2')).
+fof(f8,axiom,(
+  false != true),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_rev_app_wrong.s1.p','distinct_false_true')).
+fof(f9,axiom,(
+  ! [X0, X1, X2, X3] : ((cons(X0,X1) = cons(X2,X3)) => ((X0 = X2) & (X1 = X3)))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_rev_app_wrong.s1.p','injective_cons')).
+fof(f10,conjecture,(
+  ? [X0, X1] : (reverse(opAppend(X0,X1)) != opAppend(reverse(X0),reverse(X1)))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_rev_app_wrong.s1.p','prop_rev_app_wrong')).
+fof(f11,negated_conjecture,(
+  ~ ? [X0, X1] : (reverse(opAppend(X0,X1)) != opAppend(reverse(X0),reverse(X1)))),
+  inference(conjecture_negation,[status(cth)],[f10])).
+fof(f12,plain,(
+  ~ ? [X0, X1] : ((reverse(opAppend(X0,X1)) != opAppend(reverse(X0),reverse(X1))) & ans0(X0,X1))),
+  inference(answer_literal_injection,[],[f11])).
+fof(f13,plain,(
+  ! [X0, X1, X2, X3] : (((X0 = X2) & (X1 = X3)) | (cons(X0,X1) != cons(X2,X3)))),
+  inference(ennf_transformation,[],[f9])).
+fof(f14,plain,(
+  ! [X0, X1] : ((reverse(opAppend(X0,X1)) = opAppend(reverse(X0),reverse(X1))) | ~ans0(X0,X1))),
+  inference(ennf_transformation,[],[f12])).
+fof(f15,plain,(
+  (! [X0] : (opAppend(nil,X0) = X0))),
+  inference(cnf_transformation,[],[f1])).
+fof(f16,plain,(
+  (! [X0,X1,X2] : (opAppend(cons(X0,X1),X2) = cons(X0,opAppend(X1,X2))))),
+  inference(cnf_transformation,[],[f2])).
+fof(f17,plain,(
+  nil = reverse(nil)),
+  inference(cnf_transformation,[],[f3])).
+fof(f21,plain,(
+  (! [X0,X1] : (reverse(cons(X0,X1)) = opAppend(reverse(X1),cons(X0,nil))))),
+  inference(cnf_transformation,[],[f7])).
+fof(f22,plain,(
+  true != false),
+  inference(cnf_transformation,[],[f8])).
+fof(f24,plain,(
+  (! [X0,X1,X2,X3] : (cons(X0,X1) != cons(X2,X3) | X0 = X2))),
+  inference(cnf_transformation,[],[f13])).
+fof(f25,plain,(
+  (! [X0,X1] : (reverse(opAppend(X0,X1)) = opAppend(reverse(X0),reverse(X1)) | ~ans0(X0,X1)))),
+  inference(cnf_transformation,[],[f14])).
+fof(f48,plain,(
+  (! [X0,X1] : (ans0(X0,X1)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f269,plain,(
+  (! [X0] : (reverse(cons(X0,nil)) = opAppend(nil,cons(X0,nil))))),
+  inference(superposition,[],[f21,f17])).
+fof(f276,plain,(
+  (! [X0] : (cons(X0,nil) = reverse(cons(X0,nil))))),
+  inference(forward_demodulation,[],[f269,f15])).
+fof(f327,plain,(
+  (! [X0,X1] : (reverse(cons(X1,cons(X0,nil))) = opAppend(cons(X0,nil),cons(X1,nil))))),
+  inference(superposition,[],[f21,f276])).
+fof(f329,plain,(
+  (! [X0,X1] : (reverse(opAppend(cons(X0,nil),X1)) = opAppend(cons(X0,nil),reverse(X1)) | ~ans0(cons(X0,nil),X1)))),
+  inference(superposition,[],[f25,f276])).
+fof(f348,plain,(
+  (! [X0,X1] : (reverse(opAppend(cons(X0,nil),X1)) = cons(X0,opAppend(nil,reverse(X1))) | ~ans0(cons(X0,nil),X1)))),
+  inference(forward_demodulation,[],[f329,f16])).
+fof(f350,plain,(
+  (! [X0,X1] : (reverse(cons(X1,cons(X0,nil))) = cons(X0,opAppend(nil,cons(X1,nil)))))),
+  inference(forward_demodulation,[],[f327,f16])).
+fof(f360,plain,(
+  (! [X0,X1] : (reverse(opAppend(cons(X0,nil),X1)) = cons(X0,reverse(X1)) | ~ans0(cons(X0,nil),X1)))),
+  inference(forward_demodulation,[],[f348,f15])).
+fof(f361,plain,(
+  (! [X0,X1] : (reverse(cons(X1,cons(X0,nil))) = cons(X0,cons(X1,nil))))),
+  inference(forward_demodulation,[],[f350,f15])).
+fof(f370,plain,(
+  (! [X0,X1] : (reverse(cons(X0,opAppend(nil,X1))) = cons(X0,reverse(X1)) | ~ans0(cons(X0,nil),X1)))),
+  inference(forward_demodulation,[],[f360,f16])).
+fof(f377,plain,(
+  (! [X0,X1] : (reverse(cons(X0,X1)) = cons(X0,reverse(X1)) | ~ans0(cons(X0,nil),X1)))),
+  inference(forward_demodulation,[],[f370,f15])).
+fof(f449,plain,(
+  (! [X0,X1] : (cons(X1,reverse(cons(X0,nil))) = cons(X0,cons(X1,nil)) | ~ans0(cons(X1,nil),cons(X0,nil))))),
+  inference(superposition,[],[f377,f361])).
+fof(f473,plain,(
+  (! [X0,X1] : (cons(X1,cons(X0,nil)) = cons(X0,cons(X1,nil)) | ~ans0(cons(X1,nil),cons(X0,nil))))),
+  inference(forward_demodulation,[],[f449,f276])).
+fof(f627,plain,(
+  (! [X0,X1,X2,X3] : (cons(X2,X3) != cons(X0,cons(X1,nil)) | X1 = X2 | ~ans0(cons(X1,nil),cons(X0,nil))))),
+  inference(superposition,[],[f24,f473])).
+fof(f802,plain,(
+  (! [X0,X1] : (X0 = X1 | ~ans0(cons(X0,nil),cons(X1,nil))))),
+  inference(equality_resolution,[],[f627])).
+fof(f814,plain,(
+  ~ans0(cons(false,nil),cons(true,nil))),
+  inference(extensionality_resolution,[],[f802,f22])).
+fof(f815,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f814,f48])).
+% SZS output end Proof for prop_rev_app_wrong.s1
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.009 s
+% Peak memory usage: 9 MB
+% Success in time 0.219 s

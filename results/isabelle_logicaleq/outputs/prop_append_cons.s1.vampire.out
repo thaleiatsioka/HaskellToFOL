@@ -1,0 +1,102 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=604505304:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_append_cons.s1 for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-7230-7232"...
+% SZS answers Tuple [∀X2,X1,X0.[cons(X0,cons(X1,X2)),X0,cons(X1,X2),opAppend(cons(X1,X2),nil),nil]|_] for prop_append_cons.s1
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_append_cons.s1
+% SZS output start Proof for prop_append_cons.s1
+fof(f6,axiom,(
+  ! [X0, X1] : (cons(X0,X1) != nil)),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_append_cons.s1.p','distinct_cons_nil')).
+fof(f7,axiom,(
+  ! [X0, X1, X2] : (opAppend(cons(X0,X1),X2) = cons(X0,opAppend(X1,X2)))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_append_cons.s1.p','opAppend_2')).
+fof(f9,axiom,(
+  ! [X0, X1, X2, X3] : ((cons(X0,X1) = cons(X2,X3)) => ((X0 = X2) & (X1 = X3)))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_append_cons.s1.p','injective_cons')).
+fof(f10,conjecture,(
+  ? [X0, X1, X2, X3, X4] : ~ ((X0 = cons(X1,X2)) => ((X3 = opAppend(X2,X4)) => (opAppend(X0,X3) = cons(X1,X4))))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_append_cons.s1.p','prop_append_cons')).
+fof(f11,negated_conjecture,(
+  ~ ? [X0, X1, X2, X3, X4] : ~ ((X0 = cons(X1,X2)) => ((X3 = opAppend(X2,X4)) => (opAppend(X0,X3) = cons(X1,X4))))),
+  inference(conjecture_negation,[status(cth)],[f10])).
+fof(f12,plain,(
+  ~ ? [X0, X1, X2, X3, X4] : (~ ((X0 = cons(X1,X2)) => ((X3 = opAppend(X2,X4)) => (opAppend(X0,X3) = cons(X1,X4)))) & ans0(X0,X1,X2,X3,X4))),
+  inference(answer_literal_injection,[],[f11])).
+fof(f13,plain,(
+  ! [X0, X1, X2, X3] : (((X0 = X2) & (X1 = X3)) | (cons(X0,X1) != cons(X2,X3)))),
+  inference(ennf_transformation,[],[f9])).
+fof(f14,plain,(
+  ! [X0, X1, X2, X3, X4] : ((((opAppend(X0,X3) = cons(X1,X4)) | (opAppend(X2,X4) != X3)) | (cons(X1,X2) != X0)) | ~ans0(X0,X1,X2,X3,X4))),
+  inference(ennf_transformation,[],[f12])).
+fof(f15,plain,(
+  ! [X0, X1, X2, X3, X4] : ((opAppend(X0,X3) = cons(X1,X4)) | (opAppend(X2,X4) != X3) | (cons(X1,X2) != X0) | ~ans0(X0,X1,X2,X3,X4))),
+  inference(flattening,[],[f14])).
+fof(f21,plain,(
+  (! [X0,X1] : (nil != cons(X0,X1)))),
+  inference(cnf_transformation,[],[f6])).
+fof(f22,plain,(
+  (! [X0,X1,X2] : (opAppend(cons(X0,X1),X2) = cons(X0,opAppend(X1,X2))))),
+  inference(cnf_transformation,[],[f7])).
+fof(f24,plain,(
+  (! [X0,X1,X2,X3] : (cons(X0,X1) != cons(X2,X3) | X1 = X3))),
+  inference(cnf_transformation,[],[f13])).
+fof(f26,plain,(
+  (! [X0,X1,X2,X3,X4] : (opAppend(X0,X3) = cons(X1,X4) | opAppend(X2,X4) != X3 | cons(X1,X2) != X0 | ~ans0(X0,X1,X2,X3,X4)))),
+  inference(cnf_transformation,[],[f15])).
+fof(f27,plain,(
+  (! [X0,X1,X2,X4] : (cons(X1,X4) = opAppend(X0,opAppend(X2,X4)) | cons(X1,X2) != X0 | ~ans0(X0,X1,X2,opAppend(X2,X4),X4)))),
+  inference(equality_resolution,[],[f26])).
+fof(f28,plain,(
+  (! [X1,X2,X4] : (cons(X1,X4) = opAppend(cons(X1,X2),opAppend(X2,X4)) | ~ans0(cons(X1,X2),X1,X2,opAppend(X2,X4),X4)))),
+  inference(equality_resolution,[],[f27])).
+fof(f29,definition,(
+  (! [X1,X2,X4] : (sF1(X1,X2,X4) = opAppend(cons(X1,X2),opAppend(X2,X4))))),
+  introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
+fof(f30,plain,(
+  (! [X1,X2,X4] : (opAppend(cons(X1,X2),opAppend(X2,X4)) = sF1(X1,X2,X4)))),
+  inference(reorient_equations,[],[f29])).
+fof(f31,plain,(
+  (! [X1,X2,X4] : (cons(X1,X4) = sF1(X1,X2,X4) | ~ans0(cons(X1,X2),X1,X2,opAppend(X2,X4),X4)))),
+  inference(definition_folding,[],[f28,f30])).
+fof(f32,plain,(
+  (! [X1,X2,X4] : (sF1(X1,X2,X4) = cons(X1,opAppend(X2,opAppend(X2,X4)))))),
+  inference(forward_demodulation,[],[f30,f22])).
+fof(f43,plain,(
+  (! [X0,X1,X2,X3,X4] : (sF1(X0,X1,X2) != cons(X3,X4) | opAppend(X1,opAppend(X1,X2)) = X4))),
+  inference(superposition,[],[f24,f32])).
+fof(f59,plain,(
+  (! [X0,X1,X2,X3,X4] : (cons(X0,X1) != cons(X3,X4) | opAppend(X2,opAppend(X2,X1)) = X4 | ~ans0(cons(X0,X2),X0,X2,opAppend(X2,X1),X1)))),
+  inference(superposition,[],[f43,f31])).
+fof(f66,plain,(
+  (! [X0,X1,X2] : (opAppend(X0,opAppend(X0,X1)) = X1 | ~ans0(cons(X2,X0),X2,X0,opAppend(X0,X1),X1)))),
+  inference(equality_resolution,[],[f59])).
+fof(f72,plain,(
+  (! [X0,X1,X2,X3] : (cons(X1,opAppend(X2,opAppend(cons(X1,X2),X0))) = X0 | ~ans0(cons(X3,cons(X1,X2)),X3,cons(X1,X2),opAppend(cons(X1,X2),X0),X0)))),
+  inference(superposition,[],[f22,f66])).
+fof(f75,plain,(
+  (! [X0,X1,X2,X3] : (cons(X1,opAppend(X2,cons(X1,opAppend(X2,X0)))) = X0 | ~ans0(cons(X3,cons(X1,X2)),X3,cons(X1,X2),opAppend(cons(X1,X2),X0),X0)))),
+  inference(forward_demodulation,[],[f72,f22])).
+fof(f100,plain,(
+  (! [X0,X1,X2,X3] : (nil != X0 | ~ans0(cons(X3,cons(X1,X2)),X3,cons(X1,X2),opAppend(cons(X1,X2),X0),X0)))),
+  inference(superposition,[],[f21,f75])).
+fof(f116,plain,(
+  (! [X0,X1,X2] : (~ans0(cons(X0,cons(X1,X2)),X0,cons(X1,X2),opAppend(cons(X1,X2),nil),nil)))),
+  inference(equality_resolution,[],[f100])).
+fof(f117,plain,(
+  (! [X0,X1,X2,X3,X4] : (ans0(X0,X1,X2,X3,X4)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f118,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f116,f117])).
+% SZS output end Proof for prop_append_cons.s1
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.002 s
+% Peak memory usage: 8 MB
+% Success in time 0.003 s

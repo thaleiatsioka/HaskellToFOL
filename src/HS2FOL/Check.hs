@@ -27,6 +27,8 @@ data Literal = Literal
   , litShared    :: [(String, [(Name, Type)])]    -- ^ variables occurring more than once: (argument, type) per occurrence
   , litConflicts :: [String]                      -- ^ shared variables used at incompatible types
   , litUnchecked :: [String]                      -- ^ symbols whose type is unknown (e.g. lambdas)
+  , litVarTypes  :: [(String, [Type])]            -- ^ every answer variable: the types of its occurrences
+  , litConflictVars :: [(String, [Type])]         -- ^ the shared variables with incompatible types
   }
 
 data CS = CS
@@ -55,7 +57,8 @@ checkAnswer meta args = evalState run (CS M.empty 0 [] [] [])
           shared = [ (v, os) | v <- vars, let os = occsOf v, length os > 1 ]
           conflicts = [ v ++ " is used at " ++ intercalate " and " (nub [ showType t ++ " (in " ++ a ++ ")" | (a, t) <- os ])
                       | (v, os) <- shared, not (allUnify (map snd os)) ]
-      return (Literal (reverse errs) shared conflicts (nub unk))
+      return (Literal (reverse errs) shared conflicts (nub unk) [ (v, map snd (occsOf v)) | v <- vars ]
+                      [ (v, map snd os) | (v, os) <- shared, not (allUnify (map snd os)) ])
 
     allUnify ts = case ts of
       (t : rest) -> isJustS (foldM (\s u -> unifyIn s t u) M.empty rest)

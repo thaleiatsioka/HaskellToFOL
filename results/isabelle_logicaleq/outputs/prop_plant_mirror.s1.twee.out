@@ -1,0 +1,104 @@
+Here is the input problem:
+  Axiom 1 (plant_1): plant(nil) = twig.
+  Axiom 2 (reverse_1): reverse(nil) = nil.
+  Axiom 3 (mirror_1): mirror(twig) = twig.
+  Axiom 4 (mirror_2): mirror(leaf(X)) = leaf(X).
+  Axiom 5 (leaves_1): leaves(twig) = nil.
+  Axiom 6 (opAnd_2): opAnd(true, X) = X.
+  Axiom 7 (opAnd_1): opAnd(false, X) = false.
+  Axiom 8 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 9 (leaves_2): leaves(leaf(X)) = cons(X, nil).
+  Axiom 10 (prop_plant_mirror): plant(reverse(leaves(X))) = mirror(X).
+  Axiom 11 (plant_2): plant(cons(X, Y)) = branch(leaf(X), plant(Y)).
+  Axiom 12 (leaves_3): leaves(branch(X, Y)) = opAppend(leaves(X), leaves(Y)).
+  Axiom 13 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+  Axiom 14 (injective_leaf): ifeq(leaf(X), leaf(Y), X, Y) = Y.
+  Axiom 15 (mirror_3): mirror(branch(X, Y)) = branch(mirror(Y), mirror(X)).
+  Axiom 16 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 17 (reverse_2): reverse(cons(X, Y)) = opAppend(reverse(Y), cons(X, nil)).
+  Axiom 18 (injective_branch): ifeq(branch(X, Y), branch(Z, W), X, Z) = Z.
+  Axiom 19 (injective_branch_1): ifeq(branch(X, Y), branch(Z, W), Y, W) = W.
+  Axiom 20 (injective_cons): ifeq(cons(X, Y), cons(Z, W), X, Z) = Z.
+  Axiom 21 (injective_cons_1): ifeq(cons(X, Y), cons(Z, W), Y, W) = W.
+  Axiom 22 (reflexivity): equals(X, X) = true.
+  Axiom 23 (distinct_leaf_twig): equals(leaf(X), twig) = false.
+  Axiom 24 (distinct_branch_twig): equals(branch(X, Y), twig) = false.
+  Axiom 25 (distinct_branch_leaf): equals(branch(X, Y), leaf(Z)) = false.
+  Axiom 26 (distinct_cons_nil): equals(cons(X, Y), nil) = false.
+  Goal 1 (distinct_false_true): false = true.
+  Goal 2 (true_equals_false): true = false.
+
+1. plant(nil) -> twig
+2. reverse(nil) -> nil
+3. mirror(twig) -> twig
+4. mirror(leaf(X)) -> leaf(X)
+5. leaves(twig) -> nil
+6. opAnd(true, X) -> X
+7. opAnd(false, X) -> false
+8. opAppend(nil, X) -> X
+9. cons(X, nil) -> leaves(leaf(X))
+10. plant(reverse(leaves(X))) -> mirror(X)
+11. branch(leaf(X), plant(Y)) -> plant(cons(X, Y))
+12. opAppend(leaves(X), leaves(Y)) -> leaves(branch(X, Y))
+13. ifeq(X, X, Y, Z) -> Y
+14. ifeq(leaf(X), leaf(Y), X, Y) -> Y
+15. branch(mirror(X), mirror(Y)) -> mirror(branch(Y, X))
+16. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+17. opAppend(reverse(X), leaves(leaf(Y))) -> reverse(cons(Y, X))
+18. ifeq(branch(X, Y), branch(Z, W), X, Z) -> Z
+19. ifeq(branch(X, Y), branch(Z, W), Y, W) -> W
+20. ifeq(cons(X, Y), cons(Z, W), X, Z) -> Z
+21. ifeq(cons(X, Y), cons(Z, W), Y, W) -> W
+22. equals(X, X) -> true
+23. equals(leaf(X), twig) -> false
+24. equals(branch(X, Y), twig) -> false
+25. equals(branch(X, Y), leaf(Z)) -> false
+26. equals(cons(X, Y), nil) -> false
+27. leaves(branch(twig, X)) -> leaves(X)
+28. reverse(leaves(leaf(X))) -> leaves(leaf(X))
+29. branch(leaf(X), twig) -> plant(leaves(leaf(X)))
+30. leaves(branch(X, twig)) -> opAppend(leaves(X), nil)
+31. branch(twig, mirror(X)) -> mirror(branch(X, twig))
+32. branch(mirror(X), twig) -> mirror(branch(twig, X))
+33. mirror(branch(twig, X)) -> mirror(X)
+34. plant(leaves(leaf(X))) -> leaf(X)
+35. equals(leaves(leaf(X)), nil) -> false
+36. branch(twig, twig) -> twig
+37. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (mirror_1): mirror(twig) = twig.
+Axiom 2 (leaves_1): leaves(twig) = nil.
+Axiom 3 (opAppend_1): opAppend(nil, X) = X.
+Axiom 4 (prop_plant_mirror): plant(reverse(leaves(X))) = mirror(X).
+Axiom 5 (leaves_3): leaves(branch(X, Y)) = opAppend(leaves(X), leaves(Y)).
+Axiom 6 (mirror_3): mirror(branch(X, Y)) = branch(mirror(Y), mirror(X)).
+
+Goal 1 (distinct_branch_twig): branch(X, Y) = twig.
+The goal is true when:
+  X = twig
+  Y = twig
+
+Proof:
+  branch(twig, twig)
+= { by axiom 1 (mirror_1) R->L }
+  branch(twig, mirror(twig))
+= { by axiom 1 (mirror_1) R->L }
+  branch(mirror(twig), mirror(twig))
+= { by axiom 6 (mirror_3) R->L }
+  mirror(branch(twig, twig))
+= { by axiom 4 (prop_plant_mirror) R->L }
+  plant(reverse(leaves(branch(twig, twig))))
+= { by axiom 5 (leaves_3) }
+  plant(reverse(opAppend(leaves(twig), leaves(twig))))
+= { by axiom 2 (leaves_1) }
+  plant(reverse(opAppend(nil, leaves(twig))))
+= { by axiom 3 (opAppend_1) }
+  plant(reverse(leaves(twig)))
+= { by axiom 4 (prop_plant_mirror) }
+  mirror(twig)
+= { by axiom 1 (mirror_1) }
+  twig
+
+RESULT: Theorem (the conjecture is true).

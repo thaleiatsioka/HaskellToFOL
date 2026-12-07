@@ -1,0 +1,113 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=2948107005:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_record_cpoint for (1ds/107Mi)
+% Refutation not found, incomplete strategy
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation not found, incomplete strategy
+% Time elapsed: 0.0000 s
+% Peak memory usage: 8 MB
+% ------------------------------
+% ------------------------------
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+10_2:3_to=lpo:sil=16000:sp=arity:random_seed=661796181:i=114:bd=all:qa=plain:ss=on:sgt=4_1 on prop_record_cpoint for (1ds/114Mi)
+% Time limit reached! 
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Time limit
+% Termination phase: Saturation
+% Time elapsed: 0.100 s
+% Peak memory usage: 9 MB
+% ------------------------------
+% ------------------------------
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% ott+1011_2_sil=4000:lsd=20:rp=on:sac=on:newcnf=on:random_seed=2841652041:i=132:kws=arity:qa=plain:er=filter_1 on prop_record_cpoint for (1ds/132Mi)
+%  found proof, printing to "/tmp/vampire-proof-5403-5409"...
+% SZS answers Tuple [∀X1,X0.[cPoint(cxpos(cPoint(X0,X1,false)),cypos(cPoint(X0,X1,false)),true),cPoint(X0,X1,false)]|_] for prop_record_cpoint
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_record_cpoint
+% SZS output start Proof for prop_record_cpoint
+fof(f1,axiom,(
+  false != true),
+  file('results/isabelle_logicaleq/problems/prop_record_cpoint.p','distinct_false_true')).
+fof(f2,axiom,(
+  ! [X0, X1, X2, X3, X4, X5] : ((cPoint(X0,X1,X2) = cPoint(X3,X4,X5)) => ((X0 = X3) & (X1 = X4) & (X2 = X5)))),
+  file('results/isabelle_logicaleq/problems/prop_record_cpoint.p','injective_cPoint')).
+fof(f3,axiom,(
+  ! [X0, X1, X2] : (cxpos(cPoint(X0,X1,X2)) = X0)),
+  file('results/isabelle_logicaleq/problems/prop_record_cpoint.p','cxpos_1')).
+fof(f4,axiom,(
+  ! [X0, X1, X2] : (cypos(cPoint(X0,X1,X2)) = X1)),
+  file('results/isabelle_logicaleq/problems/prop_record_cpoint.p','cypos_1')).
+fof(f9,conjecture,(
+  ? [X0, X1] : ~ ((cxpos(X0) = cxpos(X1)) => ((cypos(X0) = cypos(X1)) => (X0 = X1)))),
+  file('results/isabelle_logicaleq/problems/prop_record_cpoint.p','prop_record_cpoint')).
+fof(f10,negated_conjecture,(
+  ~ ? [X0, X1] : ~ ((cxpos(X0) = cxpos(X1)) => ((cypos(X0) = cypos(X1)) => (X0 = X1)))),
+  inference(conjecture_negation,[status(cth)],[f9])).
+fof(f11,plain,(
+  ~ ? [X0, X1] : (~ ((cxpos(X0) = cxpos(X1)) => ((cypos(X0) = cypos(X1)) => (X0 = X1))) & ans0(X0,X1))),
+  inference(answer_literal_injection,[],[f10])).
+fof(f12,plain,(
+  ! [X0, X1, X2, X3, X4, X5] : (((X0 = X3) & (X1 = X4) & (X2 = X5)) | (cPoint(X0,X1,X2) != cPoint(X3,X4,X5)))),
+  inference(ennf_transformation,[],[f2])).
+fof(f13,plain,(
+  ! [X0, X1] : ((((X0 = X1) | (cypos(X0) != cypos(X1))) | (cxpos(X0) != cxpos(X1))) | ~ans0(X0,X1))),
+  inference(ennf_transformation,[],[f11])).
+fof(f14,plain,(
+  ! [X0, X1] : ((X0 = X1) | (cypos(X0) != cypos(X1)) | (cxpos(X0) != cxpos(X1)) | ~ans0(X0,X1))),
+  inference(flattening,[],[f13])).
+fof(f15,plain,(
+  false != true),
+  inference(cnf_transformation,[],[f1])).
+fof(f16,plain,(
+  (! [X0,X1,X2,X3,X4,X5] : (cPoint(X0,X1,X2) != cPoint(X3,X4,X5) | X2 = X5))),
+  inference(cnf_transformation,[],[f12])).
+fof(f19,plain,(
+  (! [X0,X1,X2] : (cxpos(cPoint(X0,X1,X2)) = X0))),
+  inference(cnf_transformation,[],[f3])).
+fof(f20,plain,(
+  (! [X0,X1,X2] : (cypos(cPoint(X0,X1,X2)) = X1))),
+  inference(cnf_transformation,[],[f4])).
+fof(f25,plain,(
+  (! [X0,X1] : (cypos(X0) != cypos(X1) | cxpos(X0) != cxpos(X1) | X0 = X1 | ~ans0(X0,X1)))),
+  inference(cnf_transformation,[],[f14])).
+fof(f28,plain,(
+  (! [X0,X1,X2,X3] : (cypos(X3) != X0 | cxpos(cPoint(X1,X0,X2)) != cxpos(X3) | cPoint(X1,X0,X2) = X3 | ~ans0(cPoint(X1,X0,X2),X3)))),
+  inference(superposition,[],[f25,f20])).
+fof(f29,plain,(
+  (! [X0,X1,X2,X3] : (cypos(X3) != X0 | cxpos(X3) != X1 | cPoint(X1,X0,X2) = X3 | ~ans0(cPoint(X1,X0,X2),X3)))),
+  inference(forward_demodulation,[],[f28,f19])).
+fof(f32,plain,(
+  (! [X0,X1,X2] : (cxpos(X0) != X1 | cPoint(X1,cypos(X0),X2) = X0 | ~ans0(cPoint(X1,cypos(X0),X2),X0)))),
+  inference(equality_resolution,[],[f29])).
+fof(f35,plain,(
+  (! [X0,X1] : (cPoint(cxpos(X0),cypos(X0),X1) = X0 | ~ans0(cPoint(cxpos(X0),cypos(X0),X1),X0)))),
+  inference(equality_resolution,[],[f32])).
+fof(f41,plain,(
+  (! [X0,X1,X2,X3,X4] : (cPoint(X2,X3,X4) != X0 | X1 = X4 | ~ans0(cPoint(cxpos(X0),cypos(X0),X1),X0)))),
+  inference(superposition,[],[f16,f35])).
+fof(f45,plain,(
+  (! [X0,X1,X2,X3] : (X0 = X1 | ~ans0(cPoint(cxpos(cPoint(X2,X3,X1)),cypos(cPoint(X2,X3,X1)),X0),cPoint(X2,X3,X1))))),
+  inference(equality_resolution,[],[f41])).
+fof(f158,plain,(
+  (! [X0,X1] : (~ans0(cPoint(cxpos(cPoint(X0,X1,false)),cypos(cPoint(X0,X1,false)),true),cPoint(X0,X1,false))))),
+  inference(extensionality_resolution,[],[f45,f15])).
+fof(f163,plain,(
+  (! [X0,X1] : (ans0(X0,X1)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f164,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f158,f163])).
+% SZS output end Proof for prop_record_cpoint
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.001 s
+% Peak memory usage: 9 MB
+% Success in time 0.107 s

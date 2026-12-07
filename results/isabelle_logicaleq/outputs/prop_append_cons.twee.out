@@ -1,0 +1,80 @@
+Here is the input problem:
+  Axiom 1 (implies_1): implies(false, X) = true.
+  Axiom 2 (implies_2): implies(true, X) = X.
+  Axiom 3 (opAnd_1): opAnd(false, X) = false.
+  Axiom 4 (opAnd_2): opAnd(true, X) = X.
+  Axiom 5 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 6 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+  Axiom 7 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 8 (injective_cons): ifeq(cons(X, Y), cons(Z, W), X, Z) = Z.
+  Axiom 9 (injective_cons_1): ifeq(cons(X, Y), cons(Z, W), Y, W) = W.
+  Axiom 10 (prop_append_cons): ifeq(X, opAppend(Y, Z), ifeq(W, cons(V, Y), opAppend(W, X), cons(V, Z)), cons(V, Z)) = cons(V, Z).
+  Axiom 11 (reflexivity): equals(X, X) = true.
+  Axiom 12 (distinct_cons_nil): equals(cons(X, Y), nil) = false.
+  Goal 1 (distinct_false_true): false = true.
+  Goal 2 (true_equals_false): true = false.
+
+1. implies(false, X) -> true
+2. implies(true, X) -> X
+3. opAnd(false, X) -> false
+4. opAnd(true, X) -> X
+5. opAppend(nil, X) -> X
+6. ifeq(X, X, Y, Z) -> Y
+7. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+8. ifeq(cons(X, Y), cons(Z, W), X, Z) -> Z
+9. ifeq(cons(X, Y), cons(Z, W), Y, W) -> W
+10. ifeq(X, opAppend(Y, Z), ifeq(W, cons(V, Y), opAppend(W, X), cons(V, Z)), cons(V, Z)) -> cons(V, Z)
+11. equals(X, X) -> true
+12. equals(cons(X, Y), nil) -> false
+13. opAppend(cons(X, nil), Y) -> cons(X, Y)
+14. equals(opAppend(cons(X, Y), Z), nil) -> false
+15. opAppend(cons(X, cons(Y, nil)), Z) -> cons(X, cons(Y, Z))
+16. equals(opAppend(opAppend(cons(X, Y), Z), W), nil) -> false
+17. ifeq(opAppend(cons(X, Y), Z), cons(W, V), X, W) -> W
+18. ifeq(opAppend(cons(X, Y), Z), opAppend(cons(W, V), U), X, W) -> W
+19. ifeq(cons(X, Y), opAppend(cons(Z, W), V), X, Z) -> Z
+20. opAppend(cons(X, cons(Y, cons(Z, nil))), W) -> cons(X, cons(Y, cons(Z, W)))
+21. equals(opAppend(opAppend(opAppend(cons(X, Y), Z), W), V), nil) -> false
+22. ifeq(opAppend(cons(X, Y), Z), cons(W, V), opAppend(Y, Z), V) -> V
+23. ifeq(opAppend(cons(X, Y), Z), opAppend(cons(W, V), U), opAppend(Y, Z), opAppend(V, U)) -> opAppend(V, U)
+24. ifeq(cons(X, Y), opAppend(cons(Z, W), V), Y, opAppend(W, V)) -> opAppend(W, V)
+25. ifeq(X, cons(Y, Z), opAppend(X, opAppend(Z, W)), cons(Y, W)) -> cons(Y, W)
+26. opAppend(cons(X, Y), opAppend(Y, Z)) -> cons(X, Z)
+27. ifeq(cons(X, Y), cons(Z, Y), cons(X, W), cons(Z, W)) -> cons(Z, W)
+28. ifeq(opAppend(cons(X, Y), Z), opAppend(cons(W, Y), Z), cons(X, V), cons(W, V)) -> cons(W, V)
+29. ifeq(opAppend(opAppend(cons(X, Y), Z), W), opAppend(opAppend(cons(V, Y), Z), W), cons(X, U), cons(V, U)) -> cons(V, U)
+30. ifeq(cons(X, Y), cons(Z, W), opAppend(V, opAppend(V, Y)), W) -> W
+31. opAppend(X, opAppend(X, Y)) -> Y
+32. equals(X, nil) -> false
+33. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+Axiom 2 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+Axiom 3 (injective_cons_1): ifeq(cons(X, Y), cons(Z, W), Y, W) = W.
+Axiom 4 (prop_append_cons): ifeq(X, opAppend(Y, Z), ifeq(W, cons(V, Y), opAppend(W, X), cons(V, Z)), cons(V, Z)) = cons(V, Z).
+
+Goal 1 (distinct_cons_nil): cons(X, Y) = nil.
+The goal is true when:
+  X = Y
+  Y = opAppend(Z, opAppend(cons(Y, Z), nil))
+
+Proof:
+  cons(Y, opAppend(Z, opAppend(cons(Y, Z), nil)))
+= { by axiom 2 (opAppend_2) R->L }
+  opAppend(cons(Y, Z), opAppend(cons(Y, Z), nil))
+= { by axiom 1 (ifeq_axiom) R->L }
+  ifeq(cons(X, nil), cons(X, nil), opAppend(cons(Y, Z), opAppend(cons(Y, Z), nil)), nil)
+= { by axiom 4 (prop_append_cons) R->L }
+  ifeq(ifeq(opAppend(cons(Y, Z), nil), opAppend(cons(Y, Z), nil), ifeq(cons(X, cons(Y, Z)), cons(X, cons(Y, Z)), opAppend(cons(X, cons(Y, Z)), opAppend(cons(Y, Z), nil)), cons(X, nil)), cons(X, nil)), cons(X, nil), opAppend(cons(Y, Z), opAppend(cons(Y, Z), nil)), nil)
+= { by axiom 1 (ifeq_axiom) }
+  ifeq(ifeq(cons(X, cons(Y, Z)), cons(X, cons(Y, Z)), opAppend(cons(X, cons(Y, Z)), opAppend(cons(Y, Z), nil)), cons(X, nil)), cons(X, nil), opAppend(cons(Y, Z), opAppend(cons(Y, Z), nil)), nil)
+= { by axiom 1 (ifeq_axiom) }
+  ifeq(opAppend(cons(X, cons(Y, Z)), opAppend(cons(Y, Z), nil)), cons(X, nil), opAppend(cons(Y, Z), opAppend(cons(Y, Z), nil)), nil)
+= { by axiom 2 (opAppend_2) }
+  ifeq(cons(X, opAppend(cons(Y, Z), opAppend(cons(Y, Z), nil))), cons(X, nil), opAppend(cons(Y, Z), opAppend(cons(Y, Z), nil)), nil)
+= { by axiom 3 (injective_cons_1) }
+  nil
+
+RESULT: Theorem (the conjecture is true).

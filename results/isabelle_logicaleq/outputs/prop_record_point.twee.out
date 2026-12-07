@@ -1,0 +1,51 @@
+Here is the input problem:
+  Axiom 1 (implies_1): implies(false, X) = true.
+  Axiom 2 (implies_2): implies(true, X) = X.
+  Axiom 3 (opAnd_1): opAnd(false, X) = false.
+  Axiom 4 (opAnd_2): opAnd(true, X) = X.
+  Axiom 5 (xpos_1): xpos(point(X, Y)) = X.
+  Axiom 6 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+  Axiom 7 (prop_record_point): ifeq(xpos(X), xpos(Y), X, Y) = Y.
+  Axiom 8 (injective_point): ifeq(point(X, Y), point(Z, W), X, Z) = Z.
+  Axiom 9 (injective_point_1): ifeq(point(X, Y), point(Z, W), Y, W) = W.
+  Goal 1 (distinct_false_true): false = true.
+
+1. implies(false, X) -> true
+2. implies(true, X) -> X
+3. opAnd(false, X) -> false
+4. opAnd(true, X) -> X
+5. xpos(point(X, Y)) -> X
+6. ifeq(X, X, Y, Z) -> Y
+7. ifeq(xpos(X), xpos(Y), X, Y) -> Y
+8. ifeq(point(X, Y), point(Z, W), X, Z) -> Z
+9. ifeq(point(X, Y), point(Z, W), Y, W) -> W
+10. ifeq(X, xpos(Y), point(X, Z), Y) -> Y
+11. point(xpos(X), Y) -> X
+12. point(X, Y) ~> point(X, ?)
+13. ifeq(point(X, ?), point(Y, ?), Z, W) -> W
+14. X ~> ?
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (xpos_1): xpos(point(X, Y)) = X.
+Axiom 2 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+Axiom 3 (prop_record_point): ifeq(xpos(X), xpos(Y), X, Y) = Y.
+Axiom 4 (injective_point_1): ifeq(point(X, Y), point(Z, W), Y, W) = W.
+
+Goal 1 (distinct_false_true): false = true.
+Proof:
+  false
+= { by axiom 4 (injective_point_1) R->L }
+  ifeq(point(X, true), point(X, false), true, false)
+= { by axiom 3 (prop_record_point) R->L }
+  ifeq(point(X, true), ifeq(xpos(point(xpos(point(X, false)), true)), xpos(point(X, false)), point(xpos(point(X, false)), true), point(X, false)), true, false)
+= { by axiom 1 (xpos_1) }
+  ifeq(point(X, true), ifeq(xpos(point(X, false)), xpos(point(X, false)), point(xpos(point(X, false)), true), point(X, false)), true, false)
+= { by axiom 2 (ifeq_axiom) }
+  ifeq(point(X, true), point(xpos(point(X, false)), true), true, false)
+= { by axiom 1 (xpos_1) }
+  ifeq(point(X, true), point(X, true), true, false)
+= { by axiom 2 (ifeq_axiom) }
+  true
+
+RESULT: Theorem (the conjecture is true).

@@ -1,0 +1,137 @@
+Here is the input problem:
+  Axiom 1 (opAnd_2): opAnd(true, X) = X.
+  Axiom 2 (opAnd_1): opAnd(false, X) = false.
+  Axiom 3 (map_1): map(X, nil) = nil.
+  Axiom 4 (suc_pa0_1): app(suc_pa0, X) = suc(X).
+  Axiom 5 (fn_id_1): app(fn_id, X) = X.
+  Axiom 6 (fn_const_1): app(fn_const(X), Y) = X.
+  Axiom 7 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+  Axiom 8 (injective_suc): ifeq(suc(X), suc(Y), X, Y) = Y.
+  Axiom 9 (prop_map_comp_wrong): map(X, map(Y, Z)) = map(opCompose_pa2(Y, X), Z).
+  Axiom 10 (opCompose_1): opCompose(X, Y, Z) = app(X, app(Y, Z)).
+  Axiom 11 (fn_case_Nat_1): app(fn_case_Nat(X, Y), zero) = X.
+  Axiom 12 (fn_case_Nat_2): app(fn_case_Nat(X, Y), suc(Z)) = app(Y, Z).
+  Axiom 13 (opCompose_pa2_1): app(opCompose_pa2(X, Y), Z) = opCompose(X, Y, Z).
+  Axiom 14 (map_2): map(X, cons(Y, Z)) = cons(app(X, Y), map(X, Z)).
+  Axiom 15 (injective_cons): ifeq(cons(X, Y), cons(Z, W), X, Z) = Z.
+  Axiom 16 (injective_cons_1): ifeq(cons(X, Y), cons(Z, W), Y, W) = W.
+  Axiom 17 (reflexivity): equals(X, X) = true.
+  Axiom 18 (distinct_suc_zero): equals(suc(X), zero) = false.
+  Axiom 19 (distinct_cons_nil): equals(cons(X, Y), nil) = false.
+  Goal 1 (distinct_false_true): false = true.
+  Goal 2 (true_equals_false): true = false.
+
+1. opAnd(true, X) -> X
+2. opAnd(false, X) -> false
+3. map(X, nil) -> nil
+4. app(suc_pa0, X) -> suc(X)
+5. app(fn_id, X) -> X
+6. app(fn_const(X), Y) -> X
+7. ifeq(X, X, Y, Z) -> Y
+8. ifeq(suc(X), suc(Y), X, Y) -> Y
+9. map(opCompose_pa2(X, Y), Z) -> map(Y, map(X, Z))
+10. app(X, app(Y, Z)) -> opCompose(X, Y, Z)
+11. app(fn_case_Nat(X, Y), zero) -> X
+12. app(fn_case_Nat(X, Y), suc(Z)) -> app(Y, Z)
+13. app(opCompose_pa2(X, Y), Z) -> opCompose(X, Y, Z)
+14. cons(app(X, Y), map(X, Z)) -> map(X, cons(Y, Z))
+15. ifeq(cons(X, Y), cons(Z, W), X, Z) -> Z
+16. ifeq(cons(X, Y), cons(Z, W), Y, W) -> W
+17. equals(X, X) -> true
+18. equals(suc(X), zero) -> false
+19. equals(cons(X, Y), nil) -> false
+20. opCompose(fn_id, X, Y) -> app(X, Y)
+21. opCompose(X, fn_id, Y) -> app(X, Y)
+22. opCompose(suc_pa0, X, Y) -> suc(app(X, Y))
+23. opCompose(X, suc_pa0, Y) -> app(X, suc(Y))
+24. opCompose(fn_const(X), Y, Z) -> X
+25. opCompose(X, fn_const(Y), Z) -> app(X, Y)
+26. cons(app(X, Y), nil) -> map(X, cons(Y, nil))
+27. cons(X, map(fn_id, Y)) -> map(fn_id, cons(X, Y))
+28. map(fn_id, cons(X, nil)) -> cons(X, nil)
+29. opCompose(X, fn_case_Nat(Y, Z), zero) -> app(X, Y)
+30. map(suc_pa0, cons(X, nil)) -> cons(suc(X), nil)
+31. app(X, opCompose(Y, Z, W)) -> opCompose(X, Y, app(Z, W))
+32. opCompose(opCompose_pa2(X, Y), Z, W) -> opCompose(X, Y, app(Z, W))
+33. opCompose(X, opCompose_pa2(Y, Z), W) -> opCompose(X, Y, app(Z, W))
+34. equals(map(X, cons(Y, Z)), nil) -> false
+35. cons(suc(X), map(suc_pa0, Y)) -> map(suc_pa0, cons(X, Y))
+36. map(fn_const(X), cons(Y, nil)) -> cons(X, nil)
+37. cons(X, map(fn_const(X), Y)) -> map(fn_const(X), cons(?, Y))
+38. map(fn_const(X), cons(Y, Z)) ~> map(fn_const(X), cons(?, Z))
+39. opCompose(X, fn_case_Nat(Y, Z), suc(W)) -> opCompose(X, Z, W)
+40. map(fn_case_Nat(X, Y), cons(zero, nil)) -> cons(X, nil)
+41. cons(X, map(fn_case_Nat(X, Y), Z)) -> map(fn_case_Nat(X, Y), cons(zero, Z))
+42. map(X, map(Y, cons(Z, nil))) -> cons(opCompose(X, Y, Z), nil)
+43. cons(opCompose(X, Y, Z), nil) <-> cons(opCompose(Y, X, Z), nil)
+44. map(X, cons(Y, nil)) -> cons(Y, nil)
+45. cons(X, nil) ~> cons(?, nil)
+46. ifeq(cons(?, nil), cons(X, Y), Z, X) -> X
+47. X ~> ?
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (map_1): map(X, nil) = nil.
+Axiom 2 (fn_const_1): app(fn_const(X), Y) = X.
+Axiom 3 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+Axiom 4 (prop_map_comp_wrong): map(X, map(Y, Z)) = map(opCompose_pa2(Y, X), Z).
+Axiom 5 (opCompose_1): opCompose(X, Y, Z) = app(X, app(Y, Z)).
+Axiom 6 (opCompose_pa2_1): app(opCompose_pa2(X, Y), Z) = opCompose(X, Y, Z).
+Axiom 7 (map_2): map(X, cons(Y, Z)) = cons(app(X, Y), map(X, Z)).
+Axiom 8 (injective_cons): ifeq(cons(X, Y), cons(Z, W), X, Z) = Z.
+
+Lemma 9: cons(app(X, Y), nil) = map(X, cons(Y, nil)).
+Proof:
+  cons(app(X, Y), nil)
+= { by axiom 1 (map_1) R->L }
+  cons(app(X, Y), map(X, nil))
+= { by axiom 7 (map_2) R->L }
+  map(X, cons(Y, nil))
+
+Lemma 10: cons(Y, nil) = cons(X, nil).
+Proof:
+  cons(Y, nil)
+= { by axiom 2 (fn_const_1) R->L }
+  cons(app(fn_const(Y), app(fn_const(X), Z)), nil)
+= { by lemma 9 }
+  map(fn_const(Y), cons(app(fn_const(X), Z), nil))
+= { by lemma 9 }
+  map(fn_const(Y), map(fn_const(X), cons(Z, nil)))
+= { by axiom 4 (prop_map_comp_wrong) }
+  map(opCompose_pa2(fn_const(X), fn_const(Y)), cons(Z, nil))
+= { by lemma 9 R->L }
+  cons(app(opCompose_pa2(fn_const(X), fn_const(Y)), Z), nil)
+= { by axiom 6 (opCompose_pa2_1) }
+  cons(opCompose(fn_const(X), fn_const(Y), Z), nil)
+= { by axiom 5 (opCompose_1) }
+  cons(app(fn_const(X), app(fn_const(Y), Z)), nil)
+= { by axiom 2 (fn_const_1) }
+  cons(app(fn_const(X), Y), nil)
+= { by axiom 2 (fn_const_1) }
+  cons(X, nil)
+
+Lemma 11: X = Y.
+Proof:
+  X
+= { by axiom 8 (injective_cons) R->L }
+  ifeq(cons(Y, nil), cons(X, nil), Y, X)
+= { by lemma 10 R->L }
+  ifeq(cons(Z, nil), cons(X, nil), Y, X)
+= { by lemma 10 R->L }
+  ifeq(cons(Z, nil), cons(Z, nil), Y, X)
+= { by axiom 3 (ifeq_axiom) }
+  Y
+
+Goal 1 (true_equals_false): true = false.
+Proof:
+  true
+= { by lemma 11 R->L }
+  false
+
+Goal 2 (distinct_false_true): false = true.
+Proof:
+  false
+= { by lemma 11 R->L }
+  true
+
+RESULT: Theorem (the conjecture is true).

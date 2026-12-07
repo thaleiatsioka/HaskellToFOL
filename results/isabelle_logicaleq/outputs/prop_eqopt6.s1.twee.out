@@ -1,0 +1,83 @@
+Here is the input problem:
+  Axiom 1 (opAnd_2): opAnd(true, X) = X.
+  Axiom 2 (opAnd_1): opAnd(false, X) = false.
+  Axiom 3 (implies_2): implies(true, X) = X.
+  Axiom 4 (implies_1): implies(false, X) = true.
+  Axiom 5 (cons_pa0_1): app(cons_pa0, X) = cons_pa1(X).
+  Axiom 6 (fn_const_1): app(fn_const(X), Y) = X.
+  Axiom 7 (cons_pa1_1): app(cons_pa1(X), Y) = cons(X, Y).
+  Axiom 8 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+  Axiom 9 (injective_suc): ifeq(suc(X), suc(Y), X, Y) = Y.
+  Axiom 10 (fn_case_Nat_1): app(fn_case_Nat(X, Y), zero) = X.
+  Axiom 11 (fn_case_Nat_2): app(fn_case_Nat(X, Y), suc(Z)) = app(Y, Z).
+  Axiom 12 (injective_cons): ifeq(cons(X, Y), cons(Z, W), X, Z) = Z.
+  Axiom 13 (injective_cons_1): ifeq(cons(X, Y), cons(Z, W), Y, W) = W.
+  Axiom 14 (prop_eqopt6): ifeq(app(X, Y), cons(Z, cons(Z, W)), Z, zero) = zero.
+  Axiom 15 (prop_eqopt6_1): ifeq(app(X, Y), cons(Z, cons(Z, W)), W, nil) = nil.
+  Axiom 16 (reflexivity): equals(X, X) = true.
+  Axiom 17 (distinct_suc_zero): equals(suc(X), zero) = false.
+  Axiom 18 (distinct_cons_nil): equals(cons(X, Y), nil) = false.
+  Goal 1 (distinct_false_true): false = true.
+  Goal 2 (true_equals_false): true = false.
+
+1. opAnd(true, X) -> X
+2. opAnd(false, X) -> false
+3. implies(true, X) -> X
+4. implies(false, X) -> true
+5. app(cons_pa0, X) -> cons_pa1(X)
+6. app(fn_const(X), Y) -> X
+7. app(cons_pa1(X), Y) -> cons(X, Y)
+8. ifeq(X, X, Y, Z) -> Y
+9. ifeq(suc(X), suc(Y), X, Y) -> Y
+10. app(fn_case_Nat(X, Y), zero) -> X
+11. app(fn_case_Nat(X, Y), suc(Z)) -> app(Y, Z)
+12. ifeq(cons(X, Y), cons(Z, W), X, Z) -> Z
+13. ifeq(cons(X, Y), cons(Z, W), Y, W) -> W
+14. ifeq(app(X, Y), cons(Z, cons(Z, W)), Z, zero) -> zero
+15. ifeq(app(X, Y), cons(Z, cons(Z, W)), W, nil) -> nil
+16. equals(X, X) -> true
+17. equals(suc(X), zero) -> false
+18. equals(cons(X, Y), nil) -> false
+19. ifeq(cons(X, Y), cons(Z, cons(Z, W)), Z, zero) -> zero
+20. zero -> ?
+21. X ~> ?
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (cons_pa1_1): app(cons_pa1(X), Y) = cons(X, Y).
+Axiom 2 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+Axiom 3 (prop_eqopt6): ifeq(app(X, Y), cons(Z, cons(Z, W)), Z, zero) = zero.
+
+Lemma 4: ifeq(cons(X, Y), cons(Z, cons(Z, W)), Z, zero) = zero.
+Proof:
+  ifeq(cons(X, Y), cons(Z, cons(Z, W)), Z, zero)
+= { by axiom 1 (cons_pa1_1) R->L }
+  ifeq(app(cons_pa1(X), Y), cons(Z, cons(Z, W)), Z, zero)
+= { by axiom 3 (prop_eqopt6) }
+  zero
+
+Lemma 5: Y = X.
+Proof:
+  Y
+= { by axiom 2 (ifeq_axiom) R->L }
+  ifeq(cons(Y, cons(Y, W)), cons(Y, cons(Y, W)), Y, zero)
+= { by lemma 4 }
+  zero
+= { by lemma 4 R->L }
+  ifeq(cons(X, cons(X, Z)), cons(X, cons(X, Z)), X, zero)
+= { by axiom 2 (ifeq_axiom) }
+  X
+
+Goal 1 (true_equals_false): true = false.
+Proof:
+  true
+= { by lemma 5 }
+  false
+
+Goal 2 (distinct_false_true): false = true.
+Proof:
+  false
+= { by lemma 5 }
+  true
+
+RESULT: Theorem (the conjecture is true).

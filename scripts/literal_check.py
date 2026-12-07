@@ -43,6 +43,8 @@ for r in R:
         "type_errors": re.findall(r"^HS2FOL-TYPE-ERROR: (.*)$", c, re.M),
         "shared": re.findall(r"^HS2FOL-SHARED: (.*)$", c, re.M),
         "shared_conflicts": re.findall(r"^HS2FOL-SHARED-CONFLICT: (.*)$", c, re.M),
+        "shared_across_types": re.findall(r"^HS2FOL-SHARED-ACROSS-TYPES: (.*)$", c, re.M),
+        "alternatives": r.get("alternatives", 1),
         "unchecked": re.findall(r"^HS2FOL-UNCHECKED: (.*)$", c, re.M),
         "repaired": r.get("counterexample"),
         "verified": r.get("verified"),
@@ -51,7 +53,8 @@ for r in R:
 json.dump(out, open(os.path.join(rdir, "literal.json"), "w"), indent=1)
 n = len(out)
 print("answers %d, literally ill-typed %d (type errors %d, shared-variable conflicts %d), "
-      "shared variables %d, unchecked symbols %d, verified after repair %d" % (
+      "shared variables %d (across arguments of different types %d), unchecked symbols %d, verified after repair %d" % (
           n, sum(x["literal"] == "ILL-TYPED" for x in out), sum(bool(x["type_errors"]) for x in out),
           sum(bool(x["shared_conflicts"]) for x in out), sum(bool(x["shared"]) for x in out),
+          sum(bool(x["shared_across_types"]) for x in out),
           sum(bool(x["unchecked"]) for x in out), sum(x["verified"] == "VERIFIED" for x in out)))

@@ -1,0 +1,288 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=2050631378:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_transpose_transpose for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-4431-4433"...
+% SZS answers Tuple [∀X0.([cons(cons(X0,nil),nil),zero]|[cons(nil,cons(cons(X0,nil),nil)),zero])|_] for prop_transpose_transpose
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_transpose_transpose
+% SZS output start Proof for prop_transpose_transpose
+fof(f1,axiom,(
+  ! [X0, X1] : (cons(X0,X1) != nil)),
+  file('results/isabelle_logicaleq/problems/prop_transpose_transpose.p','distinct_cons_nil')).
+fof(f7,axiom,(
+  ! [X0, X1, X2] : (filter_case1(X0,X1,X2,false) = filter(X0,X1))),
+  file('results/isabelle_logicaleq/problems/prop_transpose_transpose.p','filter_2')).
+fof(f9,axiom,(
+  ! [X0, X1, X2] : (filter(X0,cons(X1,X2)) = filter_case1(X0,X2,X1,app(X0,X1)))),
+  file('results/isabelle_logicaleq/problems/prop_transpose_transpose.p','filter_4')).
+fof(f12,axiom,(
+  length(nil) = zero),
+  file('results/isabelle_logicaleq/problems/prop_transpose_transpose.p','length_1')).
+fof(f13,axiom,(
+  ! [X0, X1] : (length(cons(X0,X1)) = suc(length(X1)))),
+  file('results/isabelle_logicaleq/problems/prop_transpose_transpose.p','length_2')).
+fof(f14,axiom,(
+  ltNat(zero,zero) = false),
+  file('results/isabelle_logicaleq/problems/prop_transpose_transpose.p','ltNat_1')).
+fof(f15,axiom,(
+  ! [X0] : (ltNat(zero,suc(X0)) = true)),
+  file('results/isabelle_logicaleq/problems/prop_transpose_transpose.p','ltNat_2')).
+fof(f24,axiom,(
+  ! [X0] : (concatMap(X0,nil) = nil)),
+  file('results/isabelle_logicaleq/problems/prop_transpose_transpose.p','concatMap_1')).
+fof(f26,axiom,(
+  ! [X0, X1] : (opIndex(cons(X0,X1),zero) = X0)),
+  file('results/isabelle_logicaleq/problems/prop_transpose_transpose.p','opIndex_1')).
+fof(f28,axiom,(
+  transpose(nil) = nil),
+  file('results/isabelle_logicaleq/problems/prop_transpose_transpose.p','transpose_1')).
+fof(f29,axiom,(
+  ! [X0] : (transpose(cons(nil,X0)) = transpose(X0))),
+  file('results/isabelle_logicaleq/problems/prop_transpose_transpose.p','transpose_2')).
+fof(f34,axiom,(
+  ! [X0, X1, X2] : (transpose(cons(cons(X0,X1),X2)) = cons(cons(X0,concatMap(lam3,X2)),transpose(cons(X1,concatMap(lam4,X2)))))),
+  file('results/isabelle_logicaleq/problems/prop_transpose_transpose.p','transpose_3')).
+fof(f35,axiom,(
+  ! [X0, X1] : (app(lam1(X0),X1) = opIndex(X1,X0))),
+  file('results/isabelle_logicaleq/problems/prop_transpose_transpose.p','lam1_1')).
+fof(f36,axiom,(
+  ! [X0, X1] : (app(lam2(X0),X1) = ltNat(X0,length(X1)))),
+  file('results/isabelle_logicaleq/problems/prop_transpose_transpose.p','lam2_1')).
+fof(f37,conjecture,(
+  ? [X0, X1] : ~ ((ltNat(X1,length(transpose(transpose(X0)))) = true) => (opIndex(X0,X1) = map(lam1(X1),filter(lam2(X1),X0))))),
+  file('results/isabelle_logicaleq/problems/prop_transpose_transpose.p','prop_transpose_transpose')).
+fof(f38,negated_conjecture,(
+  ~ ? [X0, X1] : ~ ((ltNat(X1,length(transpose(transpose(X0)))) = true) => (opIndex(X0,X1) = map(lam1(X1),filter(lam2(X1),X0))))),
+  inference(conjecture_negation,[status(cth)],[f37])).
+fof(f39,plain,(
+  ~ ? [X0, X1] : (~ ((ltNat(X1,length(transpose(transpose(X0)))) = true) => (opIndex(X0,X1) = map(lam1(X1),filter(lam2(X1),X0)))) & ans0(X0,X1))),
+  inference(answer_literal_injection,[],[f38])).
+fof(f42,plain,(
+  ! [X0, X1] : (((opIndex(X0,X1) = map(lam1(X1),filter(lam2(X1),X0))) | (true != ltNat(X1,length(transpose(transpose(X0)))))) | ~ans0(X0,X1))),
+  inference(ennf_transformation,[],[f39])).
+fof(f43,plain,(
+  ! [X0, X1] : ((opIndex(X0,X1) = map(lam1(X1),filter(lam2(X1),X0))) | (true != ltNat(X1,length(transpose(transpose(X0))))) | ~ans0(X0,X1))),
+  inference(flattening,[],[f42])).
+fof(f44,plain,(
+  (! [X0,X1] : (cons(X0,X1) != nil))),
+  inference(cnf_transformation,[],[f1])).
+fof(f51,plain,(
+  (! [X0,X1,X2] : (filter_case1(X0,X1,X2,false) = filter(X0,X1)))),
+  inference(cnf_transformation,[],[f7])).
+fof(f53,plain,(
+  (! [X0,X1,X2] : (filter(X0,cons(X1,X2)) = filter_case1(X0,X2,X1,app(X0,X1))))),
+  inference(cnf_transformation,[],[f9])).
+fof(f56,plain,(
+  zero = length(nil)),
+  inference(cnf_transformation,[],[f12])).
+fof(f57,plain,(
+  (! [X0,X1] : (length(cons(X0,X1)) = suc(length(X1))))),
+  inference(cnf_transformation,[],[f13])).
+fof(f58,plain,(
+  false = ltNat(zero,zero)),
+  inference(cnf_transformation,[],[f14])).
+fof(f59,plain,(
+  (! [X0] : (true = ltNat(zero,suc(X0))))),
+  inference(cnf_transformation,[],[f15])).
+fof(f68,plain,(
+  (! [X0] : (nil = concatMap(X0,nil)))),
+  inference(cnf_transformation,[],[f24])).
+fof(f70,plain,(
+  (! [X0,X1] : (opIndex(cons(X0,X1),zero) = X0))),
+  inference(cnf_transformation,[],[f26])).
+fof(f72,plain,(
+  nil = transpose(nil)),
+  inference(cnf_transformation,[],[f28])).
+fof(f73,plain,(
+  (! [X0] : (transpose(cons(nil,X0)) = transpose(X0)))),
+  inference(cnf_transformation,[],[f29])).
+fof(f78,plain,(
+  (! [X0,X1,X2] : (transpose(cons(cons(X0,X1),X2)) = cons(cons(X0,concatMap(lam3,X2)),transpose(cons(X1,concatMap(lam4,X2))))))),
+  inference(cnf_transformation,[],[f34])).
+fof(f79,plain,(
+  (! [X0,X1] : (app(lam1(X0),X1) = opIndex(X1,X0)))),
+  inference(cnf_transformation,[],[f35])).
+fof(f80,plain,(
+  (! [X0,X1] : (app(lam2(X0),X1) = ltNat(X0,length(X1))))),
+  inference(cnf_transformation,[],[f36])).
+fof(f81,plain,(
+  (! [X0,X1] : (opIndex(X0,X1) = map(lam1(X1),filter(lam2(X1),X0)) | true != ltNat(X1,length(transpose(transpose(X0)))) | ~ans0(X0,X1)))),
+  inference(cnf_transformation,[],[f43])).
+fof(f82,plain,(
+  (! [X0,X1] : (app(lam1(zero),cons(X0,X1)) = X0))),
+  inference(definition_unfolding,[],[f70,f79])).
+fof(f84,plain,(
+  (! [X0,X1] : (map(lam1(X1),filter(lam2(X1),X0)) = app(lam1(X1),X0) | true != ltNat(X1,length(transpose(transpose(X0)))) | ~ans0(X0,X1)))),
+  inference(definition_unfolding,[],[f81,f79])).
+fof(f85,definition,(
+  (! [X0,X1] : (sF1(X1,X0) = filter(lam2(X1),X0)))),
+  introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
+fof(f86,plain,(
+  (! [X0,X1] : (filter(lam2(X1),X0) = sF1(X1,X0)))),
+  inference(reorient_equations,[],[f85])).
+fof(f87,definition,(
+  (! [X0,X1] : (sF2(X1,X0) = map(lam1(X1),sF1(X1,X0))))),
+  introduced(definition,[new_symbols(definition,[sF2])],[function_definition])).
+fof(f88,plain,(
+  (! [X0,X1] : (map(lam1(X1),sF1(X1,X0)) = sF2(X1,X0)))),
+  inference(reorient_equations,[],[f87])).
+fof(f89,definition,(
+  (! [X0,X1] : (sF3(X1,X0) = app(lam1(X1),X0)))),
+  introduced(definition,[new_symbols(definition,[sF3])],[function_definition])).
+fof(f90,plain,(
+  (! [X0,X1] : (app(lam1(X1),X0) = sF3(X1,X0)))),
+  inference(reorient_equations,[],[f89])).
+fof(f91,definition,(
+  (! [X0] : (sF4(X0) = transpose(transpose(X0))))),
+  introduced(definition,[new_symbols(definition,[sF4])],[function_definition])).
+fof(f92,plain,(
+  (! [X0] : (transpose(transpose(X0)) = sF4(X0)))),
+  inference(reorient_equations,[],[f91])).
+fof(f93,definition,(
+  (! [X0] : (sF5(X0) = length(sF4(X0))))),
+  introduced(definition,[new_symbols(definition,[sF5])],[function_definition])).
+fof(f94,plain,(
+  (! [X0] : (length(sF4(X0)) = sF5(X0)))),
+  inference(reorient_equations,[],[f93])).
+fof(f95,definition,(
+  (! [X0,X1] : (sF6(X1,X0) = ltNat(X1,sF5(X0))))),
+  introduced(definition,[new_symbols(definition,[sF6])],[function_definition])).
+fof(f96,plain,(
+  (! [X0,X1] : (ltNat(X1,sF5(X0)) = sF6(X1,X0)))),
+  inference(reorient_equations,[],[f95])).
+fof(f97,plain,(
+  (! [X0,X1] : (true != sF6(X1,X0) | sF2(X1,X0) = sF3(X1,X0) | ~ans0(X0,X1)))),
+  inference(definition_folding,[],[f84,f96,f94,f92,f90,f88,f86])).
+fof(f103,plain,(
+  (! [X0] : (transpose(transpose(X0)) = sF4(cons(nil,X0))))),
+  inference(superposition,[],[f92,f73])).
+fof(f104,plain,(
+  (! [X0] : (sF4(X0) = sF4(cons(nil,X0))))),
+  inference(forward_demodulation,[],[f103,f92])).
+fof(f112,plain,(
+  (! [X0] : (length(sF4(X0)) = sF5(cons(nil,X0))))),
+  inference(superposition,[],[f94,f104])).
+fof(f113,plain,(
+  (! [X0] : (sF5(X0) = sF5(cons(nil,X0))))),
+  inference(forward_demodulation,[],[f112,f94])).
+fof(f118,plain,(
+  (! [X0,X1] : (sF3(zero,cons(X0,X1)) = X0))),
+  inference(superposition,[],[f82,f90])).
+fof(f120,plain,(
+  (! [X0,X1] : (ltNat(X1,sF5(X0)) = sF6(X1,cons(nil,X0))))),
+  inference(superposition,[],[f96,f113])).
+fof(f121,plain,(
+  (! [X0,X1] : (sF6(X1,X0) = sF6(X1,cons(nil,X0))))),
+  inference(forward_demodulation,[],[f120,f96])).
+fof(f131,plain,(
+  (! [X0,X1,X2] : (app(lam2(X1),cons(X2,X0)) = ltNat(X1,suc(length(X0)))))),
+  inference(superposition,[],[f80,f57])).
+fof(f132,plain,(
+  (! [X0] : (ltNat(X0,zero) = app(lam2(X0),nil)))),
+  inference(superposition,[],[f80,f56])).
+fof(f134,plain,(
+  (! [X0,X1] : (ltNat(X1,sF5(X0)) = app(lam2(X1),sF4(X0))))),
+  inference(superposition,[],[f80,f94])).
+fof(f135,plain,(
+  (! [X0,X1] : (sF6(X1,X0) = app(lam2(X1),sF4(X0))))),
+  inference(forward_demodulation,[],[f134,f96])).
+fof(f142,plain,(
+  (! [X0,X1] : (true != sF6(X0,X1) | sF2(X0,cons(nil,X1)) = sF3(X0,cons(nil,X1)) | ~ans0(cons(nil,X1),X0)))),
+  inference(superposition,[],[f97,f121])).
+fof(f243,plain,(
+  (! [X0,X1] : (filter(lam2(X0),cons(nil,X1)) = filter_case1(lam2(X0),X1,nil,ltNat(X0,zero))))),
+  inference(superposition,[],[f53,f132])).
+fof(f248,plain,(
+  (! [X0,X1] : (filter_case1(lam2(X0),X1,nil,ltNat(X0,zero)) = sF1(X0,cons(nil,X1))))),
+  inference(forward_demodulation,[],[f243,f86])).
+fof(f445,plain,(
+  (! [X0] : (sF1(zero,cons(nil,X0)) = filter_case1(lam2(zero),X0,nil,false)))),
+  inference(superposition,[],[f248,f58])).
+fof(f448,plain,(
+  (! [X0] : (sF1(zero,cons(nil,X0)) = filter(lam2(zero),X0)))),
+  inference(forward_demodulation,[],[f445,f51])).
+fof(f450,plain,(
+  (! [X0] : (sF1(zero,cons(nil,X0)) = sF1(zero,X0)))),
+  inference(forward_demodulation,[],[f448,f86])).
+fof(f451,plain,(
+  (! [X0] : (sF2(zero,cons(nil,X0)) = map(lam1(zero),sF1(zero,X0))))),
+  inference(superposition,[],[f88,f450])).
+fof(f452,plain,(
+  (! [X0] : (sF2(zero,cons(nil,X0)) = sF2(zero,X0)))),
+  inference(forward_demodulation,[],[f451,f88])).
+fof(f473,plain,(
+  (! [X0,X1] : (transpose(cons(cons(X0,X1),nil)) = cons(cons(X0,concatMap(lam3,nil)),transpose(cons(X1,nil)))))),
+  inference(superposition,[],[f78,f68])).
+fof(f508,plain,(
+  (! [X0,X1] : (transpose(cons(cons(X0,X1),nil)) = cons(cons(X0,nil),transpose(cons(X1,nil)))))),
+  inference(forward_demodulation,[],[f473,f68])).
+fof(f1683,plain,(
+  (! [X0] : (transpose(cons(cons(X0,nil),nil)) = cons(cons(X0,nil),transpose(nil))))),
+  inference(superposition,[],[f508,f73])).
+fof(f2093,plain,(
+  (! [X0] : (cons(cons(X0,nil),nil) = transpose(cons(cons(X0,nil),nil))))),
+  inference(forward_demodulation,[],[f1683,f72])).
+fof(f2242,plain,(
+  (! [X0] : (transpose(cons(cons(X0,nil),nil)) = sF4(cons(cons(X0,nil),nil))))),
+  inference(superposition,[],[f92,f2093])).
+fof(f2243,plain,(
+  (! [X0] : (cons(cons(X0,nil),nil) = sF4(cons(cons(X0,nil),nil))))),
+  inference(forward_demodulation,[],[f2242,f2093])).
+fof(f2327,plain,(
+  (! [X0,X1] : (sF6(X1,cons(cons(X0,nil),nil)) = app(lam2(X1),cons(cons(X0,nil),nil))))),
+  inference(superposition,[],[f135,f2243])).
+fof(f2332,plain,(
+  (! [X0,X1] : (sF6(X1,cons(cons(X0,nil),nil)) = ltNat(X1,suc(length(nil)))))),
+  inference(forward_demodulation,[],[f2327,f131])).
+fof(f2337,plain,(
+  (! [X0,X1] : (sF6(X1,cons(cons(X0,nil),nil)) = ltNat(X1,suc(zero))))),
+  inference(forward_demodulation,[],[f2332,f56])).
+fof(f2347,plain,(
+  (! [X0,X1] : (true != ltNat(X0,suc(zero)) | sF2(X0,cons(cons(X1,nil),nil)) = sF3(X0,cons(cons(X1,nil),nil)) | ~ans0(cons(cons(X1,nil),nil),X0)))),
+  inference(superposition,[],[f97,f2337])).
+fof(f2348,plain,(
+  (! [X0,X1] : (true != ltNat(X0,suc(zero)) | sF2(X0,cons(nil,cons(cons(X1,nil),nil))) = sF3(X0,cons(nil,cons(cons(X1,nil),nil))) | ~ans0(cons(nil,cons(cons(X1,nil),nil)),X0)))),
+  inference(superposition,[],[f142,f2337])).
+fof(f2370,plain,(
+  (! [X0] : (true != true | sF3(zero,cons(cons(X0,nil),nil)) = sF2(zero,cons(cons(X0,nil),nil)) | ~ans0(cons(cons(X0,nil),nil),zero)))),
+  inference(superposition,[],[f2347,f59])).
+fof(f2372,plain,(
+  (! [X0] : (sF3(zero,cons(cons(X0,nil),nil)) = sF2(zero,cons(cons(X0,nil),nil)) | ~ans0(cons(cons(X0,nil),nil),zero)))),
+  inference(trivial_inequality_removal,[],[f2370])).
+fof(f2374,plain,(
+  (! [X0] : (cons(X0,nil) = sF2(zero,cons(cons(X0,nil),nil)) | ~ans0(cons(cons(X0,nil),nil),zero)))),
+  inference(forward_demodulation,[],[f2372,f118])).
+fof(f2447,plain,(
+  (! [X0] : (true != true | sF2(zero,cons(nil,cons(cons(X0,nil),nil))) = sF3(zero,cons(nil,cons(cons(X0,nil),nil))) | ~ans0(cons(nil,cons(cons(X0,nil),nil)),zero)))),
+  inference(superposition,[],[f2348,f59])).
+fof(f2449,plain,(
+  (! [X0] : (sF2(zero,cons(nil,cons(cons(X0,nil),nil))) = sF3(zero,cons(nil,cons(cons(X0,nil),nil))) | ~ans0(cons(nil,cons(cons(X0,nil),nil)),zero)))),
+  inference(trivial_inequality_removal,[],[f2447])).
+fof(f2451,plain,(
+  (! [X0] : (nil = sF2(zero,cons(nil,cons(cons(X0,nil),nil))) | ~ans0(cons(nil,cons(cons(X0,nil),nil)),zero)))),
+  inference(forward_demodulation,[],[f2449,f118])).
+fof(f2453,plain,(
+  (! [X0] : (nil = sF2(zero,cons(cons(X0,nil),nil)) | ~ans0(cons(nil,cons(cons(X0,nil),nil)),zero)))),
+  inference(forward_demodulation,[],[f2451,f452])).
+fof(f2455,plain,(
+  (! [X0] : (nil = cons(X0,nil) | ~ans0(cons(cons(X0,nil),nil),zero) | ~ans0(cons(nil,cons(cons(X0,nil),nil)),zero)))),
+  inference(superposition,[],[f2374,f2453])).
+fof(f2456,plain,(
+  (! [X0] : (~ans0(cons(cons(X0,nil),nil),zero) | ~ans0(cons(nil,cons(cons(X0,nil),nil)),zero)))),
+  inference(forward_subsumption_resolution,[],[f2455,f44])).
+fof(f2457,plain,(
+  (! [X0,X1] : (ans0(X0,X1)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f2458,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f2456,f2457,f2457])).
+% SZS output end Proof for prop_transpose_transpose
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.022 s
+% Peak memory usage: 10 MB
+% Success in time 0.024 s

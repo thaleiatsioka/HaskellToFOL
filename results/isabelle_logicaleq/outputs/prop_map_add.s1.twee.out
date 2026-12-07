@@ -1,0 +1,89 @@
+Here is the input problem:
+  Axiom 1 (implies_1): implies(false, X) = true.
+  Axiom 2 (implies_2): implies(true, X) = X.
+  Axiom 3 (just_pa0_1): app(just_pa0, X) = just(X).
+  Axiom 4 (mapAdd_1): mapAdd_case1(X, Y, nothing) = app(X, Y).
+  Axiom 5 (mapAdd_2): mapAdd_case1(X, Y, just(Z)) = just(Z).
+  Axiom 6 (fn_const_1): app(fn_const(X), Y) = X.
+  Axiom 7 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+  Axiom 8 (injective_just): ifeq(just(X), just(Y), X, Y) = Y.
+  Axiom 9 (fn_case_Nat_1): app(fn_case_Nat(X, Y), zero) = X.
+  Axiom 10 (mapAdd_3): mapAdd(X, Y, Z) = mapAdd_case1(X, Z, app(Y, Z)).
+  Axiom 11 (fn_case_Nat_2): app(fn_case_Nat(X, Y), suc(Z)) = app(Y, Z).
+  Axiom 12 (injective_suc): ifeq(suc(X), suc(Y), X, Y) = Y.
+  Axiom 13 (prop_map_add): ifeq(app(X, Y), just(Z), mapAdd(X, W, Y), just(Z)) = just(Z).
+  Axiom 14 (reflexivity): equals(X, X) = true.
+  Axiom 15 (distinct_just_nothing): equals(just(X), nothing) = false.
+  Axiom 16 (distinct_suc_zero): equals(suc(X), zero) = false.
+  Goal 1 (distinct_false_true): false = true.
+  Goal 2 (true_equals_false): true = false.
+
+1. implies(false, X) -> true
+2. implies(true, X) -> X
+3. app(just_pa0, X) -> just(X)
+4. mapAdd_case1(X, Y, nothing) -> app(X, Y)
+5. mapAdd_case1(X, Y, just(Z)) -> just(Z)
+6. app(fn_const(X), Y) -> X
+7. ifeq(X, X, Y, Z) -> Y
+8. ifeq(just(X), just(Y), X, Y) -> Y
+9. app(fn_case_Nat(X, Y), zero) -> X
+10. mapAdd_case1(X, Y, app(Z, Y)) -> mapAdd(X, Z, Y)
+11. app(fn_case_Nat(X, Y), suc(Z)) -> app(Y, Z)
+12. ifeq(suc(X), suc(Y), X, Y) -> Y
+13. ifeq(app(X, Y), just(Z), mapAdd(X, W, Y), just(Z)) -> just(Z)
+14. equals(X, X) -> true
+15. equals(just(X), nothing) -> false
+16. equals(suc(X), zero) -> false
+17. mapAdd_case1(X, Y, just(Y)) -> mapAdd(X, just_pa0, Y)
+18. mapAdd(X, just_pa0, Y) -> just(Y)
+19. mapAdd(X, fn_const(Y), Z) -> mapAdd_case1(X, Z, Y)
+20. mapAdd(X, fn_case_Nat(Y, Z), zero) -> mapAdd_case1(X, zero, Y)
+21. ifeq(just(X), just(Y), mapAdd(just_pa0, Z, X), just(Y)) -> just(Y)
+22. mapAdd(just_pa0, X, Y) -> just(Y)
+23. mapAdd_case1(just_pa0, X, Y) -> just(X)
+24. just(X) ~> just(?)
+25. X ~> ?
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (just_pa0_1): app(just_pa0, X) = just(X).
+Axiom 2 (mapAdd_2): mapAdd_case1(X, Y, just(Z)) = just(Z).
+Axiom 3 (fn_const_1): app(fn_const(X), Y) = X.
+Axiom 4 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+Axiom 5 (injective_just): ifeq(just(X), just(Y), X, Y) = Y.
+Axiom 6 (mapAdd_3): mapAdd(X, Y, Z) = mapAdd_case1(X, Z, app(Y, Z)).
+Axiom 7 (prop_map_add): ifeq(app(X, Y), just(Z), mapAdd(X, W, Y), just(Z)) = just(Z).
+
+Lemma 8: X = Y.
+Proof:
+  X
+= { by axiom 5 (injective_just) R->L }
+  ifeq(just(Y), just(X), Y, X)
+= { by axiom 2 (mapAdd_2) R->L }
+  ifeq(just(Y), mapAdd_case1(just_pa0, Y, just(X)), Y, X)
+= { by axiom 3 (fn_const_1) R->L }
+  ifeq(just(Y), mapAdd_case1(just_pa0, Y, app(fn_const(just(X)), Y)), Y, X)
+= { by axiom 6 (mapAdd_3) R->L }
+  ifeq(just(Y), mapAdd(just_pa0, fn_const(just(X)), Y), Y, X)
+= { by axiom 4 (ifeq_axiom) R->L }
+  ifeq(just(Y), ifeq(just(Y), just(Y), mapAdd(just_pa0, fn_const(just(X)), Y), just(Y)), Y, X)
+= { by axiom 1 (just_pa0_1) R->L }
+  ifeq(just(Y), ifeq(app(just_pa0, Y), just(Y), mapAdd(just_pa0, fn_const(just(X)), Y), just(Y)), Y, X)
+= { by axiom 7 (prop_map_add) }
+  ifeq(just(Y), just(Y), Y, X)
+= { by axiom 4 (ifeq_axiom) }
+  Y
+
+Goal 1 (true_equals_false): true = false.
+Proof:
+  true
+= { by lemma 8 R->L }
+  false
+
+Goal 2 (distinct_false_true): false = true.
+Proof:
+  false
+= { by lemma 8 R->L }
+  true
+
+RESULT: Theorem (the conjecture is true).

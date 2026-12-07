@@ -1,0 +1,63 @@
+Here is the input problem:
+  Axiom 1 (implies_2): implies(true, X) = X.
+  Axiom 2 (implies_1): implies(false, X) = true.
+  Axiom 3 (opAnd_2): opAnd(true, X) = X.
+  Axiom 4 (opAnd_1): opAnd(false, X) = false.
+  Axiom 5 (cxpos_1): cxpos(cPoint(X, Y, Z)) = X.
+  Axiom 6 (cypos_1): cypos(cPoint(X, Y, Z)) = Y.
+  Axiom 7 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+  Axiom 8 (prop_record_cpoint): ifeq(cxpos(X), cxpos(Y), ifeq(cypos(X), cypos(Y), X, Y), Y) = Y.
+  Axiom 9 (injective_cPoint): ifeq(cPoint(X, Y, Z), cPoint(W, V, U), X, W) = W.
+  Axiom 10 (injective_cPoint_1): ifeq(cPoint(X, Y, Z), cPoint(W, V, U), Y, V) = V.
+  Axiom 11 (injective_cPoint_2): ifeq(cPoint(X, Y, Z), cPoint(W, V, U), Z, U) = U.
+  Goal 1 (distinct_false_true): false = true.
+
+1. implies(true, X) -> X
+2. implies(false, X) -> true
+3. opAnd(true, X) -> X
+4. opAnd(false, X) -> false
+5. cxpos(cPoint(X, Y, Z)) -> X
+6. cypos(cPoint(X, Y, Z)) -> Y
+7. ifeq(X, X, Y, Z) -> Y
+8. ifeq(cxpos(X), cxpos(Y), ifeq(cypos(X), cypos(Y), X, Y), Y) -> Y
+9. ifeq(cPoint(X, Y, Z), cPoint(W, V, U), X, W) -> W
+10. ifeq(cPoint(X, Y, Z), cPoint(W, V, U), Y, V) -> V
+11. ifeq(cPoint(X, Y, Z), cPoint(W, V, U), Z, U) -> U
+12. ifeq(X, cxpos(Y), ifeq(Z, cypos(Y), cPoint(X, Z, W), Y), Y) -> Y
+13. ifeq(X, cypos(Y), cPoint(cxpos(Y), X, Z), Y) -> Y
+14. cPoint(cxpos(X), cypos(X), Y) -> X
+15. cPoint(X, Y, Z) ~> cPoint(X, Y, ?)
+16. ifeq(cPoint(X, Y, ?), cPoint(Z, W, ?), V, U) -> U
+17. X ~> ?
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (cxpos_1): cxpos(cPoint(X, Y, Z)) = X.
+Axiom 2 (cypos_1): cypos(cPoint(X, Y, Z)) = Y.
+Axiom 3 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+Axiom 4 (prop_record_cpoint): ifeq(cxpos(X), cxpos(Y), ifeq(cypos(X), cypos(Y), X, Y), Y) = Y.
+Axiom 5 (injective_cPoint_2): ifeq(cPoint(X, Y, Z), cPoint(W, V, U), Z, U) = U.
+
+Goal 1 (distinct_false_true): false = true.
+Proof:
+  false
+= { by axiom 5 (injective_cPoint_2) R->L }
+  ifeq(cPoint(X, Y, true), cPoint(X, Y, false), true, false)
+= { by axiom 4 (prop_record_cpoint) R->L }
+  ifeq(cPoint(X, Y, true), ifeq(cxpos(cPoint(cxpos(cPoint(X, Y, false)), cypos(cPoint(X, Y, false)), true)), cxpos(cPoint(X, Y, false)), ifeq(cypos(cPoint(cxpos(cPoint(X, Y, false)), cypos(cPoint(X, Y, false)), true)), cypos(cPoint(X, Y, false)), cPoint(cxpos(cPoint(X, Y, false)), cypos(cPoint(X, Y, false)), true), cPoint(X, Y, false)), cPoint(X, Y, false)), true, false)
+= { by axiom 1 (cxpos_1) }
+  ifeq(cPoint(X, Y, true), ifeq(cxpos(cPoint(X, Y, false)), cxpos(cPoint(X, Y, false)), ifeq(cypos(cPoint(cxpos(cPoint(X, Y, false)), cypos(cPoint(X, Y, false)), true)), cypos(cPoint(X, Y, false)), cPoint(cxpos(cPoint(X, Y, false)), cypos(cPoint(X, Y, false)), true), cPoint(X, Y, false)), cPoint(X, Y, false)), true, false)
+= { by axiom 2 (cypos_1) }
+  ifeq(cPoint(X, Y, true), ifeq(cxpos(cPoint(X, Y, false)), cxpos(cPoint(X, Y, false)), ifeq(cypos(cPoint(X, Y, false)), cypos(cPoint(X, Y, false)), cPoint(cxpos(cPoint(X, Y, false)), cypos(cPoint(X, Y, false)), true), cPoint(X, Y, false)), cPoint(X, Y, false)), true, false)
+= { by axiom 3 (ifeq_axiom) }
+  ifeq(cPoint(X, Y, true), ifeq(cypos(cPoint(X, Y, false)), cypos(cPoint(X, Y, false)), cPoint(cxpos(cPoint(X, Y, false)), cypos(cPoint(X, Y, false)), true), cPoint(X, Y, false)), true, false)
+= { by axiom 3 (ifeq_axiom) }
+  ifeq(cPoint(X, Y, true), cPoint(cxpos(cPoint(X, Y, false)), cypos(cPoint(X, Y, false)), true), true, false)
+= { by axiom 1 (cxpos_1) }
+  ifeq(cPoint(X, Y, true), cPoint(X, cypos(cPoint(X, Y, false)), true), true, false)
+= { by axiom 2 (cypos_1) }
+  ifeq(cPoint(X, Y, true), cPoint(X, Y, true), true, false)
+= { by axiom 3 (ifeq_axiom) }
+  true
+
+RESULT: Theorem (the conjecture is true).

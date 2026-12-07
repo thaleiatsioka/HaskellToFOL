@@ -1,0 +1,71 @@
+Here is the input problem:
+  Axiom 1 (implies_1): implies(false, X) = true.
+  Axiom 2 (implies_2): implies(true, X) = X.
+  Axiom 3 (fn_id_1): app(fn_id, X) = X.
+  Axiom 4 (suc_pa0_1): app(suc_pa0, X) = suc(X).
+  Axiom 5 (fn_const_1): app(fn_const(X), Y) = X.
+  Axiom 6 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+  Axiom 7 (injective_suc): ifeq(suc(X), suc(Y), X, Y) = Y.
+  Axiom 8 (fn_case_Nat_1): app(fn_case_Nat(X, Y), zero) = X.
+  Axiom 9 (fn_case_Nat_2): app(fn_case_Nat(X, Y), suc(Z)) = app(Y, Z).
+  Axiom 10 (prop_eqopt2): ifeq(X, app(Y, Z), X, zero) = zero.
+  Axiom 11 (reflexivity): equals(X, X) = true.
+  Axiom 12 (distinct_suc_zero): equals(suc(X), zero) = false.
+  Goal 1 (distinct_false_true): false = true.
+  Goal 2 (true_equals_false): true = false.
+
+1. implies(false, X) -> true
+2. implies(true, X) -> X
+3. app(fn_id, X) -> X
+4. app(suc_pa0, X) -> suc(X)
+5. app(fn_const(X), Y) -> X
+6. ifeq(X, X, Y, Z) -> Y
+7. ifeq(suc(X), suc(Y), X, Y) -> Y
+8. app(fn_case_Nat(X, Y), zero) -> X
+9. app(fn_case_Nat(X, Y), suc(Z)) -> app(Y, Z)
+10. ifeq(X, app(Y, Z), X, zero) -> zero
+11. equals(X, X) -> true
+12. equals(suc(X), zero) -> false
+13. app(X, Y) -> zero
+14. zero -> ?
+15. X ~> ?
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (fn_id_1): app(fn_id, X) = X.
+Axiom 2 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+Axiom 3 (prop_eqopt2): ifeq(X, app(Y, Z), X, zero) = zero.
+
+Lemma 4: app(X, Y) = zero.
+Proof:
+  app(X, Y)
+= { by axiom 2 (ifeq_axiom) R->L }
+  ifeq(app(X, Y), app(X, Y), app(X, Y), zero)
+= { by axiom 3 (prop_eqopt2) }
+  zero
+
+Lemma 5: Y = X.
+Proof:
+  Y
+= { by axiom 1 (fn_id_1) R->L }
+  app(fn_id, Y)
+= { by lemma 4 }
+  zero
+= { by lemma 4 R->L }
+  app(fn_id, X)
+= { by axiom 1 (fn_id_1) }
+  X
+
+Goal 1 (true_equals_false): true = false.
+Proof:
+  true
+= { by lemma 5 }
+  false
+
+Goal 2 (distinct_false_true): false = true.
+Proof:
+  false
+= { by lemma 5 }
+  true
+
+RESULT: Theorem (the conjecture is true).

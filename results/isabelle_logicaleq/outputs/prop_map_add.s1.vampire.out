@@ -1,0 +1,309 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=90222590:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_map_add.s1 for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-11104-11106"...
+% SZS answers Tuple [([just_pa0,fn_const(nothing),zero,zero]|∀X2,X1,X0.([fn_const(sF3(sF2(X0,X1,just_pa0))),just_pa0,nothing,sF2(X0,X1,just_pa0)]|[fn_const(sF3(nothing)),just_pa0,zero,nothing]|[just_pa0,fn_const(mapAdd_case1(just_pa0,X2,nothing)),X1,X1])|∀X3,X0,X2.([fn_case_Nat(sF3(zero),X2),just_pa0,zero,X0]|[fn_case_Nat(sF3(X0),X3),just_pa0,zero,X0]))|_] for prop_map_add.s1
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_map_add.s1
+% SZS output start Proof for prop_map_add.s1
+fof(f1,axiom,(
+  ! [X0, X1, X2] : (mapAdd(X0,X1,X2) = mapAdd_case1(X0,X2,app(X1,X2)))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_map_add.s1.p','mapAdd_3')).
+fof(f4,axiom,(
+  ! [X0, X1, X2] : (mapAdd_case1(X0,X1,just(X2)) = just(X2))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_map_add.s1.p','mapAdd_2')).
+fof(f5,axiom,(
+  ! [X0, X1] : (app(fn_case_Nat(X0,X1),zero) = X0)),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_map_add.s1.p','fn_case_Nat_1')).
+fof(f6,axiom,(
+  ! [X0, X1] : (app(fn_const(X0),X1) = X0)),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_map_add.s1.p','fn_const_1')).
+fof(f7,axiom,(
+  ! [X0, X1] : ((just(X0) = just(X1)) => (X0 = X1))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_map_add.s1.p','injective_just')).
+fof(f8,axiom,(
+  ! [X0] : (app(just_pa0,X0) = just(X0))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_map_add.s1.p','just_pa0_1')).
+fof(f10,axiom,(
+  ! [X0, X1] : (mapAdd_case1(X0,X1,nothing) = app(X0,X1))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_map_add.s1.p','mapAdd_1')).
+fof(f12,axiom,(
+  ! [X0] : (just(X0) != nothing)),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_map_add.s1.p','distinct_just_nothing')).
+fof(f15,conjecture,(
+  ? [X0, X1, X2, X3] : ~ ((app(X0,X2) = just(X3)) => (mapAdd(X0,X1,X2) = just(X3)))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_map_add.s1.p','prop_map_add')).
+fof(f16,negated_conjecture,(
+  ~ ? [X0, X1, X2, X3] : ~ ((app(X0,X2) = just(X3)) => (mapAdd(X0,X1,X2) = just(X3)))),
+  inference(conjecture_negation,[status(cth)],[f15])).
+fof(f17,plain,(
+  ~ ? [X0, X1, X2, X3] : (~ ((app(X0,X2) = just(X3)) => (mapAdd(X0,X1,X2) = just(X3))) & ans0(X0,X1,X2,X3))),
+  inference(answer_literal_injection,[],[f16])).
+fof(f18,plain,(
+  ! [X0, X1] : ((X0 = X1) | (just(X0) != just(X1)))),
+  inference(ennf_transformation,[],[f7])).
+fof(f20,plain,(
+  ! [X0, X1, X2, X3] : (((mapAdd(X0,X1,X2) = just(X3)) | (app(X0,X2) != just(X3))) | ~ans0(X0,X1,X2,X3))),
+  inference(ennf_transformation,[],[f17])).
+fof(f21,plain,(
+  ! [X0, X1, X2, X3] : ((mapAdd(X0,X1,X2) = just(X3)) | (app(X0,X2) != just(X3)) | ~ans0(X0,X1,X2,X3))),
+  inference(flattening,[],[f20])).
+fof(f22,plain,(
+  (! [X0,X1,X2] : (mapAdd(X0,X1,X2) = mapAdd_case1(X0,X2,app(X1,X2))))),
+  inference(cnf_transformation,[],[f1])).
+fof(f25,plain,(
+  (! [X0,X1,X2] : (just(X2) = mapAdd_case1(X0,X1,just(X2))))),
+  inference(cnf_transformation,[],[f4])).
+fof(f26,plain,(
+  (! [X0,X1] : (app(fn_case_Nat(X0,X1),zero) = X0))),
+  inference(cnf_transformation,[],[f5])).
+fof(f27,plain,(
+  (! [X0,X1] : (app(fn_const(X0),X1) = X0))),
+  inference(cnf_transformation,[],[f6])).
+fof(f28,plain,(
+  (! [X0,X1] : (X0 = X1 | just(X0) != just(X1)))),
+  inference(cnf_transformation,[],[f18])).
+fof(f29,plain,(
+  (! [X0] : (just(X0) = app(just_pa0,X0)))),
+  inference(cnf_transformation,[],[f8])).
+fof(f31,plain,(
+  (! [X0,X1] : (mapAdd_case1(X0,X1,nothing) = app(X0,X1)))),
+  inference(cnf_transformation,[],[f10])).
+fof(f33,plain,(
+  (! [X0] : (just(X0) != nothing))),
+  inference(cnf_transformation,[],[f12])).
+fof(f36,plain,(
+  (! [X0,X1,X2,X3] : (mapAdd(X0,X1,X2) = just(X3) | app(X0,X2) != just(X3) | ~ans0(X0,X1,X2,X3)))),
+  inference(cnf_transformation,[],[f21])).
+fof(f37,plain,(
+  (! [X0,X1,X2] : (mapAdd(X0,X1,X2) = mapAdd_case1(X0,X2,mapAdd_case1(X1,X2,nothing))))),
+  inference(definition_unfolding,[],[f22,f31])).
+fof(f38,plain,(
+  (! [X0] : (just(X0) = mapAdd_case1(just_pa0,X0,nothing)))),
+  inference(definition_unfolding,[],[f29,f31])).
+fof(f39,plain,(
+  (! [X0,X1,X2] : (mapAdd_case1(just_pa0,X2,nothing) = mapAdd_case1(X0,X1,mapAdd_case1(just_pa0,X2,nothing))))),
+  inference(definition_unfolding,[],[f25,f38,f38])).
+fof(f40,plain,(
+  (! [X0,X1] : (mapAdd_case1(fn_case_Nat(X0,X1),zero,nothing) = X0))),
+  inference(definition_unfolding,[],[f26,f31])).
+fof(f41,plain,(
+  (! [X0,X1] : (mapAdd_case1(fn_const(X0),X1,nothing) = X0))),
+  inference(definition_unfolding,[],[f27,f31])).
+fof(f42,plain,(
+  (! [X0,X1] : (mapAdd_case1(just_pa0,X0,nothing) != mapAdd_case1(just_pa0,X1,nothing) | X0 = X1))),
+  inference(definition_unfolding,[],[f28,f38,f38])).
+fof(f44,plain,(
+  (! [X0] : (nothing != mapAdd_case1(just_pa0,X0,nothing)))),
+  inference(definition_unfolding,[],[f33,f38])).
+fof(f45,plain,(
+  (! [X0,X1,X2,X3] : (mapAdd_case1(X0,X2,mapAdd_case1(X1,X2,nothing)) = mapAdd_case1(just_pa0,X3,nothing) | mapAdd_case1(just_pa0,X3,nothing) != mapAdd_case1(X0,X2,nothing) | ~ans0(X0,X1,X2,X3)))),
+  inference(definition_unfolding,[],[f36,f37,f38,f31,f38])).
+fof(f46,definition,(
+  (! [X1,X2] : (sF1(X1,X2) = mapAdd_case1(X1,X2,nothing)))),
+  introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
+fof(f47,plain,(
+  (! [X1,X2] : (mapAdd_case1(X1,X2,nothing) = sF1(X1,X2)))),
+  inference(reorient_equations,[],[f46])).
+fof(f48,definition,(
+  (! [X0,X1,X2] : (sF2(X0,X2,X1) = mapAdd_case1(X0,X2,sF1(X1,X2))))),
+  introduced(definition,[new_symbols(definition,[sF2])],[function_definition])).
+fof(f49,plain,(
+  (! [X0,X1,X2] : (mapAdd_case1(X0,X2,sF1(X1,X2)) = sF2(X0,X2,X1)))),
+  inference(reorient_equations,[],[f48])).
+fof(f50,definition,(
+  (! [X3] : (sF3(X3) = mapAdd_case1(just_pa0,X3,nothing)))),
+  introduced(definition,[new_symbols(definition,[sF3])],[function_definition])).
+fof(f51,plain,(
+  (! [X3] : (mapAdd_case1(just_pa0,X3,nothing) = sF3(X3)))),
+  inference(reorient_equations,[],[f50])).
+fof(f52,plain,(
+  (! [X0,X1,X2,X3] : (sF3(X3) != sF1(X0,X2) | sF2(X0,X2,X1) = sF3(X3) | ~ans0(X0,X1,X2,X3)))),
+  inference(definition_folding,[],[f45,f47,f51,f51,f49,f47])).
+fof(f53,plain,(
+  (! [X3] : (sF3(X3) = sF1(just_pa0,X3)))),
+  inference(forward_demodulation,[],[f51,f47])).
+fof(f54,plain,(
+  (! [X0,X1,X2] : (sF3(X0) != sF3(X1) | sF3(X1) = sF2(just_pa0,X0,X2) | ~ans0(just_pa0,X2,X0,X1)))),
+  inference(superposition,[],[f52,f53])).
+fof(f55,plain,(
+  (! [X0,X1] : (sF3(X0) = sF2(just_pa0,X0,X1) | ~ans0(just_pa0,X1,X0,X0)))),
+  inference(equality_resolution,[],[f54])).
+fof(f59,plain,(
+  (! [X0,X1] : (sF1(fn_case_Nat(X0,X1),zero) = X0))),
+  inference(superposition,[],[f40,f47])).
+fof(f60,plain,(
+  (! [X0,X1] : (sF1(fn_const(X0),X1) = X0))),
+  inference(superposition,[],[f41,f47])).
+fof(f61,plain,(
+  (! [X0] : (nothing != sF1(just_pa0,X0)))),
+  inference(superposition,[],[f44,f47])).
+fof(f62,plain,(
+  (! [X0] : (nothing != sF3(X0)))),
+  inference(forward_demodulation,[],[f61,f53])).
+fof(f63,plain,(
+  (! [X0,X1,X2,X3] : (sF3(X1) != X0 | sF3(X1) = sF2(fn_const(X0),X2,X3) | ~ans0(fn_const(X0),X3,X2,X1)))),
+  inference(superposition,[],[f52,f60])).
+fof(f64,plain,(
+  (! [X0,X1,X2] : (sF3(X0) = sF2(fn_const(sF3(X0)),X1,X2) | ~ans0(fn_const(sF3(X0)),X2,X1,X0)))),
+  inference(equality_resolution,[],[f63])).
+fof(f65,plain,(
+  (! [X0,X1,X2,X3] : (sF3(X1) != X0 | sF3(X1) = sF2(fn_case_Nat(X0,X2),zero,X3) | ~ans0(fn_case_Nat(X0,X2),X3,zero,X1)))),
+  inference(superposition,[],[f52,f59])).
+fof(f66,plain,(
+  (! [X0,X1,X2] : (sF3(X0) = sF2(fn_case_Nat(sF3(X0),X1),zero,X2) | ~ans0(fn_case_Nat(sF3(X0),X1),X2,zero,X0)))),
+  inference(equality_resolution,[],[f65])).
+fof(f67,plain,(
+  (! [X0,X1] : (sF2(X1,X0,just_pa0) = mapAdd_case1(X1,X0,sF3(X0))))),
+  inference(superposition,[],[f49,f53])).
+fof(f68,plain,(
+  (! [X0,X1,X2] : (sF2(X1,X2,fn_const(X0)) = mapAdd_case1(X1,X2,X0)))),
+  inference(superposition,[],[f49,f60])).
+fof(f75,plain,(
+  (! [X0,X1] : (sF3(X0) = mapAdd_case1(just_pa0,X0,X1) | ~ans0(just_pa0,fn_const(X1),X0,X0)))),
+  inference(superposition,[],[f55,f68])).
+fof(f115,plain,(
+  (! [X0,X1,X2] : (sF1(just_pa0,X0) = mapAdd_case1(X1,X2,sF1(just_pa0,X0))))),
+  inference(superposition,[],[f39,f47])).
+fof(f118,plain,(
+  (! [X0,X1,X2] : (sF3(X0) = mapAdd_case1(X1,X2,sF3(X0)) | ~ans0(just_pa0,fn_const(nothing),X0,X0)))),
+  inference(superposition,[],[f39,f75])).
+fof(f126,plain,(
+  (! [X0,X1] : (mapAdd_case1(just_pa0,X0,nothing) = sF3(X1) | ~ans0(just_pa0,fn_const(mapAdd_case1(just_pa0,X0,nothing)),X1,X1)))),
+  inference(superposition,[],[f75,f39])).
+fof(f131,plain,(
+  (! [X0,X1] : (sF1(just_pa0,X0) = sF3(X1) | ~ans0(just_pa0,fn_const(mapAdd_case1(just_pa0,X0,nothing)),X1,X1)))),
+  inference(forward_demodulation,[],[f126,f47])).
+fof(f139,plain,(
+  (! [X0,X1,X2] : (sF3(X0) = mapAdd_case1(X1,X2,sF3(X0))))),
+  inference(forward_demodulation,[],[f115,f53])).
+fof(f142,plain,(
+  (! [X0,X1] : (sF3(X0) = sF3(X1) | ~ans0(just_pa0,fn_const(mapAdd_case1(just_pa0,X0,nothing)),X1,X1)))),
+  inference(forward_demodulation,[],[f131,f53])).
+fof(f156,plain,(
+  (! [X0,X1] : (sF3(X0) = sF2(X1,X0,just_pa0) | ~ans0(just_pa0,fn_const(nothing),X0,X0)))),
+  inference(superposition,[],[f67,f118])).
+fof(f162,plain,(
+  (! [X0,X1] : (sF3(X0) = sF3(zero) | ~ans0(just_pa0,fn_const(nothing),zero,zero) | ~ans0(fn_case_Nat(sF3(X0),X1),just_pa0,zero,X0)))),
+  inference(superposition,[],[f156,f66])).
+fof(f171,definition,(
+  spl4_1 <=> ans0(just_pa0,fn_const(nothing),zero,zero)),
+  introduced(definition,[new_symbols(definition,[spl4_1])],[avatar_definition])).
+fof(f172,plain,(
+  ans0(just_pa0,fn_const(nothing),zero,zero) | ~spl4_1),
+  inference(avatar_component_clause,[],[f171])).
+fof(f173,plain,(
+  ~ans0(just_pa0,fn_const(nothing),zero,zero) | spl4_1),
+  inference(avatar_component_clause,[],[f171])).
+fof(f175,definition,(
+  spl4_2 <=> ! [X0, X1] : ((sF3(X0) = sF3(zero)) | ~ans0(fn_case_Nat(sF3(X0),X1),just_pa0,zero,X0))),
+  introduced(definition,[new_symbols(definition,[spl4_2])],[avatar_definition])).
+fof(f176,plain,(
+  (! [X0,X1] : (sF3(X0) = sF3(zero) | ~ans0(fn_case_Nat(sF3(X0),X1),just_pa0,zero,X0))) | ~spl4_2),
+  inference(avatar_component_clause,[],[f175])).
+fof(f178,plain,(
+  ~spl4_1 | spl4_2),
+  inference(avatar_split_clause,[],[f162,f175,f171])).
+fof(f179,plain,(
+  (! [X0,X1,X2,X3] : (ans0(X0,X1,X2,X3)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f180,plain,(
+  $false | spl4_1),
+  inference(unit_resulting_resolution,[],[f173,f179])).
+fof(f181,plain,(
+  spl4_1),
+  inference(avatar_contradiction_clause,[],[f180])).
+fof(f204,plain,(
+  (! [X0,X1,X2] : (sF2(X1,zero,just_pa0) = mapAdd_case1(X1,zero,sF3(X0)) | ~ans0(fn_case_Nat(sF3(X0),X2),just_pa0,zero,X0))) | ~spl4_2),
+  inference(superposition,[],[f67,f176])).
+fof(f210,plain,(
+  (! [X0,X1,X2] : (sF3(X0) = sF2(X1,zero,just_pa0) | ~ans0(fn_case_Nat(sF3(X0),X2),just_pa0,zero,X0))) | ~spl4_2),
+  inference(forward_demodulation,[],[f204,f139])).
+fof(f244,plain,(
+  (! [X0,X1,X2] : (mapAdd_case1(X1,X2,sF3(X0)) = sF2(X1,X2,just_pa0) | ~ans0(just_pa0,fn_const(mapAdd_case1(just_pa0,X0,nothing)),X2,X2)))),
+  inference(superposition,[],[f67,f142])).
+fof(f252,plain,(
+  (! [X0,X1,X2] : (sF3(X0) = sF2(X1,X2,just_pa0) | ~ans0(just_pa0,fn_const(mapAdd_case1(just_pa0,X0,nothing)),X2,X2)))),
+  inference(forward_demodulation,[],[f244,f139])).
+fof(f257,plain,(
+  (! [X0,X1,X2,X3] : (sF3(zero) = sF2(X1,zero,just_pa0) | ~ans0(fn_case_Nat(sF3(zero),X2),just_pa0,zero,X0) | ~ans0(fn_case_Nat(sF3(X0),X3),just_pa0,zero,X0))) | ~spl4_2),
+  inference(superposition,[],[f210,f176])).
+fof(f311,definition,(
+  spl4_7 <=> ! [X2, X0, X3] : (~ans0(fn_case_Nat(sF3(zero),X2),just_pa0,zero,X0) | ~ans0(fn_case_Nat(sF3(X0),X3),just_pa0,zero,X0))),
+  introduced(definition,[new_symbols(definition,[spl4_7])],[avatar_definition])).
+fof(f312,plain,(
+  (! [X0,X2,X3] : (~ans0(fn_case_Nat(sF3(zero),X2),just_pa0,zero,X0) | ~ans0(fn_case_Nat(sF3(X0),X3),just_pa0,zero,X0))) | ~spl4_7),
+  inference(avatar_component_clause,[],[f311])).
+fof(f314,definition,(
+  spl4_8 <=> ! [X1] : (sF3(zero) = sF2(X1,zero,just_pa0))),
+  introduced(definition,[new_symbols(definition,[spl4_8])],[avatar_definition])).
+fof(f315,plain,(
+  (! [X1] : (sF3(zero) = sF2(X1,zero,just_pa0))) | ~spl4_8),
+  inference(avatar_component_clause,[],[f314])).
+fof(f316,plain,(
+  spl4_7 | spl4_8 | ~spl4_2),
+  inference(avatar_split_clause,[],[f257,f175,f314,f311])).
+fof(f341,plain,(
+  (! [X0] : (sF3(X0) = sF3(zero) | ~ans0(fn_const(sF3(X0)),just_pa0,zero,X0))) | ~spl4_8),
+  inference(superposition,[],[f64,f315])).
+fof(f633,plain,(
+  (! [X0,X1,X2] : (nothing != sF2(X0,X1,just_pa0) | ~ans0(just_pa0,fn_const(mapAdd_case1(just_pa0,X2,nothing)),X1,X1)))),
+  inference(superposition,[],[f62,f252])).
+fof(f1755,plain,(
+  (! [X0,X1] : (mapAdd_case1(just_pa0,X1,nothing) != sF3(X0) | X0 = X1 | ~ans0(just_pa0,fn_const(nothing),X0,X0)))),
+  inference(superposition,[],[f42,f75])).
+fof(f1757,plain,(
+  (! [X0,X1] : (sF3(X0) != sF1(just_pa0,X1) | X0 = X1 | ~ans0(just_pa0,fn_const(nothing),X0,X0)))),
+  inference(forward_demodulation,[],[f1755,f47])).
+fof(f1765,plain,(
+  (! [X0,X1] : (sF3(X0) != sF3(X1) | X0 = X1 | ~ans0(just_pa0,fn_const(nothing),X0,X0)))),
+  inference(forward_demodulation,[],[f1757,f53])).
+fof(f1801,plain,(
+  (! [X0,X1] : (sF3(X0) != sF3(X1) | zero = X1 | ~ans0(just_pa0,fn_const(nothing),zero,zero) | ~ans0(fn_const(sF3(X0)),just_pa0,zero,X0))) | ~spl4_8),
+  inference(superposition,[],[f1765,f341])).
+fof(f1836,plain,(
+  (! [X0,X1] : (sF3(X0) != sF3(X1) | zero = X1 | ~ans0(fn_const(sF3(X0)),just_pa0,zero,X0))) | (~spl4_1 | ~spl4_8)),
+  inference(forward_subsumption_resolution,[],[f1801,f172])).
+fof(f1892,plain,(
+  (! [X0] : (zero = X0 | ~ans0(fn_const(sF3(X0)),just_pa0,zero,X0))) | (~spl4_1 | ~spl4_8)),
+  inference(equality_resolution,[],[f1836])).
+fof(f1927,plain,(
+  (! [X0,X1] : (X0 = X1 | ~ans0(fn_const(sF3(X1)),just_pa0,X0,X1) | ~ans0(fn_const(sF3(X0)),just_pa0,zero,X0))) | (~spl4_1 | ~spl4_8)),
+  inference(superposition,[],[f1892,f1892])).
+fof(f2674,plain,(
+  (! [X0,X1,X2] : (~ans0(fn_const(sF3(sF2(X0,X1,just_pa0))),just_pa0,nothing,sF2(X0,X1,just_pa0)) | ~ans0(fn_const(sF3(nothing)),just_pa0,zero,nothing) | ~ans0(just_pa0,fn_const(mapAdd_case1(just_pa0,X2,nothing)),X1,X1))) | (~spl4_1 | ~spl4_8)),
+  inference(extensionality_resolution,[],[f1927,f633])).
+fof(f2782,plain,(
+  $false | (~spl4_1 | ~spl4_8)),
+  inference(unit_resulting_resolution,[],[f2674,f179,f179,f179])).
+fof(f2783,plain,(
+  ~spl4_1 | ~spl4_8),
+  inference(avatar_contradiction_clause,[],[f2782])).
+fof(f2784,plain,(
+  $false | ~spl4_7),
+  inference(unit_resulting_resolution,[],[f312,f179,f179])).
+fof(f2785,plain,(
+  ~spl4_7),
+  inference(avatar_contradiction_clause,[],[f2784])).
+cnf(s2, plain, (~spl4_1 | spl4_2), inference(sat_conversion,[],[f178])).
+cnf(s3, plain, (spl4_1), inference(sat_conversion,[],[f181])).
+cnf(s6, plain, (~spl4_2 | spl4_7 | spl4_8), inference(sat_conversion,[],[f316])).
+cnf(s47, plain, (~spl4_1 | ~spl4_8), inference(sat_conversion,[],[f2783])).
+cnf(s48, plain, (~spl4_7), inference(sat_conversion,[],[f2785])).
+cnf(s61, plain, (~spl4_2 | spl4_8), inference(rat,[],[s6,s48])).
+cnf(s63, plain, (~spl4_8), inference(rat,[],[s47,s3])).
+cnf(s64, plain, (~spl4_2), inference(rat,[],[s61,s63])).
+cnf(s65, plain, ($false), inference(rat,[],[s2,s64,s3])).
+fof(f2812,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s65])).
+% SZS output end Proof for prop_map_add.s1
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.023 s
+% Peak memory usage: 10 MB
+% Success in time 0.025 s

@@ -1,0 +1,59 @@
+Here is the input problem:
+  Axiom 1 (implies_1): implies(false, X) = true.
+  Axiom 2 (implies_2): implies(true, X) = X.
+  Axiom 3 (opAnd_1): opAnd(false, X) = false.
+  Axiom 4 (opAnd_2): opAnd(true, X) = X.
+  Axiom 5 (head_1): head(cons(X, Y)) = X.
+  Axiom 6 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+  Axiom 7 (prop_hd_nil_eq): ifeq(X, nil, head(X), Y) = Y.
+  Axiom 8 (injective_cons): ifeq(cons(X, Y), cons(Z, W), X, Z) = Z.
+  Axiom 9 (injective_cons_1): ifeq(cons(X, Y), cons(Z, W), Y, W) = W.
+  Axiom 10 (reflexivity): equals(X, X) = true.
+  Axiom 11 (distinct_cons_nil): equals(cons(X, Y), nil) = false.
+  Goal 1 (distinct_false_true): false = true.
+  Goal 2 (true_equals_false): true = false.
+
+1. implies(false, X) -> true
+2. implies(true, X) -> X
+3. opAnd(false, X) -> false
+4. opAnd(true, X) -> X
+5. head(cons(X, Y)) -> X
+6. ifeq(X, X, Y, Z) -> Y
+7. ifeq(X, nil, head(X), Y) -> Y
+8. ifeq(cons(X, Y), cons(Z, W), X, Z) -> Z
+9. ifeq(cons(X, Y), cons(Z, W), Y, W) -> W
+10. equals(X, X) -> true
+11. equals(cons(X, Y), nil) -> false
+12. head(nil) -> ?
+13. X ~> ?
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+Axiom 2 (prop_hd_nil_eq): ifeq(X, nil, head(X), Y) = Y.
+
+Lemma 3: Y = X.
+Proof:
+  Y
+= { by axiom 2 (prop_hd_nil_eq) R->L }
+  ifeq(nil, nil, head(nil), Y)
+= { by axiom 1 (ifeq_axiom) }
+  head(nil)
+= { by axiom 1 (ifeq_axiom) R->L }
+  ifeq(nil, nil, head(nil), X)
+= { by axiom 2 (prop_hd_nil_eq) }
+  X
+
+Goal 1 (true_equals_false): true = false.
+Proof:
+  true
+= { by lemma 3 }
+  false
+
+Goal 2 (distinct_false_true): false = true.
+Proof:
+  false
+= { by lemma 3 }
+  true
+
+RESULT: Theorem (the conjecture is true).

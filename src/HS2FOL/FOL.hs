@@ -17,6 +17,7 @@ module HS2FOL.FOL
   , renderProblem
   , Problem(..)
   , polyEq
+  , logicalEq
   ) where
 
 import Control.Monad
@@ -33,14 +34,16 @@ import HS2FOL.Syntax
 import HS2FOL.Match
 import HS2FOL.Meta
 import HS2FOL.Specialise (mangleType)
+import HS2FOL.Back (builtinData)
 
 
-data Item = IEq String FTerm FTerm | IComment String
+data Item = IEq String FTerm FTerm | IComment String | IRaw String String  -- ^ name, full formula (FOF syntax, quantifiers included)
 
 data Problem = Problem
   { pbItems :: [Item]
   , pbConj  :: (String, [String], FTerm)   -- ^ name, variables, term that should equal false
   , pbMeta  :: Meta
+  , pbConjText :: Maybe String              -- ^ overrides the conjecture formula (--logical-eq)
   }
 
 data GS = GS
@@ -265,7 +268,7 @@ translateProp bottomUp untypedFuns modName srcFile tbl datas mfuns root = evalSt
       fs <- conSym "False"
       return Problem { pbItems = items
                      , pbConj = (rs, vs, FApp "=" [FApp rs conjArgs, FApp fs []])
-                     , pbMeta = meta }
+                     , pbMeta = meta, pbConjText = Nothing }
 
     loop = do
       q <- gets gsQueue
@@ -631,12 +634,15 @@ renderProblem header pb = unlines $
   [ "", "% the property: find arguments for which it evaluates to False"
   , let (n, vs, FApp "=" [l, r]) = pbConj pb
         q = if null vs then "" else "?[" ++ intercalate ", " vs ++ "]: "
-    in "fof(" ++ n ++ ", conjecture, " ++ q ++ renderTerm l ++ " = " ++ renderTerm r ++ ")."
+    in case pbConjText pb of
+         Just f -> "fof(" ++ n ++ ", conjecture, " ++ q ++ f ++ ")."
+         Nothing -> "fof(" ++ n ++ ", conjecture, " ++ q ++ renderTerm l ++ " = " ++ renderTerm r ++ ")."
   , ""
   , metaPrefix ++ show (pbMeta pb)
   ]
   where
     renderItem (IComment c) = "\n% " ++ c
+    renderItem (IRaw n f) = "fof(" ++ n ++ ", axiom, " ++ f ++ ")."
     renderItem (IEq n l r) =
       let vs = nub (termVars l ++ termVars r)
           q = if null vs then "" else "![" ++ intercalate ", " vs ++ "]: "
@@ -714,3 +720,89 @@ polyEq pb = pb { pbItems = items', pbConj = conj', pbMeta = meta' }
                          ++ [ (g, TFun a (TFun a tBool)) | g <- merged ])
       , metaArgs = map rt (metaArgs meta)
       }
+
+
+------------------------------------------------------------------------
+-- Logical equality (option --logical-eq)
+
+-- | No equality function: @==@ becomes TPTP's @=@.
+--
+-- * The property's body is turned into a formula: @==>@, @&&@, @||@, @not@
+--   become connectives, @==@ / @===@ become @=@ (or @<=>@ between Boolean
+--   formulas), @/=@ becomes @!=@, any other Boolean term @b@ becomes
+--   @b = true@.  The conjecture is @?[X..]: ~(formula)@.
+-- * Where @==@ is used as a value inside other functions (e.g. @elem@,
+--   @filter (== x)@), it is the function @eq@, defined by logical equality:
+--   @eq(X,X) = true@ and @X = Y | eq(X,Y) = false@.
+-- * Since disequalities must now be provable, the constructors are made
+--   free: pairwise distinct (@zero != suc(X)@, @true != false@) and
+--   injective (@suc(X) = suc(Y) => X = Y@), for every data type whose
+--   constructors occur in the problem.
+logicalEq :: Problem -> Problem
+logicalEq pb0 = pb { pbItems = items', pbConjText = Just conjF }
+  where
+    pb = polyEq pb0
+    meta = pbMeta pb
+    (_, _, FApp "=" [FApp propSym _, _]) = pbConj pb
+    isPropEq (IEq _ (FApp f _) _) = f == propSym
+    isPropEq _ = False
+    isEqEq (IEq _ (FApp "eq" _) _) = True
+    isEqEq _ = False
+    propRhs = head [ r | IEq _ _ r <- filter isPropEq (pbItems pb) ]
+    kept = [ it | it <- pbItems pb, not (isPropEq it), not (isEqEq it) ]
+    symOf hs = [ s | (s, SIFun h _) <- metaSyms meta, h == hs ] ++ [ s | (s, SICon h _) <- metaSyms meta, h == hs ]
+    is hs f = f `elem` symOf hs
+    trueS = head (symOf "True" ++ ["true"])
+    falseS = head (symOf "False" ++ ["false"])
+    formulaish t = case t of
+      FApp f _ -> f `elem` ["eq", "neq"] || any (`is` f) ["==>", "&&", "||", "not"] || f == trueS || f == falseS
+      _ -> False
+    toF t = case t of
+      FApp f [a, b] | f == "eq", formulaish a || formulaish b -> "(" ++ toF a ++ " <=> " ++ toF b ++ ")"
+                    | f == "eq" -> "(" ++ renderTerm a ++ " = " ++ renderTerm b ++ ")"
+                    | f == "neq", formulaish a || formulaish b -> "~(" ++ toF a ++ " <=> " ++ toF b ++ ")"
+                    | f == "neq" -> "(" ++ renderTerm a ++ " != " ++ renderTerm b ++ ")"
+                    | "==>" `is` f -> "(" ++ toF a ++ " => " ++ toF b ++ ")"
+                    | "&&" `is` f -> "(" ++ toF a ++ " & " ++ toF b ++ ")"
+                    | "||" `is` f -> "(" ++ toF a ++ " | " ++ toF b ++ ")"
+      FApp f [a] | "not" `is` f -> "~" ++ toF a
+      FApp f [] | f == trueS -> "$true"
+                | f == falseS -> "$false"
+      _ -> "(" ++ renderTerm t ++ " = " ++ trueS ++ ")"
+    conjF = "~" ++ toF propRhs
+    -- free constructors
+    used = nub (concatMap itemSyms kept ++ termSyms propRhs ++ [trueS, falseS])
+    itemSyms it = case it of
+      IEq _ l r -> termSyms l ++ termSyms r
+      _ -> []
+    termSyms t = case t of
+      FVar _ -> []
+      FApp f as -> f : concatMap termSyms as
+    conSyms = [ (s, h, n) | (s, SICon h n) <- metaSyms meta, s `elem` used ]
+    allData = metaData meta ++ builtinData ++ [ DataDecl "Bool" [] [("False", []), ("True", [])] [] ]
+    groups = nub [ [ (s, n) | (s, h, n) <- conSyms, h `elem` map fst (dataCons d) ] | d <- allData ]
+    vars p n = [ p ++ show i | i <- [1 .. n] ]
+    app s vs = if null vs then s else s ++ "(" ++ intercalate ", " vs ++ ")"
+    quant vs f = if null vs then f else "![" ++ intercalate ", " vs ++ "]: " ++ f
+    distinct = [ IRaw ("distinct_" ++ a ++ "_" ++ b)
+                   (quant (vars "X" n ++ vars "Y" m) (app a (vars "X" n) ++ " != " ++ app b (vars "Y" m)))
+               | g <- groups, ((a, n), i) <- zip g [0 :: Int ..], ((b, m), j) <- zip g [0 ..], i < j ]
+    inject = [ IRaw ("injective_" ++ a)
+                 (quant (vars "X" n ++ vars "Y" n)
+                   ("(" ++ app a (vars "X" n) ++ " = " ++ app a (vars "Y" n) ++ " => ("
+                    ++ intercalate " & " [ x ++ " = " ++ y | (x, y) <- zip (vars "X" n) (vars "Y" n) ] ++ "))"))
+             | g <- groups, (a, n) <- g, n > 0 ]
+    eqDefs = [ IComment "== as a value: defined by logical equality"
+             , IRaw "eq_refl" ("![X]: eq(X, X) = " ++ trueS)
+             , IRaw "eq_diff" ("![X, Y]: (X = Y | eq(X, Y) = " ++ falseS ++ ")") ]
+    usesEq = "eq" `elem` concatMap itemSyms kept || "eq(" `Data.List.isInfixOf` (" " ++ conjF)
+                                                    && any (\w -> "eq(" `Data.List.isPrefixOf` w) (tailsAfterSep conjF)
+    tailsAfterSep str = [ drop 1 t | t <- Data.List.tails str, take 1 t `elem` ["(", " ", ",", "~"] ]
+    items' = [ IComment "free constructors: distinct and injective" ] ++ distinct ++ inject
+             ++ (if usesEq then eqDefs else []) ++ dropDangling' kept
+    dropDangling' xs = case xs of
+      (IComment _ : rest@(IComment _ : _)) -> dropDangling' rest
+      [IComment _] -> []
+      (x : rest) -> x : dropDangling' rest
+      [] -> []
+

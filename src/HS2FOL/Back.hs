@@ -9,7 +9,7 @@ module HS2FOL.Back
   , Verdict(..)
     -- used by HS2FOL.Repair
   , Rule(..), readRules, vampireDefs, expandDefs, substF, builtinData
-  , symInfo, paren, hsVar, defaultVal
+  , symInfo, paren, hsVar, defaultVal, answerAlternatives, defaultTerm
   ) where
 
 import Control.Exception (try, SomeException, evaluate)
@@ -96,15 +96,30 @@ trim = reverse . dropWhile isSpace . reverse . dropWhile isSpace
 
 -- | Parse  [[t1, t2]|_]  or  [[t1,t2],[...]|_]  and return the first tuple.
 parseTuple :: String -> Maybe [FTerm]
-parseTuple s0 = do
+parseTuple s0 = case parseTupleAlts s0 of
+  Just (ts : _) -> Just ts
+  _ -> Nothing
+
+-- | All alternatives of an answer tuple.  Vampire may give a disjunctive
+-- answer, @[(∀X0.[a1,..]|[b1,..])|_]@ or @[∀X0.([a1,..]|[b1,..])|_]@:
+-- one of the alternatives is a solution, but not necessarily a known one.
+parseTupleAlts :: String -> Maybe [[FTerm]]
+parseTupleAlts s0 = do
   s1 <- expect '[' (skip s0)
-  let s1' = case skip s1 of
-        ('\8704' : r) -> drop 1 (dropWhile (/= '.') r)   -- Vampire: [∀X0,X1.[...]|_]
-        r -> r
-  s2 <- expect '[' (skip s1')
-  (ts, _) <- terms (skip s2)
-  return ts
+  let s2 = forall' (paren' (forall' (skip s1)))
+      s3 = paren' s2
+  alts (skip s3)
   where
+    paren' s = case skip s of ('(' : r) -> skip r; r -> r
+    forall' s = case skip s of
+      ('\8704' : r) -> skip (drop 1 (dropWhile (/= '.') r))
+      r -> r
+    alts s = do
+      s' <- expect '[' (skip s)
+      (ts, r) <- terms (skip s')
+      case skip r of
+        ('|' : r') | ('[' : _) <- skip r' -> do rest <- alts r'; return (ts : rest)
+        _ -> return [ts]
     terms s = do
       (t, r) <- term s
       case skip r of
@@ -113,6 +128,14 @@ parseTuple s0 = do
         _ -> Nothing
     expect c (x : r) | x == c = Just r
     expect _ _ = Nothing
+
+-- | The alternatives of the answer in a prover output (one for most answers).
+answerAlternatives :: String -> [[FTerm]]
+answerAlternatives out =
+  case [ l | l <- lines out, "SZS answers Tuple" `isInfixOf` l ] of
+    (l : _) -> let rest = dropWhile isSpace (drop (length "SZS answers Tuple") (snd (breakOn "SZS answers Tuple" l)))
+               in fromMaybe [] (parseTupleAlts rest)
+    [] -> []
 
 skip :: String -> String
 skip = dropWhile isSpace

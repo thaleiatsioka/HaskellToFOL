@@ -1,0 +1,101 @@
+Here is the input problem:
+  Axiom 1 (prop_inorder_root): head(inOrder(X)) = root(X).
+  Axiom 2 (root_1): root(tip(X)) = X.
+  Axiom 3 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 4 (inOrder_1): inOrder(tip(X)) = cons(X, nil).
+  Axiom 5 (head_1): head(cons(X, Y)) = X.
+  Axiom 6 (root_2): root(node(X, Y, Z)) = X.
+  Axiom 7 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+  Axiom 8 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 9 (inOrder_2): inOrder(node(X, Y, Z)) = opAppend(inOrder(Y), opAppend(cons(X, nil), inOrder(Z))).
+  Axiom 10 (injective_tip): ifeq(tip(X), tip(Y), X, Y) = Y.
+  Axiom 11 (injective_cons): ifeq(cons(X, Y), cons(Z, W), X, Z) = Z.
+  Axiom 12 (injective_cons_1): ifeq(cons(X, Y), cons(Z, W), Y, W) = W.
+  Axiom 13 (injective_node): ifeq(node(X, Y, Z), node(W, V, U), X, W) = W.
+  Axiom 14 (injective_node_1): ifeq(node(X, Y, Z), node(W, V, U), Y, V) = V.
+  Axiom 15 (injective_node_2): ifeq(node(X, Y, Z), node(W, V, U), Z, U) = U.
+  Axiom 16 (reflexivity): equals(X, X) = true.
+  Axiom 17 (distinct_cons_nil): equals(cons(X, Y), nil) = false.
+  Axiom 18 (distinct_node_tip): equals(node(X, Y, Z), tip(W)) = false.
+  Goal 1 (distinct_false_true): false = true.
+  Goal 2 (true_equals_false): true = false.
+
+1. root(X) -> head(inOrder(X))
+2. head(inOrder(tip(X))) -> X
+3. opAppend(nil, X) -> X
+4. cons(X, nil) -> inOrder(tip(X))
+5. head(cons(X, Y)) -> X
+6. head(inOrder(node(X, Y, Z))) -> X
+7. ifeq(X, X, Y, Z) -> Y
+8. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+9. opAppend(inOrder(X), opAppend(inOrder(tip(Y)), inOrder(Z))) -> inOrder(node(Y, X, Z))
+10. ifeq(tip(X), tip(Y), X, Y) -> Y
+11. ifeq(cons(X, Y), cons(Z, W), X, Z) -> Z
+12. ifeq(cons(X, Y), cons(Z, W), Y, W) -> W
+13. ifeq(node(X, Y, Z), node(W, V, U), X, W) -> W
+14. ifeq(node(X, Y, Z), node(W, V, U), Y, V) -> V
+15. ifeq(node(X, Y, Z), node(W, V, U), Z, U) -> U
+16. equals(X, X) -> true
+17. equals(cons(X, Y), nil) -> false
+18. equals(node(X, Y, Z), tip(W)) -> false
+19. equals(inOrder(tip(X)), nil) -> false
+20. opAppend(inOrder(tip(X)), Y) -> cons(X, Y)
+21. head(opAppend(cons(X, Y), Z)) -> X
+22. equals(opAppend(cons(X, Y), Z), nil) -> false
+23. head(opAppend(opAppend(cons(X, Y), Z), W)) -> X
+24. opAppend(cons(X, inOrder(tip(Y))), Z) -> cons(X, cons(Y, Z))
+25. opAppend(inOrder(X), cons(Y, inOrder(Z))) -> inOrder(node(Y, X, Z))
+26. inOrder(node(X, tip(Y), Z)) -> cons(Y, cons(X, inOrder(Z)))
+27. X ~> ?
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (prop_inorder_root): head(inOrder(X)) = root(X).
+Axiom 2 (opAppend_1): opAppend(nil, X) = X.
+Axiom 3 (inOrder_1): inOrder(tip(X)) = cons(X, nil).
+Axiom 4 (head_1): head(cons(X, Y)) = X.
+Axiom 5 (root_2): root(node(X, Y, Z)) = X.
+Axiom 6 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+Axiom 7 (inOrder_2): inOrder(node(X, Y, Z)) = opAppend(inOrder(Y), opAppend(cons(X, nil), inOrder(Z))).
+
+Lemma 8: opAppend(inOrder(tip(X)), Y) = cons(X, Y).
+Proof:
+  opAppend(inOrder(tip(X)), Y)
+= { by axiom 3 (inOrder_1) }
+  opAppend(cons(X, nil), Y)
+= { by axiom 6 (opAppend_2) }
+  cons(X, opAppend(nil, Y))
+= { by axiom 2 (opAppend_1) }
+  cons(X, Y)
+
+Lemma 9: Y = X.
+Proof:
+  Y
+= { by axiom 4 (head_1) R->L }
+  head(cons(Y, cons(X, inOrder(Z))))
+= { by lemma 8 R->L }
+  head(opAppend(inOrder(tip(Y)), cons(X, inOrder(Z))))
+= { by lemma 8 R->L }
+  head(opAppend(inOrder(tip(Y)), opAppend(inOrder(tip(X)), inOrder(Z))))
+= { by axiom 3 (inOrder_1) }
+  head(opAppend(inOrder(tip(Y)), opAppend(cons(X, nil), inOrder(Z))))
+= { by axiom 7 (inOrder_2) R->L }
+  head(inOrder(node(X, tip(Y), Z)))
+= { by axiom 1 (prop_inorder_root) }
+  root(node(X, tip(Y), Z))
+= { by axiom 5 (root_2) }
+  X
+
+Goal 1 (true_equals_false): true = false.
+Proof:
+  true
+= { by lemma 9 }
+  false
+
+Goal 2 (distinct_false_true): false = true.
+Proof:
+  false
+= { by lemma 9 }
+  true
+
+RESULT: Theorem (the conjecture is true).

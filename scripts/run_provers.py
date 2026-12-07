@@ -62,6 +62,9 @@ def shuffled(problem, outdir, prop, k):
     return path
 
 
+RULES_DIR = None   # set with --logical-eq: problems with the equality equations, used for mapping back
+
+
 def run_one(prop, prover, problem, outdir, timeout, order="default"):
     tag = "" if order == "default" else "." + order
     out_path = os.path.join(outdir, "outputs", "%s%s.%s.out" % (prop, tag, prover))
@@ -80,7 +83,8 @@ def run_one(prop, prover, problem, outdir, timeout, order="default"):
         f.write(out)
     res = {"prop": prop, "prover": prover, "order": order, "time": round(elapsed, 2), "timeout": timed_out}
     # map back to Haskell and verify
-    c = subprocess.run([HS2FOL, "cex", problem, out_path, "--prover", prover],
+    extra = ["--rules", os.path.join(RULES_DIR, prop + ".p")] if RULES_DIR else []
+    c = subprocess.run([HS2FOL, "cex", problem, out_path, "--prover", prover] + extra,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300)
     cout = c.stdout.decode("utf-8", "replace")
     m = re.search(r"HS2FOL-CEX: (.*)", cout)
@@ -95,6 +99,8 @@ def run_one(prop, prover, problem, outdir, timeout, order="default"):
     m = re.search(r"HS2FOL-CEX-TOTAL: (.*)", cout)
     res["counterexample_total"] = m.group(1) if m else None
     res["bindings"] = re.findall(r"^  (\S+) = (.*)$", cout, re.M)
+    m = re.search(r"HS2FOL-ALTERNATIVES: (\d+)", cout)
+    res["alternatives"] = int(m.group(1)) if m else 1
     return res
 
 
@@ -119,6 +125,12 @@ def main():
                         + a.translate_flags.split(),
                         stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     sys.stderr.write(tr.stderr.decode())
+    if "--logical-eq" in a.translate_flags.split():
+        global RULES_DIR
+        RULES_DIR = os.path.join(a.outdir, "problems_rules")
+        os.makedirs(RULES_DIR, exist_ok=True)
+        subprocess.run([HS2FOL, "translate", a.bench, "-o", RULES_DIR], check=True,
+                       stdout=subprocess.DEVNULL)
     exp, isa = expectations(a.bench)
     props = [p for p in exp if os.path.exists(os.path.join(a.outdir, "problems", p + ".p"))]
     if a.only:

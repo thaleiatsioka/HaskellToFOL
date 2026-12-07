@@ -1,0 +1,100 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=528268211:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_record_point.s0 for (1ds/107Mi)
+% Refutation not found, incomplete strategy
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation not found, incomplete strategy
+% Time elapsed: 0.0000 s
+% Peak memory usage: 8 MB
+% ------------------------------
+% ------------------------------
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+10_2:3_to=lpo:sil=16000:sp=arity:random_seed=3833421872:i=114:bd=all:qa=plain:ss=on:sgt=4_1 on prop_record_point.s0 for (1ds/114Mi)
+% Refutation not found, incomplete strategy
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation not found, incomplete strategy
+% Time elapsed: 0.001 s
+% Peak memory usage: 8 MB
+% ------------------------------
+% ------------------------------
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% ott+1011_2_sil=4000:lsd=20:rp=on:sac=on:newcnf=on:random_seed=1823565728:i=132:kws=arity:qa=plain:er=filter_1 on prop_record_point.s0 for (1ds/132Mi)
+%  found proof, printing to "/tmp/vampire-proof-10315-10321"...
+% SZS answers Tuple [∀X0.[point(X0,false),point(xpos(point(X0,false)),true)]|_] for prop_record_point.s0
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_record_point.s0
+% SZS output start Proof for prop_record_point.s0
+fof(f3,axiom,(
+  ! [X0, X1, X2, X3] : ((point(X0,X1) = point(X2,X3)) => ((X0 = X2) & (X1 = X3)))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_record_point.s0.p','injective_point')).
+fof(f4,axiom,(
+  false != true),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_record_point.s0.p','distinct_false_true')).
+fof(f7,axiom,(
+  ! [X0, X1] : (xpos(point(X0,X1)) = X0)),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_record_point.s0.p','xpos_1')).
+fof(f8,conjecture,(
+  ? [X0, X1] : ~ ((xpos(X0) = xpos(X1)) => (X0 = X1))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_record_point.s0.p','prop_record_point')).
+fof(f9,negated_conjecture,(
+  ~ ? [X0, X1] : ~ ((xpos(X0) = xpos(X1)) => (X0 = X1))),
+  inference(conjecture_negation,[status(cth)],[f8])).
+fof(f10,plain,(
+  ~ ? [X0, X1] : (~ ((xpos(X0) = xpos(X1)) => (X0 = X1)) & ans0(X0,X1))),
+  inference(answer_literal_injection,[],[f9])).
+fof(f11,plain,(
+  ! [X0, X1, X2, X3] : (((X0 = X2) & (X1 = X3)) | (point(X0,X1) != point(X2,X3)))),
+  inference(ennf_transformation,[],[f3])).
+fof(f12,plain,(
+  ! [X0, X1] : (((X0 = X1) | (xpos(X0) != xpos(X1))) | ~ans0(X0,X1))),
+  inference(ennf_transformation,[],[f10])).
+fof(f13,plain,(
+  ! [X0, X1] : ((X0 = X1) | (xpos(X0) != xpos(X1)) | ~ans0(X0,X1))),
+  inference(flattening,[],[f12])).
+fof(f16,plain,(
+  (! [X0,X1,X2,X3] : (point(X0,X1) != point(X2,X3) | X1 = X3))),
+  inference(cnf_transformation,[],[f11])).
+fof(f18,plain,(
+  false != true),
+  inference(cnf_transformation,[],[f4])).
+fof(f21,plain,(
+  (! [X0,X1] : (xpos(point(X0,X1)) = X0))),
+  inference(cnf_transformation,[],[f7])).
+fof(f22,plain,(
+  (! [X0,X1] : (xpos(X0) != xpos(X1) | X0 = X1 | ~ans0(X0,X1)))),
+  inference(cnf_transformation,[],[f13])).
+fof(f24,plain,(
+  (! [X0,X1,X2] : (xpos(X1) != X0 | point(X0,X2) = X1 | ~ans0(X1,point(X0,X2))))),
+  inference(superposition,[],[f22,f21])).
+fof(f28,plain,(
+  (! [X0,X1] : (point(xpos(X0),X1) = X0 | ~ans0(X0,point(xpos(X0),X1))))),
+  inference(equality_resolution,[],[f24])).
+fof(f31,plain,(
+  (! [X0,X1,X2,X3] : (point(X2,X3) != X0 | X1 = X3 | ~ans0(X0,point(xpos(X0),X1))))),
+  inference(superposition,[],[f16,f28])).
+fof(f69,plain,(
+  (! [X0,X1,X2] : (X0 = X1 | ~ans0(point(X2,X1),point(xpos(point(X2,X1)),X0))))),
+  inference(equality_resolution,[],[f31])).
+fof(f82,plain,(
+  (! [X0] : (~ans0(point(X0,false),point(xpos(point(X0,false)),true))))),
+  inference(extensionality_resolution,[],[f69,f18])).
+fof(f93,plain,(
+  (! [X0,X1] : (ans0(X0,X1)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f94,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f82,f93])).
+% SZS output end Proof for prop_record_point.s0
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.001 s
+% Peak memory usage: 8 MB
+% Success in time 0.007 s

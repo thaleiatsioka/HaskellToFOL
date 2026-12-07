@@ -1,0 +1,48 @@
+Here is the input problem:
+  Axiom 1 (implies_2): implies(true, X) = X.
+  Axiom 2 (implies_1): implies(false, X) = true.
+  Axiom 3 (opAnd_2): opAnd(true, X) = X.
+  Axiom 4 (opAnd_1): opAnd(false, X) = false.
+  Axiom 5 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+  Axiom 6 (injective_cons): ifeq(cons(X, Y), cons(Z, W), X, Z) = Z.
+  Axiom 7 (injective_cons_1): ifeq(cons(X, Y), cons(Z, W), Y, W) = W.
+  Axiom 8 (prop_forall_nil_cons): ifeq(X, nil, ifeq(Y, nil, cons(Z, Y), X), X) = X.
+  Axiom 9 (reflexivity): equals(X, X) = true.
+  Axiom 10 (distinct_cons_nil): equals(cons(X, Y), nil) = false.
+  Goal 1 (distinct_false_true): false = true.
+  Goal 2 (true_equals_false): true = false.
+
+1. implies(true, X) -> X
+2. implies(false, X) -> true
+3. opAnd(true, X) -> X
+4. opAnd(false, X) -> false
+5. ifeq(X, X, Y, Z) -> Y
+6. ifeq(cons(X, Y), cons(Z, W), X, Z) -> Z
+7. ifeq(cons(X, Y), cons(Z, W), Y, W) -> W
+8. ifeq(X, nil, ifeq(Y, nil, cons(Z, Y), X), X) -> X
+9. equals(X, X) -> true
+10. equals(cons(X, Y), nil) -> false
+11. ifeq(X, nil, cons(Y, nil), X) -> X
+12. cons(X, nil) -> nil
+13. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+Axiom 2 (prop_forall_nil_cons): ifeq(X, nil, ifeq(Y, nil, cons(Z, Y), X), X) = X.
+
+Goal 1 (distinct_cons_nil): cons(X, Y) = nil.
+The goal is true when:
+  X = X
+  Y = nil
+
+Proof:
+  cons(X, nil)
+= { by axiom 1 (ifeq_axiom) R->L }
+  ifeq(nil, nil, cons(X, nil), nil)
+= { by axiom 1 (ifeq_axiom) R->L }
+  ifeq(nil, nil, ifeq(nil, nil, cons(X, nil), nil), nil)
+= { by axiom 2 (prop_forall_nil_cons) }
+  nil
+
+RESULT: Theorem (the conjecture is true).

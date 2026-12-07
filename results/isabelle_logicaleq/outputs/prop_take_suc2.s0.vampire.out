@@ -1,0 +1,214 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=4095266382:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_take_suc2.s0 for (1ds/107Mi)
+% Time limit reached! 
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Time limit
+% Termination phase: Saturation
+% Time elapsed: 0.100 s
+% Peak memory usage: 10 MB
+% ------------------------------
+% ------------------------------
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+10_2:3_to=lpo:sil=16000:sp=arity:random_seed=1191903576:i=114:bd=all:qa=plain:ss=on:sgt=4_1 on prop_take_suc2.s0 for (1ds/114Mi)
+%  found proof, printing to "/tmp/vampire-proof-7355-7359"...
+% SZS answers Tuple [∀X0.[zero,cons(X0,nil)]|_] for prop_take_suc2.s0
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_take_suc2.s0
+% SZS output start Proof for prop_take_suc2.s0
+fof(f1,axiom,(
+  ! [X0] : (ltNat(zero,suc(X0)) = true)),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_take_suc2.s0.p','ltNat_2')).
+fof(f6,axiom,(
+  ! [X0] : (take(zero,X0) = nil)),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_take_suc2.s0.p','take_1')).
+fof(f7,axiom,(
+  ! [X0] : (ltNat(suc(X0),zero) = false)),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_take_suc2.s0.p','ltNat_3')).
+fof(f12,axiom,(
+  length(nil) = zero),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_take_suc2.s0.p','length_1')).
+fof(f14,axiom,(
+  ! [X0, X1] : (opIndex(cons(X0,X1),zero) = X0)),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_take_suc2.s0.p','opIndex_1')).
+fof(f16,axiom,(
+  ! [X0, X1, X2] : (take(suc(X0),cons(X1,X2)) = cons(X1,take(X0,X2)))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_take_suc2.s0.p','take_3')).
+fof(f17,axiom,(
+  ! [X0] : (opAppend(nil,X0) = X0)),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_take_suc2.s0.p','opAppend_1')).
+fof(f18,axiom,(
+  ! [X0, X1, X2] : (opAppend(cons(X0,X1),X2) = cons(X0,opAppend(X1,X2)))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_take_suc2.s0.p','opAppend_2')).
+fof(f19,axiom,(
+  ! [X0, X1] : (length(cons(X0,X1)) = suc(length(X1)))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_take_suc2.s0.p','length_2')).
+fof(f20,axiom,(
+  false != true),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_take_suc2.s0.p','distinct_false_true')).
+fof(f22,axiom,(
+  ! [X0, X1] : (ltNat(suc(X0),suc(X1)) = ltNat(X0,X1))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_take_suc2.s0.p','ltNat_4')).
+fof(f23,conjecture,(
+  ? [X0, X1] : ~ ((ltNat(X0,length(X1)) = true) => (take(suc(X0),X1) = opAppend(cons(opIndex(X1,X0),X1),take(X0,nil))))),
+  file('results/isabelle_logicaleq/problems/shuffled/prop_take_suc2.s0.p','prop_take_suc2')).
+fof(f24,negated_conjecture,(
+  ~ ? [X0, X1] : ~ ((ltNat(X0,length(X1)) = true) => (take(suc(X0),X1) = opAppend(cons(opIndex(X1,X0),X1),take(X0,nil))))),
+  inference(conjecture_negation,[status(cth)],[f23])).
+fof(f25,plain,(
+  ~ ? [X0, X1] : (~ ((ltNat(X0,length(X1)) = true) => (take(suc(X0),X1) = opAppend(cons(opIndex(X1,X0),X1),take(X0,nil)))) & ans0(X0,X1))),
+  inference(answer_literal_injection,[],[f24])).
+fof(f26,plain,(
+  ! [X0, X1] : (((take(suc(X0),X1) = opAppend(cons(opIndex(X1,X0),X1),take(X0,nil))) | (true != ltNat(X0,length(X1)))) | ~ans0(X0,X1))),
+  inference(ennf_transformation,[],[f25])).
+fof(f27,plain,(
+  ! [X0, X1] : ((take(suc(X0),X1) = opAppend(cons(opIndex(X1,X0),X1),take(X0,nil))) | (true != ltNat(X0,length(X1))) | ~ans0(X0,X1))),
+  inference(flattening,[],[f26])).
+fof(f30,plain,(
+  (! [X0,X1] : (take(suc(X0),X1) = opAppend(cons(opIndex(X1,X0),X1),take(X0,nil)) | true != ltNat(X0,length(X1)) | ~ans0(X0,X1)))),
+  inference(cnf_transformation,[],[f27])).
+fof(f32,plain,(
+  (! [X0,X1] : (ltNat(suc(X0),suc(X1)) = ltNat(X0,X1)))),
+  inference(cnf_transformation,[],[f22])).
+fof(f34,plain,(
+  (! [X0] : (ltNat(suc(X0),zero) = false))),
+  inference(cnf_transformation,[],[f7])).
+fof(f35,plain,(
+  (! [X0] : (ltNat(zero,suc(X0)) = true))),
+  inference(cnf_transformation,[],[f1])).
+fof(f37,plain,(
+  (! [X0,X1,X2] : (take(suc(X0),cons(X1,X2)) = cons(X1,take(X0,X2))))),
+  inference(cnf_transformation,[],[f16])).
+fof(f38,plain,(
+  (! [X0] : (nil = take(zero,X0)))),
+  inference(cnf_transformation,[],[f6])).
+fof(f42,plain,(
+  (! [X0,X1] : (opIndex(cons(X0,X1),zero) = X0))),
+  inference(cnf_transformation,[],[f14])).
+fof(f44,plain,(
+  (! [X0,X1] : (length(cons(X0,X1)) = suc(length(X1))))),
+  inference(cnf_transformation,[],[f19])).
+fof(f45,plain,(
+  zero = length(nil)),
+  inference(cnf_transformation,[],[f12])).
+fof(f46,plain,(
+  (! [X0,X1,X2] : (opAppend(cons(X0,X1),X2) = cons(X0,opAppend(X1,X2))))),
+  inference(cnf_transformation,[],[f18])).
+fof(f47,plain,(
+  (! [X0] : (opAppend(nil,X0) = X0))),
+  inference(cnf_transformation,[],[f17])).
+fof(f49,plain,(
+  true != false),
+  inference(cnf_transformation,[],[f20])).
+fof(f50,plain,(
+  (! [X0,X1] : (true != ltNat(X0,length(X1)) | take(suc(X0),X1) = cons(opIndex(X1,X0),opAppend(X1,take(X0,nil))) | ~ans0(X0,X1)))),
+  inference(forward_demodulation,[],[f30,f46])).
+fof(f58,plain,(
+  (! [X0,X1,X2] : (true != ltNat(X1,suc(length(X0))) | take(suc(X1),cons(X2,X0)) = cons(opIndex(cons(X2,X0),X1),opAppend(cons(X2,X0),take(X1,nil))) | ~ans0(X1,cons(X2,X0))))),
+  inference(superposition,[],[f50,f44])).
+fof(f59,plain,(
+  (! [X0,X1,X2] : (true != ltNat(X1,suc(length(X0))) | take(suc(X1),cons(X2,X0)) = cons(opIndex(cons(X2,X0),X1),cons(X2,opAppend(X0,take(X1,nil)))) | ~ans0(X1,cons(X2,X0))))),
+  inference(forward_demodulation,[],[f58,f46])).
+fof(f62,plain,(
+  (! [X0,X1] : (true != true | take(suc(zero),cons(X1,X0)) = cons(opIndex(cons(X1,X0),zero),cons(X1,opAppend(X0,take(zero,nil)))) | ~ans0(zero,cons(X1,X0))))),
+  inference(superposition,[],[f59,f35])).
+fof(f63,plain,(
+  (! [X0,X1] : (take(suc(zero),cons(X1,X0)) = cons(opIndex(cons(X1,X0),zero),cons(X1,opAppend(X0,take(zero,nil)))) | ~ans0(zero,cons(X1,X0))))),
+  inference(trivial_inequality_removal,[],[f62])).
+fof(f64,plain,(
+  (! [X0,X1] : (take(suc(zero),cons(X1,X0)) = cons(opIndex(cons(X1,X0),zero),cons(X1,opAppend(X0,nil))) | ~ans0(zero,cons(X1,X0))))),
+  inference(forward_demodulation,[],[f63,f38])).
+fof(f67,plain,(
+  (! [X0,X1] : (take(suc(zero),cons(X1,X0)) = cons(X1,cons(X1,opAppend(X0,nil))) | ~ans0(zero,cons(X1,X0))))),
+  inference(forward_demodulation,[],[f64,f42])).
+fof(f73,plain,(
+  (! [X0] : (take(suc(zero),cons(X0,nil)) = cons(X0,cons(X0,nil)) | ~ans0(zero,cons(X0,nil))))),
+  inference(superposition,[],[f67,f47])).
+fof(f92,plain,(
+  (! [X0] : (suc(length(cons(X0,nil))) = length(take(suc(zero),cons(X0,nil))) | ~ans0(zero,cons(X0,nil))))),
+  inference(superposition,[],[f44,f73])).
+fof(f95,plain,(
+  (! [X0] : (length(take(suc(zero),cons(X0,nil))) = suc(suc(length(nil))) | ~ans0(zero,cons(X0,nil))))),
+  inference(forward_demodulation,[],[f92,f44])).
+fof(f96,plain,(
+  (! [X0] : (length(take(suc(zero),cons(X0,nil))) = suc(suc(zero)) | ~ans0(zero,cons(X0,nil))))),
+  inference(forward_demodulation,[],[f95,f45])).
+fof(f144,plain,(
+  (! [X0,X1,X2] : (suc(length(take(X0,X2))) = length(take(suc(X0),cons(X1,X2)))))),
+  inference(superposition,[],[f44,f37])).
+fof(f167,plain,(
+  (! [X0] : (suc(suc(zero)) = suc(length(take(zero,nil))) | ~ans0(zero,cons(X0,nil))))),
+  inference(backward_demodulation,[],[f96,f144])).
+fof(f183,plain,(
+  (! [X0] : (suc(length(nil)) = suc(suc(zero)) | ~ans0(zero,cons(X0,nil))))),
+  inference(forward_demodulation,[],[f167,f38])).
+fof(f198,plain,(
+  (! [X0] : (suc(zero) = suc(suc(zero)) | ~ans0(zero,cons(X0,nil))))),
+  inference(forward_demodulation,[],[f183,f45])).
+fof(f209,definition,(
+  spl1_1 <=> ! [X0] : ~ans0(zero,cons(X0,nil))),
+  introduced(definition,[new_symbols(definition,[spl1_1])],[avatar_definition])).
+fof(f210,plain,(
+  (! [X0] : (~ans0(zero,cons(X0,nil)))) | ~spl1_1),
+  inference(avatar_component_clause,[],[f209])).
+fof(f212,definition,(
+  spl1_2 <=> (suc(zero) = suc(suc(zero)))),
+  introduced(definition,[new_symbols(definition,[spl1_2])],[avatar_definition])).
+fof(f214,plain,(
+  suc(zero) = suc(suc(zero)) | ~spl1_2),
+  inference(avatar_component_clause,[],[f212])).
+fof(f215,plain,(
+  spl1_1 | spl1_2),
+  inference(avatar_split_clause,[],[f198,f212,f209])).
+fof(f236,plain,(
+  (! [X0] : (ltNat(X0,suc(zero)) = ltNat(suc(X0),suc(zero)))) | ~spl1_2),
+  inference(superposition,[],[f32,f214])).
+fof(f243,plain,(
+  (! [X0] : (ltNat(X0,zero) = ltNat(X0,suc(zero)))) | ~spl1_2),
+  inference(forward_demodulation,[],[f236,f32])).
+fof(f255,plain,(
+  true = ltNat(zero,zero) | ~spl1_2),
+  inference(superposition,[],[f35,f243])).
+fof(f256,plain,(
+  (! [X0] : (ltNat(suc(X0),zero) = ltNat(X0,zero))) | ~spl1_2),
+  inference(superposition,[],[f32,f243])).
+fof(f257,plain,(
+  (! [X0] : (false = ltNat(X0,zero))) | ~spl1_2),
+  inference(forward_demodulation,[],[f256,f34])).
+fof(f266,plain,(
+  true = false | ~spl1_2),
+  inference(backward_demodulation,[],[f255,f257])).
+fof(f269,plain,(
+  $false | ~spl1_2),
+  inference(forward_subsumption_resolution,[],[f266,f49])).
+fof(f270,plain,(
+  ~spl1_2),
+  inference(avatar_contradiction_clause,[],[f269])).
+fof(f271,plain,(
+  (! [X0,X1] : (ans0(X0,X1)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f272,plain,(
+  $false | ~spl1_1),
+  inference(unit_resulting_resolution,[],[f210,f271])).
+fof(f273,plain,(
+  ~spl1_1),
+  inference(avatar_contradiction_clause,[],[f272])).
+cnf(s1, plain, (spl1_1 | spl1_2), inference(sat_conversion,[],[f215])).
+cnf(s3, plain, (~spl1_2), inference(sat_conversion,[],[f270])).
+cnf(s4, plain, (~spl1_1), inference(sat_conversion,[],[f273])).
+cnf(s5, plain, ($false), inference(rat,[],[s1,s3,s4])).
+fof(f275,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s5])).
+% SZS output end Proof for prop_take_suc2.s0
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.005 s
+% Peak memory usage: 9 MB
+% Success in time 0.11 s

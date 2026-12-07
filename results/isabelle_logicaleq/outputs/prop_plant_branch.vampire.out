@@ -1,0 +1,99 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=1556954469:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_plant_branch for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-4307-4309"...
+% SZS answers Tuple [[twig,twig]|_] for prop_plant_branch
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_plant_branch
+% SZS output start Proof for prop_plant_branch
+fof(f4,axiom,(
+  ! [X0, X1] : (branch(X0,X1) != twig)),
+  file('results/isabelle_logicaleq/problems/prop_plant_branch.p','distinct_branch_twig')).
+fof(f11,axiom,(
+  ! [X0] : (opAppend(nil,X0) = X0)),
+  file('results/isabelle_logicaleq/problems/prop_plant_branch.p','opAppend_1')).
+fof(f13,axiom,(
+  leaves(twig) = nil),
+  file('results/isabelle_logicaleq/problems/prop_plant_branch.p','leaves_1')).
+fof(f16,axiom,(
+  plant(nil) = twig),
+  file('results/isabelle_logicaleq/problems/prop_plant_branch.p','plant_1')).
+fof(f18,conjecture,(
+  ? [X0, X1] : (plant(opAppend(leaves(X0),leaves(X1))) != branch(X0,X1))),
+  file('results/isabelle_logicaleq/problems/prop_plant_branch.p','prop_plant_branch')).
+fof(f19,negated_conjecture,(
+  ~ ? [X0, X1] : (plant(opAppend(leaves(X0),leaves(X1))) != branch(X0,X1))),
+  inference(conjecture_negation,[status(cth)],[f18])).
+fof(f20,plain,(
+  ~ ? [X0, X1] : ((plant(opAppend(leaves(X0),leaves(X1))) != branch(X0,X1)) & ans0(X0,X1))),
+  inference(answer_literal_injection,[],[f19])).
+fof(f24,plain,(
+  ! [X0, X1] : ((branch(X0,X1) = plant(opAppend(leaves(X0),leaves(X1)))) | ~ans0(X0,X1))),
+  inference(ennf_transformation,[],[f20])).
+fof(f28,plain,(
+  (! [X0,X1] : (branch(X0,X1) != twig))),
+  inference(cnf_transformation,[],[f4])).
+fof(f37,plain,(
+  (! [X0] : (opAppend(nil,X0) = X0))),
+  inference(cnf_transformation,[],[f11])).
+fof(f39,plain,(
+  nil = leaves(twig)),
+  inference(cnf_transformation,[],[f13])).
+fof(f42,plain,(
+  twig = plant(nil)),
+  inference(cnf_transformation,[],[f16])).
+fof(f44,plain,(
+  (! [X0,X1] : (branch(X0,X1) = plant(opAppend(leaves(X0),leaves(X1))) | ~ans0(X0,X1)))),
+  inference(cnf_transformation,[],[f24])).
+fof(f45,definition,(
+  (! [X0,X1] : (sF1(X0,X1) = opAppend(leaves(X0),leaves(X1))))),
+  introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
+fof(f46,plain,(
+  (! [X0,X1] : (opAppend(leaves(X0),leaves(X1)) = sF1(X0,X1)))),
+  inference(reorient_equations,[],[f45])).
+fof(f47,definition,(
+  (! [X0,X1] : (sF2(X0,X1) = plant(sF1(X0,X1))))),
+  introduced(definition,[new_symbols(definition,[sF2])],[function_definition])).
+fof(f48,plain,(
+  (! [X0,X1] : (plant(sF1(X0,X1)) = sF2(X0,X1)))),
+  inference(reorient_equations,[],[f47])).
+fof(f49,plain,(
+  (! [X0,X1] : (branch(X0,X1) = sF2(X0,X1) | ~ans0(X0,X1)))),
+  inference(definition_folding,[],[f44,f48,f46])).
+fof(f51,plain,(
+  (! [X0] : (sF1(twig,X0) = opAppend(nil,leaves(X0))))),
+  inference(superposition,[],[f46,f39])).
+fof(f56,plain,(
+  (! [X0] : (leaves(X0) = sF1(twig,X0)))),
+  inference(forward_demodulation,[],[f51,f37])).
+fof(f58,plain,(
+  (! [X0] : (sF2(twig,X0) = plant(leaves(X0))))),
+  inference(superposition,[],[f48,f56])).
+fof(f60,plain,(
+  (! [X0] : (plant(leaves(X0)) = branch(twig,X0) | ~ans0(twig,X0)))),
+  inference(superposition,[],[f49,f58])).
+fof(f61,plain,(
+  plant(nil) = branch(twig,twig) | ~ans0(twig,twig)),
+  inference(superposition,[],[f60,f39])).
+fof(f63,plain,(
+  twig = branch(twig,twig) | ~ans0(twig,twig)),
+  inference(forward_demodulation,[],[f61,f42])).
+fof(f64,plain,(
+  ~ans0(twig,twig)),
+  inference(forward_subsumption_resolution,[],[f63,f28])).
+fof(f65,plain,(
+  (! [X0,X1] : (ans0(X0,X1)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f66,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f64,f65])).
+% SZS output end Proof for prop_plant_branch
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.001 s
+% Peak memory usage: 8 MB
+% Success in time 0.003 s
