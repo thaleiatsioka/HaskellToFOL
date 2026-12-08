@@ -8,28 +8,28 @@
 tff(int_type, type, int: $int > $i).
 tff(primMinusInt_def, axiom, ![X: $int, Y: $int]: primMinusInt(int(X), int(Y)) = int($difference(X, Y))).
 tff(primLeInt_def, axiom, ![X: $int, Y: $int]: (($lesseq(X, Y) => primLeInt(int(X), int(Y)) = true) & (~($lesseq(X, Y)) => primLeInt(int(X), int(Y)) = false))).
-tff(eq_def, axiom, ![X: $int, Y: $int]: ((X = Y => eq(int(X), int(Y)) = true) & (~(X = Y) => eq(int(X), int(Y)) = false))).
+tff(primEqInt_def, axiom, ![X: $int, Y: $int]: ((X = Y => primEqInt(int(X), int(Y)) = true) & (~(X = Y) => primEqInt(int(X), int(Y)) = false))).
 
 % cond :: Bool -> R T
 tff(cond_1, axiom, cond(false) = nil).
 tff(cond_2, axiom, cond(true) = eps_1).
 
-% == :: Bool -> Bool -> Bool   (the shared eq/neq at this type)
-tff(eq_1, axiom, eq(false, false) = true).
-tff(eq_2, axiom, eq(false, true) = false).
-tff(eq_3, axiom, eq(true, false) = false).
-tff(eq_4, axiom, eq(true, true) = true).
+% == :: Bool -> Bool -> Bool   (eqBool)
+tff(eqBool_1, axiom, eqBool(false, false) = true).
+tff(eqBool_2, axiom, eqBool(false, true) = false).
+tff(eqBool_3, axiom, eqBool(true, false) = false).
+tff(eqBool_4, axiom, eqBool(true, true) = true).
 
-% == :: T -> T -> Bool   (the shared eq/neq at this type)
-tff(eq_5, axiom, eq(a, a) = true).
-tff(eq_6, axiom, eq(a, b) = false).
-tff(eq_7, axiom, eq(a, c) = false).
-tff(eq_8, axiom, eq(b, a) = false).
-tff(eq_9, axiom, eq(b, b) = true).
-tff(eq_10, axiom, eq(b, c) = false).
-tff(eq_11, axiom, eq(c, a) = false).
-tff(eq_12, axiom, eq(c, b) = false).
-tff(eq_13, axiom, eq(c, c) = true).
+% == :: T -> T -> Bool   (eqT)
+tff(eqT_1, axiom, eqT(a, a) = true).
+tff(eqT_2, axiom, eqT(a, b) = false).
+tff(eqT_3, axiom, eqT(a, c) = false).
+tff(eqT_4, axiom, eqT(b, a) = false).
+tff(eqT_5, axiom, eqT(b, b) = true).
+tff(eqT_6, axiom, eqT(b, c) = false).
+tff(eqT_7, axiom, eqT(c, a) = false).
+tff(eqT_8, axiom, eqT(c, b) = false).
+tff(eqT_9, axiom, eqT(c, c) = true).
 
 % ==> :: Bool -> Bool -> Bool
 tff(implies_1, axiom, ![P]: implies(false, P) = true).
@@ -200,19 +200,25 @@ tff(eps_7, axiom, ![Y]: eps(star(Y)) = true).
 % pred :: Int -> Int
 tff(pred_1, axiom, ![X]: pred(X) = primMinusInt(X, int(1))).
 
+% primEqInt :: Int -> Int -> Bool
+
+% primLeInt :: Int -> Int -> Bool
+
+% primMinusInt :: Int -> Int -> Int
+
 % rep :: R T -> Int -> Int -> R T
 tff(rep_1, axiom, rep_case2(true) = eps_1).
 tff(rep_2, axiom, rep_case2(false) = nil).
-tff(rep_3, axiom, ![I, P, Lit]: rep_case1(I, P, Lit, true) = rep_case2(eq(I, int(0)))).
-tff(rep_4, axiom, ![I, P, Lit]: rep_case1(I, P, Lit, false) = opColonGtColon(opColonPlusColon(cond(eq(I, int(0))), P), rep(P, pred(I), pred(Lit)))).
-tff(rep_5, axiom, ![P, I, Lit]: rep(P, I, Lit) = rep_case1(I, P, Lit, eq(Lit, int(0)))).
+tff(rep_3, axiom, ![I, P, Lit]: rep_case1(I, P, Lit, true) = rep_case2(primEqInt(I, int(0)))).
+tff(rep_4, axiom, ![I, P, Lit]: rep_case1(I, P, Lit, false) = opColonGtColon(opColonPlusColon(cond(primEqInt(I, int(0))), P), rep(P, pred(I), pred(Lit)))).
+tff(rep_5, axiom, ![P, I, Lit]: rep(P, I, Lit) = rep_case1(I, P, Lit, primEqInt(Lit, int(0)))).
 
 % step :: R T -> T -> R T
 tff(step_1, axiom, ![X1]: step(nil, X1) = nil).
 tff(step_2, axiom, ![X1]: step(eps_1, X1) = nil).
 tff(step_3, axiom, step_case1(true) = eps_1).
 tff(step_4, axiom, step_case1(false) = nil).
-tff(step_5, axiom, ![A, X1]: step(atom(A), X1) = step_case1(eq(A, X1))).
+tff(step_5, axiom, ![A, X1]: step(atom(A), X1) = step_case1(eqT(A, X1))).
 tff(step_6, axiom, ![P, Q, X1]: step(opColonPlusColon(P, Q), X1) = opDotPlusDot(step(P, X1), step(Q, X1))).
 tff(step_7, axiom, ![P, Q, X1]: step(opColonAmpColon(P, Q), X1) = opDotAmpDot(step(P, X1), step(Q, X1))).
 tff(step_8, axiom, ![Q, X]: step_case3(Q, X, false) = nil).
@@ -226,9 +232,9 @@ tff(rec_1, axiom, ![P]: rec(P, nil_1) = eps(P)).
 tff(rec_2, axiom, ![P, X, Xs]: rec(P, cons(X, Xs)) = rec(step(P, X), Xs)).
 
 % prop_FromToConj_difficult :: R T -> Int -> Int -> Int -> Int -> [T] -> Bool
-tff(prop_FromToConj_difficult_1, axiom, ![P, I, I_p, J, J_p, S]: prop_FromToConj_difficult(P, I, I_p, J, J_p, S) = implies(eq(eps(P), false), eq(rec(opColonAmpColon(rep(P, I, J), rep(P, I_p, J_p)), S), rec(rep(P, maxInt(I, I_p), minInt(J, J_p)), S)))).
+tff(prop_FromToConj_difficult_1, axiom, ![P, I, I_p, J, J_p, S]: prop_FromToConj_difficult(P, I, I_p, J, J_p, S) = implies(eqBool(eps(P), false), eqBool(rec(opColonAmpColon(rep(P, I, J), rep(P, I_p, J_p)), S), rec(rep(P, maxInt(I, I_p), minInt(J, J_p)), S)))).
 
 % the property: find arguments for which it evaluates to False
 tff(prop_FromToConj_difficult, conjecture, ?[P, I, I_p, J, J_p, S]: prop_FromToConj_difficult(P, I, I_p, J, J_p, S) = false).
 
-% HS2FOL-META Meta {metaProp = "prop_FromToConj_difficult", metaModule = "RegExpDeluxe", metaSource = "/home/claude/haskelltofol/scripts/../benchmarks/tip_int/RegExpDeluxe.hs", metaParams = [("p",TCon "R" [TCon "T" []]),("i",TCon "Int" []),("i'",TCon "Int" []),("j",TCon "Int" []),("j'",TCon "Int" []),("s",TCon "[]" [TCon "T" []])], metaVars = ["P","I","I_p","J","J_p","S"], metaSyms = [("a",SICon "A" 0),("app",SIApp),("atom",SICon "Atom" 1),("b",SICon "B" 0),("c",SICon "C" 0),("cond",SIFun "cond" 1),("cons",SICon ":" 2),("eps",SIFun "eps" 1),("eps_1",SICon "Eps" 0),("eq",SIFun "==" 2),("false",SICon "False" 0),("implies",SIFun "==>" 2),("int",SIInt),("maxInt",SIFun "max" 2),("maxInt_case1",SIAux),("minInt",SIFun "min" 2),("minInt_case1",SIAux),("nil",SICon "Nil" 0),("nil_1",SICon "[]" 0),("opAnd",SIFun "&&" 2),("opColonAmpColon",SICon ":&:" 2),("opColonGtColon",SICon ":>:" 2),("opColonPlusColon",SICon ":+:" 2),("opDotAmpDot",SIFun ".&." 2),("opDotGtDot",SIFun ".>." 2),("opDotPlusDot",SIFun ".+." 2),("opOr",SIFun "||" 2),("pred",SIFun "pred" 1),("eq",SIFun "primEqInt" 2),("primLeInt",SIFun "primLeInt" 2),("primMinusInt",SIFun "primMinusInt" 2),("prop_FromToConj_difficult",SIFun "prop_FromToConj_difficult" 6),("rec",SIFun "rec" 2),("rep",SIFun "rep" 3),("rep_case1",SIAux),("rep_case2",SIAux),("star",SICon "Star" 1),("step",SIFun "step" 2),("step_case1",SIAux),("step_case2",SIAux),("step_case3",SIAux),("true",SICon "True" 0)], metaTypes = [("cond",TFun (TCon "Bool" []) (TCon "R" [TCon "T" []])),("eps",TFun (TCon "R" [TCon "T" []]) (TCon "Bool" [])),("implies",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("maxInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Int" []))),("minInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Int" []))),("opAnd",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("opDotAmpDot",TFun (TCon "R" [TCon "T" []]) (TFun (TCon "R" [TCon "T" []]) (TCon "R" [TCon "T" []]))),("opDotGtDot",TFun (TCon "R" [TCon "T" []]) (TFun (TCon "R" [TCon "T" []]) (TCon "R" [TCon "T" []]))),("opDotPlusDot",TFun (TCon "R" [TCon "T" []]) (TFun (TCon "R" [TCon "T" []]) (TCon "R" [TCon "T" []]))),("opOr",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("pred",TFun (TCon "Int" []) (TCon "Int" [])),("primLeInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Bool" []))),("primMinusInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Int" []))),("prop_FromToConj_difficult",TFun (TCon "R" [TCon "T" []]) (TFun (TCon "Int" []) (TFun (TCon "Int" []) (TFun (TCon "Int" []) (TFun (TCon "Int" []) (TFun (TCon "[]" [TCon "T" []]) (TCon "Bool" []))))))),("rec",TFun (TCon "R" [TCon "T" []]) (TFun (TCon "[]" [TCon "T" []]) (TCon "Bool" []))),("rep",TFun (TCon "R" [TCon "T" []]) (TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "R" [TCon "T" []])))),("step",TFun (TCon "R" [TCon "T" []]) (TFun (TCon "T" []) (TCon "R" [TCon "T" []]))),("eq",TFun (TVar "a") (TFun (TVar "a") (TCon "Bool" [])))], metaArgs = [FVar "P",FVar "I",FVar "I_p",FVar "J",FVar "J_p",FVar "S"], metaData = [DataDecl {dataName = "[]", dataParams = ["a"], dataCons = [("[]",[]),(":",[TVar "a",TCon "[]" [TVar "a"]])], dataFields = [("[]",[]),(":",[Nothing,Nothing])]},DataDecl {dataName = "()", dataParams = [], dataCons = [("()",[])], dataFields = [("()",[])]},DataDecl {dataName = "(,)", dataParams = ["a1","a2"], dataCons = [("(,)",[TVar "a1",TVar "a2"])], dataFields = [("(,)",[Nothing,Nothing])]},DataDecl {dataName = "(,,)", dataParams = ["a1","a2","a3"], dataCons = [("(,,)",[TVar "a1",TVar "a2",TVar "a3"])], dataFields = [("(,,)",[Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,)", dataParams = ["a1","a2","a3","a4"], dataCons = [("(,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4"])], dataFields = [("(,,,)",[Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,)", dataParams = ["a1","a2","a3","a4","a5"], dataCons = [("(,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5"])], dataFields = [("(,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,,)", dataParams = ["a1","a2","a3","a4","a5","a6"], dataCons = [("(,,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5",TVar "a6"])], dataFields = [("(,,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,,,)", dataParams = ["a1","a2","a3","a4","a5","a6","a7"], dataCons = [("(,,,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5",TVar "a6",TVar "a7"])], dataFields = [("(,,,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "Bool", dataParams = [], dataCons = [("False",[]),("True",[])], dataFields = [("False",[]),("True",[])]},DataDecl {dataName = "Ordering", dataParams = [], dataCons = [("LT",[]),("EQ",[]),("GT",[])], dataFields = [("LT",[]),("EQ",[]),("GT",[])]},DataDecl {dataName = "Maybe", dataParams = ["a"], dataCons = [("Nothing",[]),("Just",[TVar "a"])], dataFields = [("Nothing",[]),("Just",[Nothing])]},DataDecl {dataName = "Either", dataParams = ["a","b"], dataCons = [("Left",[TVar "a"]),("Right",[TVar "b"])], dataFields = [("Left",[Nothing]),("Right",[Nothing])]},DataDecl {dataName = "Int", dataParams = [], dataCons = [], dataFields = []},DataDecl {dataName = "R", dataParams = ["a"], dataCons = [("Nil",[]),("Eps",[]),("Atom",[TVar "a"]),(":+:",[TCon "R" [TVar "a"],TCon "R" [TVar "a"]]),(":&:",[TCon "R" [TVar "a"],TCon "R" [TVar "a"]]),(":>:",[TCon "R" [TVar "a"],TCon "R" [TVar "a"]]),("Star",[TCon "R" [TVar "a"]])], dataFields = [("Nil",[]),("Eps",[]),("Atom",[Nothing]),(":+:",[Nothing,Nothing]),(":&:",[Nothing,Nothing]),(":>:",[Nothing,Nothing]),("Star",[Nothing])]},DataDecl {dataName = "T", dataParams = [], dataCons = [("A",[]),("B",[]),("C",[])], dataFields = [("A",[]),("B",[]),("C",[])]}]}
+% HS2FOL-META Meta {metaProp = "prop_FromToConj_difficult", metaModule = "RegExpDeluxe", metaSource = "/home/claude/haskelltofol/scripts/../benchmarks/tip_int/RegExpDeluxe.hs", metaParams = [("p",TCon "R" [TCon "T" []]),("i",TCon "Int" []),("i'",TCon "Int" []),("j",TCon "Int" []),("j'",TCon "Int" []),("s",TCon "[]" [TCon "T" []])], metaVars = ["P","I","I_p","J","J_p","S"], metaSyms = [("a",SICon "A" 0),("app",SIApp),("atom",SICon "Atom" 1),("b",SICon "B" 0),("c",SICon "C" 0),("cond",SIFun "cond" 1),("cons",SICon ":" 2),("eps",SIFun "eps" 1),("eps_1",SICon "Eps" 0),("eqBool",SIFun "==" 2),("eqT",SIFun "==" 2),("false",SICon "False" 0),("implies",SIFun "==>" 2),("int",SIInt),("maxInt",SIFun "max" 2),("maxInt_case1",SIAux),("minInt",SIFun "min" 2),("minInt_case1",SIAux),("nil",SICon "Nil" 0),("nil_1",SICon "[]" 0),("opAnd",SIFun "&&" 2),("opColonAmpColon",SICon ":&:" 2),("opColonGtColon",SICon ":>:" 2),("opColonPlusColon",SICon ":+:" 2),("opDotAmpDot",SIFun ".&." 2),("opDotGtDot",SIFun ".>." 2),("opDotPlusDot",SIFun ".+." 2),("opOr",SIFun "||" 2),("pred",SIFun "pred" 1),("primEqInt",SIFun "primEqInt" 2),("primLeInt",SIFun "primLeInt" 2),("primMinusInt",SIFun "primMinusInt" 2),("prop_FromToConj_difficult",SIFun "prop_FromToConj_difficult" 6),("rec",SIFun "rec" 2),("rep",SIFun "rep" 3),("rep_case1",SIAux),("rep_case2",SIAux),("star",SICon "Star" 1),("step",SIFun "step" 2),("step_case1",SIAux),("step_case2",SIAux),("step_case3",SIAux),("true",SICon "True" 0)], metaTypes = [("cond",TFun (TCon "Bool" []) (TCon "R" [TCon "T" []])),("eps",TFun (TCon "R" [TCon "T" []]) (TCon "Bool" [])),("eqBool",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("eqT",TFun (TCon "T" []) (TFun (TCon "T" []) (TCon "Bool" []))),("implies",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("maxInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Int" []))),("minInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Int" []))),("opAnd",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("opDotAmpDot",TFun (TCon "R" [TCon "T" []]) (TFun (TCon "R" [TCon "T" []]) (TCon "R" [TCon "T" []]))),("opDotGtDot",TFun (TCon "R" [TCon "T" []]) (TFun (TCon "R" [TCon "T" []]) (TCon "R" [TCon "T" []]))),("opDotPlusDot",TFun (TCon "R" [TCon "T" []]) (TFun (TCon "R" [TCon "T" []]) (TCon "R" [TCon "T" []]))),("opOr",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("pred",TFun (TCon "Int" []) (TCon "Int" [])),("primEqInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Bool" []))),("primLeInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Bool" []))),("primMinusInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Int" []))),("prop_FromToConj_difficult",TFun (TCon "R" [TCon "T" []]) (TFun (TCon "Int" []) (TFun (TCon "Int" []) (TFun (TCon "Int" []) (TFun (TCon "Int" []) (TFun (TCon "[]" [TCon "T" []]) (TCon "Bool" []))))))),("rec",TFun (TCon "R" [TCon "T" []]) (TFun (TCon "[]" [TCon "T" []]) (TCon "Bool" []))),("rep",TFun (TCon "R" [TCon "T" []]) (TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "R" [TCon "T" []])))),("step",TFun (TCon "R" [TCon "T" []]) (TFun (TCon "T" []) (TCon "R" [TCon "T" []])))], metaArgs = [FVar "P",FVar "I",FVar "I_p",FVar "J",FVar "J_p",FVar "S"], metaData = [DataDecl {dataName = "[]", dataParams = ["a"], dataCons = [("[]",[]),(":",[TVar "a",TCon "[]" [TVar "a"]])], dataFields = [("[]",[]),(":",[Nothing,Nothing])]},DataDecl {dataName = "()", dataParams = [], dataCons = [("()",[])], dataFields = [("()",[])]},DataDecl {dataName = "(,)", dataParams = ["a1","a2"], dataCons = [("(,)",[TVar "a1",TVar "a2"])], dataFields = [("(,)",[Nothing,Nothing])]},DataDecl {dataName = "(,,)", dataParams = ["a1","a2","a3"], dataCons = [("(,,)",[TVar "a1",TVar "a2",TVar "a3"])], dataFields = [("(,,)",[Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,)", dataParams = ["a1","a2","a3","a4"], dataCons = [("(,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4"])], dataFields = [("(,,,)",[Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,)", dataParams = ["a1","a2","a3","a4","a5"], dataCons = [("(,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5"])], dataFields = [("(,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,,)", dataParams = ["a1","a2","a3","a4","a5","a6"], dataCons = [("(,,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5",TVar "a6"])], dataFields = [("(,,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,,,)", dataParams = ["a1","a2","a3","a4","a5","a6","a7"], dataCons = [("(,,,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5",TVar "a6",TVar "a7"])], dataFields = [("(,,,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "Bool", dataParams = [], dataCons = [("False",[]),("True",[])], dataFields = [("False",[]),("True",[])]},DataDecl {dataName = "Ordering", dataParams = [], dataCons = [("LT",[]),("EQ",[]),("GT",[])], dataFields = [("LT",[]),("EQ",[]),("GT",[])]},DataDecl {dataName = "Maybe", dataParams = ["a"], dataCons = [("Nothing",[]),("Just",[TVar "a"])], dataFields = [("Nothing",[]),("Just",[Nothing])]},DataDecl {dataName = "Either", dataParams = ["a","b"], dataCons = [("Left",[TVar "a"]),("Right",[TVar "b"])], dataFields = [("Left",[Nothing]),("Right",[Nothing])]},DataDecl {dataName = "Int", dataParams = [], dataCons = [], dataFields = []},DataDecl {dataName = "R", dataParams = ["a"], dataCons = [("Nil",[]),("Eps",[]),("Atom",[TVar "a"]),(":+:",[TCon "R" [TVar "a"],TCon "R" [TVar "a"]]),(":&:",[TCon "R" [TVar "a"],TCon "R" [TVar "a"]]),(":>:",[TCon "R" [TVar "a"],TCon "R" [TVar "a"]]),("Star",[TCon "R" [TVar "a"]])], dataFields = [("Nil",[]),("Eps",[]),("Atom",[Nothing]),(":+:",[Nothing,Nothing]),(":&:",[Nothing,Nothing]),(":>:",[Nothing,Nothing]),("Star",[Nothing])]},DataDecl {dataName = "T", dataParams = [], dataCons = [("A",[]),("B",[]),("C",[])], dataFields = [("A",[]),("B",[]),("C",[])]}]}

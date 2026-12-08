@@ -7,15 +7,15 @@
 % built-in integer arithmetic: an Int is int(N), N: $int
 tff(int_type, type, int: $int > $i).
 tff(primLtInt_def, axiom, ![X: $int, Y: $int]: (($less(X, Y) => primLtInt(int(X), int(Y)) = true) & (~($less(X, Y)) => primLtInt(int(X), int(Y)) = false))).
-tff(eq_def, axiom, ![X: $int, Y: $int]: ((X = Y => eq(int(X), int(Y)) = true) & (~(X = Y) => eq(int(X), int(Y)) = false))).
+tff(primEqInt_def, axiom, ![X: $int, Y: $int]: ((X = Y => primEqInt(int(X), int(Y)) = true) & (~(X = Y) => primEqInt(int(X), int(Y)) = false))).
 
-% == :: Maybe Int -> Maybe Int -> Bool   (the shared eq/neq at this type)
-tff(eq_1, axiom, eq(nothing, nothing) = true).
-tff(eq_2, axiom, ![Y]: eq(nothing, just(Y)) = false).
-tff(eq_3, axiom, ![X]: eq(just(X), nothing) = false).
-tff(eq_4, axiom, ![X, Y]: eq(just(X), just(Y)) = eq(X, Y)).
+% == :: Maybe Int -> Maybe Int -> Bool   (eqMaybe_Int)
+tff(eqMaybe_Int_1, axiom, eqMaybe_Int(nothing, nothing) = true).
+tff(eqMaybe_Int_2, axiom, ![Y]: eqMaybe_Int(nothing, just(Y)) = false).
+tff(eqMaybe_Int_3, axiom, ![X]: eqMaybe_Int(just(X), nothing) = false).
+tff(eqMaybe_Int_4, axiom, ![X, Y]: eqMaybe_Int(just(X), just(Y)) = primEqInt(X, Y)).
 
-% find :: Int -> BST Int t576 -> Maybe t576   (find_Int)
+% find :: Int -> BST Int t636 -> Maybe t636   (find_Int)
 tff(find_Int_1, axiom, ![K]: find_Int(K, leaf) = nothing).
 tff(find_Int_2, axiom, ![K, L, K_p, R, V]: find_Int_case1(K, L, K_p, R, V, true) = find_Int(K, L)).
 tff(find_Int_3, axiom, ![K, R, V]: find_Int_case2(K, R, V, true) = find_Int(K, R)).
@@ -23,20 +23,20 @@ tff(find_Int_4, axiom, ![K, R, V]: find_Int_case2(K, R, V, false) = just(V)).
 tff(find_Int_5, axiom, ![K, L, K_p, R, V]: find_Int_case1(K, L, K_p, R, V, false) = find_Int_case2(K, R, V, primLtInt(K_p, K))).
 tff(find_Int_6, axiom, ![K, L, K_p, V, R]: find_Int(K, branch(L, K_p, V, R)) = find_Int_case1(K, L, K_p, R, V, primLtInt(K, K_p))).
 
-% fst :: (t456, t457) -> t456
+% fst :: (t516, t517) -> t516
 tff(fst_1, axiom, ![X, Y]: fst(pair(X, Y)) = X).
 
 % ==> :: Bool -> Bool -> Bool
 tff(implies_1, axiom, ![P]: implies(false, P) = true).
 tff(implies_2, axiom, ![P]: implies(true, P) = P).
 
-% insert :: Int -> t424 -> BST Int t424 -> BST Int t424   (insert_Int)
+% insert :: Int -> t484 -> BST Int t484 -> BST Int t484   (insert_Int)
 tff(insert_Int_1, axiom, ![K, V]: insert_Int(K, V, leaf) = branch(leaf, K, V, leaf)).
 tff(insert_Int_2, axiom, ![K, V, L, K_p, V_p, R]: insert_Int_case1(K, V, L, K_p, V_p, R, true) = branch(insert_Int(K, V, L), K_p, V_p, R)).
 tff(insert_Int_3, axiom, ![K, V, L, K_p, V_p, R]: insert_Int_case1(K, V, L, K_p, V_p, R, false) = branch(L, K_p, V_p, insert_Int(K, V, R))).
 tff(insert_Int_4, axiom, ![K, V, L, K_p, V_p, R]: insert_Int(K, V, branch(L, K_p, V_p, R)) = insert_Int_case1(K, V, L, K_p, V_p, R, primLtInt(K, K_p))).
 
-% map :: (t247 -> t248) -> [t247] -> [t248]
+% map :: (t307 -> t308) -> [t307] -> [t308]
 tff(map_1, axiom, ![F]: map(F, nil) = nil).
 tff(map_2, axiom, ![F, X, Xs]: map(F, cons(X, Xs)) = cons(app(F, X), map(F, Xs))).
 
@@ -44,23 +44,27 @@ tff(map_2, axiom, ![F, X, Xs]: map(F, cons(X, Xs)) = cons(app(F, X), map(F, Xs))
 tff(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
 tff(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
 
-% all :: (t1203 -> Bool) -> [t1203] -> Bool
+% all :: (t1318 -> Bool) -> [t1318] -> Bool
 tff(all_1, axiom, ![P]: all(P, nil) = true).
 tff(all_2, axiom, ![P, X, Xs]: all(P, cons(X, Xs)) = opAnd(app(P, X), all(P, Xs))).
 
-% ++ :: [t1008] -> [t1008] -> [t1008]
+% ++ :: [t1123] -> [t1123] -> [t1123]
 tff(opAppend_1, axiom, ![Ys]: opAppend(nil, Ys) = Ys).
 tff(opAppend_2, axiom, ![X, Xs, Ys]: opAppend(cons(X, Xs), Ys) = cons(X, opAppend(Xs, Ys))).
 
-% toList :: BST t1111 t1112 -> [(t1111, t1112)]
+% primEqInt :: Int -> Int -> Bool
+
+% primLtInt :: Int -> Int -> Bool
+
+% toList :: BST t1226 t1227 -> [(t1226, t1227)]
 tff(toList_1, axiom, toList(leaf) = nil).
 tff(toList_2, axiom, ![L, K, V, R]: toList(branch(L, K, V, R)) = opAppend(toList(L), opAppend(cons(pair(K, V), nil), toList(R)))).
 
-% keys :: BST t1138 t1139 -> [t1138]
+% keys :: BST t1253 t1254 -> [t1253]
 tff(fst_pa0_1, axiom, ![Y]: app(fst_pa0, Y) = fst(Y)).
 tff(keys_1, axiom, ![T]: keys(T) = map(fst_pa0, toList(T))).
 
-% valid :: BST Int t1254 -> Bool   (valid_Int)
+% valid :: BST Int t1369 -> Bool   (valid_Int)
 tff(valid_Int_1, axiom, valid_Int(leaf) = true).
 tff(lam1_1, axiom, ![K, X]: app(lam1(K), X) = primLtInt(X, K)).
 tff(lam2_1, axiom, ![K, X]: app(lam2(K), X) = primLtInt(K, X)).
@@ -69,10 +73,10 @@ tff(valid_Int_2, axiom, ![L, K, V, R]: valid_Int(branch(L, K, V, R)) = opAnd(val
 % prop_FindInsert :: Int -> (Int, Int) -> BST Int Int -> Bool
 tff(prop_FindInsert_1, axiom, ![K, T, V_p]: prop_FindInsert_case2(K, T, V_p, false) = find_Int(K, T)).
 tff(prop_FindInsert_2, axiom, ![K, T, V_p]: prop_FindInsert_case2(K, T, V_p, true) = just(V_p)).
-tff(prop_FindInsert_3, axiom, ![K, K_p, T, V_p]: prop_FindInsert_case1(K, K_p, T, V_p) = prop_FindInsert_case2(K, T, V_p, eq(K, K_p))).
-tff(prop_FindInsert_4, axiom, ![K, K_p, V_p, T]: prop_FindInsert(K, pair(K_p, V_p), T) = implies(valid_Int(T), eq(find_Int(K, insert_Int(K_p, V_p, T)), prop_FindInsert_case1(K, K_p, T, V_p)))).
+tff(prop_FindInsert_3, axiom, ![K, K_p, T, V_p]: prop_FindInsert_case1(K, K_p, T, V_p) = prop_FindInsert_case2(K, T, V_p, primEqInt(K, K_p))).
+tff(prop_FindInsert_4, axiom, ![K, K_p, V_p, T]: prop_FindInsert(K, pair(K_p, V_p), T) = implies(valid_Int(T), eqMaybe_Int(find_Int(K, insert_Int(K_p, V_p, T)), prop_FindInsert_case1(K, K_p, T, V_p)))).
 
 % the property: find arguments for which it evaluates to False
 tff(prop_FindInsert, conjecture, ?[K, X, T]: prop_FindInsert(K, X, T) = false).
 
-% HS2FOL-META Meta {metaProp = "prop_FindInsert", metaModule = "Spec", metaSource = "/home/claude/haskelltofol/benchmarks/hts_int/v2/Spec.hs", metaParams = [("k",TCon "Int" []),("x",TCon "(,)" [TCon "Int" [],TCon "Int" []]),("t",TCon "BST" [TCon "Int" [],TCon "Int" []])], metaVars = ["K","X","T"], metaSyms = [("all",SIFun "all" 2),("app",SIApp),("branch",SICon "Branch" 4),("cons",SICon ":" 2),("eq",SIFun "==" 2),("false",SICon "False" 0),("find_Int",SIFun "find" 2),("find_Int_case1",SIAux),("find_Int_case2",SIAux),("fst",SIFun "fst" 1),("fst_pa0",SIClosure "fst" 1 0 False),("implies",SIFun "==>" 2),("insert_Int",SIFun "insert" 3),("insert_Int_case1",SIAux),("just",SICon "Just" 1),("keys",SIFun "keys" 1),("lam1",SILam "(< k)" ["k"]),("lam2",SILam "(> k)" ["k"]),("leaf",SICon "Leaf" 0),("map",SIFun "map" 2),("nil",SICon "[]" 0),("nothing",SICon "Nothing" 0),("opAnd",SIFun "&&" 2),("opAppend",SIFun "++" 2),("pair",SICon "(,)" 2),("eq",SIFun "primEqInt" 2),("primLtInt",SIFun "primLtInt" 2),("prop_FindInsert",SIFun "prop_FindInsert" 3),("prop_FindInsert_case1",SIAux),("prop_FindInsert_case2",SIAux),("toList",SIFun "toList" 1),("true",SICon "True" 0),("valid_Int",SIFun "valid" 1),("int",SIInt)], metaTypes = [("all",TFun (TFun (TVar "t1203") (TCon "Bool" [])) (TFun (TCon "[]" [TVar "t1203"]) (TCon "Bool" []))),("find_Int",TFun (TCon "Int" []) (TFun (TCon "BST" [TCon "Int" [],TVar "t576"]) (TCon "Maybe" [TVar "t576"]))),("fst",TFun (TCon "(,)" [TVar "t456",TVar "t457"]) (TVar "t456")),("fst_pa0",TFun (TCon "(,)" [TVar "t456",TVar "t457"]) (TVar "t456")),("implies",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("insert_Int",TFun (TCon "Int" []) (TFun (TVar "t424") (TFun (TCon "BST" [TCon "Int" [],TVar "t424"]) (TCon "BST" [TCon "Int" [],TVar "t424"])))),("keys",TFun (TCon "BST" [TVar "t1138",TVar "t1139"]) (TCon "[]" [TVar "t1138"])),("map",TFun (TFun (TVar "t247") (TVar "t248")) (TFun (TCon "[]" [TVar "t247"]) (TCon "[]" [TVar "t248"]))),("opAnd",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("opAppend",TFun (TCon "[]" [TVar "t1008"]) (TFun (TCon "[]" [TVar "t1008"]) (TCon "[]" [TVar "t1008"]))),("primLtInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Bool" []))),("prop_FindInsert",TFun (TCon "Int" []) (TFun (TCon "(,)" [TCon "Int" [],TCon "Int" []]) (TFun (TCon "BST" [TCon "Int" [],TCon "Int" []]) (TCon "Bool" [])))),("toList",TFun (TCon "BST" [TVar "t1111",TVar "t1112"]) (TCon "[]" [TCon "(,)" [TVar "t1111",TVar "t1112"]])),("valid_Int",TFun (TCon "BST" [TCon "Int" [],TVar "t1254"]) (TCon "Bool" [])),("eq",TFun (TVar "a") (TFun (TVar "a") (TCon "Bool" [])))], metaArgs = [FVar "K",FVar "X",FVar "T"], metaData = [DataDecl {dataName = "[]", dataParams = ["a"], dataCons = [("[]",[]),(":",[TVar "a",TCon "[]" [TVar "a"]])], dataFields = [("[]",[]),(":",[Nothing,Nothing])]},DataDecl {dataName = "()", dataParams = [], dataCons = [("()",[])], dataFields = [("()",[])]},DataDecl {dataName = "(,)", dataParams = ["a1","a2"], dataCons = [("(,)",[TVar "a1",TVar "a2"])], dataFields = [("(,)",[Nothing,Nothing])]},DataDecl {dataName = "(,,)", dataParams = ["a1","a2","a3"], dataCons = [("(,,)",[TVar "a1",TVar "a2",TVar "a3"])], dataFields = [("(,,)",[Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,)", dataParams = ["a1","a2","a3","a4"], dataCons = [("(,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4"])], dataFields = [("(,,,)",[Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,)", dataParams = ["a1","a2","a3","a4","a5"], dataCons = [("(,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5"])], dataFields = [("(,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,,)", dataParams = ["a1","a2","a3","a4","a5","a6"], dataCons = [("(,,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5",TVar "a6"])], dataFields = [("(,,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,,,)", dataParams = ["a1","a2","a3","a4","a5","a6","a7"], dataCons = [("(,,,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5",TVar "a6",TVar "a7"])], dataFields = [("(,,,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "Bool", dataParams = [], dataCons = [("False",[]),("True",[])], dataFields = [("False",[]),("True",[])]},DataDecl {dataName = "Ordering", dataParams = [], dataCons = [("LT",[]),("EQ",[]),("GT",[])], dataFields = [("LT",[]),("EQ",[]),("GT",[])]},DataDecl {dataName = "Maybe", dataParams = ["a"], dataCons = [("Nothing",[]),("Just",[TVar "a"])], dataFields = [("Nothing",[]),("Just",[Nothing])]},DataDecl {dataName = "Either", dataParams = ["a","b"], dataCons = [("Left",[TVar "a"]),("Right",[TVar "b"])], dataFields = [("Left",[Nothing]),("Right",[Nothing])]},DataDecl {dataName = "Int", dataParams = [], dataCons = [], dataFields = []},DataDecl {dataName = "BST", dataParams = ["k","v"], dataCons = [("Leaf",[]),("Branch",[TCon "BST" [TVar "k",TVar "v"],TVar "k",TVar "v",TCon "BST" [TVar "k",TVar "v"]])], dataFields = [("Leaf",[]),("Branch",[Nothing,Nothing,Nothing,Nothing])]}]}
+% HS2FOL-META Meta {metaProp = "prop_FindInsert", metaModule = "Spec", metaSource = "/home/claude/haskelltofol/benchmarks/hts_int/v2/Spec.hs", metaParams = [("k",TCon "Int" []),("x",TCon "(,)" [TCon "Int" [],TCon "Int" []]),("t",TCon "BST" [TCon "Int" [],TCon "Int" []])], metaVars = ["K","X","T"], metaSyms = [("all",SIFun "all" 2),("app",SIApp),("branch",SICon "Branch" 4),("cons",SICon ":" 2),("eqMaybe_Int",SIFun "==" 2),("false",SICon "False" 0),("find_Int",SIFun "find" 2),("find_Int_case1",SIAux),("find_Int_case2",SIAux),("fst",SIFun "fst" 1),("fst_pa0",SIClosure "fst" 1 0 False),("implies",SIFun "==>" 2),("insert_Int",SIFun "insert" 3),("insert_Int_case1",SIAux),("just",SICon "Just" 1),("keys",SIFun "keys" 1),("lam1",SILam "(< k)" ["k"]),("lam2",SILam "(> k)" ["k"]),("leaf",SICon "Leaf" 0),("map",SIFun "map" 2),("nil",SICon "[]" 0),("nothing",SICon "Nothing" 0),("opAnd",SIFun "&&" 2),("opAppend",SIFun "++" 2),("pair",SICon "(,)" 2),("primEqInt",SIFun "primEqInt" 2),("primLtInt",SIFun "primLtInt" 2),("prop_FindInsert",SIFun "prop_FindInsert" 3),("prop_FindInsert_case1",SIAux),("prop_FindInsert_case2",SIAux),("toList",SIFun "toList" 1),("true",SICon "True" 0),("valid_Int",SIFun "valid" 1),("int",SIInt)], metaTypes = [("all",TFun (TFun (TVar "t1318") (TCon "Bool" [])) (TFun (TCon "[]" [TVar "t1318"]) (TCon "Bool" []))),("eqMaybe_Int",TFun (TCon "Maybe" [TCon "Int" []]) (TFun (TCon "Maybe" [TCon "Int" []]) (TCon "Bool" []))),("find_Int",TFun (TCon "Int" []) (TFun (TCon "BST" [TCon "Int" [],TVar "t636"]) (TCon "Maybe" [TVar "t636"]))),("fst",TFun (TCon "(,)" [TVar "t516",TVar "t517"]) (TVar "t516")),("fst_pa0",TFun (TCon "(,)" [TVar "t516",TVar "t517"]) (TVar "t516")),("implies",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("insert_Int",TFun (TCon "Int" []) (TFun (TVar "t484") (TFun (TCon "BST" [TCon "Int" [],TVar "t484"]) (TCon "BST" [TCon "Int" [],TVar "t484"])))),("keys",TFun (TCon "BST" [TVar "t1253",TVar "t1254"]) (TCon "[]" [TVar "t1253"])),("map",TFun (TFun (TVar "t307") (TVar "t308")) (TFun (TCon "[]" [TVar "t307"]) (TCon "[]" [TVar "t308"]))),("opAnd",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("opAppend",TFun (TCon "[]" [TVar "t1123"]) (TFun (TCon "[]" [TVar "t1123"]) (TCon "[]" [TVar "t1123"]))),("primEqInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Bool" []))),("primLtInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Bool" []))),("prop_FindInsert",TFun (TCon "Int" []) (TFun (TCon "(,)" [TCon "Int" [],TCon "Int" []]) (TFun (TCon "BST" [TCon "Int" [],TCon "Int" []]) (TCon "Bool" [])))),("toList",TFun (TCon "BST" [TVar "t1226",TVar "t1227"]) (TCon "[]" [TCon "(,)" [TVar "t1226",TVar "t1227"]])),("valid_Int",TFun (TCon "BST" [TCon "Int" [],TVar "t1369"]) (TCon "Bool" []))], metaArgs = [FVar "K",FVar "X",FVar "T"], metaData = [DataDecl {dataName = "[]", dataParams = ["a"], dataCons = [("[]",[]),(":",[TVar "a",TCon "[]" [TVar "a"]])], dataFields = [("[]",[]),(":",[Nothing,Nothing])]},DataDecl {dataName = "()", dataParams = [], dataCons = [("()",[])], dataFields = [("()",[])]},DataDecl {dataName = "(,)", dataParams = ["a1","a2"], dataCons = [("(,)",[TVar "a1",TVar "a2"])], dataFields = [("(,)",[Nothing,Nothing])]},DataDecl {dataName = "(,,)", dataParams = ["a1","a2","a3"], dataCons = [("(,,)",[TVar "a1",TVar "a2",TVar "a3"])], dataFields = [("(,,)",[Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,)", dataParams = ["a1","a2","a3","a4"], dataCons = [("(,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4"])], dataFields = [("(,,,)",[Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,)", dataParams = ["a1","a2","a3","a4","a5"], dataCons = [("(,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5"])], dataFields = [("(,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,,)", dataParams = ["a1","a2","a3","a4","a5","a6"], dataCons = [("(,,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5",TVar "a6"])], dataFields = [("(,,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,,,)", dataParams = ["a1","a2","a3","a4","a5","a6","a7"], dataCons = [("(,,,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5",TVar "a6",TVar "a7"])], dataFields = [("(,,,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "Bool", dataParams = [], dataCons = [("False",[]),("True",[])], dataFields = [("False",[]),("True",[])]},DataDecl {dataName = "Ordering", dataParams = [], dataCons = [("LT",[]),("EQ",[]),("GT",[])], dataFields = [("LT",[]),("EQ",[]),("GT",[])]},DataDecl {dataName = "Maybe", dataParams = ["a"], dataCons = [("Nothing",[]),("Just",[TVar "a"])], dataFields = [("Nothing",[]),("Just",[Nothing])]},DataDecl {dataName = "Either", dataParams = ["a","b"], dataCons = [("Left",[TVar "a"]),("Right",[TVar "b"])], dataFields = [("Left",[Nothing]),("Right",[Nothing])]},DataDecl {dataName = "Int", dataParams = [], dataCons = [], dataFields = []},DataDecl {dataName = "BST", dataParams = ["k","v"], dataCons = [("Leaf",[]),("Branch",[TCon "BST" [TVar "k",TVar "v"],TVar "k",TVar "v",TCon "BST" [TVar "k",TVar "v"]])], dataFields = [("Leaf",[]),("Branch",[Nothing,Nothing,Nothing,Nothing])]}]}

@@ -8,7 +8,7 @@
 tff(int_type, type, int: $int > $i).
 tff(primMinusInt_def, axiom, ![X: $int, Y: $int]: primMinusInt(int(X), int(Y)) = int($difference(X, Y))).
 tff(primLeInt_def, axiom, ![X: $int, Y: $int]: (($lesseq(X, Y) => primLeInt(int(X), int(Y)) = true) & (~($lesseq(X, Y)) => primLeInt(int(X), int(Y)) = false))).
-tff(eq_def, axiom, ![X: $int, Y: $int]: ((X = Y => eq(int(X), int(Y)) = true) & (~(X = Y) => eq(int(X), int(Y)) = false))).
+tff(primEqInt_def, axiom, ![X: $int, Y: $int]: ((X = Y => primEqInt(int(X), int(Y)) = true) & (~(X = Y) => primEqInt(int(X), int(Y)) = false))).
 
 % cards :: State -> Map (Map (Map Bool))
 tff(cards_1, axiom, ![Y, Y1, Y2, R, Y3, Y4, Y5]: cards(state(Y, Y1, Y2, R, Y3, Y4, Y5)) = R).
@@ -22,17 +22,17 @@ tff(empty_1, axiom, empty = rest(false)).
 % empty2 :: Map (Map Bool)
 tff(empty2_1, axiom, empty2 = rest(rest(false))).
 
-% == :: Bool -> Bool -> Bool   (the shared eq/neq at this type)
-tff(eq_1, axiom, eq(false, false) = true).
-tff(eq_2, axiom, eq(false, true) = false).
-tff(eq_3, axiom, eq(true, false) = false).
-tff(eq_4, axiom, eq(true, true) = true).
+% == :: Bool -> Bool -> Bool   (eqBool)
+tff(eqBool_1, axiom, eqBool(false, false) = true).
+tff(eqBool_2, axiom, eqBool(false, true) = false).
+tff(eqBool_3, axiom, eqBool(true, false) = false).
+tff(eqBool_4, axiom, eqBool(true, true) = true).
 
-% == :: Maybe Int -> Maybe Int -> Bool   (the shared eq/neq at this type)
-tff(eq_5, axiom, eq(nothing, nothing) = true).
-tff(eq_6, axiom, ![Y]: eq(nothing, just(Y)) = false).
-tff(eq_7, axiom, ![X]: eq(just(X), nothing) = false).
-tff(eq_8, axiom, ![X, Y]: eq(just(X), just(Y)) = eq(X, Y)).
+% == :: Maybe Int -> Maybe Int -> Bool   (eqMaybe_Int)
+tff(eqMaybe_Int_1, axiom, eqMaybe_Int(nothing, nothing) = true).
+tff(eqMaybe_Int_2, axiom, ![Y]: eqMaybe_Int(nothing, just(Y)) = false).
+tff(eqMaybe_Int_3, axiom, ![X]: eqMaybe_Int(just(X), nothing) = false).
+tff(eqMaybe_Int_4, axiom, ![X, Y]: eqMaybe_Int(just(X), just(Y)) = primEqInt(X, Y)).
 
 % isin :: State -> Map (Map Bool)
 tff(isin_1, axiom, ![Y, Y1, Y2, Y3, Y4, R, Y5]: isin(state(Y, Y1, Y2, Y3, Y4, R, Y5)) = R).
@@ -49,10 +49,10 @@ tff(opAnd_1, axiom, ![X1]: opAnd(false, X1) = false).
 tff(opAnd_2, axiom, ![X1]: opAnd(true, X1) = X1).
 
 % <=> :: Map Bool -> Map Bool -> Bool
-tff(opLtEqGt_1, axiom, ![X, Y]: opLtEqGt(rest(X), rest(Y)) = eq(X, Y)).
-tff(opLtEqGt_2, axiom, ![X, Y, Q]: opLtEqGt(rest(X), slot(Y, Q)) = opAnd(eq(X, Y), opLtEqGt(rest(X), Q))).
-tff(opLtEqGt_3, axiom, ![X, P, Y]: opLtEqGt(slot(X, P), rest(Y)) = opAnd(eq(X, Y), opLtEqGt(P, rest(Y)))).
-tff(opLtEqGt_4, axiom, ![X, P, Y, Q]: opLtEqGt(slot(X, P), slot(Y, Q)) = opAnd(eq(X, Y), opLtEqGt(P, Q))).
+tff(opLtEqGt_1, axiom, ![X, Y]: opLtEqGt(rest(X), rest(Y)) = eqBool(X, Y)).
+tff(opLtEqGt_2, axiom, ![X, Y, Q]: opLtEqGt(rest(X), slot(Y, Q)) = opAnd(eqBool(X, Y), opLtEqGt(rest(X), Q))).
+tff(opLtEqGt_3, axiom, ![X, P, Y]: opLtEqGt(slot(X, P), rest(Y)) = opAnd(eqBool(X, Y), opLtEqGt(P, rest(Y)))).
+tff(opLtEqGt_4, axiom, ![X, P, Y, Q]: opLtEqGt(slot(X, P), slot(Y, Q)) = opAnd(eqBool(X, Y), opLtEqGt(P, Q))).
 
 % || :: Bool -> Bool -> Bool
 tff(opOr_1, axiom, ![X1]: opOr(false, X1) = X1).
@@ -66,29 +66,29 @@ tff(pred_1, axiom, ![X]: pred(X) = primMinusInt(X, int(1))).
 
 % inj_upto :: Int -> Int -> Map Int -> Bool   (inj_upto_Int)
 tff(inj_upto_Int_1, axiom, ![X, X1, Lit]: inj_upto_Int_case1(X, X1, Lit, true) = true).
-tff(inj_upto_Int_2, axiom, ![Y, X1, Lit]: inj_upto_Int_case1(rest(Y), X1, Lit, false) = not(eq(X1, Y))).
-tff(inj_upto_Int_3, axiom, ![Y, M, X1, Lit]: inj_upto_Int_case1(slot(Y, M), X1, Lit, false) = opAnd(not(eq(X1, Y)), inj_upto_Int(pred(Lit), X1, M))).
-tff(inj_upto_Int_4, axiom, ![Lit, X, X1]: inj_upto_Int(Lit, X, X1) = inj_upto_Int_case1(X1, X, Lit, eq(Lit, int(0)))).
+tff(inj_upto_Int_2, axiom, ![Y, X1, Lit]: inj_upto_Int_case1(rest(Y), X1, Lit, false) = not(primEqInt(X1, Y))).
+tff(inj_upto_Int_3, axiom, ![Y, M, X1, Lit]: inj_upto_Int_case1(slot(Y, M), X1, Lit, false) = opAnd(not(primEqInt(X1, Y)), inj_upto_Int(pred(Lit), X1, M))).
+tff(inj_upto_Int_4, axiom, ![Lit, X, X1]: inj_upto_Int(Lit, X, X1) = inj_upto_Int_case1(X1, X, Lit, primEqInt(Lit, int(0)))).
 
 % inj :: Int -> Map Int -> Bool
 tff(inj_1, axiom, ![X, Lit]: inj_case1(X, Lit, true) = true).
 tff(inj_2, axiom, ![Y, Lit]: inj_case1(rest(Y), Lit, false) = false).
 tff(inj_3, axiom, ![X, M, Lit]: inj_case1(slot(X, M), Lit, false) = opAnd(inj(pred(Lit), M), inj_upto_Int(Lit, X, M))).
-tff(inj_4, axiom, ![Lit, X]: inj(Lit, X) = inj_case1(X, Lit, eq(Lit, int(0)))).
+tff(inj_4, axiom, ![Lit, X]: inj(Lit, X) = inj_case1(X, Lit, primEqInt(Lit, int(0)))).
 
 % ! :: Map t1145 -> Int -> t1145
 tff(opBang_1, axiom, ![X, Lit]: opBang(rest(X), Lit) = X).
 tff(opBang_2, axiom, ![X, M, Lit]: opBang_case1(X, M, Lit, true) = X).
 tff(opBang_3, axiom, ![X, M, Lit]: opBang_case1(X, M, Lit, false) = opBang(M, pred(Lit))).
-tff(opBang_4, axiom, ![X, M, Lit]: opBang(slot(X, M), Lit) = opBang_case1(X, M, Lit, eq(Lit, int(0)))).
+tff(opBang_4, axiom, ![X, M, Lit]: opBang(slot(X, M), Lit) = opBang_case1(X, M, Lit, primEqInt(Lit, int(0)))).
 
 % != :: Map t1087 -> (Int, t1087) -> Map t1087
 tff(opBangEq_1, axiom, ![Y, X, Lit]: opBangEq_case1(Y, X, Lit, true) = slot(Y, rest(X))).
 tff(opBangEq_2, axiom, ![Y, X, Lit]: opBangEq_case1(Y, X, Lit, false) = slot(X, opBangEq(rest(X), pair(pred(Lit), Y)))).
-tff(opBangEq_3, axiom, ![X, Lit, Y]: opBangEq(rest(X), pair(Lit, Y)) = opBangEq_case1(Y, X, Lit, eq(Lit, int(0)))).
+tff(opBangEq_3, axiom, ![X, Lit, Y]: opBangEq(rest(X), pair(Lit, Y)) = opBangEq_case1(Y, X, Lit, primEqInt(Lit, int(0)))).
 tff(opBangEq_4, axiom, ![Y, M, X, Lit]: opBangEq_case2(Y, M, X, Lit, true) = slot(Y, M)).
 tff(opBangEq_5, axiom, ![Y, M, X, Lit]: opBangEq_case2(Y, M, X, Lit, false) = slot(X, opBangEq(M, pair(pred(Lit), Y)))).
-tff(opBangEq_6, axiom, ![X, M, Lit, Y]: opBangEq(slot(X, M), pair(Lit, Y)) = opBangEq_case2(Y, M, X, Lit, eq(Lit, int(0)))).
+tff(opBangEq_6, axiom, ![X, M, Lit, Y]: opBangEq(slot(X, M), pair(Lit, Y)) = opBangEq_case2(Y, M, X, Lit, primEqInt(Lit, int(0)))).
 
 % add :: Int -> Map Bool -> Map Bool
 tff(add_1, axiom, ![X, S]: add(X, S) = opBangEq(S, pair(X, true))).
@@ -98,6 +98,12 @@ tff(add2_1, axiom, ![X, Y, S]: add2(pair(X, Y), S) = opBangEq(S, pair(X, add(Y, 
 
 % !! :: Map (Map Bool) -> (Int, Int) -> Bool
 tff(opIndex_1, axiom, ![S, X, Y]: opIndex(S, pair(X, Y)) = opBang(opBang(S, X), Y)).
+
+% primEqInt :: Int -> Int -> Bool
+
+% primLeInt :: Int -> Int -> Bool
+
+% primMinusInt :: Int -> Int -> Int
 
 % range :: Map Int -> Map Bool
 tff(range_1, axiom, ![X]: range(rest(X)) = add(X, empty)).
@@ -123,10 +129,10 @@ tff(reach_7, axiom, ![S, R, G, K]: reach_case3(S, R, G, K, false) = nothing).
 tff(reach_8, axiom, ![R, Dom, K, G, S]: reach_case2(R, Dom, K, G, just(S)) = reach_case3(S, R, G, K, opAnd(primLeInt(R, Dom), not(opBang(issued(S), K))))).
 tff(reach_9, axiom, ![Dom, G, R, K, Q]: reach(Dom, checkIn(G, R, K, Q)) = reach_case2(R, Dom, K, G, reach(Dom, Q))).
 tff(reach_10, axiom, ![R, Dom, G, K, K_p]: reach_case5(R, Dom, G, K, K_p, nothing) = nothing).
-tff(reach_11, axiom, ![Owns, Currk, Issued, Cards, Roomk, Isin, Safe, R, K_p, G]: reach_case7(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe), R, K_p, G) = state(Owns, Currk, Issued, Cards, opBangEq(roomk(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe)), pair(R, K_p)), opBangEq(isin(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe)), pair(R, add(G, opBang(isin(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe)), R)))), opBangEq(safe(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe)), pair(R, opOr(opAnd(eq(opBang(owns(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe)), R), just(G)), opLtEqGt(opBang(isin(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe)), R), empty)), opBang(safe(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe)), R)))))).
+tff(reach_11, axiom, ![Owns, Currk, Issued, Cards, Roomk, Isin, Safe, R, K_p, G]: reach_case7(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe), R, K_p, G) = state(Owns, Currk, Issued, Cards, opBangEq(roomk(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe)), pair(R, K_p)), opBangEq(isin(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe)), pair(R, add(G, opBang(isin(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe)), R)))), opBangEq(safe(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe)), pair(R, opOr(opAnd(eqMaybe_Int(opBang(owns(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe)), R), just(G)), opLtEqGt(opBang(isin(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe)), R), empty)), opBang(safe(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe)), R)))))).
 tff(reach_12, axiom, ![S, R, K_p, G]: reach_case6(S, R, K_p, G, true) = just(reach_case7(S, R, K_p, G))).
 tff(reach_13, axiom, ![S, R, K_p, G]: reach_case6(S, R, K_p, G, false) = nothing).
-tff(reach_14, axiom, ![R, Dom, G, K, K_p, S]: reach_case5(R, Dom, G, K, K_p, just(S)) = reach_case6(S, R, K_p, G, opAnd(primLeInt(R, Dom), opAnd(opIndex(opBang(cards(S), G), pair(K, K_p)), opOr(eq(opBang(roomk(S), R), K), eq(opBang(roomk(S), R), K_p)))))).
+tff(reach_14, axiom, ![R, Dom, G, K, K_p, S]: reach_case5(R, Dom, G, K, K_p, just(S)) = reach_case6(S, R, K_p, G, opAnd(primLeInt(R, Dom), opAnd(opIndex(opBang(cards(S), G), pair(K, K_p)), opOr(primEqInt(opBang(roomk(S), R), K), primEqInt(opBang(roomk(S), R), K_p)))))).
 tff(reach_15, axiom, ![Dom, G, R, K, K_p, Q]: reach(Dom, enterRoom(G, R, pair(K, K_p), Q)) = reach_case5(R, Dom, G, K, K_p, reach(Dom, Q))).
 tff(reach_16, axiom, ![R, Dom, G]: reach_case8(R, Dom, G, nothing) = nothing).
 tff(reach_17, axiom, ![Owns, Currk, Issued, Cards, Roomk, Isin, Safe, R, G]: reach_case10(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe), R, G) = state(Owns, Currk, Issued, Cards, Roomk, opBangEq(isin(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe)), pair(R, rem(G, opBang(isin(state(Owns, Currk, Issued, Cards, Roomk, Isin, Safe)), R)))), Safe)).
@@ -137,15 +143,15 @@ tff(reach_21, axiom, ![Dom, G, R, Q]: reach(Dom, exitRoom(G, R, Q)) = reach_case
 
 % psafe :: Int -> Int -> Int -> Reach -> Bool
 tff(psafe_1, axiom, ![R, Dom, G]: psafe_case1(R, Dom, G, nothing) = true).
-tff(psafe_2, axiom, ![S, R, G]: psafe_case2(S, R, G, true) = eq(opBang(owns(S), R), just(G))).
+tff(psafe_2, axiom, ![S, R, G]: psafe_case2(S, R, G, true) = eqMaybe_Int(opBang(owns(S), R), just(G))).
 tff(psafe_3, axiom, ![S, R, G]: psafe_case2(S, R, G, false) = true).
 tff(psafe_4, axiom, ![R, Dom, G, S]: psafe_case1(R, Dom, G, just(S)) = psafe_case2(S, R, G, opAnd(primLeInt(R, Dom), opAnd(opBang(safe(S), R), opBang(opBang(isin(S), R), G))))).
 tff(psafe_5, axiom, ![Dom, R, G, Q]: psafe(Dom, R, G, Q) = psafe_case1(R, Dom, G, reach(Dom, Q))).
 
 % prop_safe0 :: Int -> Int -> Reach -> Bool
-tff(prop_safe0_1, axiom, ![R, G, Q]: prop_safe0(R, G, Q) = eq(psafe(int(0), R, G, Q), true)).
+tff(prop_safe0_1, axiom, ![R, G, Q]: prop_safe0(R, G, Q) = eqBool(psafe(int(0), R, G, Q), true)).
 
 % the property: find arguments for which it evaluates to False
 tff(prop_safe0, conjecture, ?[R, G, Q]: prop_safe0(R, G, Q) = false).
 
-% HS2FOL-META Meta {metaProp = "prop_safe0", metaModule = "HotelKey", metaSource = "/home/claude/haskelltofol/scripts/../benchmarks/tip_int/HotelKey_ReachAsDatatype.hs", metaParams = [("r",TCon "Int" []),("g",TCon "Int" []),("q",TCon "Reach" [])], metaVars = ["R","G","Q"], metaSyms = [("add",SIFun "add" 2),("add2",SIFun "add2" 2),("app",SIApp),("cards",SIFun "cards" 1),("checkIn",SICon "CheckIn" 4),("currk",SIFun "currk" 1),("empty",SIFun "empty" 0),("empty2",SIFun "empty2" 0),("enterRoom",SICon "EnterRoom" 4),("eq",SIFun "==" 2),("exitRoom",SICon "ExitRoom" 3),("false",SICon "False" 0),("init",SICon "Init" 1),("inj",SIFun "inj" 2),("inj_case1",SIAux),("inj_upto_Int",SIFun "inj_upto" 3),("inj_upto_Int_case1",SIAux),("int",SIInt),("isin",SIFun "isin" 1),("issued",SIFun "issued" 1),("just",SICon "Just" 1),("not",SIFun "not" 1),("nothing",SICon "Nothing" 0),("opAnd",SIFun "&&" 2),("opBang",SIFun "!" 2),("opBangEq",SIFun "!=" 2),("opBangEq_case1",SIAux),("opBangEq_case2",SIAux),("opBang_case1",SIAux),("opIndex",SIFun "!!" 2),("opLtEqGt",SIFun "<=>" 2),("opOr",SIFun "||" 2),("owns",SIFun "owns" 1),("pair",SICon "(,)" 2),("pred",SIFun "pred" 1),("eq",SIFun "primEqInt" 2),("primLeInt",SIFun "primLeInt" 2),("primMinusInt",SIFun "primMinusInt" 2),("prop_safe0",SIFun "prop_safe0" 3),("psafe",SIFun "psafe" 4),("psafe_case1",SIAux),("psafe_case2",SIAux),("range",SIFun "range" 1),("reach",SIFun "reach" 2),("reach_case1",SIAux),("reach_case10",SIAux),("reach_case2",SIAux),("reach_case3",SIAux),("reach_case4",SIAux),("reach_case5",SIAux),("reach_case6",SIAux),("reach_case7",SIAux),("reach_case8",SIAux),("reach_case9",SIAux),("rem",SIFun "rem" 2),("rest",SICon "Rest" 1),("roomk",SIFun "roomk" 1),("safe",SIFun "safe" 1),("slot",SICon "Slot" 2),("state",SICon "State" 7),("true",SICon "True" 0)], metaTypes = [("add",TFun (TCon "Int" []) (TFun (TCon "Map" [TCon "Bool" []]) (TCon "Map" [TCon "Bool" []]))),("add2",TFun (TCon "(,)" [TCon "Int" [],TCon "Int" []]) (TFun (TCon "Map" [TCon "Map" [TCon "Bool" []]]) (TCon "Map" [TCon "Map" [TCon "Bool" []]]))),("cards",TFun (TCon "State" []) (TCon "Map" [TCon "Map" [TCon "Map" [TCon "Bool" []]]])),("currk",TFun (TCon "State" []) (TCon "Map" [TCon "Int" []])),("empty",TCon "Map" [TCon "Bool" []]),("empty2",TCon "Map" [TCon "Map" [TCon "Bool" []]]),("inj",TFun (TCon "Int" []) (TFun (TCon "Map" [TCon "Int" []]) (TCon "Bool" []))),("inj_upto_Int",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TFun (TCon "Map" [TCon "Int" []]) (TCon "Bool" [])))),("isin",TFun (TCon "State" []) (TCon "Map" [TCon "Map" [TCon "Bool" []]])),("issued",TFun (TCon "State" []) (TCon "Map" [TCon "Bool" []])),("not",TFun (TCon "Bool" []) (TCon "Bool" [])),("opAnd",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("opBang",TFun (TCon "Map" [TVar "t1145"]) (TFun (TCon "Int" []) (TVar "t1145"))),("opBangEq",TFun (TCon "Map" [TVar "t1087"]) (TFun (TCon "(,)" [TCon "Int" [],TVar "t1087"]) (TCon "Map" [TVar "t1087"]))),("opIndex",TFun (TCon "Map" [TCon "Map" [TCon "Bool" []]]) (TFun (TCon "(,)" [TCon "Int" [],TCon "Int" []]) (TCon "Bool" []))),("opLtEqGt",TFun (TCon "Map" [TCon "Bool" []]) (TFun (TCon "Map" [TCon "Bool" []]) (TCon "Bool" []))),("opOr",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("owns",TFun (TCon "State" []) (TCon "Map" [TCon "Maybe" [TCon "Int" []]])),("pred",TFun (TCon "Int" []) (TCon "Int" [])),("primLeInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Bool" []))),("primMinusInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Int" []))),("prop_safe0",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TFun (TCon "Reach" []) (TCon "Bool" [])))),("psafe",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TFun (TCon "Int" []) (TFun (TCon "Reach" []) (TCon "Bool" []))))),("range",TFun (TCon "Map" [TCon "Int" []]) (TCon "Map" [TCon "Bool" []])),("reach",TFun (TCon "Int" []) (TFun (TCon "Reach" []) (TCon "Maybe" [TCon "State" []]))),("rem",TFun (TCon "Int" []) (TFun (TCon "Map" [TCon "Bool" []]) (TCon "Map" [TCon "Bool" []]))),("roomk",TFun (TCon "State" []) (TCon "Map" [TCon "Int" []])),("safe",TFun (TCon "State" []) (TCon "Map" [TCon "Bool" []])),("eq",TFun (TVar "a") (TFun (TVar "a") (TCon "Bool" [])))], metaArgs = [FVar "R",FVar "G",FVar "Q"], metaData = [DataDecl {dataName = "[]", dataParams = ["a"], dataCons = [("[]",[]),(":",[TVar "a",TCon "[]" [TVar "a"]])], dataFields = [("[]",[]),(":",[Nothing,Nothing])]},DataDecl {dataName = "()", dataParams = [], dataCons = [("()",[])], dataFields = [("()",[])]},DataDecl {dataName = "(,)", dataParams = ["a1","a2"], dataCons = [("(,)",[TVar "a1",TVar "a2"])], dataFields = [("(,)",[Nothing,Nothing])]},DataDecl {dataName = "(,,)", dataParams = ["a1","a2","a3"], dataCons = [("(,,)",[TVar "a1",TVar "a2",TVar "a3"])], dataFields = [("(,,)",[Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,)", dataParams = ["a1","a2","a3","a4"], dataCons = [("(,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4"])], dataFields = [("(,,,)",[Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,)", dataParams = ["a1","a2","a3","a4","a5"], dataCons = [("(,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5"])], dataFields = [("(,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,,)", dataParams = ["a1","a2","a3","a4","a5","a6"], dataCons = [("(,,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5",TVar "a6"])], dataFields = [("(,,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,,,)", dataParams = ["a1","a2","a3","a4","a5","a6","a7"], dataCons = [("(,,,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5",TVar "a6",TVar "a7"])], dataFields = [("(,,,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "Bool", dataParams = [], dataCons = [("False",[]),("True",[])], dataFields = [("False",[]),("True",[])]},DataDecl {dataName = "Ordering", dataParams = [], dataCons = [("LT",[]),("EQ",[]),("GT",[])], dataFields = [("LT",[]),("EQ",[]),("GT",[])]},DataDecl {dataName = "Maybe", dataParams = ["a"], dataCons = [("Nothing",[]),("Just",[TVar "a"])], dataFields = [("Nothing",[]),("Just",[Nothing])]},DataDecl {dataName = "Either", dataParams = ["a","b"], dataCons = [("Left",[TVar "a"]),("Right",[TVar "b"])], dataFields = [("Left",[Nothing]),("Right",[Nothing])]},DataDecl {dataName = "Int", dataParams = [], dataCons = [], dataFields = []},DataDecl {dataName = "State", dataParams = [], dataCons = [("State",[TCon "Map" [TCon "Maybe" [TCon "Int" []]],TCon "Map" [TCon "Int" []],TCon "Map" [TCon "Bool" []],TCon "Map" [TCon "Map" [TCon "Map" [TCon "Bool" []]]],TCon "Map" [TCon "Int" []],TCon "Map" [TCon "Map" [TCon "Bool" []]],TCon "Map" [TCon "Bool" []]])], dataFields = [("State",[Just "owns",Just "currk",Just "issued",Just "cards",Just "roomk",Just "isin",Just "safe"])]},DataDecl {dataName = "Reach", dataParams = [], dataCons = [("Init",[TCon "Map" [TCon "Int" []]]),("CheckIn",[TCon "Int" [],TCon "Int" [],TCon "Int" [],TCon "Reach" []]),("EnterRoom",[TCon "Int" [],TCon "Int" [],TCon "(,)" [TCon "Int" [],TCon "Int" []],TCon "Reach" []]),("ExitRoom",[TCon "Int" [],TCon "Int" [],TCon "Reach" []])], dataFields = [("Init",[Nothing]),("CheckIn",[Nothing,Nothing,Nothing,Nothing]),("EnterRoom",[Nothing,Nothing,Nothing,Nothing]),("ExitRoom",[Nothing,Nothing,Nothing])]},DataDecl {dataName = "Map", dataParams = ["a"], dataCons = [("Rest",[TVar "a"]),("Slot",[TVar "a",TCon "Map" [TVar "a"]])], dataFields = [("Rest",[Nothing]),("Slot",[Nothing,Nothing])]}]}
+% HS2FOL-META Meta {metaProp = "prop_safe0", metaModule = "HotelKey", metaSource = "/home/claude/haskelltofol/scripts/../benchmarks/tip_int/HotelKey_ReachAsDatatype.hs", metaParams = [("r",TCon "Int" []),("g",TCon "Int" []),("q",TCon "Reach" [])], metaVars = ["R","G","Q"], metaSyms = [("add",SIFun "add" 2),("add2",SIFun "add2" 2),("app",SIApp),("cards",SIFun "cards" 1),("checkIn",SICon "CheckIn" 4),("currk",SIFun "currk" 1),("empty",SIFun "empty" 0),("empty2",SIFun "empty2" 0),("enterRoom",SICon "EnterRoom" 4),("eqBool",SIFun "==" 2),("eqMaybe_Int",SIFun "==" 2),("exitRoom",SICon "ExitRoom" 3),("false",SICon "False" 0),("init",SICon "Init" 1),("inj",SIFun "inj" 2),("inj_case1",SIAux),("inj_upto_Int",SIFun "inj_upto" 3),("inj_upto_Int_case1",SIAux),("int",SIInt),("isin",SIFun "isin" 1),("issued",SIFun "issued" 1),("just",SICon "Just" 1),("not",SIFun "not" 1),("nothing",SICon "Nothing" 0),("opAnd",SIFun "&&" 2),("opBang",SIFun "!" 2),("opBangEq",SIFun "!=" 2),("opBangEq_case1",SIAux),("opBangEq_case2",SIAux),("opBang_case1",SIAux),("opIndex",SIFun "!!" 2),("opLtEqGt",SIFun "<=>" 2),("opOr",SIFun "||" 2),("owns",SIFun "owns" 1),("pair",SICon "(,)" 2),("pred",SIFun "pred" 1),("primEqInt",SIFun "primEqInt" 2),("primLeInt",SIFun "primLeInt" 2),("primMinusInt",SIFun "primMinusInt" 2),("prop_safe0",SIFun "prop_safe0" 3),("psafe",SIFun "psafe" 4),("psafe_case1",SIAux),("psafe_case2",SIAux),("range",SIFun "range" 1),("reach",SIFun "reach" 2),("reach_case1",SIAux),("reach_case10",SIAux),("reach_case2",SIAux),("reach_case3",SIAux),("reach_case4",SIAux),("reach_case5",SIAux),("reach_case6",SIAux),("reach_case7",SIAux),("reach_case8",SIAux),("reach_case9",SIAux),("rem",SIFun "rem" 2),("rest",SICon "Rest" 1),("roomk",SIFun "roomk" 1),("safe",SIFun "safe" 1),("slot",SICon "Slot" 2),("state",SICon "State" 7),("true",SICon "True" 0)], metaTypes = [("add",TFun (TCon "Int" []) (TFun (TCon "Map" [TCon "Bool" []]) (TCon "Map" [TCon "Bool" []]))),("add2",TFun (TCon "(,)" [TCon "Int" [],TCon "Int" []]) (TFun (TCon "Map" [TCon "Map" [TCon "Bool" []]]) (TCon "Map" [TCon "Map" [TCon "Bool" []]]))),("cards",TFun (TCon "State" []) (TCon "Map" [TCon "Map" [TCon "Map" [TCon "Bool" []]]])),("currk",TFun (TCon "State" []) (TCon "Map" [TCon "Int" []])),("empty",TCon "Map" [TCon "Bool" []]),("empty2",TCon "Map" [TCon "Map" [TCon "Bool" []]]),("eqBool",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("eqMaybe_Int",TFun (TCon "Maybe" [TCon "Int" []]) (TFun (TCon "Maybe" [TCon "Int" []]) (TCon "Bool" []))),("inj",TFun (TCon "Int" []) (TFun (TCon "Map" [TCon "Int" []]) (TCon "Bool" []))),("inj_upto_Int",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TFun (TCon "Map" [TCon "Int" []]) (TCon "Bool" [])))),("isin",TFun (TCon "State" []) (TCon "Map" [TCon "Map" [TCon "Bool" []]])),("issued",TFun (TCon "State" []) (TCon "Map" [TCon "Bool" []])),("not",TFun (TCon "Bool" []) (TCon "Bool" [])),("opAnd",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("opBang",TFun (TCon "Map" [TVar "t1145"]) (TFun (TCon "Int" []) (TVar "t1145"))),("opBangEq",TFun (TCon "Map" [TVar "t1087"]) (TFun (TCon "(,)" [TCon "Int" [],TVar "t1087"]) (TCon "Map" [TVar "t1087"]))),("opIndex",TFun (TCon "Map" [TCon "Map" [TCon "Bool" []]]) (TFun (TCon "(,)" [TCon "Int" [],TCon "Int" []]) (TCon "Bool" []))),("opLtEqGt",TFun (TCon "Map" [TCon "Bool" []]) (TFun (TCon "Map" [TCon "Bool" []]) (TCon "Bool" []))),("opOr",TFun (TCon "Bool" []) (TFun (TCon "Bool" []) (TCon "Bool" []))),("owns",TFun (TCon "State" []) (TCon "Map" [TCon "Maybe" [TCon "Int" []]])),("pred",TFun (TCon "Int" []) (TCon "Int" [])),("primEqInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Bool" []))),("primLeInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Bool" []))),("primMinusInt",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TCon "Int" []))),("prop_safe0",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TFun (TCon "Reach" []) (TCon "Bool" [])))),("psafe",TFun (TCon "Int" []) (TFun (TCon "Int" []) (TFun (TCon "Int" []) (TFun (TCon "Reach" []) (TCon "Bool" []))))),("range",TFun (TCon "Map" [TCon "Int" []]) (TCon "Map" [TCon "Bool" []])),("reach",TFun (TCon "Int" []) (TFun (TCon "Reach" []) (TCon "Maybe" [TCon "State" []]))),("rem",TFun (TCon "Int" []) (TFun (TCon "Map" [TCon "Bool" []]) (TCon "Map" [TCon "Bool" []]))),("roomk",TFun (TCon "State" []) (TCon "Map" [TCon "Int" []])),("safe",TFun (TCon "State" []) (TCon "Map" [TCon "Bool" []]))], metaArgs = [FVar "R",FVar "G",FVar "Q"], metaData = [DataDecl {dataName = "[]", dataParams = ["a"], dataCons = [("[]",[]),(":",[TVar "a",TCon "[]" [TVar "a"]])], dataFields = [("[]",[]),(":",[Nothing,Nothing])]},DataDecl {dataName = "()", dataParams = [], dataCons = [("()",[])], dataFields = [("()",[])]},DataDecl {dataName = "(,)", dataParams = ["a1","a2"], dataCons = [("(,)",[TVar "a1",TVar "a2"])], dataFields = [("(,)",[Nothing,Nothing])]},DataDecl {dataName = "(,,)", dataParams = ["a1","a2","a3"], dataCons = [("(,,)",[TVar "a1",TVar "a2",TVar "a3"])], dataFields = [("(,,)",[Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,)", dataParams = ["a1","a2","a3","a4"], dataCons = [("(,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4"])], dataFields = [("(,,,)",[Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,)", dataParams = ["a1","a2","a3","a4","a5"], dataCons = [("(,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5"])], dataFields = [("(,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,,)", dataParams = ["a1","a2","a3","a4","a5","a6"], dataCons = [("(,,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5",TVar "a6"])], dataFields = [("(,,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "(,,,,,,)", dataParams = ["a1","a2","a3","a4","a5","a6","a7"], dataCons = [("(,,,,,,)",[TVar "a1",TVar "a2",TVar "a3",TVar "a4",TVar "a5",TVar "a6",TVar "a7"])], dataFields = [("(,,,,,,)",[Nothing,Nothing,Nothing,Nothing,Nothing,Nothing,Nothing])]},DataDecl {dataName = "Bool", dataParams = [], dataCons = [("False",[]),("True",[])], dataFields = [("False",[]),("True",[])]},DataDecl {dataName = "Ordering", dataParams = [], dataCons = [("LT",[]),("EQ",[]),("GT",[])], dataFields = [("LT",[]),("EQ",[]),("GT",[])]},DataDecl {dataName = "Maybe", dataParams = ["a"], dataCons = [("Nothing",[]),("Just",[TVar "a"])], dataFields = [("Nothing",[]),("Just",[Nothing])]},DataDecl {dataName = "Either", dataParams = ["a","b"], dataCons = [("Left",[TVar "a"]),("Right",[TVar "b"])], dataFields = [("Left",[Nothing]),("Right",[Nothing])]},DataDecl {dataName = "Int", dataParams = [], dataCons = [], dataFields = []},DataDecl {dataName = "State", dataParams = [], dataCons = [("State",[TCon "Map" [TCon "Maybe" [TCon "Int" []]],TCon "Map" [TCon "Int" []],TCon "Map" [TCon "Bool" []],TCon "Map" [TCon "Map" [TCon "Map" [TCon "Bool" []]]],TCon "Map" [TCon "Int" []],TCon "Map" [TCon "Map" [TCon "Bool" []]],TCon "Map" [TCon "Bool" []]])], dataFields = [("State",[Just "owns",Just "currk",Just "issued",Just "cards",Just "roomk",Just "isin",Just "safe"])]},DataDecl {dataName = "Reach", dataParams = [], dataCons = [("Init",[TCon "Map" [TCon "Int" []]]),("CheckIn",[TCon "Int" [],TCon "Int" [],TCon "Int" [],TCon "Reach" []]),("EnterRoom",[TCon "Int" [],TCon "Int" [],TCon "(,)" [TCon "Int" [],TCon "Int" []],TCon "Reach" []]),("ExitRoom",[TCon "Int" [],TCon "Int" [],TCon "Reach" []])], dataFields = [("Init",[Nothing]),("CheckIn",[Nothing,Nothing,Nothing,Nothing]),("EnterRoom",[Nothing,Nothing,Nothing,Nothing]),("ExitRoom",[Nothing,Nothing,Nothing])]},DataDecl {dataName = "Map", dataParams = ["a"], dataCons = [("Rest",[TVar "a"]),("Slot",[TVar "a",TCon "Map" [TVar "a"]])], dataFields = [("Rest",[Nothing]),("Slot",[Nothing,Nothing])]}]}

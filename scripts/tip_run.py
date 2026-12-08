@@ -2,7 +2,7 @@
 """Run provers on the TIP false properties that involve Int (benchmarks/tip_int).
 
 usage: tip_run.py OUTDIR [--provers vampire] [--timeout 60] [--jobs 2]
-                         [--translate-flags "--poly-eq --int-builtin"]
+                         [--translate-flags "--int-builtin"]
 
 Every property listed in benchmarks/tip_int/PROPS is false (TIP's false/
 directory: benchmarks for counterexample finders).  Results: OUTDIR/provers.json.
@@ -18,7 +18,7 @@ ap.add_argument("outdir")
 ap.add_argument("--provers", default="vampire")
 ap.add_argument("--timeout", type=int, default=60)
 ap.add_argument("--jobs", type=int, default=2)
-ap.add_argument("--translate-flags", default="--poly-eq --int-builtin")
+ap.add_argument("--translate-flags", default="--int-builtin")
 a = ap.parse_args()
 
 jobs = []
