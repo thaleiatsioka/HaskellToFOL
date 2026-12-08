@@ -31,6 +31,8 @@ module HS2FOL.Repair
   ) where
 
 import Control.Monad
+import System.Environment (lookupEnv)
+import System.IO (hPutStrLn, stderr)
 import Data.IORef
 import Data.List (intercalate, nub, isPrefixOf)
 import Data.Char (toLower)
@@ -298,6 +300,10 @@ repair meta problemSrc proverOut tms = do
     [] -> return (metaProp meta)
   root <- newNode st (CApp propSym args)
   r <- whnf st True root
+  dbg <- lookupEnv "HS2FOL_STEPS"
+  when (dbg /= Nothing) $ do
+    f <- readIORef (stFuel st)
+    hPutStrLn stderr ("HS2FOL-STEPS: " ++ show (2000000 - f))
   case r of
     Left (Stuck e) -> return (IllTyped e)
     Right v -> do

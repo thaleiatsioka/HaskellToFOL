@@ -104,6 +104,41 @@ Rerunning Vampire with the lexicographic path ordering
 So the ordering explains why some computations are slow, but not why
 counterexamples are missed.
 
+## 4. Why a given counterexample can still be slow to check
+
+The computation itself is short.  Evaluating the property lazily on each
+smallest counterexample with the problem's own equations (`hs2fol cex`,
+counting rewrite steps with `HS2FOL_STEPS=1`) takes 52–561 steps for all 92
+pairs.  The step count barely predicts prover time.  v4
+`prop_DeleteDelete` needs 333 steps and Vampire proves it in 0.03 s, while
+v8 `prop_InsertUnion` needs 241 steps and times out with KBO (1.4 s with LPO).
+
+A superposition prover is not an evaluator.  It only *rewrites* with an
+equation that its term ordering orients from left to right.  Every other
+equation it uses in both directions, by search, together with all the
+consequences it derives between the axioms.  Some program equations cannot
+be oriented by any such ordering.  The `union` of bugs 7 and 8 is the
+extreme case:
+
+```
+union(branch(Y,Y1,Y2,Y3), branch(Y4,Y5,Y6,Y7)) = union_case1(…, eqNat(Y1, Y5))
+union_case1(…, false) = union_case2(…, ltNat(Y2, Y6))
+union_case2(Y,…,Y7, false) = union(branch(Y4,Y5,Y6,Y7), branch(Y,Y1,Y2,Y3))
+```
+
+Read left to right, these go from `union(a, b)` to `union(b, a)`.  With
+`a = b` that is a cycle, so no well-founded ordering that is closed under
+substitution can orient all three.  In Haskell the cycle is harmless,
+because the guards (`k == k'`, `k < k'`) are false only when `k > k'`, and
+after the swap they are not.  The ordering does not see the guards.  All
+5 pairs that stay hard even with the counterexample given are `union`
+properties of bugs 7 and 8 (or the `union` model of bug 6).  Duplicating
+equations such as `union(branch(L,K,V,R),T) = branch(union(L,below(K,T)),K,V,union(R,above(K,T)))`
+cannot be oriented by KBO.  For a particular ground instance the ordering
+may still point the wrong way, so which ground goals are fast depends on
+the ordering: LPO proves v8 `prop_InsertUnion` in 1.4 s, where KBO times
+out, but times out on v8 `prop_DeleteUnion`, which KBO proves in 0.4 s.
+
 ## Summary
 
 * The provers find 63 of 92 counterexamples, not 63 of 396.
