@@ -1,0 +1,206 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected arithmetic, will pick strategies from an ALASCA-aware ARI schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% % WARNING: value z3 for option sas not known
+% dis+1002_16:1_to=lpo:sil=64000:si=on:norm_ineq=on:gve=force:uwa=one_side_constant:random_seed=3136900834:i=12:doe=on:rtra=on:qa=plain:gtg=exists_top:ss=on_1 on prop_Apa for (1ds/12Mi)
+% Refutation not found, incomplete strategy
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation not found, incomplete strategy
+% Time elapsed: 0.0000 s
+% Peak memory usage: 8 MB
+% ------------------------------
+% ------------------------------
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% % WARNING: value z3 for option sas not known
+% dis+1002_1_to=kbo:tgt=ground:sil=128000:si=on:tha=off:random_seed=2382784407:i=307:kws=precedence:rtra=on:nm=0:qa=plain_2 on prop_Apa for (2ds/307Mi)
+%  found proof, printing to "/tmp/vampire-proof-12411-12415"...
+% SZS answers Tuple [∀X1,X0,X2.[if(v(X2),cons(print(X0),X1),nil)]|_] for prop_Apa
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_Apa
+% SZS output start Proof for prop_Apa
+tff(func_def_0,type,int: $int > $i).
+tff(f4,axiom,(
+  ! [X1 : $int, X0 : $int] : (((X0 != X1) => (primEqInt(int(X0),int(X1)) = false)) & ((X0 = X1) => (primEqInt(int(X0),int(X1)) = true)))),
+  file('results/tip_int_mono/Imp/problems/prop_Apa.p','primEqInt_def')).
+tff(f8,axiom,(
+  ! [X1, X0] : (eqList_Int(nil,cons(X0,X1)) = false)),
+  file('results/tip_int_mono/Imp/problems/prop_Apa.p','eqList_Int_2')).
+tff(f11,axiom,(
+  ! [X0] : (opAppend(nil,X0) = X0)),
+  file('results/tip_int_mono/Imp/problems/prop_Apa.p','opAppend_1')).
+tff(f12,axiom,(
+  ! [X1, X0, X2] : (opAppend(cons(X0,X1),X2) = cons(X0,opAppend(X1,X2)))),
+  file('results/tip_int_mono/Imp/problems/prop_Apa.p','opAppend_2')).
+tff(f16,axiom,(
+  ! [X0, X2, X1] : (opti(if(X0,X1,X2)) = if(X0,X2,X1))),
+  file('results/tip_int_mono/Imp/problems/prop_Apa.p','opti_4')).
+tff(f18,axiom,(
+  ! [X0] : (fetch(nil,X0) = int(0))),
+  file('results/tip_int_mono/Imp/problems/prop_Apa.p','fetch_1')).
+tff(f28,axiom,(
+  ! [X1, X0] : (eval(X0,v(X1)) = fetch(X0,X1))),
+  file('results/tip_int_mono/Imp/problems/prop_Apa.p','eval_7')).
+tff(f35,axiom,(
+  ! [X0] : (run(X0,nil) = nil)),
+  file('results/tip_int_mono/Imp/problems/prop_Apa.p','run_1')).
+tff(f36,axiom,(
+  ! [X2, X0, X1] : (run(X0,cons(print(X1),X2)) = cons(eval(X0,X1),run(X0,X2)))),
+  file('results/tip_int_mono/Imp/problems/prop_Apa.p','run_2')).
+tff(f39,axiom,(
+  ! [X1, X3, X2, X0] : (run_case1(X0,X1,X2,X3,true) = run(X0,opAppend(X1,X2)))),
+  file('results/tip_int_mono/Imp/problems/prop_Apa.p','run_5')).
+tff(f41,axiom,(
+  ! [X3, X4, X2, X1, X0] : (run(X0,cons(if(X1,X2,X3),X4)) = run_case1(X0,X3,X4,X2,primEqInt(eval(X0,X1),int(0))))),
+  file('results/tip_int_mono/Imp/problems/prop_Apa.p','run_7')).
+tff(f42,axiom,(
+  ! [X0] : (prop_Apa(X0) = eqList_Int(run(nil,cons(X0,nil)),run(nil,cons(opti(X0),nil))))),
+  file('results/tip_int_mono/Imp/problems/prop_Apa.p','prop_Apa_1')).
+tff(f43,conjecture,(
+  ? [X0] : (prop_Apa(X0) = false)),
+  file('results/tip_int_mono/Imp/problems/prop_Apa.p','prop_Apa')).
+tff(f44,negated_conjecture,(
+  ~ ? [X0] : (prop_Apa(X0) = false)),
+  inference(conjecture_negation,[status(cth)],[f43])).
+tff(f45,plain,(
+  ~ ? [X0] : (ans0(X0) & (prop_Apa(X0) = false))),
+  inference(answer_literal_injection,[],[f44])).
+tff(f47,plain,(
+  ! [X1, X2, X0] : (opAppend(cons(X1,X0),X2) = cons(X1,opAppend(X0,X2)))),
+  inference(rectify,[],[f12])).
+tff(f51,plain,(
+  ! [X0, X2, X1, X3] : (run_case1(X3,X0,X2,X1,true) = run(X3,opAppend(X0,X2)))),
+  inference(rectify,[],[f39])).
+tff(f52,plain,(
+  ! [X3, X0, X2, X1, X4] : (run_case1(X4,X0,X1,X2,primEqInt(eval(X4,X3),int(0))) = run(X4,cons(if(X3,X2,X0),X1)))),
+  inference(rectify,[],[f41])).
+tff(f53,plain,(
+  ! [X1 : $int, X0 : $int] : (((X0 = X1) => (true = primEqInt(int(X1),int(X0)))) & ((X0 != X1) => (false = primEqInt(int(X1),int(X0)))))),
+  inference(rectify,[],[f4])).
+tff(f55,plain,(
+  ! [X0, X1] : (eval(X1,v(X0)) = fetch(X1,X0))),
+  inference(rectify,[],[f28])).
+tff(f61,plain,(
+  ! [X0, X1, X2] : (if(X0,X1,X2) = opti(if(X0,X2,X1)))),
+  inference(rectify,[],[f16])).
+tff(f67,plain,(
+  ! [X0 : $int, X1 : $int] : (((X0 != X1) | (true = primEqInt(int(X1),int(X0)))) & ((false = primEqInt(int(X1),int(X0))) | (X0 = X1)))),
+  inference(ennf_transformation,[],[f53])).
+tff(f68,plain,(
+  ! [X0] : (~ans0(X0) | (false != prop_Apa(X0)))),
+  inference(ennf_transformation,[],[f45])).
+tff(f69,plain,(
+  ! [X0, X1] : (false = eqList_Int(nil,cons(X1,X0)))),
+  inference(rectify,[],[f8])).
+tff(f79,plain,(
+  ! [X0, X1, X2, X3, X4] : (run(X4,cons(if(X0,X2,X1),X3)) = run_case1(X4,X1,X3,X2,primEqInt(eval(X4,X0),int(0))))),
+  inference(rectify,[],[f52])).
+tff(f82,plain,(
+  ! [X0, X1, X2, X3] : (run_case1(X3,X0,X1,X2,true) = run(X3,opAppend(X0,X1)))),
+  inference(rectify,[],[f51])).
+tff(f84,plain,(
+  ! [X0, X1, X2] : (opAppend(cons(X0,X2),X1) = cons(X0,opAppend(X2,X1)))),
+  inference(rectify,[],[f47])).
+tff(f88,plain,(
+  ! [X0, X1, X2] : (run(X1,cons(print(X2),X0)) = cons(eval(X1,X2),run(X1,X0)))),
+  inference(rectify,[],[f36])).
+tff(f89,plain,(
+  (! [X0 : $i] : (~ans0(X0) | false != prop_Apa(X0)))),
+  inference(cnf_transformation,[],[f68])).
+tff(f90,plain,(
+  (! [X0 : $i,X1 : $i] : (false = eqList_Int(nil,cons(X1,X0))))),
+  inference(cnf_transformation,[],[f69])).
+tff(f95,plain,(
+  (! [X0 : $i] : (nil = run(X0,nil)))),
+  inference(cnf_transformation,[],[f35])).
+tff(f98,plain,(
+  (! [X0 : $i,X1 : $i,X2 : $i] : (if(X0,X1,X2) = opti(if(X0,X2,X1))))),
+  inference(cnf_transformation,[],[f61])).
+tff(f102,plain,(
+  (! [X0 : $int,X1 : $int] : (X0 != X1 | true = primEqInt(int(X1),int(X0))))),
+  inference(cnf_transformation,[],[f67])).
+tff(f111,plain,(
+  (! [X0 : $i,X1 : $i,X2 : $i,X3 : $i,X4 : $i] : (run(X4,cons(if(X0,X2,X1),X3)) = run_case1(X4,X1,X3,X2,primEqInt(eval(X4,X0),int(0)))))),
+  inference(cnf_transformation,[],[f79])).
+tff(f114,plain,(
+  (! [X0 : $i,X1 : $i,X2 : $i,X3 : $i] : (run_case1(X3,X0,X1,X2,true) = run(X3,opAppend(X0,X1))))),
+  inference(cnf_transformation,[],[f82])).
+tff(f117,plain,(
+  (! [X0 : $i,X1 : $i,X2 : $i] : (opAppend(cons(X0,X2),X1) = cons(X0,opAppend(X2,X1))))),
+  inference(cnf_transformation,[],[f84])).
+tff(f119,plain,(
+  (! [X0 : $i] : (opAppend(nil,X0) = X0))),
+  inference(cnf_transformation,[],[f11])).
+tff(f122,plain,(
+  (! [X0 : $i] : (fetch(nil,X0) = int(0)))),
+  inference(cnf_transformation,[],[f18])).
+tff(f130,plain,(
+  (! [X0 : $i,X1 : $i,X2 : $i] : (run(X1,cons(print(X2),X0)) = cons(eval(X1,X2),run(X1,X0))))),
+  inference(cnf_transformation,[],[f88])).
+tff(f131,plain,(
+  (! [X0 : $i,X1 : $i] : (eval(X1,v(X0)) = fetch(X1,X0)))),
+  inference(cnf_transformation,[],[f55])).
+tff(f132,plain,(
+  (! [X0 : $i] : (prop_Apa(X0) = eqList_Int(run(nil,cons(X0,nil)),run(nil,cons(opti(X0),nil)))))),
+  inference(cnf_transformation,[],[f42])).
+tff(f133,plain,(
+  (! [X0 : $i] : (false != eqList_Int(run(nil,cons(X0,nil)),run(nil,cons(opti(X0),nil))) | ~ans0(X0)))),
+  inference(definition_unfolding,[],[f89,f132])).
+tff(f137,plain,(
+  (! [X0 : $i] : (int(0) = eval(nil,v(X0))))),
+  inference(definition_unfolding,[],[f122,f131])).
+tff(f139,plain,(
+  (! [X1 : $int] : (true = primEqInt(int(X1),int(X1))))),
+  inference(equality_resolution,[],[f102])).
+tff(f153,plain,(
+  (! [X0 : $i,X1 : $i,X2 : $i] : (false != eqList_Int(run(nil,cons(if(X0,X2,X1),nil)),run(nil,cons(if(X0,X1,X2),nil))) | ~ans0(if(X0,X2,X1))))),
+  inference(superposition,[],[f133,f98])).
+tff(f223,plain,(
+  (! [X0 : $i,X1 : $i,X2 : $i] : (false = eqList_Int(nil,run(X0,cons(print(X1),X2)))))),
+  inference(superposition,[],[f90,f130])).
+tff(f297,plain,(
+  (! [X0 : $i,X1 : $i,X2 : $i,X3 : $i] : (run(nil,cons(if(v(X0),X1,X2),X3)) = run_case1(nil,X2,X3,X1,primEqInt(int(0),int(0)))))),
+  inference(superposition,[],[f111,f137])).
+tff(f298,plain,(
+  (! [X0 : $i,X1 : $i,X2 : $i,X3 : $i] : (run(nil,cons(if(v(X0),X1,X2),X3)) = run_case1(nil,X2,X3,X1,true)))),
+  inference(forward_demodulation,[],[f297,f139])).
+tff(f299,plain,(
+  (! [X0 : $i,X1 : $i,X2 : $i,X3 : $i] : (run(nil,cons(if(v(X0),X1,X2),X3)) = run(nil,opAppend(X2,X3))))),
+  inference(forward_demodulation,[],[f298,f114])).
+tff(f1075,plain,(
+  (! [X0 : $i,X1 : $i,X2 : $i] : (~ans0(if(v(X1),X2,X0)) | false != eqList_Int(run(nil,opAppend(X0,nil)),run(nil,cons(if(v(X1),X0,X2),nil)))))),
+  inference(superposition,[],[f153,f299])).
+tff(f1086,plain,(
+  (! [X0 : $i,X1 : $i,X2 : $i] : (false != eqList_Int(run(nil,opAppend(X0,nil)),run(nil,opAppend(X2,nil))) | ~ans0(if(v(X1),X2,X0))))),
+  inference(forward_demodulation,[],[f1075,f299])).
+tff(f1092,plain,(
+  (! [X0 : $i,X1 : $i] : (false != eqList_Int(run(nil,nil),run(nil,opAppend(X0,nil))) | ~ans0(if(v(X1),X0,nil))))),
+  inference(superposition,[],[f1086,f119])).
+tff(f1096,plain,(
+  (! [X0 : $i,X1 : $i] : (false != eqList_Int(nil,run(nil,opAppend(X0,nil))) | ~ans0(if(v(X1),X0,nil))))),
+  inference(forward_demodulation,[],[f1092,f95])).
+tff(f1138,plain,(
+  (! [X0 : $i,X1 : $i,X2 : $i] : (false != eqList_Int(nil,run(nil,cons(X0,opAppend(X1,nil)))) | ~ans0(if(v(X2),cons(X0,X1),nil))))),
+  inference(superposition,[],[f1096,f117])).
+tff(f1276,plain,(
+  (! [X0 : $i,X1 : $i,X2 : $i] : (~ans0(if(v(X2),cons(print(X0),X1),nil)) | false != false))),
+  inference(superposition,[],[f1138,f223])).
+tff(f1277,plain,(
+  (! [X0 : $i,X1 : $i,X2 : $i] : (~ans0(if(v(X2),cons(print(X0),X1),nil))))),
+  inference(trivial_inequality_removal,[],[f1276])).
+tff(f1278,plain,(
+  (! [X0 : $i] : (ans0(X0)))),
+  introduced(theory,[answer_literal_resolver],[])).
+tff(f1279,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f1277,f1278])).
+% SZS output end Proof for prop_Apa
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.015 s
+% Peak memory usage: 10 MB
+% Success in time 0.018 s

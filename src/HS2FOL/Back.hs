@@ -148,10 +148,11 @@ parseTerm s = case term s of
 term :: String -> Maybe (FTerm, String)
 term s0 = case skip s0 of
   ('\'' : r) -> let (n, r') = break (== '\'') r in Just (FApp n [], drop 1 r')
-  ('-' : s@(d : _)) | isDigit d -> let (n, r) = span isDigit s in Just (FApp ('-' : n) [], r)
+  ('-' : s@(d : _)) | isDigit d -> let (n, r) = span isDigit s in coefficient ('-' : n) r
   s@(c : _)
     | isUpper c || c == '_' -> let (n, r) = span identChar s in Just (FVar n, r)
-    | isLower c || isDigit c || c == '$' -> do
+    | isDigit c, (n, r) <- span isDigit s -> coefficient n r
+    | isLower c || c == '$' -> do
         let (n, r) = span identChar s
         case skip r of
           ('(' : r') -> do
@@ -161,6 +162,14 @@ term s0 = case skip s0 of
   _ -> Nothing
   where
     identChar c = isAlphaNum c || c == '_' || c == '$'
+    -- Vampire prints a linear monomial c*t as  c(t), e.g. -1(X0) for -X0
+    coefficient n r = case skip r of
+      ('(' : r') -> do
+        (t, r'') <- term (skip r')
+        case skip r'' of
+          (')' : r3) -> return (FApp "$product" [FApp n [], t], r3)
+          _ -> Nothing
+      _ -> return (FApp n [], r)
     argList s = do
       (t, r) <- term s
       case skip r of

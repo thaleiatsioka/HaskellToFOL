@@ -1,8 +1,52 @@
 # Int with Vampire's built-in arithmetic
 
-Configuration: **Vampire only**, untyped encoding, polymorphic `eq`
-(`--poly-eq`), bottom-up order (default order only), built-in integer
-arithmetic (`--int-builtin`).
+Configuration: **Vampire only**, untyped encoding, bottom-up order
+(default order only), built-in integer arithmetic (`--int-builtin`).
+Section 0 uses **monomorphic `eq`** (the main configuration,
+`results/hts_int_mono/`, `results/tip_int_mono/`); sections 1 and 2 are an
+earlier run with polymorphic `eq` (`--poly-eq`).
+
+## 0. Monomorphic `eq` (main results)
+
+With monomorphic `eq`, the `Int` instance of `==` is `primEqInt`, defined
+on `int(X)`, `int(Y)` by the arithmetic axiom.  All other types keep their
+own `eqT` equations.  Vampire output may contain linear monomials such as
+`int(-1(1))`, which is Vampire's notation for `-1·1`; the answer parser now
+reads `c(t)` as `$product(c, t)`.
+
+**Hughes' BST, Key = Val = Int** (396 pairs, pass 1 at 10 s, pass 2 at
+60 s), Vampire only:
+
+| | Nat, `eq` per type | Int built-in, polymorphic `eq` | **Int built-in, `eq` per type** |
+|---|---|---|---|
+| verified counterexamples | 63 | 27 | **42** |
+| per bug v1…v8 | 13/12/9/11/8/9/1/0 | 6/3/0/7/3/8/0/0 | 9/10/1/8/4/10/0/0 |
+| answers that cannot be mapped back | 0 | 23 | **0** |
+| answers for v0 (correct version) | 0 | 0 | 0 |
+
+* Compared with Nat: 40 pairs are solved by both, 23 only with Nat (all
+  timeouts with Int), and 2 only with Int: `prop_UnionUnionAssoc` and
+  `prop_InsertCompleteForUnion` (v6).
+* Compared with Int and polymorphic `eq`: monomorphic `eq` solves 16 pairs
+  more and loses 1.  All 23 unmappable answers disappear, because a
+  non-`Int` value in a key or value position no longer satisfies `==`.
+* **Speed**: on the 40 pairs solved by both, the median time is 0.23 s with
+  Nat and 1.98 s with Int.  Int is slower on 29 pairs, faster on 5 and
+  similar on 6.  For example, `prop_FindPostAbsent` (v5) goes from
+  0.27 s to 53.1 s, and `prop_InsertModel` (v2) from 1.9 s to 49.2 s.
+* Counterexamples use negative numbers where convenient, e.g.
+  `prop_FindPostAbsent (-1) (Branch Leaf (-2) undefined (Branch Leaf (-1) undefined Leaf))`.
+
+**TIP false properties with Int** (32, 60 s): **3 solved**:
+`imperative_Apa` (0.0 s), `regexp_deluxe_FromToConj_difficult` (2.0 s)
+and `mergesort_merge_comm` (1.8 s):
+
+```
+prop_merge_comm ([]) ([0]) ([0, -1])
+```
+
+`mergesort_merge_comm` was missed in the polymorphic run.  There Vampire
+did not answer within 60 s.
 
 ## How Int is translated (`--int-builtin`)
 
