@@ -52,10 +52,16 @@ for the pairs known to be falsifiable.  Vampire only.
 
 | | Nat, `eq` per type (`results/hts`, Vampire) | **Int built-in** |
 |---|---|---|
-| verified counterexamples (of 396 pairs) | 63 | **42** |
+| counterexamples found, of the 92 falsifiable pairs | 63 | **42** |
 | per bug v1…v8 | 13/12/9/11/8/9/1/0 | 9/10/1/8/4/10/0/0 |
 | answers that cannot be mapped back | 0 | 0 |
-| answers for v0 (correct implementation) | 0 | 0 |
+| answers on pairs without a counterexample | 0 | 0 |
+
+Of the 396 pairs, 92 have a counterexample (with `Nat` keys: found by a
+prover or QuickCheck, and confirmed by exhaustive search,
+`results/HTS_ANALYSIS.md`).  All 42 pairs solved with `Int` are among
+them.  The `Int` version may have a few more falsifiable pairs, since keys
+can now be negative; this has not been checked.
 
 * 40 pairs are solved by both, 23 only with Nat (all timeouts with Int),
   and 2 only with Int: `prop_UnionUnionAssoc` and
