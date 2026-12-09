@@ -30,7 +30,7 @@ import HS2FOL.PreludeText (preludeText)
 usage :: String
 usage = unlines
   [ "usage:"
-  , "  hs2fol translate FILE.hs [-o DIR] [--prop NAME ...] [--order bottomup|discovery] [--typed-functions] [--poly-eq] [--logical-eq] [--int-builtin]"
+  , "  hs2fol translate FILE.hs [-o DIR] [--prop NAME ...] [--order bottomup|discovery] [--typed-functions] [--poly-eq] [--logical-eq] [--guards aux|conditional] [--int-builtin]"
   , "                                                         write DIR/NAME.p for every property"
   , "  hs2fol cex PROBLEM.p PROVER_OUTPUT [--no-verify]       map a prover answer back to Haskell"
   , "  hs2fol props FILE.hs                                   list the properties of a file"
@@ -64,6 +64,9 @@ translate file opts = do
       orderOpt = case [ o | ("--order", o) <- zip opts (drop 1 opts) ] of
         (o : _) -> o
         [] -> "bottomup"
+      guardsOpt = case [ o | ("--guards", o) <- zip opts (drop 1 opts) ] of
+        (o : _) -> o
+        [] -> "aux"
   absFile <- makeAbsolute file
   lp <- loadProgram preludeText file
   typed <- either die' return (typecheck (lpProgram lp))
@@ -75,7 +78,7 @@ translate file opts = do
     r <- return $ do
       sp <- specialise typed p
       mfs <- mapM (compileFun tbl) (spFuns sp)
-      translateProp (orderOpt /= "discovery") ("--typed-functions" `notElem` opts) (lpMainModule lp) absFile tbl (tyData typed) mfs p
+      translateProp (orderOpt /= "discovery") ("--typed-functions" `notElem` opts) (guardsOpt == "conditional") (lpMainModule lp) absFile tbl (tyData typed) mfs p
     case r of
       Left err -> hPutStrLn stderr ("hs2fol: " ++ p ++ ": " ++ err)
       Right pb0 -> do

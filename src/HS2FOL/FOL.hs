@@ -40,6 +40,7 @@ import HS2FOL.Back (builtinData)
 
 
 data Item = IEq String FTerm FTerm | IComment String | IRaw String String  -- ^ name, full formula (FOF syntax, quantifiers included)
+          | ICond String [(FTerm, FTerm)] FTerm FTerm  -- ^ conditional equation (--guards conditional): c1 = d1 & .. => l = r
 
 data Problem = Problem
   { pbItems :: [Item]
@@ -155,6 +156,12 @@ emit base l r = do
   n <- counter ("eq:" ++ base)
   modify $ \st -> st { gsItems = IEq (base ++ "_" ++ show n) l r : gsItems st }
 
+emitCond :: String -> [(FTerm, FTerm)] -> FTerm -> FTerm -> G ()
+emitCond base [] l r = emit base l r
+emitCond base cs l r = do
+  n <- counter ("eq:" ++ base)
+  modify $ \st -> st { gsItems = ICond (base ++ "_" ++ show n) cs l r : gsItems st }
+
 comment :: String -> G ()
 comment c = modify $ \st -> st { gsItems = IComment c : gsItems st }
 
@@ -196,8 +203,8 @@ simp tbl = go
 ------------------------------------------------------------------------
 -- Translation of one property
 
-translateProp :: Bool -> Bool -> String -> FilePath -> ConTable -> [DataDecl] -> [MFun] -> Name -> Either String Problem
-translateProp bottomUp untypedFuns modName srcFile tbl datas mfuns root = evalStateT run st0
+translateProp :: Bool -> Bool -> Bool -> String -> FilePath -> ConTable -> [DataDecl] -> [MFun] -> Name -> Either String Problem
+translateProp bottomUp untypedFuns condGuards modName srcFile tbl datas mfuns root = evalStateT run st0
   where
     st0 = GS { gsItems = [], gsSym = M.fromList [("app", "app")], gsUsed = S.fromList ["app"]
              , gsInfo = M.fromList [("app", SIApp)], gsQueue = [], gsNeeded = S.empty
@@ -288,9 +295,14 @@ translateProp bottomUp untypedFuns modName srcFile tbl datas mfuns root = evalSt
       let (vs, used) = freshVars S.empty (mfParams f)
       genEqs h h (map FVar vs) (M.fromList (zip (mfParams f) vs)) used (mfBody f)
 
-    -- equations  h(lhs) = ...  for a decision tree
-    genEqs :: String -> String -> [FTerm] -> M.Map Name String -> S.Set String -> Expr -> G ()
-    genEqs h pre lhs vmap used e0 = case sm e0 of
+    genEqs h pre lhs vmap used e = genEqsC h pre lhs [] vmap used e
+
+    -- equations  h(lhs) = ...  for a decision tree; with --guards
+    -- conditional, a case on a Boolean that is not a pattern variable (a
+    -- guard or an if) becomes conditions  b = true / b = false  of the
+    -- equations instead of an auxiliary function
+    genEqsC :: String -> String -> [FTerm] -> [(FTerm, FTerm)] -> M.Map Name String -> S.Set String -> Expr -> G ()
+    genEqsC h pre lhs conds vmap used e0 = case sm e0 of
       EFail -> return ()
       ECase (EVar x _) alts | Just xv <- M.lookup x vmap ->
         forM_ alts $ \(Alt p rhs) -> case (p, rhs) of
@@ -300,10 +312,16 @@ translateProp bottomUp untypedFuns modName srcFile tbl datas mfuns root = evalSt
             cs <- conSym c
             let ct = FApp cs (map FVar yvs)
                 lhs' = map (replaceVar xv ct) lhs
+                conds' = [ (replaceVar xv ct a, replaceVar xv ct b0) | (a, b0) <- conds ]
                 vmap' = M.union (M.fromList (zip ys yvs)) (M.delete x vmap)
                 b' = substE (M.singleton x (apps (ECon c) [ EVar y [] | y <- ys ])) b
-            genEqs h pre lhs' vmap' used' b'
+            genEqsC h pre lhs' conds' vmap' used' b'
           _ -> lift (Left "internal: unexpected alternative after match compilation")
+      ECase s alts | condGuards, all boolAlt alts -> do
+        st <- term pre vmap s
+        forM_ alts $ \(Alt (PCon c _) (Plain b)) -> do
+          cs <- conSym c
+          genEqsC h pre lhs (conds ++ [(st, FApp cs [])]) vmap used b
       ECase s alts -> do
         n <- counter ("scrut")
         let u = "scrut%g" ++ show n
@@ -314,10 +332,13 @@ translateProp bottomUp untypedFuns modName srcFile tbl datas mfuns root = evalSt
         genEqs aux pre (map FVar avs) (M.fromList (zip (fvs ++ [u]) avs)) aused ce
         st <- term pre vmap s
         fvTerms <- mapM (varTerm vmap) fvs
-        emit pre (FApp h lhs) (FApp aux (fvTerms ++ [st]))
+        emitCond pre conds (FApp h lhs) (FApp aux (fvTerms ++ [st]))
       e -> do
         r <- term pre vmap e
-        emit pre (FApp h lhs) r
+        emitCond pre conds (FApp h lhs) r
+
+    boolAlt (Alt (PCon c []) (Plain _)) = c `elem` ["True", "False"]
+    boolAlt _ = False
 
     varTerm vmap x = case M.lookup x vmap of
       Just v -> return (FVar v)
@@ -588,13 +609,14 @@ reorderBottomUp items = concat (builders ++ map (gm M.!) (topo (M.keys gm)) ++ t
     isComment _ = False
     -- the symbols a group defines: heads of its equations (for app rules,
     -- the closure symbol inside)
-    defines g = nub [ d | IEq _ l _ <- g, d <- headSym l ]
+    defines g = nub [ d | (l, _, _) <- eqsOf g, d <- headSym l ]
+    eqsOf g = [ (l, r, []) | IEq _ l r <- g ] ++ [ (l, r, cs) | ICond _ cs l r <- g ]
     headSym (FApp "app" (FApp c _ : _)) = [c]
     headSym (FApp f _) = [f]
     headSym _ = []
     syms (FVar _) = []
     syms (FApp f as) = f : concatMap syms as
-    uses g = nub [ f | IEq _ l r <- g, f <- syms r ++ concatMap syms (argsOf l), f /= "app" ]
+    uses g = nub [ f | (l, r, cs) <- eqsOf g, f <- syms r ++ concatMap syms (argsOf l) ++ concat [ syms a ++ syms b | (a, b) <- cs ], f /= "app" ]
     argsOf (FApp _ as) = as
     argsOf _ = []
     keyOf g = case defines g of
@@ -652,6 +674,12 @@ renderProblem header pb = unlines $
       let vs = nub (termVars l ++ termVars r)
           q = if null vs then "" else "![" ++ intercalate ", " vs ++ "]: "
       in "fof(" ++ n ++ ", axiom, " ++ q ++ renderTerm l ++ " = " ++ renderTerm r ++ ")."
+    renderItem (ICond n cs l r) =
+      let vs = nub (termVars l ++ concat [ termVars a ++ termVars b | (a, b) <- cs ] ++ termVars r)
+          q = if null vs then "" else "![" ++ intercalate ", " vs ++ "]: "
+          c = intercalate " & " [ renderTerm a ++ " = " ++ renderTerm b | (a, b) <- cs ]
+          c' = if length cs > 1 then "(" ++ c ++ ")" else c
+      in "fof(" ++ n ++ ", axiom, " ++ q ++ "(" ++ c' ++ " => " ++ renderTerm l ++ " = " ++ renderTerm r ++ "))."
 
 
 ------------------------------------------------------------------------

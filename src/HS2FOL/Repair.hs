@@ -220,15 +220,26 @@ whnf st marked n0 = do
     intSym = return (head ([ x | (x, SIInt) <- metaSyms (stMeta st) ] ++ ["int"]))
 
     tryRules n as [] = builtin n as       -- no equation applies: built-in Int, or stuck
-    tryRules n as (Rule ps rhs : rest) = do
+    tryRules n as (Rule ps rhs cs : rest) = do
       m <- matchAll (zip ps as) M.empty
-      case m of
+      m' <- case m of
+        Right (Just env) -> checkConds cs env
+        other -> return other
+      case m' of
         Left e -> return (Left e)
         Right Nothing -> tryRules n as rest
         Right (Just env) -> do
           r <- build st env rhs
           writeIORef (nCell n) (CInd r)
           whnf st marked r
+    -- conditions of a conditional equation, in order (as Haskell's guards)
+    checkConds [] env = return (Right (Just env))
+    checkConds ((c, d) : more) env = do
+      cn <- build st env c
+      r <- match1 d cn env
+      case r of
+        Right (Just env') -> checkConds more env'
+        other -> return other
     matchAll [] env = return (Right (Just env))
     matchAll ((p, a) : rest) env = do
       r <- match1 p a env

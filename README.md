@@ -85,6 +85,9 @@ understood (`==>` becomes the function `implies`).
 * A `case`/`if` whose scrutinee is not a pattern variable becomes an
   auxiliary function that matches on an extra argument (`lcmN_case1(M, N, B)`);
   a case on a pattern variable is merged into the function's own equations.
+  With `--guards conditional`, guards and `if`s become conditions of the
+  equations instead (`(eqNat(K, K2) = false & ltNat(K, K2) = true) => union(…) = …`);
+  see `results/HTS_GUARDS.md`.
 * **Higher order** is defunctionalised: applying an unknown function is
   `app(F, X)`; partial applications and lambdas become closure symbols with
   `app` rules: `(++ ys)` → `lam1(Ys)` with

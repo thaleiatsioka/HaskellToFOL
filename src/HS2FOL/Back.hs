@@ -206,25 +206,49 @@ counterexample meta problemSrc proverOut tms =
 ------------------------------------------------------------------------
 -- Evaluation with the problem's equations
 
-data Rule = Rule [FTerm] FTerm
+-- | An equation  f(args) = rhs, possibly with conditions  c1 = d1 & ..
+-- (from --guards conditional): it applies when each ci evaluates to di.
+data Rule = Rule [FTerm] FTerm [(FTerm, FTerm)]
 
 -- | The equations of an hs2fol problem file (one per line).
 readRules :: String -> M.Map String [Rule]
 readRules src = M.fromListWith (flip (++))
-  [ (h, [Rule args r]) | l <- lines src, "fof(" `isPrefixOf` l || "tff(" `isPrefixOf` l, ", axiom, " `isInfixOf` l
-                       , Just (FApp h args, r) <- [parseEq (snd (breakOn ", axiom, " l))] ]
+  [ (h, [Rule args r cs]) | l <- lines src, "fof(" `isPrefixOf` l || "tff(" `isPrefixOf` l, ", axiom, " `isInfixOf` l
+                          , Just (FApp h args, r, cs) <- [parseEq (snd (breakOn ", axiom, " l))] ]
   where
     parseEq x = do
       let body0 = drop (length ", axiom, ") x
           body1 = case body0 of
             ('!' : r) -> drop 1 (dropWhile (/= ':') r)
             _ -> body0
-      (lhs, r1) <- term body1
-      r2 <- case skip r1 of
-        ('=' : r) -> Just r
+      case skip body1 of
+        ('(' : rest) -> conditional rest
+        _ -> do
+          (lhs, r2) <- equation body1
+          (rhs, _) <- term r2
+          return (lhs, rhs, [])
+    equation s0 = do
+      (lhs, r1) <- term s0
+      case skip r1 of
+        ('=' : r) | take 1 r /= ">" -> Just (lhs, r)
         _ -> Nothing
-      (rhs, _) <- term r2
-      return (lhs, rhs)
+    -- (c1 = d1 => l = r)   or   ((c1 = d1 & c2 = d2) => l = r)
+    conditional s0 = do
+      let (inner, s1) = case skip s0 of
+            ('(' : r) -> (True, r)
+            r -> (False, r)
+      (cs, s2) <- conds (skip s1)
+      s3 <- if inner then case skip s2 of (')' : r) -> Just r; _ -> Nothing else Just s2
+      s4 <- case skip s3 of ('=' : '>' : r) -> Just r; _ -> Nothing
+      (lhs, s5) <- equation (skip s4)
+      (rhs, _) <- term (skip s5)
+      return (lhs, rhs, cs)
+    conds s0 = do
+      (a, r1) <- equation s0
+      (b, r2) <- term (skip r1)
+      case skip r2 of
+        ('&' : r) -> do (more, r') <- conds (skip r); return ((a, b) : more, r')
+        r -> Just ([(a, b)], r)
 
 substF :: M.Map String FTerm -> FTerm -> FTerm
 substF s t = case t of
@@ -240,7 +264,7 @@ normalize rules t0 = fst (go t0 (200000 :: Int))
     go (FApp f as) fuel =
       let (as', fuel') = goList as fuel
           t' = FApp f as'
-      in case [ substF s r | Rule ps r <- M.findWithDefault [] f rules, Just s <- [matchArgs ps as'] ] of
+      in case [ substF s r | Rule ps r [] <- M.findWithDefault [] f rules, Just s <- [matchArgs ps as'] ] of
            (r : _) -> go r (fuel' - 1)
            [] -> (t', fuel')
     goList [] fuel = ([], fuel)
