@@ -28,6 +28,9 @@ PROVERS = {
     "twee":    lambda f, t: ["twee", f],
     "E":       lambda f, t: ["eprover", "--auto", "--conjectures-are-questions", "--answers=1",
                              "--cpu-limit=%d" % t, f],
+    # E with strategy scheduling instead of a single auto-selected strategy
+    "E_sched": lambda f, t: ["eprover", "--auto-schedule", "--conjectures-are-questions", "--answers=1",
+                             "--cpu-limit=%d" % t, f],
 }
 
 

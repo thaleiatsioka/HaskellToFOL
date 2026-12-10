@@ -63,7 +63,46 @@ ill-typed or wrong answers.
   returns an answer after 4.2 s.
 * Over all three provers: 67 of 92 instead of 63 of 92 (+5, −1).
 
-**Verdict.** The conditional encoding is not consistently better: it helps
-Twee, is neutral for Vampire and, with the current E command, is much
-worse for E.  It therefore stays an option and `--guards aux` remains the
-default.
+## E with strategy scheduling
+
+Same set-up, E run as
+`eprover --auto-schedule --conjectures-are-questions --answers=1 --cpu-limit=60`
+(prover `E_sched` in `scripts/run_provers.py`; `results/hts_guards_esched/`).
+With `--auto-schedule`, E tries a sequence of strategies one after the
+other, on one core, instead of a single automatically selected one.
+
+| E command | `aux` | `conditional` |
+|---|---|---|
+| `--auto` (current) | 56 | 20 |
+| `--auto-schedule` | **69** | 44 |
+
+* With conditional guards, `--auto-schedule` recovers about half of what
+  E lost: 44 instead of 69, with no gains and 25 losses against the `aux`
+  encoding.  It is slower on every pair solved by both (median 0.30 s →
+  11.8 s), and the failed runs end with `GaveUp`.
+* With the current `aux` encoding, `--auto-schedule` is the best single
+  prover configuration so far: **69 of 92** (E `--auto` 56, Vampire 63,
+  Twee 50).  It loses nothing compared with `--auto`, and the median time
+  on pairs solved by both is 0.29 s → 0.42 s.  It finds 8 pairs that no
+  prover found before, among them the union bugs v7/v8 `prop_UnionPost`,
+  `prop_FindUnion`, v7 `prop_InsertUnion`, `prop_UnionInsert`,
+  `prop_UnionDeleteInsert` and v4 `prop_DeleteDelete`, in 12–44 s:
+
+  ```
+  prop_UnionPost (Branch (Branch Leaf 0 (Suc undefined) Leaf) (Suc undefined) undefined Leaf) (Branch Leaf 0 0 Leaf) (0)
+  ```
+* Combined over the three provers, with the `aux` encoding and E with
+  `--auto-schedule`: **71 of 92** (before: 63).  With conditional guards
+  and E with `--auto-schedule`: 68.
+* Isabelle suite, default order (`results/isabelle_esched/`): E with
+  `--auto-schedule` solves 39 of 40 falsifiable properties (with `--auto`:
+  37), gains `prop_append_cons` and `prop_transpose_transpose`, loses
+  none and gives no answers for the 9 true properties.  All answers
+  verified.
+
+## Verdict
+
+The conditional encoding is not consistently better: it helps Twee, is
+neutral for Vampire and makes E worse with either E command.  It stays an
+option and `--guards aux` remains the default.  The clear improvement is
+E's strategy scheduling, which is better on both suites.
