@@ -74,6 +74,12 @@ of the answer term.  Two trees with interleaved keys, each valid
 (`valid t ==>` is itself a recursive computation over the tree), are beyond
 what the provers reach in 60 s.
 
+The ground runs used the normal prover commands, with answer extraction.
+Rerun without it (`results/hts_analysis/ground/no_questions/`), all 31
+ground goals that Vampire (5) or E (26) failed to prove still fail
+(Vampire `Timeout`, E `ResourceOut`).  So these failures are not caused by
+answer extraction.
+
 Only 5 pairs are hard even when the input is given: v7
 `prop_InsertCompleteForUnion`, v7/v8 `prop_UnionModel`, and v8
 `prop_InsertUnion` / `prop_UnionInsert` (see section 3).
