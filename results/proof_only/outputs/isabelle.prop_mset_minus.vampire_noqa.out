@@ -1,0 +1,89 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=1687442698:st=5:i=107:sd=1:ss=on:er=filter:ssat=axiom_1 on prop_mset_minus for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-1088-1090"...
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_mset_minus
+% SZS output start Proof for prop_mset_minus
+fof(f9,axiom,(
+  ! [X0] : (mdiff(X0,nil) = X0)),
+  file('/home/claude/haskelltofol/scripts/../results/isabelle/problems/prop_mset_minus.p','mdiff_1')).
+fof(f13,axiom,(
+  ! [X0] : (opAnd(false,X0) = false)),
+  file('/home/claude/haskelltofol/scripts/../results/isabelle/problems/prop_mset_minus.p','opAnd_1')).
+fof(f17,axiom,(
+  ! [X0] : (elem_Nat(X0,nil) = false)),
+  file('/home/claude/haskelltofol/scripts/../results/isabelle/problems/prop_mset_minus.p','elem_Nat_1')).
+fof(f20,axiom,(
+  ! [X0, X1, X2] : (isPerm(cons(X0,X1),X2) = opAnd(elem_Nat(X0,X2),isPerm(X1,del1(X0,X2))))),
+  file('/home/claude/haskelltofol/scripts/../results/isabelle/problems/prop_mset_minus.p','isPerm_2')).
+fof(f21,axiom,(
+  ! [X0, X1, X2] : (prop_mset_minus(X0,X1,X2) = isPerm(mdiff(X0,X1),mdiff(X1,X2)))),
+  file('/home/claude/haskelltofol/scripts/../results/isabelle/problems/prop_mset_minus.p','prop_mset_minus_1')).
+fof(f22,conjecture,(
+  ? [X0, X1, X2] : (prop_mset_minus(X0,X1,X2) = false)),
+  file('/home/claude/haskelltofol/scripts/../results/isabelle/problems/prop_mset_minus.p','prop_mset_minus')).
+fof(f23,negated_conjecture,(
+  ~ ? [X0, X1, X2] : (prop_mset_minus(X0,X1,X2) = false)),
+  inference(conjecture_negation,[status(cth)],[f22])).
+fof(f24,plain,(
+  ! [X0, X1, X2] : (false != prop_mset_minus(X0,X1,X2))),
+  inference(ennf_transformation,[],[f23])).
+fof(f33,plain,(
+  (! [X0] : (mdiff(X0,nil) = X0))),
+  inference(cnf_transformation,[],[f9])).
+fof(f37,plain,(
+  (! [X0] : (false = opAnd(false,X0)))),
+  inference(cnf_transformation,[],[f13])).
+fof(f41,plain,(
+  (! [X0] : (false = elem_Nat(X0,nil)))),
+  inference(cnf_transformation,[],[f17])).
+fof(f44,plain,(
+  (! [X0,X1,X2] : (isPerm(cons(X0,X1),X2) = opAnd(elem_Nat(X0,X2),isPerm(X1,del1(X0,X2)))))),
+  inference(cnf_transformation,[],[f20])).
+fof(f45,plain,(
+  (! [X0,X1,X2] : (prop_mset_minus(X0,X1,X2) = isPerm(mdiff(X0,X1),mdiff(X1,X2))))),
+  inference(cnf_transformation,[],[f21])).
+fof(f46,plain,(
+  (! [X0,X1,X2] : (false != prop_mset_minus(X0,X1,X2)))),
+  inference(cnf_transformation,[],[f24])).
+fof(f49,plain,(
+  (! [X0,X1,X2] : (false != isPerm(mdiff(X0,X1),mdiff(X1,X2))))),
+  inference(definition_unfolding,[],[f46,f45])).
+fof(f50,definition,(
+  (! [X0,X1,X2] : (sF0(X0,X1,X2) = isPerm(mdiff(X0,X1),mdiff(X1,X2))))),
+  introduced(definition,[new_symbols(definition,[sF0])],[function_definition])).
+fof(f51,plain,(
+  (! [X0,X1,X2] : (isPerm(mdiff(X0,X1),mdiff(X1,X2)) = sF0(X0,X1,X2)))),
+  inference(reorient_equations,[],[f50])).
+fof(f52,plain,(
+  (! [X0,X1,X2] : (false != sF0(X0,X1,X2)))),
+  inference(definition_folding,[],[f49,f51])).
+fof(f62,plain,(
+  (! [X0,X1] : (sF0(X0,nil,X1) = isPerm(X0,mdiff(nil,X1))))),
+  inference(superposition,[],[f51,f33])).
+fof(f72,plain,(
+  (! [X0] : (sF0(X0,nil,nil) = isPerm(X0,nil)))),
+  inference(superposition,[],[f62,f33])).
+fof(f79,plain,(
+  (! [X0] : (false != isPerm(X0,nil)))),
+  inference(superposition,[],[f52,f72])).
+fof(f128,plain,(
+  (! [X0,X1] : (isPerm(cons(X0,X1),nil) = opAnd(false,isPerm(X1,del1(X0,nil)))))),
+  inference(superposition,[],[f44,f41])).
+fof(f140,plain,(
+  (! [X0,X1] : (false = isPerm(cons(X0,X1),nil)))),
+  inference(forward_demodulation,[],[f128,f37])).
+fof(f144,plain,(
+  $false),
+  inference(forward_subsumption_resolution,[],[f140,f79])).
+% SZS output end Proof for prop_mset_minus
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.001 s
+% Peak memory usage: 8 MB
+% Success in time 0.003 s
