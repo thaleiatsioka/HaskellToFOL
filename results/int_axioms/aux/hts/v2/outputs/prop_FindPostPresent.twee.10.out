@@ -1,0 +1,752 @@
+Here is the input problem:
+  Axiom 1 (toList_1): toList(leaf) = nil.
+  Axiom 2 (valid_Int_1): valid_Int(leaf) = true.
+  Axiom 3 (implies_2): implies(true, X) = X.
+  Axiom 4 (implies_1): implies(false, X) = true.
+  Axiom 5 (map_1): map(X, nil) = nil.
+  Axiom 6 (fst_pa0_1): app(fst_pa0, X) = fst(X).
+  Axiom 7 (all_1): all(X, nil) = true.
+  Axiom 8 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 9 (eqMaybe_Int_1): eqMaybe_Int(nothing, nothing) = true.
+  Axiom 10 (find_Int_1): find_Int(X, leaf) = nothing.
+  Axiom 11 (iNatLt_1): iNatLt(X, iZero) = false.
+  Axiom 12 (opAnd_2): opAnd(true, X) = X.
+  Axiom 13 (opAnd_1): opAnd(false, X) = false.
+  Axiom 14 (primEqInt_4): primEqInt(iNegSuc(X), iNegSuc(Y)) = iNatEq(X, Y).
+  Axiom 15 (iNatEq_1): iNatEq(iZero, iZero) = true.
+  Axiom 16 (primLtInt_4): primLtInt(iNegSuc(X), iNegSuc(Y)) = iNatLt(Y, X).
+  Axiom 17 (fst_1): fst(pair(X, Y)) = X.
+  Axiom 18 (keys_1): keys(X) = map(fst_pa0, toList(X)).
+  Axiom 19 (lam1_1): app(lam1(X), Y) = primLtInt(Y, X).
+  Axiom 20 (lam2_1): app(lam2(X), Y) = primLtInt(X, Y).
+  Axiom 21 (primEqInt_3): primEqInt(iNegSuc(X), iPos(Y)) = false.
+  Axiom 22 (primEqInt_2): primEqInt(iPos(X), iNegSuc(Y)) = false.
+  Axiom 23 (eqMaybe_Int_2): eqMaybe_Int(nothing, just(X)) = false.
+  Axiom 24 (eqMaybe_Int_3): eqMaybe_Int(just(X), nothing) = false.
+  Axiom 25 (iNatLt_2): iNatLt(iZero, iSuc(X)) = true.
+  Axiom 26 (iNatEq_2): iNatEq(iZero, iSuc(X)) = false.
+  Axiom 27 (iNatEq_3): iNatEq(iSuc(X), iZero) = false.
+  Axiom 28 (primLtInt_3): primLtInt(iNegSuc(X), iPos(Y)) = true.
+  Axiom 29 (primLtInt_2): primLtInt(iPos(X), iNegSuc(Y)) = false.
+  Axiom 30 (find_Int_3): find_Int_case2(X, Y, Z, true) = find_Int(X, Y).
+  Axiom 31 (find_Int_4): find_Int_case2(X, Y, Z, false) = just(Z).
+  Axiom 32 (primEqInt_1): primEqInt(iPos(X), iPos(Y)) = iNatEq(X, Y).
+  Axiom 33 (eqMaybe_Int_4): eqMaybe_Int(just(X), just(Y)) = primEqInt(X, Y).
+  Axiom 34 (iNatLt_3): iNatLt(iSuc(X), iSuc(Y)) = iNatLt(X, Y).
+  Axiom 35 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 36 (iNatEq_4): iNatEq(iSuc(X), iSuc(Y)) = iNatEq(X, Y).
+  Axiom 37 (insert_Int_1): insert_Int(X, Y, leaf) = branch(leaf, X, Y, leaf).
+  Axiom 38 (primLtInt_1): primLtInt(iPos(X), iPos(Y)) = iNatLt(X, Y).
+  Axiom 39 (find_Int_2): find_Int_case1(X, Y, Z, W, V, true) = find_Int(X, Y).
+  Axiom 40 (find_Int_5): find_Int_case1(X, Y, Z, W, V, false) = find_Int_case2(X, W, V, primLtInt(Z, X)).
+  Axiom 41 (map_2): map(X, cons(Y, Z)) = cons(app(X, Y), map(X, Z)).
+  Axiom 42 (all_2): all(X, cons(Y, Z)) = opAnd(app(X, Y), all(X, Z)).
+  Axiom 43 (insert_Int_3): insert_Int_case1(X, Y, Z, W, V, U, false) = branch(Z, W, V, insert_Int(X, Y, U)).
+  Axiom 44 (insert_Int_2): insert_Int_case1(X, Y, Z, W, V, U, true) = branch(insert_Int(X, Y, Z), W, V, U).
+  Axiom 45 (find_Int_6): find_Int(X, branch(Y, Z, W, V)) = find_Int_case1(X, Y, Z, V, W, primLtInt(X, Z)).
+  Axiom 46 (insert_Int_4): insert_Int(X, Y, branch(Z, W, V, U)) = insert_Int_case1(X, Y, Z, W, V, U, primLtInt(X, W)).
+  Axiom 47 (toList_2): toList(branch(X, Y, Z, W)) = opAppend(toList(X), opAppend(cons(pair(Y, Z), nil), toList(W))).
+  Axiom 48 (prop_FindPostPresent_1): prop_FindPostPresent(X, Y, Z) = implies(valid_Int(Z), eqMaybe_Int(find_Int(X, insert_Int(X, Y, Z)), just(Y))).
+  Axiom 49 (valid_Int_2): valid_Int(branch(X, Y, Z, W)) = opAnd(valid_Int(X), opAnd(valid_Int(W), opAnd(all(lam1(Y), keys(X)), all(lam2(Y), keys(W))))).
+  Axiom 50 (reflexivity): equals(X, X) = true.
+  Axiom 51 (prop_FindPostPresent): equals(prop_FindPostPresent(X, Y, Z), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. toList(leaf) -> nil
+2. valid_Int(leaf) -> true
+3. implies(true, X) -> X
+4. implies(false, X) -> true
+5. map(X, nil) -> nil
+6. app(fst_pa0, X) -> fst(X)
+7. all(X, nil) -> true
+8. opAppend(nil, X) -> X
+9. eqMaybe_Int(nothing, nothing) -> true
+10. find_Int(X, leaf) -> nothing
+11. iNatLt(X, iZero) -> false
+12. opAnd(true, X) -> X
+13. opAnd(false, X) -> false
+14. iNatEq(X, Y) -> primEqInt(iNegSuc(X), iNegSuc(Y))
+15. primEqInt(iNegSuc(iZero), iNegSuc(iZero)) -> true
+16. primLtInt(iNegSuc(X), iNegSuc(Y)) -> iNatLt(Y, X)
+17. fst(pair(X, Y)) -> X
+18. map(fst_pa0, toList(X)) -> keys(X)
+19. app(lam1(X), Y) -> primLtInt(Y, X)
+20. app(lam2(X), Y) -> primLtInt(X, Y)
+21. primEqInt(iNegSuc(X), iPos(Y)) -> false
+22. primEqInt(iPos(X), iNegSuc(Y)) -> false
+23. eqMaybe_Int(nothing, just(X)) -> false
+24. eqMaybe_Int(just(X), nothing) -> false
+25. iNatLt(iZero, iSuc(X)) -> true
+26. primEqInt(iNegSuc(iZero), iNegSuc(iSuc(X))) -> false
+27. primEqInt(iNegSuc(iSuc(X)), iNegSuc(iZero)) -> false
+28. primLtInt(iNegSuc(X), iPos(Y)) -> true
+29. primLtInt(iPos(X), iNegSuc(Y)) -> false
+30. find_Int_case2(X, Y, Z, true) -> find_Int(X, Y)
+31. find_Int_case2(X, Y, Z, false) -> just(Z)
+32. primEqInt(iPos(X), iPos(Y)) -> primEqInt(iNegSuc(X), iNegSuc(Y))
+33. eqMaybe_Int(just(X), just(Y)) -> primEqInt(X, Y)
+34. iNatLt(iSuc(X), iSuc(Y)) -> iNatLt(X, Y)
+35. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+36. primEqInt(iNegSuc(iSuc(X)), iNegSuc(iSuc(Y))) -> primEqInt(iNegSuc(X), iNegSuc(Y))
+37. branch(leaf, X, Y, leaf) -> insert_Int(X, Y, leaf)
+38. primLtInt(iPos(X), iPos(Y)) -> iNatLt(X, Y)
+39. find_Int_case1(X, Y, Z, W, V, true) -> find_Int(X, Y)
+40. find_Int_case2(X, Y, Z, primLtInt(W, X)) -> find_Int_case1(X, ?, W, Y, Z, false)
+41. find_Int_case1(X, Y, Z, W, V, false) ~> find_Int_case1(X, ?, Z, W, V, false)
+42. cons(app(X, Y), map(X, Z)) -> map(X, cons(Y, Z))
+43. opAnd(app(X, Y), all(X, Z)) -> all(X, cons(Y, Z))
+44. branch(X, Y, Z, insert_Int(W, V, U)) -> insert_Int_case1(W, V, X, Y, Z, U, false)
+45. branch(insert_Int(X, Y, Z), W, V, U) -> insert_Int_case1(X, Y, Z, W, V, U, true)
+46. find_Int_case1(X, Y, Z, W, V, primLtInt(X, Z)) -> find_Int(X, branch(Y, Z, V, W))
+47. insert_Int_case1(X, Y, Z, W, V, U, primLtInt(X, W)) -> insert_Int(X, Y, branch(Z, W, V, U))
+48. opAppend(toList(X), opAppend(cons(pair(Y, Z), nil), toList(W))) -> toList(branch(X, Y, Z, W))
+49. implies(valid_Int(X), eqMaybe_Int(find_Int(Y, insert_Int(Y, Z, X)), just(Z))) -> prop_FindPostPresent(Y, Z, X)
+50. opAnd(valid_Int(X), opAnd(valid_Int(Y), opAnd(all(lam1(Z), keys(X)), all(lam2(Z), keys(Y))))) -> valid_Int(branch(X, Z, ?, Y))
+51. valid_Int(branch(X, Y, Z, W)) ~> valid_Int(branch(X, Y, ?, W))
+52. equals(X, X) -> true
+53. equals(prop_FindPostPresent(X, Y, Z), false) -> false
+54. keys(leaf) -> nil
+55. opAppend(cons(X, nil), Y) -> cons(X, Y)
+56. cons(app(X, Y), nil) -> map(X, cons(Y, nil))
+57. opAnd(app(X, Y), true) -> all(X, cons(Y, nil))
+58. valid_Int(insert_Int(X, Y, leaf)) ~> valid_Int(insert_Int(X, ?, leaf))
+59. map(fst_pa0, cons(X, nil)) -> cons(fst(X), nil)
+60. all(fst_pa0, cons(X, nil)) -> opAnd(fst(X), true)
+61. cons(fst(X), map(fst_pa0, Y)) -> map(fst_pa0, cons(X, Y))
+62. map(fst_pa0, cons(X, toList(Y))) -> cons(fst(X), keys(Y))
+63. opAnd(fst(X), all(fst_pa0, Y)) -> all(fst_pa0, cons(X, Y))
+64. map(lam1(X), cons(Y, nil)) -> cons(primLtInt(Y, X), nil)
+65. map(lam2(X), cons(Y, nil)) -> cons(primLtInt(X, Y), nil)
+66. all(lam1(X), cons(Y, nil)) -> opAnd(primLtInt(Y, X), true)
+67. all(lam2(X), cons(Y, nil)) -> opAnd(primLtInt(X, Y), true)
+68. opAppend(cons(X, cons(Y, nil)), Z) -> cons(X, cons(Y, Z))
+69. opAppend(map(X, cons(Y, nil)), Z) -> cons(app(X, Y), Z)
+70. map(fst_pa0, cons(pair(X, Y), Z)) -> cons(X, map(fst_pa0, Z))
+71. all(fst_pa0, cons(pair(X, Y), Z)) -> opAnd(X, all(fst_pa0, Z))
+72. cons(primLtInt(X, Y), map(lam1(Y), Z)) -> map(lam1(Y), cons(X, Z))
+73. cons(primLtInt(X, Y), map(lam2(X), Z)) -> map(lam2(X), cons(Y, Z))
+74. opAnd(primLtInt(X, Y), all(lam1(Y), Z)) -> all(lam1(Y), cons(X, Z))
+75. all(lam1(iNegSuc(X)), cons(iPos(Y), Z)) -> false
+76. opAnd(primLtInt(X, Y), all(lam2(X), Z)) -> all(lam2(X), cons(Y, Z))
+77. all(lam2(iPos(X)), cons(iNegSuc(Y), Z)) -> false
+78. find_Int_case1(iNegSuc(X), ?, iPos(Y), Z, W, false) -> just(W)
+79. cons(pair(X, Y), toList(Z)) -> toList(branch(leaf, X, Y, Z))
+80. cons(pair(X, Y), nil) -> toList(insert_Int(X, Y, leaf))
+81. keys(insert_Int(X, Y, leaf)) -> cons(X, nil)
+82. keys(branch(leaf, X, Y, Z)) -> cons(X, keys(Z))
+83. all(fst_pa0, toList(insert_Int(X, Y, leaf))) -> opAnd(X, true)
+84. opAppend(toList(insert_Int(X, Y, leaf)), Z) -> cons(pair(X, Y), Z)
+85. map(fst_pa0, map(X, cons(Y, nil))) -> cons(fst(app(X, Y)), nil)
+86. all(fst_pa0, map(X, cons(Y, nil))) -> opAnd(fst(app(X, Y)), true)
+87. find_Int(iNegSuc(X), branch(Y, iPos(Z), W, V)) -> find_Int(iNegSuc(X), Y)
+88. find_Int(iNegSuc(X), insert_Int(iPos(Y), Z, leaf)) -> nothing
+89. all(lam1(iPos(X)), cons(iNegSuc(Y), Z)) -> all(lam1(iPos(X)), Z)
+90. all(lam2(iNegSuc(X)), cons(iPos(Y), Z)) -> all(lam2(iNegSuc(X)), Z)
+91. find_Int_case1(iPos(X), ?, iNegSuc(Y), Z, W, false) -> find_Int(iPos(X), Z)
+92. eqMaybe_Int(find_Int(X, insert_Int(X, Y, leaf)), just(Y)) -> prop_FindPostPresent(X, Y, leaf)
+93. cons(fst(X), cons(fst(Y), nil)) -> map(fst_pa0, cons(X, cons(Y, nil)))
+94. opAnd(fst(X), opAnd(fst(Y), true)) -> all(fst_pa0, cons(X, cons(Y, nil)))
+95. opAnd(valid_Int(X), all(lam2(Y), keys(X))) -> valid_Int(branch(leaf, Y, ?, X))
+96. valid_Int(insert_Int(X, ?, leaf)) -> true
+97. cons(true, map(lam1(iPos(X)), Y)) -> map(lam1(iPos(X)), cons(iNegSuc(?), Y))
+98. map(lam1(iPos(X)), cons(iNegSuc(Y), Z)) ~> map(lam1(iPos(X)), cons(iNegSuc(?), Z))
+99. map(lam1(iNegSuc(X)), cons(iPos(Y), Z)) -> cons(false, map(lam1(iNegSuc(X)), Z))
+100. map(lam2(iNegSuc(X)), cons(iPos(Y), Z)) -> cons(true, map(lam2(iNegSuc(X)), Z))
+101. cons(false, map(lam2(iPos(X)), Y)) -> map(lam2(iPos(X)), cons(iNegSuc(?), Y))
+102. map(lam2(iPos(X)), cons(iNegSuc(Y), Z)) ~> map(lam2(iPos(X)), cons(iNegSuc(?), Z))
+103. cons(fst(X), cons(fst(Y), keys(Z))) -> map(fst_pa0, cons(X, cons(Y, toList(Z))))
+104. all(fst_pa0, toList(branch(leaf, X, Y, Z))) -> opAnd(X, all(fst_pa0, toList(Z)))
+105. map(lam1(X), map(Y, cons(Z, nil))) -> cons(primLtInt(app(Y, Z), X), nil)
+106. map(lam2(X), map(Y, cons(Z, nil))) -> cons(primLtInt(X, app(Y, Z)), nil)
+107. all(lam1(X), map(Y, cons(Z, nil))) -> opAnd(primLtInt(app(Y, Z), X), true)
+108. all(lam2(X), map(Y, cons(Z, nil))) -> opAnd(primLtInt(X, app(Y, Z)), true)
+109. map(lam1(X), toList(insert_Int(Y, Z, leaf))) -> cons(primLtInt(pair(Y, Z), X), nil)
+110. map(lam2(X), toList(insert_Int(Y, Z, leaf))) -> cons(primLtInt(X, pair(Y, Z)), nil)
+111. all(lam1(X), toList(insert_Int(Y, Z, leaf))) -> opAnd(primLtInt(pair(Y, Z), X), true)
+112. all(lam2(X), toList(insert_Int(Y, Z, leaf))) -> opAnd(primLtInt(X, pair(Y, Z)), true)
+113. find_Int_case2(iNegSuc(X), Y, Z, iNatLt(X, W)) -> find_Int_case1(iNegSuc(X), ?, iNegSuc(W), Y, Z, false)
+114. find_Int_case1(iNegSuc(X), ?, iNegSuc(iZero), Y, Z, false) -> just(Z)
+115. find_Int_case1(iPos(X), ?, iPos(Y), Z, W, false) = find_Int_case2(iPos(X), Z, W, iNatLt(Y, X))
+116. opAppend(toList(X), toList(branch(leaf, Y, Z, W))) -> toList(branch(X, Y, Z, W))
+117. opAppend(toList(X), toList(insert_Int(Y, Z, leaf))) -> toList(branch(X, Y, Z, leaf))
+118. valid_Int(insert_Int_case1(X, Y, Z, W, V, U, false)) ~> valid_Int(insert_Int_case1(X, Y, Z, W, ?, U, false))
+119. valid_Int(insert_Int_case1(X, Y, Z, W, V, U, true)) ~> valid_Int(insert_Int_case1(X, Y, Z, W, ?, U, true))
+120. find_Int(iPos(X), branch(Y, iNegSuc(Z), W, V)) -> find_Int(iPos(X), V)
+121. find_Int(iPos(X), insert_Int(iNegSuc(Y), Z, leaf)) -> nothing
+122. all(lam1(iNegSuc(X)), opAppend(cons(iPos(Y), Z), W)) -> false
+123. all(lam2(iPos(X)), opAppend(cons(iNegSuc(Y), Z), W)) -> false
+124. cons(iNatLt(X, Y), map(lam1(iNegSuc(X)), Z)) -> map(lam1(iNegSuc(X)), cons(iNegSuc(Y), Z))
+125. cons(false, map(lam1(iNegSuc(X)), Y)) -> map(lam1(iNegSuc(X)), cons(iNegSuc(iZero), Y))
+126. cons(iNatLt(X, Y), map(lam1(iPos(Y)), Z)) -> map(lam1(iPos(Y)), cons(iPos(X), Z))
+127. map(lam1(iPos(iZero)), cons(iPos(X), Y)) -> cons(false, map(lam1(iPos(iZero)), Y))
+128. cons(iNatLt(X, Y), map(lam2(iNegSuc(Y)), Z)) -> map(lam2(iNegSuc(Y)), cons(iNegSuc(X), Z))
+129. cons(false, map(lam2(iNegSuc(iZero)), X)) -> map(lam2(iNegSuc(iZero)), cons(iNegSuc(?), X))
+130. map(lam2(iNegSuc(iZero)), cons(iNegSuc(X), Y)) ~> map(lam2(iNegSuc(iZero)), cons(iNegSuc(?), Y))
+131. cons(iNatLt(X, Y), map(lam2(iPos(X)), Z)) -> map(lam2(iPos(X)), cons(iPos(Y), Z))
+132. map(lam2(iPos(X)), cons(iPos(iZero), Y)) -> map(lam2(iPos(X)), cons(iNegSuc(?), Y))
+133. opAnd(iNatLt(X, Y), all(lam1(iNegSuc(X)), Z)) -> all(lam1(iNegSuc(X)), cons(iNegSuc(Y), Z))
+134. all(lam1(iNegSuc(X)), cons(iNegSuc(iZero), Y)) -> false
+135. opAnd(iNatLt(X, Y), all(lam1(iPos(Y)), Z)) -> all(lam1(iPos(Y)), cons(iPos(X), Z))
+136. all(lam1(iPos(iZero)), cons(iPos(X), Y)) -> false
+137. opAnd(iNatLt(X, Y), all(lam2(iNegSuc(Y)), Z)) -> all(lam2(iNegSuc(Y)), cons(iNegSuc(X), Z))
+138. all(lam2(iNegSuc(iZero)), cons(iNegSuc(X), Y)) -> false
+139. opAnd(iNatLt(X, Y), all(lam2(iPos(X)), Z)) -> all(lam2(iPos(X)), cons(iPos(Y), Z))
+140. all(lam2(iPos(X)), cons(iPos(iZero), Y)) -> false
+141. keys(insert_Int_case1(X, Y, leaf, Z, W, V, false)) -> cons(Z, keys(insert_Int(X, Y, V)))
+142. all(lam1(iNegSuc(iZero)), cons(iNegSuc(iSuc(X)), Y)) -> all(lam1(iNegSuc(iZero)), Y)
+143. all(lam2(iPos(iZero)), cons(iPos(iSuc(X)), Y)) -> all(lam2(iPos(iZero)), Y)
+144. find_Int_case1(iNegSuc(iZero), ?, iNegSuc(iSuc(X)), Y, Z, false) -> find_Int(iNegSuc(iZero), Y)
+145. opAppend(cons(X, cons(Y, cons(Z, nil))), W) -> cons(X, cons(Y, cons(Z, W)))
+146. opAppend(cons(X, map(Y, cons(Z, nil))), W) -> cons(X, cons(app(Y, Z), W))
+147. opAppend(map(X, map(Y, cons(Z, nil))), W) -> cons(app(X, app(Y, Z)), W)
+148. opAppend(cons(X, toList(insert_Int(Y, Z, leaf))), W) -> cons(X, cons(pair(Y, Z), W))
+149. opAppend(map(X, toList(insert_Int(Y, Z, leaf))), W) -> cons(app(X, pair(Y, Z)), W)
+150. map(fst_pa0, opAppend(cons(pair(X, Y), Z), W)) -> cons(X, map(fst_pa0, opAppend(Z, W)))
+151. all(fst_pa0, opAppend(cons(pair(X, Y), Z), W)) -> opAnd(X, all(fst_pa0, opAppend(Z, W)))
+152. all(lam1(iPos(iSuc(X))), cons(iPos(iZero), Y)) -> all(lam1(iPos(iSuc(X))), Y)
+153. all(lam2(iNegSuc(iSuc(X))), cons(iNegSuc(iZero), Y)) -> all(lam2(iNegSuc(iSuc(X))), Y)
+154. find_Int_case1(iPos(iSuc(X)), ?, iPos(iZero), Y, Z, false) -> find_Int(iPos(iSuc(X)), Y)
+155. cons(primLtInt(X, Y), cons(primLtInt(Z, Y), nil)) -> map(lam1(Y), cons(X, cons(Z, nil)))
+156. cons(primLtInt(X, Y), cons(primLtInt(X, Z), nil)) -> map(lam2(X), cons(Y, cons(Z, nil)))
+157. map(lam1(X), cons(Y, cons(Y, nil))) = map(lam2(Y), cons(X, cons(X, nil)))
+158. opAnd(primLtInt(X, Y), opAnd(primLtInt(Z, Y), true)) -> all(lam1(Y), cons(X, cons(Z, nil)))
+159. opAnd(primLtInt(X, Y), opAnd(primLtInt(X, Z), true)) -> all(lam2(X), cons(Y, cons(Z, nil)))
+160. all(lam1(X), cons(Y, cons(Y, nil))) = all(lam2(Y), cons(X, cons(X, nil)))
+161. map(fst_pa0, cons(X, cons(pair(Y, Z), W))) -> cons(fst(X), cons(Y, map(fst_pa0, W)))
+162. all(fst_pa0, cons(X, cons(pair(Y, Z), W))) -> opAnd(fst(X), opAnd(Y, all(fst_pa0, W)))
+163. all(lam1(iNegSuc(X)), opAppend(cons(iNegSuc(iZero), Y), Z)) -> false
+164. all(lam1(iPos(iZero)), opAppend(cons(iPos(X), Y), Z)) -> false
+165. all(lam2(iNegSuc(iZero)), opAppend(cons(iNegSuc(X), Y), Z)) -> false
+166. all(lam2(iPos(X)), opAppend(cons(iPos(iZero), Y), Z)) -> false
+167. valid_Int(insert_Int_case1(X, ?, leaf, Y, ?, leaf, false)) -> opAnd(primLtInt(Y, X), true)
+168. insert_Int(iNegSuc(X), Y, branch(Z, iPos(W), V, U)) -> insert_Int_case1(iNegSuc(X), Y, Z, iPos(W), V, U, true)
+169. insert_Int(iPos(X), Y, branch(Z, iNegSuc(W), V, U)) -> insert_Int_case1(iPos(X), Y, Z, iNegSuc(W), V, U, false)
+170. map(lam1(iNegSuc(iZero)), cons(iNegSuc(iSuc(X)), Y)) -> cons(true, map(lam1(iNegSuc(iZero)), Y))
+171. map(lam2(iPos(iZero)), cons(iPos(iSuc(X)), Y)) -> cons(true, map(lam2(iPos(iZero)), Y))
+172. opAnd(valid_Int(X), opAnd(all(lam1(Y), keys(X)), true)) -> valid_Int(branch(X, Y, ?, leaf))
+173. valid_Int(insert_Int_case1(X, Y, leaf, Z, ?, leaf, true)) -> opAnd(opAnd(primLtInt(X, Z), true), true)
+174. all(fst_pa0, cons(X, toList(insert_Int(Y, Z, leaf)))) -> opAnd(fst(X), opAnd(Y, true))
+175. cons(true, map(lam2(iNegSuc(iSuc(X))), Y)) -> map(lam2(iNegSuc(iSuc(X))), cons(iNegSuc(iZero), Y))
+176. opAppend(map(fst_pa0, cons(X, cons(Y, nil))), Z) -> cons(fst(X), cons(fst(Y), Z))
+177. all(lam1(iNegSuc(X)), cons(Y, cons(iPos(Z), W))) -> opAnd(primLtInt(Y, iNegSuc(X)), false)
+178. all(lam2(iPos(X)), cons(Y, cons(iNegSuc(Z), W))) -> opAnd(primLtInt(iPos(X), Y), false)
+179. map(lam1(iPos(iSuc(X))), cons(iPos(iZero), Y)) -> map(lam1(iPos(iSuc(X))), cons(iNegSuc(?), Y))
+180. map(fst_pa0, map(X, map(Y, cons(Z, nil)))) -> cons(fst(app(X, app(Y, Z))), nil)
+181. map(fst_pa0, map(X, toList(insert_Int(Y, Z, leaf)))) -> cons(fst(app(X, pair(Y, Z))), nil)
+182. all(fst_pa0, map(X, map(Y, cons(Z, nil)))) -> opAnd(fst(app(X, app(Y, Z))), true)
+183. all(fst_pa0, map(X, toList(insert_Int(Y, Z, leaf)))) -> opAnd(fst(app(X, pair(Y, Z))), true)
+184. cons(app(X, Y), cons(app(X, Z), W)) -> opAppend(map(X, cons(Y, cons(Z, nil))), W)
+185. toList(insert_Int_case1(X, Y, leaf, Z, W, leaf, false)) = toList(insert_Int_case1(Z, W, leaf, X, Y, leaf, true))
+186. keys(insert_Int_case1(X, Y, leaf, Z, W, leaf, true)) -> cons(X, cons(Z, nil))
+187. insert_Int_case1(iNegSuc(X), Y, leaf, iPos(Z), W, leaf, true) -> insert_Int(iNegSuc(X), Y, insert_Int(iPos(Z), W, leaf))
+188. valid_Int(insert_Int(iNegSuc(X), Y, insert_Int(iPos(Z), W, leaf))) -> true
+189. insert_Int_case1(iPos(X), Y, leaf, iNegSuc(Z), W, leaf, false) -> insert_Int(iPos(X), Y, insert_Int(iNegSuc(Z), W, leaf))
+190. valid_Int(insert_Int(iPos(X), ?, insert_Int(iNegSuc(Y), ?, leaf))) -> true
+191. find_Int_case1(iNegSuc(X), Y, iNegSuc(Z), W, V, iNatLt(Z, X)) -> find_Int(iNegSuc(X), branch(Y, iNegSuc(Z), V, W))
+192. find_Int(iNegSuc(iSuc(X)), branch(Y, iNegSuc(iZero), Z, W)) -> find_Int(iNegSuc(iSuc(X)), Y)
+193. find_Int(iNegSuc(iSuc(X)), insert_Int(iNegSuc(iZero), Y, leaf)) -> nothing
+194. find_Int(iNegSuc(iZero), branch(X, iNegSuc(Y), Z, W)) -> find_Int_case1(iNegSuc(iZero), ?, iNegSuc(Y), W, Z, false)
+195. find_Int_case1(iNegSuc(iZero), ?, iNegSuc(X), leaf, Y, false) -> find_Int(iNegSuc(iZero), insert_Int(iNegSuc(X), Y, leaf))
+196. find_Int(iNegSuc(iZero), insert_Int(iNegSuc(iZero), X, leaf)) -> just(X)
+197. prop_FindPostPresent(iNegSuc(iZero), X, leaf) = primEqInt(X, X)
+198. equals(primEqInt(X, X), false) -> false
+199. equals(true, false) -> false
+200. primEqInt(iNegSuc(X), iNegSuc(X)) = prop_FindPostPresent(iNegSuc(iZero), iPos(X), leaf)
+201. primEqInt(iNegSuc(X), iNegSuc(X)) = prop_FindPostPresent(iNegSuc(iZero), iNegSuc(iSuc(X)), leaf)
+202. prop_FindPostPresent(iNegSuc(iZero), iPos(X), leaf) -> prop_FindPostPresent(iNegSuc(iZero), iNegSuc(X), leaf)
+203. find_Int(iNegSuc(iZero), insert_Int(iNegSuc(iSuc(X)), Y, leaf)) -> nothing
+204. prop_FindPostPresent(iNegSuc(iZero), iNegSuc(iSuc(X)), leaf) -> prop_FindPostPresent(iNegSuc(iZero), iNegSuc(X), leaf)
+205. find_Int_case1(iPos(X), Y, iPos(Z), W, V, iNatLt(X, Z)) -> find_Int(iPos(X), branch(Y, iPos(Z), V, W))
+206. find_Int(iPos(iZero), branch(X, iPos(iSuc(Y)), Z, W)) -> find_Int(iPos(iZero), X)
+207. find_Int(iPos(iZero), insert_Int(iPos(iSuc(X)), Y, leaf)) -> nothing
+208. find_Int(iPos(X), branch(?, iPos(iZero), Y, Z)) = find_Int_case2(iPos(X), Z, Y, iNatLt(iZero, X))
+209. find_Int(iPos(X), branch(Y, iPos(iZero), Z, W)) ~> find_Int(iPos(X), branch(?, iPos(iZero), Z, W))
+210. find_Int(iPos(X), branch(?, iPos(iZero), Y, leaf)) -> find_Int(iPos(X), insert_Int(iPos(iZero), Y, leaf))
+211. find_Int_case2(iPos(X), leaf, Y, iNatLt(iZero, X)) = find_Int(iPos(X), insert_Int(iPos(iZero), Y, leaf))
+212. prop_FindPostPresent(iPos(iZero), X, leaf) = primEqInt(X, X)
+213. prop_FindPostPresent(iPos(iZero), X, leaf) -> prop_FindPostPresent(iNegSuc(iZero), X, leaf)
+214. find_Int(iPos(iSuc(X)), insert_Int(iPos(iZero), Y, leaf)) -> nothing
+215. find_Int(iPos(X), branch(?, iPos(iZero), Y, Z)) -> find_Int_case1(iPos(X), ?, iPos(iZero), Z, Y, false)
+216. all(lam1(iPos(X)), opAppend(cons(iNegSuc(Y), Z), W)) -> all(lam1(iPos(X)), opAppend(Z, W))
+217. all(lam1(iPos(X)), cons(Y, cons(iNegSuc(Z), W))) -> all(lam1(iPos(X)), cons(Y, W))
+218. all(lam2(iNegSuc(X)), opAppend(cons(iPos(Y), Z), W)) -> all(lam2(iNegSuc(X)), opAppend(Z, W))
+219. all(lam2(iNegSuc(X)), cons(Y, cons(iPos(Z), W))) -> all(lam2(iNegSuc(X)), cons(Y, W))
+220. find_Int_case1(iPos(X), ?, iPos(iZero), leaf, Y, false) -> find_Int(iPos(X), insert_Int(iPos(iZero), Y, leaf))
+221. opAppend(map(X, cons(Y, cons(Z, nil))), nil) -> map(X, cons(Y, cons(Z, nil)))
+222. insert_Int_case1(X, Y, insert_Int(Z, W, V), U, T, S, false) = insert_Int_case1(Z, W, V, U, T, insert_Int(X, Y, S), true)
+223. find_Int(iNegSuc(X), insert_Int_case1(Y, Z, W, iPos(V), U, T, false)) -> find_Int(iNegSuc(X), W)
+224. find_Int(iPos(X), insert_Int_case1(Y, Z, W, iNegSuc(V), U, T, true)) -> find_Int(iPos(X), T)
+225. all(lam1(iNegSuc(X)), cons(Y, cons(iNegSuc(iZero), Z))) -> opAnd(primLtInt(Y, iNegSuc(X)), false)
+226. all(lam2(iPos(X)), cons(Y, cons(iPos(iZero), Z))) -> opAnd(primLtInt(iPos(X), Y), false)
+227. all(lam1(iPos(iZero)), cons(X, cons(iPos(Y), Z))) -> opAnd(primLtInt(X, iPos(iZero)), false)
+228. all(lam2(iNegSuc(iZero)), cons(X, cons(iNegSuc(Y), Z))) -> opAnd(primLtInt(iNegSuc(iZero), X), false)
+229. map(lam1(iNegSuc(X)), opAppend(cons(iPos(Y), Z), W)) -> map(lam1(iNegSuc(X)), opAppend(cons(iNegSuc(iZero), Z), W))
+230. map(lam2(iNegSuc(X)), opAppend(cons(iPos(Y), Z), W)) -> cons(true, map(lam2(iNegSuc(X)), opAppend(Z, W)))
+231. keys(insert_Int(iPos(X), Y, insert_Int(iNegSuc(Z), W, leaf))) -> cons(iNegSuc(Z), cons(iPos(X), nil))
+232. map(lam1(iPos(X)), cons(iNegSuc(?), cons(Y, nil))) -> cons(true, cons(primLtInt(Y, iPos(X)), nil))
+233. map(lam2(iPos(X)), cons(iNegSuc(?), cons(Y, nil))) -> cons(false, cons(primLtInt(iPos(X), Y), nil))
+234. opAppend(cons(X, toList(Y)), toList(insert_Int(Z, W, leaf))) -> cons(X, toList(branch(Y, Z, W, leaf)))
+235. map(fst_pa0, opAppend(toList(branch(leaf, X, Y, Z)), W)) -> cons(X, map(fst_pa0, opAppend(toList(Z), W)))
+236. all(fst_pa0, opAppend(toList(branch(leaf, X, Y, Z)), W)) -> opAnd(X, all(fst_pa0, opAppend(toList(Z), W)))
+237. toList(branch(leaf, X, Y, branch(leaf, Z, W, V))) -> toList(insert_Int_case1(X, Y, leaf, Z, W, V, true))
+238. keys(insert_Int_case1(X, Y, leaf, Z, W, V, true)) -> cons(X, cons(Z, keys(V)))
+239. map(lam1(iPos(X)), opAppend(cons(iNegSuc(Y), Z), W)) ~> map(lam1(iPos(X)), opAppend(cons(iNegSuc(?), Z), W))
+240. map(lam1(iPos(X)), cons(Y, cons(iNegSuc(Z), W))) ~> map(lam1(iPos(X)), cons(Y, cons(iNegSuc(?), W)))
+241. map(lam2(iPos(X)), opAppend(cons(iNegSuc(Y), Z), W)) ~> map(lam2(iPos(X)), opAppend(cons(iNegSuc(?), Z), W))
+242. map(lam2(iPos(X)), cons(Y, cons(iNegSuc(Z), W))) ~> map(lam2(iPos(X)), cons(Y, cons(iNegSuc(?), W)))
+243. cons(iNatLt(X, Y), map(lam1(iNegSuc(iSuc(X))), Z)) -> map(lam1(iNegSuc(iSuc(X))), cons(iNegSuc(iSuc(Y)), Z))
+244. cons(iNatLt(X, Y), cons(primLtInt(Z, iNegSuc(X)), nil)) -> map(lam1(iNegSuc(X)), cons(iNegSuc(Y), cons(Z, nil)))
+245. cons(iNatLt(X, Y), map(lam1(iPos(iSuc(Y))), Z)) -> map(lam1(iPos(iSuc(Y))), cons(iPos(iSuc(X)), Z))
+246. cons(iNatLt(X, Y), cons(primLtInt(Z, iPos(Y)), nil)) -> map(lam1(iPos(Y)), cons(iPos(X), cons(Z, nil)))
+247. cons(iNatLt(X, Y), map(lam2(iNegSuc(iSuc(Y))), Z)) -> map(lam2(iNegSuc(iSuc(Y))), cons(iNegSuc(iSuc(X)), Z))
+248. cons(iNatLt(X, Y), cons(primLtInt(iNegSuc(Y), Z), nil)) -> map(lam2(iNegSuc(Y)), cons(iNegSuc(X), cons(Z, nil)))
+249. cons(iNatLt(X, Y), map(lam2(iPos(iSuc(X))), Z)) -> map(lam2(iPos(iSuc(X))), cons(iPos(iSuc(Y)), Z))
+250. cons(iNatLt(X, Y), cons(primLtInt(iPos(X), Z), nil)) -> map(lam2(iPos(X)), cons(iPos(Y), cons(Z, nil)))
+251. opAnd(iNatLt(X, Y), all(lam1(iNegSuc(iSuc(X))), Z)) -> all(lam1(iNegSuc(iSuc(X))), cons(iNegSuc(iSuc(Y)), Z))
+252. all(lam1(iNegSuc(iSuc(X))), cons(iNegSuc(iSuc(iZero)), Y)) -> false
+253. opAnd(iNatLt(X, Y), opAnd(primLtInt(Z, iNegSuc(X)), true)) -> all(lam1(iNegSuc(X)), cons(iNegSuc(Y), cons(Z, nil)))
+254. opAnd(iNatLt(X, Y), all(lam1(iPos(iSuc(Y))), Z)) -> all(lam1(iPos(iSuc(Y))), cons(iPos(iSuc(X)), Z))
+255. all(lam1(iPos(iSuc(iZero))), cons(iPos(iSuc(X)), Y)) -> false
+256. opAnd(iNatLt(X, Y), opAnd(primLtInt(Z, iPos(Y)), true)) -> all(lam1(iPos(Y)), cons(iPos(X), cons(Z, nil)))
+257. opAnd(iNatLt(X, Y), all(lam2(iNegSuc(iSuc(Y))), Z)) -> all(lam2(iNegSuc(iSuc(Y))), cons(iNegSuc(iSuc(X)), Z))
+258. all(lam2(iNegSuc(iSuc(iZero))), cons(iNegSuc(iSuc(X)), Y)) -> false
+259. opAnd(iNatLt(X, Y), opAnd(primLtInt(iNegSuc(Y), Z), true)) -> all(lam2(iNegSuc(Y)), cons(iNegSuc(X), cons(Z, nil)))
+260. opAnd(iNatLt(X, Y), all(lam2(iPos(iSuc(X))), Z)) -> all(lam2(iPos(iSuc(X))), cons(iPos(iSuc(Y)), Z))
+261. all(lam2(iPos(iSuc(X))), cons(iPos(iSuc(iZero)), Y)) -> false
+262. opAnd(iNatLt(X, Y), opAnd(primLtInt(iPos(X), Z), true)) -> all(lam2(iPos(X)), cons(iPos(Y), cons(Z, nil)))
+263. valid_Int(insert_Int(iPos(X), Y, insert_Int(iNegSuc(Z), W, leaf))) ~> valid_Int(insert_Int(iPos(X), Y, insert_Int(iNegSuc(Z), ?, leaf)))
+264. keys(branch(branch(leaf, X, Y, Z), W, V, U)) -> cons(X, keys(branch(Z, W, V, U)))
+265. find_Int_case1(iNegSuc(iSuc(X)), ?, iNegSuc(iSuc(Y)), Z, W, false) = find_Int_case2(iNegSuc(iSuc(X)), Z, W, iNatLt(X, Y))
+266. find_Int_case1(iNegSuc(iSuc(X)), ?, iNegSuc(iSuc(iZero)), Y, Z, false) -> just(Z)
+267. find_Int_case1(iPos(iSuc(X)), ?, iPos(iSuc(Y)), Z, W, false) = find_Int_case2(iPos(iSuc(X)), Z, W, iNatLt(Y, X))
+268. cons(primLtInt(X, Y), cons(primLtInt(Z, Y), W)) = opAppend(map(lam1(Y), cons(X, cons(Z, nil))), W)
+269. cons(primLtInt(X, Y), cons(primLtInt(X, Z), W)) = opAppend(map(lam2(X), cons(Y, cons(Z, nil))), W)
+270. map(lam1(iPos(X)), cons(Y, cons(iNegSuc(?), nil))) -> cons(primLtInt(Y, iPos(X)), cons(true, nil))
+271. map(lam1(iNegSuc(X)), cons(Y, cons(iPos(Z), nil))) -> cons(primLtInt(Y, iNegSuc(X)), cons(false, nil))
+272. map(lam2(iNegSuc(X)), cons(Y, cons(iPos(Z), nil))) -> cons(primLtInt(iNegSuc(X), Y), cons(true, nil))
+273. map(lam2(iPos(X)), cons(Y, cons(iNegSuc(?), nil))) -> cons(primLtInt(iPos(X), Y), cons(false, nil))
+274. all(lam1(iNegSuc(X)), opAppend(opAppend(cons(iPos(Y), Z), W), V)) -> false
+275. all(lam2(iPos(X)), opAppend(opAppend(cons(iNegSuc(Y), Z), W), V)) -> false
+276. map(lam1(X), map(Y, map(Z, cons(W, nil)))) -> cons(primLtInt(app(Y, app(Z, W)), X), nil)
+277. map(lam1(X), map(Y, toList(insert_Int(Z, W, leaf)))) -> cons(primLtInt(app(Y, pair(Z, W)), X), nil)
+278. map(lam2(X), map(Y, map(Z, cons(W, nil)))) -> cons(primLtInt(X, app(Y, app(Z, W))), nil)
+279. map(lam2(X), map(Y, toList(insert_Int(Z, W, leaf)))) -> cons(primLtInt(X, app(Y, pair(Z, W))), nil)
+280. all(lam1(X), map(Y, map(Z, cons(W, nil)))) -> opAnd(primLtInt(app(Y, app(Z, W)), X), true)
+281. all(lam1(X), map(Y, toList(insert_Int(Z, W, leaf)))) -> opAnd(primLtInt(app(Y, pair(Z, W)), X), true)
+282. all(lam2(X), map(Y, map(Z, cons(W, nil)))) -> opAnd(primLtInt(X, app(Y, app(Z, W))), true)
+283. all(lam2(X), map(Y, toList(insert_Int(Z, W, leaf)))) -> opAnd(primLtInt(X, app(Y, pair(Z, W))), true)
+284. all(fst_pa0, cons(X, toList(branch(leaf, Y, Z, W)))) -> opAnd(fst(X), opAnd(Y, all(fst_pa0, toList(W))))
+285. find_Int(iNegSuc(X), insert_Int_case1(Y, Z, W, iPos(V), U, T, true)) -> find_Int(iNegSuc(X), insert_Int(Y, Z, W))
+286. opAppend(cons(X, toList(Y)), toList(branch(leaf, Z, W, V))) -> cons(X, toList(branch(Y, Z, W, V)))
+287. toList(branch(branch(leaf, X, Y, Z), W, V, U)) -> toList(branch(leaf, X, Y, branch(Z, W, V, U)))
+288. find_Int(iPos(X), insert_Int_case1(Y, Z, W, iNegSuc(V), U, T, false)) -> find_Int(iPos(X), insert_Int(Y, Z, T))
+289. insert_Int_case1(iNegSuc(X), Y, Z, iNegSuc(W), V, U, iNatLt(W, X)) -> insert_Int(iNegSuc(X), Y, branch(Z, iNegSuc(W), V, U))
+290. insert_Int(iNegSuc(iZero), X, branch(Y, iNegSuc(Z), W, V)) -> insert_Int_case1(iNegSuc(iZero), X, Y, iNegSuc(Z), W, V, false)
+291. insert_Int_case1(iNegSuc(iZero), X, leaf, iNegSuc(Y), Z, leaf, false) -> insert_Int(iNegSuc(iZero), X, insert_Int(iNegSuc(Y), Z, leaf))
+292. keys(insert_Int(iNegSuc(iZero), X, insert_Int(iNegSuc(Y), Z, leaf))) -> cons(iNegSuc(Y), cons(iNegSuc(iZero), nil))
+293. valid_Int(insert_Int(iNegSuc(iZero), ?, insert_Int(iNegSuc(X), ?, leaf))) -> opAnd(iNatLt(iZero, X), true)
+294. insert_Int_case1(iPos(X), Y, Z, iPos(W), V, U, iNatLt(X, W)) -> insert_Int(iPos(X), Y, branch(Z, iPos(W), V, U))
+295. insert_Int(iPos(X), Y, branch(Z, iPos(iZero), W, V)) -> insert_Int_case1(iPos(X), Y, Z, iPos(iZero), W, V, false)
+296. insert_Int_case1(iPos(X), Y, leaf, iPos(iZero), Z, leaf, false) -> insert_Int(iPos(X), Y, insert_Int(iPos(iZero), Z, leaf))
+297. keys(insert_Int(iPos(X), Y, insert_Int(iPos(iZero), Z, leaf))) -> cons(iPos(iZero), cons(iPos(X), nil))
+298. valid_Int(insert_Int(iPos(X), ?, insert_Int(iPos(iZero), ?, leaf))) -> opAnd(iNatLt(iZero, X), true)
+299. map(lam1(iNegSuc(X)), cons(iNegSuc(iZero), cons(Y, nil))) -> cons(false, cons(primLtInt(Y, iNegSuc(X)), nil))
+300. map(lam1(iPos(iSuc(iZero))), cons(iPos(iSuc(X)), Y)) -> cons(false, map(lam1(iPos(iSuc(iZero))), Y))
+301. map(lam2(iNegSuc(iSuc(iZero))), cons(iNegSuc(iSuc(X)), Y)) -> cons(false, map(lam2(iNegSuc(iSuc(iZero))), Y))
+302. find_Int(iPos(X), insert_Int(iNegSuc(iZero), Y, insert_Int(iNegSuc(Z), W, leaf))) -> nothing
+303. find_Int(iNegSuc(X), insert_Int(iPos(Y), Z, insert_Int(iPos(iZero), W, leaf))) -> nothing
+304. map(lam1(iPos(iZero)), opAppend(cons(iPos(X), Y), Z)) -> cons(false, map(lam1(iPos(iZero)), opAppend(Y, Z)))
+305. map(lam2(iNegSuc(iZero)), cons(iNegSuc(?), cons(X, nil))) -> cons(false, cons(primLtInt(iNegSuc(iZero), X), nil))
+306. insert_Int(iNegSuc(iSuc(X)), Y, branch(Z, iNegSuc(iZero), W, V)) -> insert_Int_case1(iNegSuc(iSuc(X)), Y, Z, iNegSuc(iZero), W, V, true)
+307. insert_Int(iPos(iZero), X, branch(Y, iPos(iSuc(Z)), W, V)) -> insert_Int_case1(iPos(iZero), X, Y, iPos(iSuc(Z)), W, V, true)
+308. map(lam1(iNegSuc(iSuc(X))), cons(iNegSuc(iSuc(iZero)), Y)) -> map(lam1(iNegSuc(iSuc(X))), cons(iNegSuc(iZero), Y))
+309. map(lam2(iPos(iSuc(X))), cons(iPos(iSuc(iZero)), Y)) -> map(lam2(iPos(iSuc(X))), cons(iNegSuc(?), Y))
+310. cons(primLtInt(X, iNegSuc(Y)), cons(iNatLt(Y, Z), nil)) -> map(lam1(iNegSuc(Y)), cons(X, cons(iNegSuc(Z), nil)))
+311. cons(primLtInt(X, iPos(Y)), cons(iNatLt(Z, Y), nil)) -> map(lam1(iPos(Y)), cons(X, cons(iPos(Z), nil)))
+312. cons(primLtInt(iNegSuc(X), Y), cons(iNatLt(Z, X), nil)) -> map(lam2(iNegSuc(X)), cons(Y, cons(iNegSuc(Z), nil)))
+313. cons(primLtInt(iPos(X), Y), cons(iNatLt(X, Z), nil)) -> map(lam2(iPos(X)), cons(Y, cons(iPos(Z), nil)))
+314. opAnd(primLtInt(X, iNegSuc(Y)), opAnd(iNatLt(Y, Z), true)) -> all(lam1(iNegSuc(Y)), cons(X, cons(iNegSuc(Z), nil)))
+315. opAnd(primLtInt(X, iPos(Y)), opAnd(iNatLt(Z, Y), true)) -> all(lam1(iPos(Y)), cons(X, cons(iPos(Z), nil)))
+316. opAnd(primLtInt(iNegSuc(X), Y), opAnd(iNatLt(Z, X), true)) -> all(lam2(iNegSuc(X)), cons(Y, cons(iNegSuc(Z), nil)))
+317. opAnd(primLtInt(iPos(X), Y), opAnd(iNatLt(X, Z), true)) -> all(lam2(iPos(X)), cons(Y, cons(iPos(Z), nil)))
+318. map(lam2(iPos(X)), opAppend(cons(iPos(iZero), Y), Z)) -> map(lam2(iPos(X)), opAppend(cons(iNegSuc(?), Y), Z))
+319. map(lam2(iPos(X)), cons(Y, cons(iPos(iZero), Z))) -> map(lam2(iPos(X)), cons(Y, cons(iNegSuc(?), Z)))
+320. map(lam2(iNegSuc(iZero)), opAppend(cons(iNegSuc(X), Y), Z)) ~> map(lam2(iNegSuc(iZero)), opAppend(cons(iNegSuc(?), Y), Z))
+321. map(lam2(iNegSuc(iZero)), cons(X, cons(iNegSuc(Y), Z))) ~> map(lam2(iNegSuc(iZero)), cons(X, cons(iNegSuc(?), Z)))
+322. valid_Int(insert_Int(iNegSuc(iZero), X, insert_Int(iNegSuc(Y), Z, leaf))) ~> valid_Int(insert_Int(iNegSuc(iZero), X, insert_Int(iNegSuc(Y), ?, leaf)))
+323. valid_Int(insert_Int(iPos(X), Y, insert_Int(iPos(iZero), Z, leaf))) ~> valid_Int(insert_Int(iPos(X), Y, insert_Int(iPos(iZero), ?, leaf)))
+324. keys(insert_Int(iNegSuc(X), Y, insert_Int(iPos(Z), W, leaf))) -> cons(iNegSuc(X), cons(iPos(Z), nil))
+325. map(lam1(iNegSuc(X)), cons(Y, cons(iNegSuc(iZero), nil))) -> cons(primLtInt(Y, iNegSuc(X)), cons(false, nil))
+326. all(lam1(iPos(iZero)), opAppend(opAppend(cons(iPos(X), Y), Z), W)) -> false
+327. all(lam2(iNegSuc(iZero)), opAppend(opAppend(cons(iNegSuc(X), Y), Z), W)) -> false
+328. all(lam1(iNegSuc(iSuc(iZero))), cons(iNegSuc(iSuc(iSuc(X))), Y)) -> all(lam1(iNegSuc(iSuc(iZero))), Y)
+329. all(lam2(iPos(iSuc(iZero))), cons(iPos(iSuc(iSuc(X))), Y)) -> all(lam2(iPos(iSuc(iZero))), Y)
+330. all(lam1(iNegSuc(X)), opAppend(opAppend(cons(iNegSuc(iZero), Y), Z), W)) -> false
+331. all(lam2(iPos(X)), opAppend(opAppend(cons(iPos(iZero), Y), Z), W)) -> false
+332. map(lam1(iPos(iZero)), cons(X, cons(iPos(Y), nil))) -> cons(primLtInt(X, iPos(iZero)), cons(false, nil))
+333. map(lam2(iNegSuc(iZero)), cons(X, cons(iNegSuc(?), nil))) -> cons(primLtInt(iNegSuc(iZero), X), cons(false, nil))
+334. valid_Int(insert_Int_case1(X, Y, leaf, Z, ?, leaf, false)) -> opAnd(primLtInt(Z, X), true)
+335. valid_Int(insert_Int(iPos(X), Y, insert_Int(iNegSuc(Z), ?, leaf))) -> true
+336. valid_Int(insert_Int(iNegSuc(iZero), X, insert_Int(iNegSuc(Y), ?, leaf))) -> opAnd(iNatLt(iZero, Y), true)
+337. valid_Int(insert_Int(iPos(X), Y, insert_Int(iPos(iZero), ?, leaf))) -> opAnd(iNatLt(iZero, X), true)
+338. map(lam2(fst(X)), cons(Y, cons(Y, nil))) = map(lam1(Y), map(fst_pa0, cons(X, cons(X, nil))))
+339. map(lam1(fst(X)), cons(Y, cons(Y, nil))) = map(lam2(Y), map(fst_pa0, cons(X, cons(X, nil))))
+340. all(lam2(fst(X)), cons(Y, cons(Y, nil))) = all(lam1(Y), map(fst_pa0, cons(X, cons(X, nil))))
+341. all(lam1(fst(X)), cons(Y, cons(Y, nil))) = all(lam2(Y), map(fst_pa0, cons(X, cons(X, nil))))
+342. all(lam1(iNegSuc(iZero)), opAppend(cons(iNegSuc(iSuc(X)), Y), Z)) -> all(lam1(iNegSuc(iZero)), opAppend(Y, Z))
+343. all(lam2(iPos(iZero)), opAppend(cons(iPos(iSuc(X)), Y), Z)) -> all(lam2(iPos(iZero)), opAppend(Y, Z))
+344. all(lam1(iNegSuc(iZero)), cons(X, cons(iNegSuc(iSuc(Y)), Z))) -> all(lam1(iNegSuc(iZero)), cons(X, Z))
+345. all(lam2(iPos(iZero)), cons(X, cons(iPos(iSuc(Y)), Z))) -> all(lam2(iPos(iZero)), cons(X, Z))
+346. map(lam2(app(X, Y)), cons(Z, cons(Z, nil))) = map(lam1(Z), map(X, cons(Y, cons(Y, nil))))
+347. map(lam1(app(X, Y)), cons(Z, cons(Z, nil))) = map(lam2(Z), map(X, cons(Y, cons(Y, nil))))
+348. all(lam2(app(X, Y)), cons(Z, cons(Z, nil))) = all(lam1(Z), map(X, cons(Y, cons(Y, nil))))
+349. all(lam1(app(X, Y)), cons(Z, cons(Z, nil))) = all(lam2(Z), map(X, cons(Y, cons(Y, nil))))
+350. toList(insert_Int(iNegSuc(X), Y, insert_Int(iPos(Z), W, leaf))) = toList(insert_Int(iPos(Z), W, insert_Int(iNegSuc(X), Y, leaf)))
+351. all(lam1(iPos(iSuc(iZero))), opAppend(cons(iPos(iSuc(X)), Y), Z)) -> false
+352. all(lam2(iNegSuc(iSuc(iZero))), opAppend(cons(iNegSuc(iSuc(X)), Y), Z)) -> false
+353. all(lam1(iNegSuc(iSuc(X))), opAppend(cons(iNegSuc(iSuc(iZero)), Y), Z)) -> false
+354. all(lam2(iPos(iSuc(X))), opAppend(cons(iPos(iSuc(iZero)), Y), Z)) -> false
+355. opAppend(cons(X, cons(Y, cons(Z, cons(W, nil)))), V) -> cons(X, cons(Y, cons(Z, cons(W, V))))
+356. opAppend(cons(X, cons(Y, map(Z, cons(W, nil)))), V) -> cons(X, cons(Y, cons(app(Z, W), V)))
+357. opAppend(cons(X, cons(Y, toList(insert_Int(Z, W, leaf)))), V) -> cons(X, cons(Y, cons(pair(Z, W), V)))
+358. opAppend(cons(X, map(Y, map(Z, cons(W, nil)))), V) -> cons(X, cons(app(Y, app(Z, W)), V))
+359. opAppend(cons(X, map(Y, toList(insert_Int(Z, W, leaf)))), V) -> cons(X, cons(app(Y, pair(Z, W)), V))
+360. opAppend(map(X, map(Y, map(Z, cons(W, nil)))), V) -> cons(app(X, app(Y, app(Z, W))), V)
+361. opAppend(map(X, map(Y, toList(insert_Int(Z, W, leaf)))), V) -> cons(app(X, app(Y, pair(Z, W))), V)
+362. opAppend(toList(insert_Int_case1(X, Y, leaf, Z, W, leaf, true)), V) -> cons(pair(X, Y), cons(pair(Z, W), V))
+363. map(fst_pa0, opAppend(opAppend(cons(pair(X, Y), Z), W), V)) -> cons(X, map(fst_pa0, opAppend(opAppend(Z, W), V)))
+364. all(fst_pa0, opAppend(opAppend(cons(pair(X, Y), Z), W), V)) -> opAnd(X, all(fst_pa0, opAppend(opAppend(Z, W), V)))
+365. opAppend(map(X, cons(Y, cons(Z, nil))), map(X, W)) -> map(X, cons(Y, cons(Z, W)))
+366. all(lam1(iPos(iSuc(iSuc(X)))), cons(iPos(iSuc(iZero)), Y)) -> all(lam1(iPos(iSuc(iSuc(X)))), Y)
+367. all(lam2(iNegSuc(iSuc(iSuc(X)))), cons(iNegSuc(iSuc(iZero)), Y)) -> all(lam2(iNegSuc(iSuc(iSuc(X)))), Y)
+368. all(fst_pa0, toList(insert_Int_case1(X, Y, leaf, Z, W, V, false))) -> opAnd(Z, all(fst_pa0, toList(insert_Int(X, Y, V))))
+369. all(fst_pa0, toList(insert_Int_case1(X, Y, leaf, Z, W, leaf, true))) -> opAnd(X, opAnd(Z, true))
+370. map(lam1(iNegSuc(X)), cons(Y, cons(iPos(Z), W))) -> map(lam1(iNegSuc(X)), cons(Y, cons(iNegSuc(iZero), W)))
+371. cons(primLtInt(iNegSuc(X), Y), cons(true, map(lam2(iNegSuc(X)), Z))) -> map(lam2(iNegSuc(X)), cons(Y, cons(iPos(?), Z)))
+372. map(lam2(iNegSuc(X)), cons(Y, cons(iPos(Z), W))) ~> map(lam2(iNegSuc(X)), cons(Y, cons(iPos(?), W)))
+373. all(lam1(iPos(iSuc(X))), opAppend(cons(iPos(iZero), Y), Z)) -> all(lam1(iPos(iSuc(X))), opAppend(Y, Z))
+374. all(lam1(iPos(iSuc(X))), cons(Y, cons(iPos(iZero), Z))) -> all(lam1(iPos(iSuc(X))), cons(Y, Z))
+375. all(lam2(iNegSuc(iSuc(X))), opAppend(cons(iNegSuc(iZero), Y), Z)) -> all(lam2(iNegSuc(iSuc(X))), opAppend(Y, Z))
+376. all(lam2(iNegSuc(iSuc(X))), cons(Y, cons(iNegSuc(iZero), Z))) -> all(lam2(iNegSuc(iSuc(X))), cons(Y, Z))
+377. insert_Int_case1(iNegSuc(iSuc(X)), Y, leaf, iNegSuc(iZero), Z, leaf, true) -> insert_Int(iNegSuc(iSuc(X)), Y, insert_Int(iNegSuc(iZero), Z, leaf))
+378. valid_Int(insert_Int(iNegSuc(iSuc(X)), Y, insert_Int(iNegSuc(iZero), Z, leaf))) -> true
+379. insert_Int_case1(iPos(iZero), X, leaf, iPos(iSuc(Y)), Z, leaf, true) -> insert_Int(iPos(iZero), X, insert_Int(iPos(iSuc(Y)), Z, leaf))
+380. valid_Int(insert_Int(iPos(iZero), X, insert_Int(iPos(iSuc(Y)), Z, leaf))) -> true
+381. find_Int_case1(iPos(iSuc(iSuc(X))), ?, iPos(iSuc(iZero)), Y, Z, false) -> find_Int(iPos(iSuc(iSuc(X))), Y)
+382. cons(iNatLt(X, Y), cons(true, map(lam2(iNegSuc(Y)), Z))) -> map(lam2(iNegSuc(Y)), cons(iNegSuc(X), cons(iPos(?), Z)))
+383. opAppend(cons(X, map(fst_pa0, cons(Y, cons(Z, nil)))), W) -> cons(X, cons(fst(Y), cons(fst(Z), W)))
+384. map(fst_pa0, cons(X, cons(Y, toList(insert_Int(Z, W, leaf))))) -> cons(fst(X), cons(fst(Y), cons(Z, nil)))
+385. find_Int(iPos(iZero), insert_Int_case1(X, Y, Z, iPos(iSuc(W)), V, U, false)) -> find_Int(iPos(iZero), Z)
+386. map(lam2(iNegSuc(iSuc(X))), cons(iNegSuc(iZero), cons(iNegSuc(iZero), nil))) -> cons(true, cons(true, nil))
+387. map(fst_pa0, opAppend(cons(X, cons(pair(Y, Z), W)), V)) -> cons(fst(X), cons(Y, map(fst_pa0, opAppend(W, V))))
+388. all(fst_pa0, opAppend(cons(X, cons(pair(Y, Z), W)), V)) -> opAnd(fst(X), opAnd(Y, all(fst_pa0, opAppend(W, V))))
+389. map(lam1(iNegSuc(iSuc(iZero))), cons(iNegSuc(iSuc(iSuc(X))), Y)) -> cons(true, map(lam1(iNegSuc(iSuc(iZero))), Y))
+390. map(lam2(iPos(iSuc(iZero))), cons(iPos(iSuc(iSuc(X))), Y)) -> cons(true, map(lam2(iPos(iSuc(iZero))), Y))
+391. find_Int(iNegSuc(X), insert_Int(iNegSuc(Y), Z, insert_Int(iPos(W), V, leaf))) -> find_Int(iNegSuc(X), insert_Int(iNegSuc(Y), Z, leaf))
+392. prop_FindPostPresent(iNegSuc(X), Y, insert_Int(iPos(Z), W, leaf)) -> prop_FindPostPresent(iNegSuc(X), Y, leaf)
+393. find_Int(iPos(X), insert_Int(iPos(Y), Z, insert_Int(iNegSuc(W), V, leaf))) -> find_Int(iPos(X), insert_Int(iPos(Y), Z, leaf))
+394. prop_FindPostPresent(iPos(X), Y, insert_Int(iNegSuc(Z), W, leaf)) -> prop_FindPostPresent(iPos(X), Y, leaf)
+395. opAppend(toList(X), toList(insert_Int_case1(Y, Z, leaf, W, V, U, false))) -> toList(insert_Int_case1(Y, Z, X, W, V, U, false))
+396. find_Int(iPos(X), insert_Int(iNegSuc(iSuc(Y)), Z, insert_Int(iNegSuc(iZero), W, leaf))) -> nothing
+397. find_Int(iNegSuc(X), insert_Int(iPos(iZero), Y, insert_Int(iPos(iSuc(Z)), W, leaf))) -> nothing
+398. all(fst_pa0, toList(insert_Int_case1(X, Y, leaf, Z, W, V, true))) -> opAnd(X, opAnd(Z, all(fst_pa0, toList(V))))
+399. cons(iNatLt(X, Y), cons(iNatLt(X, Z), nil)) -> map(lam1(iNegSuc(X)), cons(iNegSuc(Y), cons(iNegSuc(Z), nil)))
+400. map(lam1(iPos(X)), cons(iPos(Y), cons(iPos(Z), nil))) = cons(iNatLt(Y, X), cons(iNatLt(Z, X), nil))
+401. map(lam2(iPos(X)), cons(iPos(Y), cons(iPos(Y), nil))) -> map(lam1(iNegSuc(X)), cons(iNegSuc(Y), cons(iNegSuc(Y), nil)))
+402. map(lam1(iNegSuc(X)), cons(iNegSuc(Y), cons(iNegSuc(Y), nil))) = map(lam1(iPos(Y)), cons(iPos(X), cons(iPos(X), nil)))
+403. cons(iNatLt(X, Y), cons(iNatLt(Z, Y), nil)) -> map(lam2(iNegSuc(Y)), cons(iNegSuc(X), cons(iNegSuc(Z), nil)))
+404. map(lam2(iPos(X)), cons(iPos(Y), cons(iPos(Z), nil))) -> map(lam1(iNegSuc(X)), cons(iNegSuc(Y), cons(iNegSuc(Z), nil)))
+405. opAnd(iNatLt(X, Y), opAnd(iNatLt(X, Z), true)) -> all(lam1(iNegSuc(X)), cons(iNegSuc(Y), cons(iNegSuc(Z), nil)))
+406. all(lam1(iPos(X)), cons(iPos(Y), cons(iPos(Z), nil))) = opAnd(iNatLt(Y, X), opAnd(iNatLt(Z, X), true))
+407. all(lam2(iPos(X)), cons(iPos(Y), cons(iPos(Y), nil))) -> all(lam1(iNegSuc(X)), cons(iNegSuc(Y), cons(iNegSuc(Y), nil)))
+408. all(lam1(iNegSuc(X)), cons(iNegSuc(Y), cons(iNegSuc(Y), nil))) = all(lam1(iPos(Y)), cons(iPos(X), cons(iPos(X), nil)))
+409. opAnd(iNatLt(X, Y), opAnd(iNatLt(Z, Y), true)) -> all(lam2(iNegSuc(Y)), cons(iNegSuc(X), cons(iNegSuc(Z), nil)))
+410. all(lam2(iPos(X)), cons(iPos(Y), cons(iPos(Z), nil))) -> all(lam1(iNegSuc(X)), cons(iNegSuc(Y), cons(iNegSuc(Z), nil)))
+411. all(lam1(iNegSuc(X)), opAppend(cons(Y, cons(iPos(Z), W)), V)) -> opAnd(primLtInt(Y, iNegSuc(X)), false)
+412. all(lam2(iPos(X)), opAppend(cons(Y, cons(iNegSuc(Z), W)), V)) -> opAnd(primLtInt(iPos(X), Y), false)
+413. map(lam1(iNegSuc(iZero)), opAppend(cons(iNegSuc(iSuc(X)), Y), Z)) -> cons(true, map(lam1(iNegSuc(iZero)), opAppend(Y, Z)))
+414. map(lam2(iPos(iZero)), opAppend(cons(iPos(iSuc(X)), Y), Z)) -> cons(true, map(lam2(iPos(iZero)), opAppend(Y, Z)))
+415. find_Int(iNegSuc(iZero), insert_Int_case1(X, Y, Z, iNegSuc(W), V, U, true)) -> find_Int_case1(iNegSuc(iZero), ?, iNegSuc(W), U, V, false)
+416. find_Int(iNegSuc(iZero), insert_Int(iNegSuc(iSuc(X)), Y, insert_Int(iNegSuc(iZero), Z, leaf))) -> just(Z)
+417. find_Int(iPos(X), insert_Int_case1(Y, Z, W, iPos(iZero), V, U, true)) -> find_Int_case1(iPos(X), ?, iPos(iZero), U, V, false)
+418. find_Int(iNegSuc(iSuc(X)), insert_Int_case1(Y, Z, W, iNegSuc(iZero), V, U, false)) -> find_Int(iNegSuc(iSuc(X)), W)
+419. find_Int(iNegSuc(iSuc(X)), insert_Int(iNegSuc(iZero), Y, insert_Int(iNegSuc(iZero), Z, leaf))) -> nothing
+420. find_Int(iNegSuc(iSuc(X)), insert_Int(iPos(Y), Z, insert_Int(iNegSuc(iZero), W, leaf))) -> nothing
+421. opAppend(toList(insert_Int_case1(X, Y, leaf, Z, W, leaf, false)), V) -> cons(pair(Z, W), cons(pair(X, Y), V))
+422. map(lam2(iNegSuc(iSuc(X))), cons(iNegSuc(iZero), cons(Y, nil))) -> cons(true, cons(primLtInt(iNegSuc(iSuc(X)), Y), nil))
+423. map(lam1(iPos(iZero)), cons(iNegSuc(?), cons(iPos(X), Y))) -> cons(true, cons(false, map(lam1(iPos(iZero)), Y)))
+424. map(lam2(iNegSuc(iZero)), cons(iNegSuc(?), cons(iPos(?), X))) -> cons(false, cons(true, map(lam2(iNegSuc(iZero)), X)))
+425. map(lam1(iNegSuc(iZero)), cons(iNegSuc(iZero), cons(iNegSuc(iSuc(X)), Y))) -> cons(false, cons(true, map(lam1(iNegSuc(iZero)), Y)))
+426. eqMaybe_Int(find_Int(X, insert_Int(X, Y, insert_Int(Z, ?, leaf))), just(Y)) -> prop_FindPostPresent(X, Y, insert_Int(Z, ?, leaf))
+427. cons(fst(X), cons(fst(Y), cons(Z, map(fst_pa0, W)))) -> map(fst_pa0, cons(X, cons(Y, cons(pair(Z, ?), W))))
+428. map(fst_pa0, cons(X, cons(Y, cons(pair(Z, W), V)))) ~> map(fst_pa0, cons(X, cons(Y, cons(pair(Z, ?), V))))
+429. opAnd(fst(X), opAnd(fst(Y), opAnd(Z, all(fst_pa0, W)))) -> all(fst_pa0, cons(X, cons(Y, cons(pair(Z, ?), W))))
+430. all(fst_pa0, cons(X, cons(Y, cons(pair(Z, W), V)))) ~> all(fst_pa0, cons(X, cons(Y, cons(pair(Z, ?), V))))
+431. all(fst_pa0, cons(X, cons(Y, cons(pair(true, ?), Z)))) -> all(fst_pa0, cons(X, cons(Y, Z)))
+432. all(fst_pa0, cons(X, cons(Y, cons(pair(false, ?), Z)))) -> opAnd(fst(X), opAnd(fst(Y), false))
+433. opAppend(map(fst_pa0, cons(X, map(Y, cons(Z, nil)))), W) -> cons(fst(X), cons(fst(app(Y, Z)), W))
+434. all(fst_pa0, cons(X, cons(Y, toList(insert_Int(Z, W, leaf))))) -> opAnd(fst(X), opAnd(fst(Y), opAnd(Z, true)))
+435. cons(primLtInt(X, iPos(iZero)), cons(false, map(lam1(iPos(iZero)), Y))) -> map(lam1(iPos(iZero)), cons(X, cons(iPos(?), Y)))
+436. map(lam1(iPos(iZero)), cons(X, cons(iPos(Y), Z))) ~> map(lam1(iPos(iZero)), cons(X, cons(iPos(?), Z)))
+437. map(fst_pa0, cons(X, cons(Y, toList(branch(leaf, Z, W, V))))) -> cons(fst(X), cons(fst(Y), cons(Z, keys(V))))
+438. map(lam1(iPos(iSuc(iSuc(X)))), cons(iPos(iSuc(iZero)), Y)) -> map(lam1(iPos(iSuc(iSuc(X)))), cons(iNegSuc(?), Y))
+439. map(lam2(iNegSuc(iSuc(iSuc(X)))), cons(iNegSuc(iSuc(iZero)), Y)) -> map(lam2(iNegSuc(iSuc(iSuc(X)))), cons(iNegSuc(iZero), Y))
+440. map(lam1(iPos(X)), cons(iPos(Y), cons(iPos(Y), nil))) -> map(lam2(iNegSuc(X)), cons(iNegSuc(Y), cons(iNegSuc(Y), nil)))
+441. all(lam1(iPos(X)), cons(iPos(Y), cons(iPos(Y), nil))) -> all(lam2(iNegSuc(X)), cons(iNegSuc(Y), cons(iNegSuc(Y), nil)))
+442. map(lam1(iNegSuc(iZero)), cons(X, cons(iNegSuc(iSuc(Y)), nil))) -> cons(primLtInt(X, iNegSuc(iZero)), cons(true, nil))
+443. map(lam1(iPos(X)), cons(iPos(Y), cons(iPos(Z), nil))) -> map(lam2(iNegSuc(X)), cons(iNegSuc(Y), cons(iNegSuc(Z), nil)))
+444. map(lam2(iPos(iZero)), cons(X, cons(iPos(iSuc(Y)), nil))) -> cons(primLtInt(iPos(iZero), X), cons(true, nil))
+445. all(lam1(iPos(X)), cons(iPos(Y), cons(iPos(Z), nil))) -> all(lam2(iNegSuc(X)), cons(iNegSuc(Y), cons(iNegSuc(Z), nil)))
+446. opAppend(map(fst_pa0, map(fst_pa0, cons(X, cons(Y, nil)))), Z) -> cons(fst(fst(X)), cons(fst(fst(Y)), Z))
+447. map(lam1(iPos(iSuc(X))), opAppend(cons(iPos(iZero), Y), Z)) -> map(lam1(iPos(iSuc(X))), opAppend(cons(iNegSuc(?), Y), Z))
+448. map(lam1(iPos(iSuc(X))), cons(Y, cons(iPos(iZero), Z))) -> map(lam1(iPos(iSuc(X))), cons(Y, cons(iNegSuc(?), Z)))
+449. map(lam2(iNegSuc(iSuc(X))), cons(Y, cons(iPos(?), Z))) -> map(lam2(iNegSuc(iSuc(X))), cons(Y, cons(iNegSuc(iZero), Z)))
+450. find_Int(iPos(iZero), insert_Int_case1(X, Y, Z, iPos(iSuc(W)), V, U, true)) -> find_Int(iPos(iZero), insert_Int(X, Y, Z))
+451. find_Int(iPos(iZero), insert_Int(iNegSuc(X), Y, insert_Int(iPos(iSuc(Z)), W, leaf))) -> nothing
+452. opAppend(map(fst_pa0, cons(X, cons(Y, cons(Z, nil)))), W) -> cons(fst(X), cons(fst(Y), cons(fst(Z), W)))
+453. map(lam2(primLtInt(X, Y)), cons(Z, cons(Z, nil))) = map(lam1(Z), map(lam1(Y), cons(X, cons(X, nil))))
+454. map(lam1(primLtInt(X, Y)), cons(Z, cons(Z, nil))) = map(lam2(Z), map(lam1(Y), cons(X, cons(X, nil))))
+455. all(lam2(primLtInt(X, Y)), cons(Z, cons(Z, nil))) = all(lam1(Z), map(lam1(Y), cons(X, cons(X, nil))))
+456. all(lam1(primLtInt(X, Y)), cons(Z, cons(Z, nil))) = all(lam2(Z), map(lam1(Y), cons(X, cons(X, nil))))
+457. map(fst_pa0, map(X, map(Y, map(Z, cons(W, nil))))) -> cons(fst(app(X, app(Y, app(Z, W)))), nil)
+458. map(fst_pa0, map(X, map(Y, toList(insert_Int(Z, W, leaf))))) -> cons(fst(app(X, app(Y, pair(Z, W)))), nil)
+459. all(fst_pa0, map(X, map(Y, map(Z, cons(W, nil))))) -> opAnd(fst(app(X, app(Y, app(Z, W)))), true)
+460. all(fst_pa0, map(X, map(Y, toList(insert_Int(Z, W, leaf))))) -> opAnd(fst(app(X, app(Y, pair(Z, W)))), true)
+461. find_Int(iPos(iZero), insert_Int(iPos(iZero), X, insert_Int(iPos(iSuc(Y)), Z, leaf))) -> just(X)
+462. prop_FindPostPresent(iPos(iZero), X, insert_Int(iPos(iSuc(?)), ?, leaf)) = primEqInt(X, X)
+463. prop_FindPostPresent(iPos(iZero), X, insert_Int(iPos(iSuc(Y)), Z, leaf)) ~> prop_FindPostPresent(iPos(iZero), X, insert_Int(iPos(iSuc(?)), ?, leaf))
+464. prop_FindPostPresent(iPos(iZero), X, insert_Int(iPos(iSuc(?)), ?, leaf)) -> prop_FindPostPresent(iNegSuc(iZero), X, leaf)
+465. find_Int_case2(iPos(X), insert_Int(Y, Z, W), V, iNatLt(iZero, X)) = find_Int(iPos(X), insert_Int_case1(Y, Z, ?, iPos(iZero), V, W, false))
+466. opAppend(opAppend(map(X, cons(Y, cons(Z, nil))), W), V) -> opAppend(map(X, cons(Y, cons(Z, nil))), opAppend(W, V))
+467. all(lam1(iNegSuc(X)), opAppend(cons(Y, cons(iNegSuc(iZero), Z)), W)) -> opAnd(primLtInt(Y, iNegSuc(X)), false)
+468. all(lam2(iPos(X)), opAppend(cons(Y, cons(iPos(iZero), Z)), W)) -> opAnd(primLtInt(iPos(X), Y), false)
+469. cons(primLtInt(X, iNegSuc(iZero)), cons(true, map(lam1(iNegSuc(iZero)), Y))) -> map(lam1(iNegSuc(iZero)), cons(X, cons(iNegSuc(iSuc(?)), Y)))
+470. map(lam1(iNegSuc(iZero)), cons(X, cons(iNegSuc(iSuc(Y)), Z))) ~> map(lam1(iNegSuc(iZero)), cons(X, cons(iNegSuc(iSuc(?)), Z)))
+471. cons(primLtInt(iPos(iZero), X), cons(true, map(lam2(iPos(iZero)), Y))) -> map(lam2(iPos(iZero)), cons(X, cons(iPos(iSuc(?)), Y)))
+472. map(lam2(iPos(iZero)), cons(X, cons(iPos(iSuc(Y)), Z))) ~> map(lam2(iPos(iZero)), cons(X, cons(iPos(iSuc(?)), Z)))
+473. find_Int(iPos(X), insert_Int(iNegSuc(Y), Z, insert_Int(iPos(iZero), W, leaf))) -> find_Int(iPos(X), insert_Int(iPos(iZero), W, leaf))
+474. all(lam1(iPos(iZero)), opAppend(cons(X, cons(iPos(Y), Z)), W)) -> opAnd(primLtInt(X, iPos(iZero)), false)
+475. all(lam2(iNegSuc(iZero)), opAppend(cons(X, cons(iNegSuc(Y), Z)), W)) -> opAnd(primLtInt(iNegSuc(iZero), X), false)
+476. all(lam1(iPos(X)), opAppend(opAppend(cons(iNegSuc(Y), Z), W), V)) -> all(lam1(iPos(X)), opAppend(opAppend(Z, W), V))
+477. all(lam1(iPos(X)), opAppend(cons(Y, cons(iNegSuc(Z), W)), V)) -> all(lam1(iPos(X)), opAppend(cons(Y, W), V))
+478. all(lam1(iPos(X)), cons(Y, cons(Z, cons(iNegSuc(W), V)))) -> all(lam1(iPos(X)), cons(Y, cons(Z, V)))
+479. all(lam2(iNegSuc(X)), opAppend(opAppend(cons(iPos(Y), Z), W), V)) -> all(lam2(iNegSuc(X)), opAppend(opAppend(Z, W), V))
+480. all(lam2(iNegSuc(X)), opAppend(cons(Y, cons(iPos(Z), W)), V)) -> all(lam2(iNegSuc(X)), opAppend(cons(Y, W), V))
+481. all(lam2(iNegSuc(X)), cons(Y, cons(Z, cons(iPos(W), V)))) -> all(lam2(iNegSuc(X)), cons(Y, cons(Z, V)))
+482. map(lam2(iNegSuc(iSuc(X))), cons(Y, cons(iNegSuc(iZero), nil))) -> cons(primLtInt(iNegSuc(iSuc(X)), Y), cons(true, nil))
+483. toList(insert_Int_case1(iNegSuc(X), Y, leaf, iNegSuc(iZero), Z, leaf, true)) -> toList(insert_Int(iNegSuc(iZero), Z, insert_Int(iNegSuc(X), Y, leaf)))
+484. toList(insert_Int_case1(iPos(iZero), X, leaf, iPos(Y), Z, leaf, true)) -> toList(insert_Int(iPos(Y), Z, insert_Int(iPos(iZero), X, leaf)))
+485. find_Int(iNegSuc(iSuc(X)), insert_Int_case1(Y, Z, W, iNegSuc(iZero), V, U, true)) -> find_Int(iNegSuc(iSuc(X)), insert_Int(Y, Z, W))
+486. keys(insert_Int(iNegSuc(iSuc(X)), Y, insert_Int(iNegSuc(iZero), Z, leaf))) -> cons(iNegSuc(iSuc(X)), cons(iNegSuc(iZero), nil))
+487. keys(insert_Int(iPos(iZero), X, insert_Int(iPos(iSuc(Y)), Z, leaf))) -> cons(iPos(iZero), cons(iPos(iSuc(Y)), nil))
+488. opAppend(cons(X, map(Y, cons(Z, cons(W, nil)))), nil) -> cons(X, map(Y, cons(Z, cons(W, nil))))
+489. opAppend(map(X, cons(Y, map(Z, cons(W, nil)))), nil) -> map(X, cons(Y, map(Z, cons(W, nil))))
+490. opAppend(map(X, cons(Y, toList(insert_Int(Z, W, leaf)))), nil) -> map(X, cons(Y, toList(insert_Int(Z, W, leaf))))
+491. opAppend(map(X, map(Y, cons(Z, cons(W, nil)))), nil) -> map(X, map(Y, cons(Z, cons(W, nil))))
+492. find_Int_case1(iNegSuc(iSuc(X)), Y, iNegSuc(iSuc(Z)), W, V, iNatLt(Z, X)) -> find_Int(iNegSuc(iSuc(X)), branch(Y, iNegSuc(iSuc(Z)), V, W))
+493. find_Int(iNegSuc(iSuc(iSuc(X))), branch(Y, iNegSuc(iSuc(iZero)), Z, W)) -> find_Int(iNegSuc(iSuc(iSuc(X))), Y)
+494. find_Int(iNegSuc(iSuc(iSuc(X))), insert_Int(iNegSuc(iSuc(iZero)), Y, leaf)) -> nothing
+495. find_Int(iNegSuc(iSuc(iZero)), branch(X, iNegSuc(iSuc(Y)), Z, W)) -> find_Int_case2(iNegSuc(iSuc(iZero)), W, Z, iNatLt(iZero, Y))
+496. find_Int(iNegSuc(iSuc(iZero)), insert_Int(iNegSuc(iSuc(X)), Y, leaf)) -> find_Int_case2(iNegSuc(iSuc(iZero)), leaf, Y, iNatLt(iZero, X))
+497. prop_FindPostPresent(iNegSuc(iSuc(iZero)), X, leaf) = primEqInt(X, X)
+498. prop_FindPostPresent(iNegSuc(iSuc(iZero)), X, leaf) -> prop_FindPostPresent(iNegSuc(iZero), X, leaf)
+499. find_Int(iNegSuc(iZero), insert_Int_case1(X, Y, Z, iNegSuc(W), V, U, false)) -> find_Int_case1(iNegSuc(iZero), ?, iNegSuc(W), insert_Int(X, Y, U), V, false)
+500. find_Int_case1(iPos(iSuc(X)), Y, iPos(iSuc(Z)), W, V, iNatLt(X, Z)) -> find_Int(iPos(iSuc(X)), branch(Y, iPos(iSuc(Z)), V, W))
+501. find_Int(iPos(iSuc(iZero)), branch(X, iPos(iSuc(iSuc(Y))), Z, W)) -> find_Int(iPos(iSuc(iZero)), X)
+502. find_Int(iPos(iSuc(iZero)), insert_Int(iPos(iSuc(iSuc(X))), Y, leaf)) -> nothing
+503. find_Int(iPos(iSuc(X)), branch(?, iPos(iSuc(iZero)), Y, Z)) = find_Int_case2(iPos(iSuc(X)), Z, Y, iNatLt(iZero, X))
+504. find_Int(iPos(iSuc(X)), branch(Y, iPos(iSuc(iZero)), Z, W)) ~> find_Int(iPos(iSuc(X)), branch(?, iPos(iSuc(iZero)), Z, W))
+505. find_Int(iPos(iSuc(iSuc(X))), branch(?, iPos(iSuc(iZero)), Y, Z)) -> find_Int(iPos(iSuc(iSuc(X))), Z)
+506. find_Int(iPos(iSuc(X)), branch(?, iPos(iSuc(iZero)), Y, leaf)) -> find_Int(iPos(iSuc(X)), insert_Int(iPos(iSuc(iZero)), Y, leaf))
+507. find_Int(iPos(iSuc(iSuc(X))), insert_Int(iPos(iSuc(iZero)), Y, leaf)) -> nothing
+508. find_Int(iPos(iSuc(X)), insert_Int(iPos(iSuc(iZero)), Y, leaf)) = find_Int_case2(iPos(iSuc(X)), leaf, Y, iNatLt(iZero, X))
+509. prop_FindPostPresent(iPos(iSuc(iZero)), X, leaf) = primEqInt(X, X)
+510. prop_FindPostPresent(iPos(iSuc(iZero)), X, leaf) -> prop_FindPostPresent(iNegSuc(iZero), X, leaf)
+511. find_Int(iPos(iSuc(X)), branch(?, iPos(iSuc(iZero)), Y, Z)) -> find_Int_case1(iPos(iSuc(X)), ?, iPos(iSuc(iZero)), Z, Y, false)
+512. find_Int(iPos(X), insert_Int_case1(Y, Z, W, iPos(iZero), V, U, false)) -> find_Int_case1(iPos(X), ?, iPos(iZero), insert_Int(Y, Z, U), V, false)
+513. all(fst_pa0, toList(insert_Int(iNegSuc(X), Y, insert_Int(iPos(Z), W, leaf)))) -> opAnd(iNegSuc(X), opAnd(iPos(Z), true))
+514. find_Int_case1(iPos(iSuc(X)), ?, iPos(iSuc(iZero)), leaf, Y, false) -> find_Int(iPos(iSuc(X)), insert_Int(iPos(iSuc(iZero)), Y, leaf))
+515. all(lam1(iNegSuc(X)), cons(Y, cons(Z, cons(iPos(?), ?)))) = opAnd(primLtInt(Y, iNegSuc(X)), opAnd(primLtInt(Z, iNegSuc(X)), false))
+516. all(lam1(iNegSuc(X)), cons(Y, cons(Z, cons(iPos(W), V)))) ~> all(lam1(iNegSuc(X)), cons(Y, cons(Z, cons(iPos(?), ?))))
+517. opAnd(primLtInt(iPos(X), Y), opAnd(primLtInt(iPos(X), Z), false)) -> all(lam2(iPos(X)), cons(Y, cons(Z, cons(iNegSuc(?), ?))))
+518. all(lam2(iPos(X)), cons(Y, cons(Z, cons(iNegSuc(W), V)))) ~> all(lam2(iPos(X)), cons(Y, cons(Z, cons(iNegSuc(?), ?))))
+519. toList(insert_Int(iNegSuc(iSuc(X)), Y, insert_Int(iNegSuc(iZero), Z, leaf))) -> toList(insert_Int(iNegSuc(iZero), Z, insert_Int(iNegSuc(iSuc(X)), Y, leaf)))
+520. toList(insert_Int(iPos(iSuc(X)), Y, insert_Int(iPos(iZero), Z, leaf))) -> toList(insert_Int(iPos(iZero), Z, insert_Int(iPos(iSuc(X)), Y, leaf)))
+521. cons(iNatLt(X, Y), cons(primLtInt(Z, iPos(Y)), W)) = opAppend(map(lam1(iPos(Y)), cons(iPos(X), cons(Z, nil))), W)
+522. cons(iNatLt(X, Y), cons(iNatLt(X, Y), Z)) = opAppend(map(lam1(iNegSuc(X)), cons(iNegSuc(Y), cons(iNegSuc(Y), nil))), Z)
+523. cons(iNatLt(X, Y), cons(primLtInt(iPos(X), Z), W)) = opAppend(map(lam2(iPos(X)), cons(iPos(Y), cons(Z, nil))), W)
+524. cons(iNatLt(X, Y), cons(iNatLt(X, Y), Z)) = opAppend(map(lam2(iNegSuc(Y)), cons(iNegSuc(X), cons(iNegSuc(X), nil))), Z)
+525. all(lam1(iNegSuc(iSuc(X))), cons(Y, cons(iNegSuc(iSuc(iZero)), Z))) -> opAnd(primLtInt(Y, iNegSuc(iSuc(X))), false)
+526. all(lam2(iPos(iSuc(X))), cons(Y, cons(iPos(iSuc(iZero)), Z))) -> opAnd(primLtInt(iPos(iSuc(X)), Y), false)
+527. map(lam1(X), map(lam2(Y), cons(Z, cons(Z, nil)))) = map(lam2(primLtInt(Y, Z)), cons(X, cons(X, nil)))
+528. map(lam2(X), map(lam2(Y), cons(Z, cons(Z, nil)))) = map(lam1(primLtInt(Y, Z)), cons(X, cons(X, nil)))
+529. all(lam1(X), map(lam2(Y), cons(Z, cons(Z, nil)))) = all(lam2(primLtInt(Y, Z)), cons(X, cons(X, nil)))
+530. all(lam2(X), map(lam2(Y), cons(Z, cons(Z, nil)))) = all(lam1(primLtInt(Y, Z)), cons(X, cons(X, nil)))
+531. all(lam1(iPos(iSuc(iZero))), cons(X, cons(iPos(iSuc(Y)), Z))) -> opAnd(primLtInt(X, iPos(iSuc(iZero))), false)
+532. all(lam2(iNegSuc(iSuc(iZero))), cons(X, cons(iNegSuc(iSuc(Y)), Z))) -> opAnd(primLtInt(iNegSuc(iSuc(iZero)), X), false)
+533. all(fst_pa0, toList(insert_Int(iNegSuc(iZero), X, insert_Int(iNegSuc(Y), Z, leaf)))) -> opAnd(iNegSuc(Y), opAnd(iNegSuc(iZero), true))
+534. all(fst_pa0, toList(insert_Int(iPos(X), Y, insert_Int(iPos(iZero), Z, leaf)))) -> opAnd(iPos(iZero), opAnd(iPos(X), true))
+535. cons(X, cons(primLtInt(Y, Z), cons(primLtInt(W, Z), V))) = opAppend(cons(X, map(lam1(Z), cons(Y, cons(W, nil)))), V)
+536. cons(X, cons(primLtInt(Y, Z), cons(primLtInt(Y, W), V))) = opAppend(cons(X, map(lam2(Y), cons(Z, cons(W, nil)))), V)
+537. insert_Int(iNegSuc(X), Y, insert_Int_case1(Z, W, V, iPos(U), T, S, false)) -> insert_Int_case1(Z, W, insert_Int(iNegSuc(X), Y, V), iPos(U), T, S, false)
+538. insert_Int(iNegSuc(X), Y, insert_Int_case1(Z, W, V, iPos(U), T, S, true)) -> insert_Int_case1(iNegSuc(X), Y, insert_Int(Z, W, V), iPos(U), T, S, true)
+539. insert_Int(iPos(X), Y, insert_Int_case1(Z, W, V, iNegSuc(U), T, S, false)) -> insert_Int_case1(iPos(X), Y, V, iNegSuc(U), T, insert_Int(Z, W, S), false)
+540. insert_Int(iPos(X), Y, insert_Int_case1(Z, W, V, iNegSuc(U), T, S, true)) -> insert_Int_case1(Z, W, V, iNegSuc(U), T, insert_Int(iPos(X), Y, S), true)
+541. opAppend(toList(X), toList(insert_Int_case1(Y, Z, leaf, W, V, leaf, true))) -> toList(insert_Int_case1(W, V, X, Y, Z, leaf, false))
+542. map(lam2(iNegSuc(X)), opAppend(opAppend(cons(iPos(Y), Z), W), V)) -> cons(true, map(lam2(iNegSuc(X)), opAppend(opAppend(Z, W), V)))
+543. all(lam1(iNegSuc(X)), opAppend(opAppend(opAppend(cons(iPos(Y), Z), W), V), U)) -> false
+544. all(lam2(iPos(X)), opAppend(opAppend(opAppend(cons(iNegSuc(Y), Z), W), V), U)) -> false
+545. map(lam2(iPos(iZero)), cons(iNegSuc(?), cons(iPos(iSuc(?)), X))) -> cons(false, cons(true, map(lam2(iPos(iZero)), X)))
+546. opAppend(toList(X), toList(insert_Int_case1(Y, Z, leaf, W, V, U, true))) -> toList(branch(X, Y, Z, branch(leaf, W, V, U)))
+547. map(lam1(iPos(X)), cons(iNegSuc(?), map(Y, cons(Z, nil)))) -> cons(true, cons(primLtInt(app(Y, Z), iPos(X)), nil))
+548. map(lam2(iPos(X)), cons(iNegSuc(?), map(Y, cons(Z, nil)))) -> cons(false, cons(primLtInt(iPos(X), app(Y, Z)), nil))
+549. map(lam1(iPos(X)), cons(iNegSuc(?), toList(insert_Int(Y, Z, leaf)))) -> cons(true, cons(primLtInt(pair(Y, Z), iPos(X)), nil))
+550. map(lam2(iPos(X)), cons(iNegSuc(?), toList(insert_Int(Y, Z, leaf)))) -> cons(false, cons(primLtInt(iPos(X), pair(Y, Z)), nil))
+551. map(lam1(iNegSuc(X)), cons(iNegSuc(iZero), map(Y, cons(Z, nil)))) -> cons(false, cons(primLtInt(app(Y, Z), iNegSuc(X)), nil))
+552. map(lam1(iNegSuc(X)), cons(iNegSuc(iZero), toList(insert_Int(Y, Z, leaf)))) -> cons(false, cons(primLtInt(pair(Y, Z), iNegSuc(X)), nil))
+553. cons(fst(app(X, Y)), cons(fst(app(X, Z)), W)) -> opAppend(map(fst_pa0, map(X, cons(Y, cons(Z, nil)))), W)
+554. map(fst_pa0, cons(X, cons(Y, cons(pair(fst(Z), ?), W)))) -> map(fst_pa0, cons(X, cons(Y, cons(Z, W))))
+555. all(fst_pa0, cons(X, cons(Y, cons(pair(fst(Z), ?), W)))) -> all(fst_pa0, cons(X, cons(Y, cons(Z, W))))
+556. opAppend(map(X, cons(Y, cons(Z, cons(W, nil)))), nil) -> map(X, cons(Y, cons(Z, cons(W, nil))))
+557. keys(insert_Int_case1(X, Y, insert_Int(Z, W, leaf), V, U, T, false)) -> cons(Z, cons(V, keys(insert_Int(X, Y, T))))
+558. opAppend(cons(X, cons(Y, toList(Z))), toList(insert_Int(W, V, leaf))) -> cons(X, cons(Y, toList(branch(Z, W, V, leaf))))
+559. all(fst_pa0, toList(insert_Int(iPos(X), Y, insert_Int(iNegSuc(Z), W, leaf)))) -> opAnd(iNegSuc(Z), opAnd(iPos(X), true))
+560. map(lam2(iNegSuc(iZero)), cons(iNegSuc(?), map(X, cons(Y, nil)))) -> cons(false, cons(primLtInt(iNegSuc(iZero), app(X, Y)), nil))
+561. map(lam2(iNegSuc(iZero)), cons(iNegSuc(?), toList(insert_Int(X, Y, leaf)))) -> cons(false, cons(primLtInt(iNegSuc(iZero), pair(X, Y)), nil))
+562. map(lam2(X), cons(Y, cons(Z, cons(Z, nil)))) = cons(primLtInt(X, Y), map(lam1(Z), cons(X, cons(X, nil))))
+563. map(lam1(X), cons(Y, cons(Y, cons(Y, nil)))) = map(lam2(Y), cons(X, cons(X, cons(X, nil))))
+564. map(lam1(X), cons(Y, cons(Z, cons(Z, nil)))) = cons(primLtInt(Y, X), map(lam2(Z), cons(X, cons(X, nil))))
+565. map(lam2(pair(X, Y)), cons(Z, cons(Z, nil))) = map(lam1(Z), toList(insert_Int_case1(X, Y, leaf, X, Y, leaf, true)))
+566. map(lam1(pair(X, Y)), cons(Z, cons(Z, nil))) = map(lam2(Z), toList(insert_Int_case1(X, Y, leaf, X, Y, leaf, true)))
+567. all(lam2(X), cons(Y, cons(Z, cons(Z, nil)))) = opAnd(primLtInt(X, Y), all(lam1(Z), cons(X, cons(X, nil))))
+568. all(lam1(X), cons(Y, cons(Y, cons(Y, nil)))) = all(lam2(Y), cons(X, cons(X, cons(X, nil))))
+569. all(lam1(X), cons(Y, cons(Z, cons(Z, nil)))) = opAnd(primLtInt(Y, X), all(lam2(Z), cons(X, cons(X, nil))))
+570. all(lam2(pair(X, Y)), cons(Z, cons(Z, nil))) = all(lam1(Z), toList(insert_Int_case1(X, Y, leaf, X, Y, leaf, true)))
+571. all(lam1(pair(X, Y)), cons(Z, cons(Z, nil))) = all(lam2(Z), toList(insert_Int_case1(X, Y, leaf, X, Y, leaf, true)))
+572. map(lam1(iPos(X)), cons(iNegSuc(?), cons(iNegSuc(?), cons(Y, nil)))) -> cons(true, cons(true, cons(primLtInt(Y, iPos(X)), nil)))
+573. map(lam2(iPos(X)), cons(iNegSuc(?), cons(iNegSuc(?), cons(Y, nil)))) -> cons(false, cons(false, cons(primLtInt(iPos(X), Y), nil)))
+574. map(fst_pa0, opAppend(opAppend(toList(branch(leaf, X, Y, Z)), W), V)) -> cons(X, map(fst_pa0, opAppend(opAppend(toList(Z), W), V)))
+575. all(fst_pa0, opAppend(opAppend(toList(branch(leaf, X, Y, Z)), W), V)) -> opAnd(X, all(fst_pa0, opAppend(opAppend(toList(Z), W), V)))
+576. cons(iNatLt(X, Y), map(lam1(iNegSuc(iSuc(iSuc(X)))), Z)) -> map(lam1(iNegSuc(iSuc(iSuc(X)))), cons(iNegSuc(iSuc(iSuc(Y))), Z))
+577. cons(iNatLt(X, Y), cons(primLtInt(Z, iNegSuc(iSuc(X))), nil)) -> map(lam1(iNegSuc(iSuc(X))), cons(iNegSuc(iSuc(Y)), cons(Z, nil)))
+578. map(lam1(iPos(iSuc(iSuc(X)))), cons(iPos(iSuc(iSuc(Y))), Z)) = cons(iNatLt(Y, X), map(lam1(iPos(iSuc(iSuc(X)))), Z))
+579. map(lam1(iPos(iSuc(X))), cons(iPos(iSuc(Y)), cons(Z, nil))) = cons(iNatLt(Y, X), cons(primLtInt(Z, iPos(iSuc(X))), nil))
+580. cons(iNatLt(X, Y), map(lam2(iNegSuc(iSuc(iSuc(Y)))), Z)) -> map(lam2(iNegSuc(iSuc(iSuc(Y)))), cons(iNegSuc(iSuc(iSuc(X))), Z))
+581. cons(iNatLt(X, Y), cons(primLtInt(iNegSuc(iSuc(Y)), Z), nil)) -> map(lam2(iNegSuc(iSuc(Y))), cons(iNegSuc(iSuc(X)), cons(Z, nil)))
+582. map(lam2(iPos(iSuc(iSuc(X)))), cons(iPos(iSuc(iSuc(Y))), Z)) = cons(iNatLt(X, Y), map(lam2(iPos(iSuc(iSuc(X)))), Z))
+583. map(lam2(iPos(iSuc(X))), cons(iPos(iSuc(Y)), cons(Z, nil))) = cons(iNatLt(X, Y), cons(primLtInt(iPos(iSuc(X)), Z), nil))
+584. opAnd(iNatLt(X, Y), all(lam1(iNegSuc(iSuc(iSuc(X)))), Z)) -> all(lam1(iNegSuc(iSuc(iSuc(X)))), cons(iNegSuc(iSuc(iSuc(Y))), Z))
+585. all(lam1(iNegSuc(iSuc(iSuc(X)))), cons(iNegSuc(iSuc(iSuc(iZero))), Y)) -> false
+586. opAnd(iNatLt(X, Y), opAnd(primLtInt(Z, iNegSuc(iSuc(X))), true)) -> all(lam1(iNegSuc(iSuc(X))), cons(iNegSuc(iSuc(Y)), cons(Z, nil)))
+587. all(lam1(iPos(iSuc(iSuc(X)))), cons(iPos(iSuc(iSuc(Y))), Z)) = opAnd(iNatLt(Y, X), all(lam1(iPos(iSuc(iSuc(X)))), Z))
+588. all(lam1(iPos(iSuc(X))), cons(iPos(iSuc(Y)), cons(Z, nil))) = opAnd(iNatLt(Y, X), opAnd(primLtInt(Z, iPos(iSuc(X))), true))
+589. opAnd(iNatLt(X, Y), all(lam2(iNegSuc(iSuc(iSuc(Y)))), Z)) -> all(lam2(iNegSuc(iSuc(iSuc(Y)))), cons(iNegSuc(iSuc(iSuc(X))), Z))
+590. all(lam2(iNegSuc(iSuc(iSuc(iZero)))), cons(iNegSuc(iSuc(iSuc(X))), Y)) -> false
+591. opAnd(iNatLt(X, Y), opAnd(primLtInt(iNegSuc(iSuc(Y)), Z), true)) -> all(lam2(iNegSuc(iSuc(Y))), cons(iNegSuc(iSuc(X)), cons(Z, nil)))
+592. all(lam2(iPos(iSuc(iSuc(X)))), cons(iPos(iSuc(iSuc(Y))), Z)) = opAnd(iNatLt(X, Y), all(lam2(iPos(iSuc(iSuc(X)))), Z))
+593. all(lam2(iPos(iSuc(iSuc(X)))), cons(iPos(iSuc(iSuc(iZero))), Y)) -> false
+594. all(lam2(iPos(iSuc(X))), cons(iPos(iSuc(Y)), cons(Z, nil))) = opAnd(iNatLt(X, Y), opAnd(primLtInt(iPos(iSuc(X)), Z), true))
+595. map(lam1(fst(X)), map(fst_pa0, cons(Y, cons(Y, nil)))) = map(lam2(fst(Y)), map(fst_pa0, cons(X, cons(X, nil))))
+596. all(lam1(fst(X)), map(fst_pa0, cons(Y, cons(Y, nil)))) = all(lam2(fst(Y)), map(fst_pa0, cons(X, cons(X, nil))))
+597. find_Int_case1(iNegSuc(iZero), ?, iNegSuc(X), insert_Int(iNegSuc(iZero), Y, leaf), Z, false) -> find_Int(iNegSuc(iZero), insert_Int(iNegSuc(iZero), Y, insert_Int(iNegSuc(X), Z, leaf)))
+598. find_Int(iNegSuc(iZero), insert_Int(iNegSuc(iZero), X, insert_Int(iNegSuc(iZero), Y, leaf))) -> just(Y)
+599. prop_FindPostPresent(iNegSuc(iZero), X, insert_Int(iNegSuc(iZero), Y, leaf)) -> primEqInt(Y, X)
+600. equals(primEqInt(X, Y), false) -> false
+601. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (toList_1): toList(leaf) = nil.
+Axiom 2 (valid_Int_1): valid_Int(leaf) = true.
+Axiom 3 (implies_2): implies(true, X) = X.
+Axiom 4 (map_1): map(X, nil) = nil.
+Axiom 5 (all_1): all(X, nil) = true.
+Axiom 6 (iNatLt_1): iNatLt(X, iZero) = false.
+Axiom 7 (opAnd_2): opAnd(true, X) = X.
+Axiom 8 (primLtInt_4): primLtInt(iNegSuc(X), iNegSuc(Y)) = iNatLt(Y, X).
+Axiom 9 (keys_1): keys(X) = map(fst_pa0, toList(X)).
+Axiom 10 (primEqInt_3): primEqInt(iNegSuc(X), iPos(Y)) = false.
+Axiom 11 (find_Int_4): find_Int_case2(X, Y, Z, false) = just(Z).
+Axiom 12 (eqMaybe_Int_4): eqMaybe_Int(just(X), just(Y)) = primEqInt(X, Y).
+Axiom 13 (insert_Int_1): insert_Int(X, Y, leaf) = branch(leaf, X, Y, leaf).
+Axiom 14 (find_Int_5): find_Int_case1(X, Y, Z, W, V, false) = find_Int_case2(X, W, V, primLtInt(Z, X)).
+Axiom 15 (insert_Int_3): insert_Int_case1(X, Y, Z, W, V, U, false) = branch(Z, W, V, insert_Int(X, Y, U)).
+Axiom 16 (find_Int_6): find_Int(X, branch(Y, Z, W, V)) = find_Int_case1(X, Y, Z, V, W, primLtInt(X, Z)).
+Axiom 17 (insert_Int_4): insert_Int(X, Y, branch(Z, W, V, U)) = insert_Int_case1(X, Y, Z, W, V, U, primLtInt(X, W)).
+Axiom 18 (prop_FindPostPresent_1): prop_FindPostPresent(X, Y, Z) = implies(valid_Int(Z), eqMaybe_Int(find_Int(X, insert_Int(X, Y, Z)), just(Y))).
+Axiom 19 (valid_Int_2): valid_Int(branch(X, Y, Z, W)) = opAnd(valid_Int(X), opAnd(valid_Int(W), opAnd(all(lam1(Y), keys(X)), all(lam2(Y), keys(W))))).
+
+Lemma 20: keys(leaf) = nil.
+Proof:
+  keys(leaf)
+= { by axiom 9 (keys_1) }
+  map(fst_pa0, toList(leaf))
+= { by axiom 1 (toList_1) }
+  map(fst_pa0, nil)
+= { by axiom 4 (map_1) }
+  nil
+
+Goal 1 (prop_FindPostPresent): prop_FindPostPresent(X, Y, Z) = false.
+The goal is true when:
+  X = iNegSuc(iZero)
+  Y = iPos(Y)
+  Z = insert_Int(iNegSuc(iZero), iNegSuc(X), leaf)
+
+Proof:
+  prop_FindPostPresent(iNegSuc(iZero), iPos(Y), insert_Int(iNegSuc(iZero), iNegSuc(X), leaf))
+= { by axiom 18 (prop_FindPostPresent_1) }
+  implies(valid_Int(insert_Int(iNegSuc(iZero), iNegSuc(X), leaf)), eqMaybe_Int(find_Int(iNegSuc(iZero), insert_Int(iNegSuc(iZero), iPos(Y), insert_Int(iNegSuc(iZero), iNegSuc(X), leaf))), just(iPos(Y))))
+= { by axiom 13 (insert_Int_1) }
+  implies(valid_Int(insert_Int(iNegSuc(iZero), iNegSuc(X), leaf)), eqMaybe_Int(find_Int(iNegSuc(iZero), insert_Int(iNegSuc(iZero), iPos(Y), branch(leaf, iNegSuc(iZero), iNegSuc(X), leaf))), just(iPos(Y))))
+= { by axiom 17 (insert_Int_4) }
+  implies(valid_Int(insert_Int(iNegSuc(iZero), iNegSuc(X), leaf)), eqMaybe_Int(find_Int(iNegSuc(iZero), insert_Int_case1(iNegSuc(iZero), iPos(Y), leaf, iNegSuc(iZero), iNegSuc(X), leaf, primLtInt(iNegSuc(iZero), iNegSuc(iZero)))), just(iPos(Y))))
+= { by axiom 8 (primLtInt_4) }
+  implies(valid_Int(insert_Int(iNegSuc(iZero), iNegSuc(X), leaf)), eqMaybe_Int(find_Int(iNegSuc(iZero), insert_Int_case1(iNegSuc(iZero), iPos(Y), leaf, iNegSuc(iZero), iNegSuc(X), leaf, iNatLt(iZero, iZero))), just(iPos(Y))))
+= { by axiom 6 (iNatLt_1) }
+  implies(valid_Int(insert_Int(iNegSuc(iZero), iNegSuc(X), leaf)), eqMaybe_Int(find_Int(iNegSuc(iZero), insert_Int_case1(iNegSuc(iZero), iPos(Y), leaf, iNegSuc(iZero), iNegSuc(X), leaf, false)), just(iPos(Y))))
+= { by axiom 15 (insert_Int_3) }
+  implies(valid_Int(insert_Int(iNegSuc(iZero), iNegSuc(X), leaf)), eqMaybe_Int(find_Int(iNegSuc(iZero), branch(leaf, iNegSuc(iZero), iNegSuc(X), insert_Int(iNegSuc(iZero), iPos(Y), leaf))), just(iPos(Y))))
+= { by axiom 16 (find_Int_6) }
+  implies(valid_Int(insert_Int(iNegSuc(iZero), iNegSuc(X), leaf)), eqMaybe_Int(find_Int_case1(iNegSuc(iZero), leaf, iNegSuc(iZero), insert_Int(iNegSuc(iZero), iPos(Y), leaf), iNegSuc(X), primLtInt(iNegSuc(iZero), iNegSuc(iZero))), just(iPos(Y))))
+= { by axiom 8 (primLtInt_4) }
+  implies(valid_Int(insert_Int(iNegSuc(iZero), iNegSuc(X), leaf)), eqMaybe_Int(find_Int_case1(iNegSuc(iZero), leaf, iNegSuc(iZero), insert_Int(iNegSuc(iZero), iPos(Y), leaf), iNegSuc(X), iNatLt(iZero, iZero)), just(iPos(Y))))
+= { by axiom 6 (iNatLt_1) }
+  implies(valid_Int(insert_Int(iNegSuc(iZero), iNegSuc(X), leaf)), eqMaybe_Int(find_Int_case1(iNegSuc(iZero), leaf, iNegSuc(iZero), insert_Int(iNegSuc(iZero), iPos(Y), leaf), iNegSuc(X), false), just(iPos(Y))))
+= { by axiom 14 (find_Int_5) }
+  implies(valid_Int(insert_Int(iNegSuc(iZero), iNegSuc(X), leaf)), eqMaybe_Int(find_Int_case2(iNegSuc(iZero), insert_Int(iNegSuc(iZero), iPos(Y), leaf), iNegSuc(X), primLtInt(iNegSuc(iZero), iNegSuc(iZero))), just(iPos(Y))))
+= { by axiom 8 (primLtInt_4) }
+  implies(valid_Int(insert_Int(iNegSuc(iZero), iNegSuc(X), leaf)), eqMaybe_Int(find_Int_case2(iNegSuc(iZero), insert_Int(iNegSuc(iZero), iPos(Y), leaf), iNegSuc(X), iNatLt(iZero, iZero)), just(iPos(Y))))
+= { by axiom 6 (iNatLt_1) }
+  implies(valid_Int(insert_Int(iNegSuc(iZero), iNegSuc(X), leaf)), eqMaybe_Int(find_Int_case2(iNegSuc(iZero), insert_Int(iNegSuc(iZero), iPos(Y), leaf), iNegSuc(X), false), just(iPos(Y))))
+= { by axiom 11 (find_Int_4) }
+  implies(valid_Int(insert_Int(iNegSuc(iZero), iNegSuc(X), leaf)), eqMaybe_Int(just(iNegSuc(X)), just(iPos(Y))))
+= { by axiom 13 (insert_Int_1) }
+  implies(valid_Int(branch(leaf, iNegSuc(iZero), iNegSuc(X), leaf)), eqMaybe_Int(just(iNegSuc(X)), just(iPos(Y))))
+= { by axiom 19 (valid_Int_2) }
+  implies(opAnd(valid_Int(leaf), opAnd(valid_Int(leaf), opAnd(all(lam1(iNegSuc(iZero)), keys(leaf)), all(lam2(iNegSuc(iZero)), keys(leaf))))), eqMaybe_Int(just(iNegSuc(X)), just(iPos(Y))))
+= { by lemma 20 }
+  implies(opAnd(valid_Int(leaf), opAnd(valid_Int(leaf), opAnd(all(lam1(iNegSuc(iZero)), nil), all(lam2(iNegSuc(iZero)), keys(leaf))))), eqMaybe_Int(just(iNegSuc(X)), just(iPos(Y))))
+= { by axiom 2 (valid_Int_1) }
+  implies(opAnd(true, opAnd(valid_Int(leaf), opAnd(all(lam1(iNegSuc(iZero)), nil), all(lam2(iNegSuc(iZero)), keys(leaf))))), eqMaybe_Int(just(iNegSuc(X)), just(iPos(Y))))
+= { by axiom 7 (opAnd_2) }
+  implies(opAnd(valid_Int(leaf), opAnd(all(lam1(iNegSuc(iZero)), nil), all(lam2(iNegSuc(iZero)), keys(leaf)))), eqMaybe_Int(just(iNegSuc(X)), just(iPos(Y))))
+= { by axiom 5 (all_1) }
+  implies(opAnd(valid_Int(leaf), opAnd(true, all(lam2(iNegSuc(iZero)), keys(leaf)))), eqMaybe_Int(just(iNegSuc(X)), just(iPos(Y))))
+= { by axiom 7 (opAnd_2) }
+  implies(opAnd(valid_Int(leaf), all(lam2(iNegSuc(iZero)), keys(leaf))), eqMaybe_Int(just(iNegSuc(X)), just(iPos(Y))))
+= { by axiom 2 (valid_Int_1) }
+  implies(opAnd(true, all(lam2(iNegSuc(iZero)), keys(leaf))), eqMaybe_Int(just(iNegSuc(X)), just(iPos(Y))))
+= { by axiom 7 (opAnd_2) }
+  implies(all(lam2(iNegSuc(iZero)), keys(leaf)), eqMaybe_Int(just(iNegSuc(X)), just(iPos(Y))))
+= { by lemma 20 }
+  implies(all(lam2(iNegSuc(iZero)), nil), eqMaybe_Int(just(iNegSuc(X)), just(iPos(Y))))
+= { by axiom 5 (all_1) }
+  implies(true, eqMaybe_Int(just(iNegSuc(X)), just(iPos(Y))))
+= { by axiom 3 (implies_2) }
+  eqMaybe_Int(just(iNegSuc(X)), just(iPos(Y)))
+= { by axiom 12 (eqMaybe_Int_4) }
+  primEqInt(iNegSuc(X), iPos(Y))
+= { by axiom 10 (primEqInt_3) }
+  false
+
+RESULT: Theorem (the conjecture is true).

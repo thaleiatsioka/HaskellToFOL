@@ -9,11 +9,12 @@ Benchmarks: benchmarks/hts_int (9 versions x 44 properties; the 92 pairs of
 results/hts_analysis/falsifiable.json have a counterexample) and
 benchmarks/tip_int (32 false TIP properties).
 
-Falsifiable pairs: every configuration, pass 1 at --short seconds, pass 2 at
---long seconds for what pass 1 did not solve.  Pairs without a
-counterexample (hts only): the answer-producing configurations of each
-encoding (vampire, E, twee, vampire_cond) at --sound seconds; any answer
-there would be a translation bug (it would fail GHC verification).
+Falsifiable pairs: every configuration, pass 1 at --short seconds; pass 2 at
+--long seconds, for what pass 1 did not solve, for the --long-configs only
+(two CPU cores: 14 configurations x 124 pairs at 60 s would take a day).
+Pairs without a counterexample (hts only): --sound-configs at --sound
+seconds; any answer there would be a translation bug (it would fail GHC
+verification).
 
 Results are appended to OUTDIR/results.jsonl (rerunning skips finished jobs).
 """
@@ -29,6 +30,9 @@ ap.add_argument("--sound", type=int, default=5)
 ap.add_argument("--jobs", type=int, default=2)
 ap.add_argument("--configs", default="")
 ap.add_argument("--phase", default="all")
+ap.add_argument("--long-configs", default="vampire,E,twee",
+                help="configurations that get pass 2 (--long seconds); the others are run at --short only")
+ap.add_argument("--sound-configs", default="vampire,E,twee")
 a = ap.parse_args()
 
 _prec = {}
@@ -57,7 +61,8 @@ CONFIGS = {
     "E_noq":             ("aux",  "E",       False, lambda f, t: ["eprover", "--auto", "--cpu-limit=%d" % t, f]),
     "E_lpo_haskell_noq": ("aux",  "E",       False, lambda f, t: ["eprover", "--auto", "--term-ordering=LPO4", "--precedence=" + prec(f), "--cpu-limit=%d" % t, f]),
 }
-SOUND_CONFIGS = ["vampire", "E", "twee", "vampire_cond"]
+SOUND_CONFIGS = a.sound_configs.split(",")
+LONG_CONFIGS = a.long_configs.split(",")
 configs = a.configs.split(",") if a.configs else list(CONFIGS)
 
 # ---- translation ----------------------------------------------------------
@@ -116,7 +121,7 @@ def run(job):
             o = (e.stdout or b"").decode("utf-8", "replace") + "\nHS2FOL-RUNNER: TIMEOUT\n"
         res["time"] = round(time.time() - t0, 2)
         open(out, "w").write(o)
-        m = re.search(r"SZS status (\w+)", o)
+        m = re.search(r"SZS status (\w+)", o) or re.search(r"^RESULT: (\w+)", o, re.M)   # twee: RESULT: Theorem
         res["status"] = m.group(1) if m else "none"
         res["verified"] = None
         if answers and res["status"] in ("Theorem", "Unsatisfiable"):
@@ -149,8 +154,8 @@ def go(jobs):
 F = [p for p in pairs if p[4]]
 if a.phase in ("all", "falsifiable"):
     go([p[:4] + (c, a.short) for p in F for c in configs])
-    go([p[:4] + (c, a.long) for p in F for c in configs
-        if not solved(done.get((p[0], p[1], c, a.short)))])
+    go([p[:4] + (c, a.long) for p in F for c in configs if c in LONG_CONFIGS
+        and not solved(done.get((p[0], p[1], c, a.short)))])
 if a.phase in ("all", "sound"):
     go([p[:4] + (c, a.sound) for p in pairs if not p[4] for c in SOUND_CONFIGS if c in configs])
 print("done", flush=True)

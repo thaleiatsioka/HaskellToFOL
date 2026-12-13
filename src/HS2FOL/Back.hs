@@ -20,7 +20,7 @@ import Data.Maybe (fromMaybe, mapMaybe, listToMaybe)
 import qualified Data.Map as M
 import System.Directory (getTemporaryDirectory, createDirectoryIfMissing)
 import System.Exit (ExitCode(..))
-import System.FilePath ((</>), takeDirectory)
+import System.FilePath ((</>), takeDirectory, takeBaseName)
 import System.Process (readProcessWithExitCode)
 import System.Posix.Process (getProcessID)
 import System.Timeout (timeout)
@@ -607,12 +607,25 @@ data Verdict = Verified | Exception String | Discarded | NotCounterexample | Ver
 -- when the property evaluates to False (no exception, antecedent true).
 verify :: Meta -> [(Name, String)] -> IO Verdict
 verify meta args = do
+  v <- verifyWith False meta args
+  case v of
+    -- a polymorphic property whose type variables only occur under
+    -- undefined: annotate the arguments with the (defaulted) types used
+    -- in the translation
+    VerifyError e | "Ambiguous type variable" `isInfixOf` e -> verifyWith True meta args
+    _ -> return v
+
+verifyWith :: Bool -> Meta -> [(Name, String)] -> IO Verdict
+verifyWith annotate meta args = do
   src <- readFile (metaSource meta)
   tmp <- getTemporaryDirectory
   pid <- getProcessID
   let dir = tmp </> ("hs2fol-verify-" ++ metaProp meta ++ "-" ++ show pid)
       imports = importLines src
-      expr = unwords (metaProp meta : [ "(" ++ a ++ ")" | (_, a) <- args ])
+      ann x = case lookup x (metaParams meta) of
+        Just t | annotate -> " :: " ++ showType t
+        _ -> ""
+      expr = unwords (metaProp meta : [ "(" ++ a ++ ann x ++ ")" | (x, a) <- args ])
       prog = unlines $
         [ "{-# LANGUAGE ScopedTypeVariables #-}"
         , "module Main (main) where" ]
@@ -632,8 +645,15 @@ verify meta args = do
         ]
   createDirectoryIfMissing True dir
   writeFile (dir </> "Main.hs") prog
+  -- a module whose file name differs from its name (TIP's Queue1.hs is
+  -- module Queue) is found under its module name in the scratch directory
+  let modFile = dir </> map (\c -> if c == '.' then '/' else c) (metaModule meta) ++ ".hs"
+      renamed = takeBaseName (metaSource meta) /= reverse (takeWhile (/= '.') (reverse (metaModule meta)))
+  when renamed $ do
+    createDirectoryIfMissing True (takeDirectory modFile)
+    writeFile modFile src
   r <- timeout (120 * 1000000) $ try (readProcessWithExitCode "runghc"
-          [ "-i" ++ takeDirectory (metaSource meta), "-v0", dir </> "Main.hs" ] "")
+          ([ "-i" ++ dir | renamed ] ++ [ "-i" ++ takeDirectory (metaSource meta), "-v0", dir </> "Main.hs" ]) "")
   return $ case r of
     Nothing -> VerifyError "timeout"
     Just (Left e) -> VerifyError (show (e :: SomeException))
