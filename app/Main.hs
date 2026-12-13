@@ -26,11 +26,12 @@ import HS2FOL.Check
 import qualified Data.Map as M
 import Data.List (intercalate, nub, isPrefixOf)
 import HS2FOL.PreludeText (preludeText)
+import HS2FOL.IntAxioms (intAxiomsPrelude, intLitsToCons)
 
 usage :: String
 usage = unlines
   [ "usage:"
-  , "  hs2fol translate FILE.hs [-o DIR] [--prop NAME ...] [--order bottomup|discovery] [--typed-functions] [--poly-eq] [--logical-eq] [--guards aux|conditional] [--int-builtin]"
+  , "  hs2fol translate FILE.hs [-o DIR] [--prop NAME ...] [--order bottomup|discovery] [--typed-functions] [--poly-eq] [--logical-eq] [--guards aux|conditional] [--int-builtin|--int-axioms]"
   , "                                                         write DIR/NAME.p for every property"
   , "  hs2fol cex PROBLEM.p PROVER_OUTPUT [--no-verify]       map a prover answer back to Haskell"
   , "  hs2fol props FILE.hs                                   list the properties of a file"
@@ -68,7 +69,8 @@ translate file opts = do
         (o : _) -> o
         [] -> "aux"
   absFile <- makeAbsolute file
-  lp <- loadProgram preludeText file
+  let intAx = "--int-axioms" `elem` opts
+  lp <- loadProgram (if intAx then intAxiomsPrelude preludeText else preludeText) file
   typed <- either die' return (typecheck (lpProgram lp))
   let props = if null wanted then lpProps lp else wanted
   when (null props) $ die' "no properties (functions named prop...) found"
@@ -77,7 +79,7 @@ translate file opts = do
   forM_ props $ \p -> do
     r <- return $ do
       sp <- specialise typed p
-      mfs <- mapM (compileFun tbl) (spFuns sp)
+      mfs <- mapM (compileFun tbl) (map (if intAx then intLitsToCons else id) (spFuns sp))
       translateProp (orderOpt /= "discovery") ("--typed-functions" `notElem` opts) (guardsOpt == "conditional") (lpMainModule lp) absFile tbl (tyData typed) mfs p
     case r of
       Left err -> hPutStrLn stderr ("hs2fol: " ++ p ++ ": " ++ err)

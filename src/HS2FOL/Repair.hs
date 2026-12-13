@@ -40,6 +40,7 @@ import qualified Data.Map as M
 
 import HS2FOL.Syntax
 import HS2FOL.Meta
+import HS2FOL.IntAxioms (intOfHCon)
 import HS2FOL.Back (Rule(..), readRules, vampireDefs, expandDefs, substF, builtinData,
                     symInfo, paren, hsVar, defaultVal)
 
@@ -467,6 +468,7 @@ pv meta total p v = case v of
           | otherwise -> "undefined"
   HInt k | k < 0 -> paren (p > 0) (show k)
          | otherwise -> show k
+  HCon c _ [x] | Just k <- intOfHCon c (inatOf x) -> if k < 0 then paren (p > 0) (show k) else show k
   HCon "Zero" _ [] -> "0"
   HCon "Suc" _ [x] | Just k <- natOf x -> show (k + 1)
                    | otherwise -> paren (p > 0) ("Suc " ++ pv meta total 1 x)
@@ -488,6 +490,12 @@ pv meta total p v = case v of
     natOf (HCon "Suc" _ [x]) = (+ 1) <$> natOf x
     natOf (HBot _) | total = Just 0
     natOf _ = Nothing
+    -- --int-axioms: a strict Int has no partial values, so an uninspected
+    -- part of its unary magnitude is 0
+    inatOf (HCon "IZero" _ []) = Just (0 :: Integer)
+    inatOf (HCon "ISuc" _ [x]) = (+ 1) <$> inatOf x
+    inatOf (HBot _) = Just 0
+    inatOf _ = Nothing
     listOf (HCon "[]" _ []) = Just []
     listOf (HCon ":" _ [x, xs]) = (x :) <$> listOf xs
     listOf (HBot _) | total = Just []
@@ -496,6 +504,7 @@ pv meta total p v = case v of
     -- patterns: constructor syntax; never-inspected parts become _
     pat a = case a of
       HBot _ -> "_"
+      HCon c _ [x] | Just k <- intOfHCon c (inatOf x) -> if k < 0 then "(" ++ show k ++ ")" else show k
       HCon "Zero" _ [] -> "Zero"
       HCon "Suc" _ [x] -> "(Suc " ++ pat x ++ ")"
       HCon "[]" _ [] -> "[]"
