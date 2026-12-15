@@ -39,17 +39,22 @@ data LoadedProgram = LoadedProgram
 ------------------------------------------------------------------------
 -- Loading
 
-parseMode :: FilePath -> H.ParseMode
-parseMode fp = H.defaultParseMode
+-- | QuickCheck's  ===  is  infix 4; TIP's (module Tip) is  infix 3, like
+-- its  =/=  (TIP sources write  n < length xs === True).
+parseMode :: Bool -> FilePath -> H.ParseMode
+parseMode tip fp = H.defaultParseMode
   { H.parseFilename = fp
-  , H.fixities = Just (H.preludeFixities ++ H.baseFixities
-                       ++ H.infixr_ 0 ["==>"] ++ H.infix_ 4 ["==="])
+  , H.fixities = Just (H.preludeFixities ++ H.baseFixities ++ H.infixr_ 0 ["==>"]
+                       ++ (if tip then H.infix_ 3 ["===", "=/="] else H.infix_ 4 ["==="]))
   , H.extensions = map H.EnableExtension [H.ScopedTypeVariables, H.LambdaCase]
   }
 
 parseFile :: FilePath -> String -> IO (H.Module ())
 parseFile fp src =
-  case H.parseFileContentsWithMode (parseMode fp) src of
+  let tip = any (\l -> take 2 (words l) == ["import", "Tip"]) (lines src) || fp `endsWith` "Tip.hs"
+      endsWith a b = reverse b == take (length b) (reverse a)
+  in
+  case H.parseFileContentsWithMode (parseMode tip fp) src of
     H.ParseOk m -> return (void m)
     H.ParseFailed loc msg -> fail (fp ++ ":" ++ show (H.srcLine loc) ++ ": parse error: " ++ msg)
 
@@ -106,6 +111,7 @@ data DS = DS
   , dsNatPats :: Bool               -- ^ integer literal patterns are Nat patterns
   , dsLitGuards :: Maybe [(Name, Integer)]  -- ^ literal patterns turned into guards (Int)
   , dsRecords :: M.Map Name [Name]  -- ^ record constructors and their field names
+  , dsConArity :: M.Map Name Int    -- ^ constructor arities (for  C{}  patterns)
   }
 
 type D a = StateT DS (Either String) a
@@ -139,13 +145,19 @@ isLocal = elem '%'
 -- Top level
 
 desugarAll :: [H.Decl ()] -> [[H.Decl ()]] -> Either String Program
-desugarAll preludeDecls modDecls = evalStateT go (DS 0 [] S.empty hasNat Nothing records)
+desugarAll preludeDecls modDecls = evalStateT go (DS 0 [] S.empty hasNat Nothing records arities)
   where
     -- literal patterns: Nat patterns if a module defines Nat, else guards (Int)
     hasNat = or [ dheadName h == "Nat" | ds <- modDecls, H.DataDecl _ _ _ h _ _ <- ds ]
     records = M.fromList [ (nameStr n, [ nameStr f | H.FieldDecl _ fns _ <- fds, f <- fns ])
                          | ds <- preludeDecls : modDecls, H.DataDecl _ _ _ _ cons _ <- ds
                          , H.QualConDecl _ _ _ (H.RecDecl _ n fds) <- cons ]
+    arities = M.fromList [ a | ds <- preludeDecls : modDecls, H.DataDecl _ _ _ _ cons _ <- ds
+                             , H.QualConDecl _ _ _ c <- cons, a <- arity c ]
+    arity = \case
+      H.ConDecl _ n ts -> [(nameStr n, length ts)]
+      H.InfixConDecl _ _ n _ -> [(nameStr n, 2)]
+      H.RecDecl _ n fds -> [(nameStr n, length [ () | H.FieldDecl _ fns _ <- fds, _ <- fns ])]
     go = do
       pre <- desugarDecls preludeDecls
       users <- mapM desugarDecls modDecls
@@ -153,9 +165,21 @@ desugarAll preludeDecls modDecls = evalStateT go (DS 0 [] S.empty hasNat Nothing
           -- user definitions override prelude definitions with the same name
           userFunNames = S.fromList (map funName (progFuns user))
           userDataNames = S.fromList (map dataName (progData user))
+          -- a module that hides a Prelude class method and defines a function
+          -- of the same name (TIP's Definitions.hs defines its own  <  on
+          -- Nat): the module's function and its uses are renamed, the class
+          -- method keeps the name for the Prelude and the instances
+          methods = S.fromList [ m | c <- progClasses pre, (m, _) <- classMethods c ]
+          clash = S.intersection userFunNames methods
+          ren = M.fromList [ (m, EVar (m ++ "'local") []) | m <- S.toList clash ]
+          renFun f = f { funName = if funName f `S.member` clash then funName f ++ "'local" else funName f
+                       , funClauses = [ Clause ps (renRhs r) | Clause ps r <- funClauses f ] }
+          renRhs (Plain e) = Plain (substE ren e)
+          renRhs (Guarded gs) = Guarded [ (substE ren g, substE ren e) | (g, e) <- gs ]
+          user' = if S.null clash then user else user { progFuns = map renFun (progFuns user) }
           pre' = pre { progFuns = filter (\f -> not (funName f `S.member` userFunNames)) (progFuns pre)
                      , progData = filter (\d -> not (dataName d `S.member` userDataNames)) (progData pre) }
-          p = mergeProg pre' user
+          p = mergeProg pre' user'
       lifted <- gets dsLifted
       return p { progFuns = progFuns p ++ reverse lifted }
 
@@ -562,6 +586,11 @@ pat scope = \case
         return (PVar u, scope)
       Nothing -> dfail ("an integer literal pattern is only supported in equations and case alternatives: "
                         ++ show n)
+  H.PRec _ q [] -> do                 -- C{}: the constructor, any arguments
+    ar <- gets dsConArity
+    case M.lookup (qconName q) ar of
+      Just k -> return (PCon (qconName q) (replicate k PWild), scope)
+      Nothing -> dfail ("unknown constructor in pattern: " ++ H.prettyPrint q)
   p -> dfail ("unsupported pattern: " ++ H.prettyPrint p)
 
 natPat :: Integer -> Pat

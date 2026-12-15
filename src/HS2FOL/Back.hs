@@ -573,7 +573,7 @@ defaultVal meta p ty = go (4 :: Int) p ty
   where
     go 0 _ _ = "undefined"
     go d q t = case t of
-      TCon "Nat" [] -> "0"
+      TCon "Nat" [] | libNat -> "0"     -- lib/Nat.hs (Zero, Suc; Num instance)
       TCon "Int" [] -> "0"
       TCon "[]" _ -> "[]"
       TCon c ts | isTupleName c -> "(" ++ intercalate ", " (map (go (d - 1) 0) ts) ++ ")"
@@ -595,6 +595,7 @@ defaultVal meta p ty = go (4 :: Int) p ty
       TCon c' ts -> c == c' || any (mentions c) ts
       TFun a b -> mentions c a || mentions c b
       _ -> False
+    libNat = or [ "Zero" `elem` map fst (dataCons dd) | dd <- metaData meta, dataName dd == "Nat" ]
 
 ------------------------------------------------------------------------
 -- Verification in GHC
@@ -632,13 +633,21 @@ verifyWith annotate meta args = do
         ++ imports ++
         [ "import " ++ metaModule meta
         , "import qualified Test.QuickCheck as HS2FOL_QC"
-        , "main :: IO ()"
+        , "import qualified Prelude as HS2FOL_P" ]
+        -- a module with an explicit Prelude import list (TIP's
+        -- Definitions.hs): the harness is qualified, and the printed
+        -- counterexample may use undefined and const
+        -- (any import of Prelude, even the qualified one above, turns off the
+        -- implicit  import Prelude, so it is restored when the module has none)
+        ++ [ if any (\l -> take 2 (words l) == ["import", "Prelude"]) imports
+               then "import Prelude (undefined, const)" else "import Prelude" ] ++
+        [ "main :: HS2FOL_P.IO ()"
         , "main = do"
-        , "  r <- HS2FOL_QC.quickCheckWithResult HS2FOL_QC.stdArgs { HS2FOL_QC.chatty = False, HS2FOL_QC.maxSuccess = 1 }"
+        , "  r <- HS2FOL_QC.quickCheckWithResult HS2FOL_QC.stdArgs { HS2FOL_QC.chatty = HS2FOL_P.False, HS2FOL_QC.maxSuccess = 1 }"
         , "         (HS2FOL_QC.once (" ++ expr ++ "))"
-        , "  putStrLn $ case r of"
-        , "    HS2FOL_QC.Failure { HS2FOL_QC.theException = Nothing } -> \"VERIFIED\""
-        , "    HS2FOL_QC.Failure { HS2FOL_QC.reason = rs } -> \"EXCEPTION \" ++ rs"
+        , "  HS2FOL_P.putStrLn HS2FOL_P.$ case r of"
+        , "    HS2FOL_QC.Failure { HS2FOL_QC.theException = HS2FOL_P.Nothing } -> \"VERIFIED\""
+        , "    HS2FOL_QC.Failure { HS2FOL_QC.reason = rs } -> \"EXCEPTION \" HS2FOL_P.++ rs"
         , "    HS2FOL_QC.GaveUp {} -> \"DISCARDED\""
         , "    HS2FOL_QC.Success {} -> \"PASSED\""
         , "    _ -> \"UNKNOWN\""
