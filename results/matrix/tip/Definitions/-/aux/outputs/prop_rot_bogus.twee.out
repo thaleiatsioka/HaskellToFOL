@@ -1,0 +1,112 @@
+Here is the input problem:
+  Axiom 1 (opAnd_2): opAnd(true, X) = X.
+  Axiom 2 (opAnd_1): opAnd(false, X) = false.
+  Axiom 3 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 4 (rotate_3): rotate(z, X) = X.
+  Axiom 5 (rotate_1): rotate(s(X), nil) = nil.
+  Axiom 6 (eqNat_4): eqNat(z, z) = true.
+  Axiom 7 (eqNat_3): eqNat(z, s(X)) = false.
+  Axiom 8 (eqNat_2): eqNat(s(X), z) = false.
+  Axiom 9 (eqNat_1): eqNat(s(X), s(Y)) = eqNat(X, Y).
+  Axiom 10 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
+  Axiom 11 (prop_rot_bogus_1): prop_rot_bogus(X, Y) = eqList_Nat(Y, rotate(X, Y)).
+  Axiom 12 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
+  Axiom 13 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
+  Axiom 14 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 15 (rotate_2): rotate(s(X), cons(Y, Z)) = rotate(X, opAppend(Z, cons(Y, nil))).
+  Axiom 16 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
+  Axiom 17 (reflexivity): equals(X, X) = true.
+  Axiom 18 (prop_rot_bogus): equals(prop_rot_bogus(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. opAnd(true, X) -> X
+2. opAnd(false, X) -> false
+3. opAppend(nil, X) -> X
+4. rotate(z, X) -> X
+5. rotate(s(X), nil) -> nil
+6. eqNat(z, z) -> true
+7. eqNat(z, s(X)) -> false
+8. eqNat(s(X), z) -> false
+9. eqNat(s(X), s(Y)) -> eqNat(X, Y)
+10. eqList_Nat(nil, nil) -> true
+11. eqList_Nat(X, rotate(Y, X)) -> prop_rot_bogus(Y, X)
+12. eqList_Nat(nil, cons(X, Y)) -> false
+13. eqList_Nat(cons(X, Y), nil) -> false
+14. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+15. rotate(X, opAppend(Y, cons(Z, nil))) -> rotate(s(X), cons(Z, Y))
+16. eqList_Nat(cons(X, Y), cons(Z, W)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, W))
+17. equals(X, X) -> true
+18. equals(prop_rot_bogus(X, Y), false) -> false
+19. eqList_Nat(X, X) -> prop_rot_bogus(z, X)
+20. prop_rot_bogus(z, nil) -> true
+21. prop_rot_bogus(s(X), nil) -> true
+22. equals(true, false) -> false
+23. opAppend(cons(X, nil), Y) -> cons(X, Y)
+24. eqList_Nat(nil, opAppend(cons(X, Y), Z)) -> false
+25. eqList_Nat(opAppend(cons(X, Y), Z), nil) -> false
+26. rotate(s(X), cons(Y, nil)) -> rotate(X, cons(Y, nil))
+27. rotate(s(z), cons(X, Y)) -> opAppend(Y, cons(X, nil))
+28. prop_rot_bogus(s(X), cons(Y, nil)) -> prop_rot_bogus(X, cons(Y, nil))
+29. opAppend(cons(X, cons(Y, nil)), Z) -> cons(X, cons(Y, Z))
+30. opAnd(eqNat(X, X), prop_rot_bogus(z, Y)) -> prop_rot_bogus(z, cons(X, Y))
+31. prop_rot_bogus(z, cons(z, X)) -> prop_rot_bogus(z, X)
+32. opAnd(eqNat(X, X), true) -> prop_rot_bogus(z, cons(X, nil))
+33. prop_rot_bogus(z, cons(s(X), Y)) -> prop_rot_bogus(z, cons(X, Y))
+34. eqList_Nat(nil, opAppend(opAppend(cons(X, Y), Z), W)) -> false
+35. eqList_Nat(opAppend(opAppend(cons(X, Y), Z), W), nil) -> false
+36. prop_rot_bogus(z, opAppend(cons(z, X), Y)) -> prop_rot_bogus(z, opAppend(X, Y))
+37. prop_rot_bogus(z, cons(X, cons(z, Y))) -> prop_rot_bogus(z, cons(X, Y))
+38. rotate(s(X), cons(Y, cons(Z, nil))) -> rotate(X, cons(Z, cons(Y, nil)))
+39. rotate(s(z), opAppend(cons(X, Y), Z)) -> opAppend(opAppend(Y, Z), cons(X, nil))
+40. eqList_Nat(opAppend(cons(X, Y), Z), cons(W, V)) -> opAnd(eqNat(X, W), eqList_Nat(opAppend(Y, Z), V))
+41. eqList_Nat(cons(X, Y), opAppend(cons(Z, W), V)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, opAppend(W, V)))
+42. eqList_Nat(cons(X, Y), opAppend(Y, cons(X, nil))) -> prop_rot_bogus(s(z), cons(X, Y))
+43. prop_rot_bogus(z, opAppend(cons(s(X), Y), Z)) -> prop_rot_bogus(z, opAppend(cons(X, Y), Z))
+44. prop_rot_bogus(z, cons(X, cons(s(Y), Z))) -> prop_rot_bogus(z, cons(X, cons(Y, Z)))
+45. opAppend(cons(X, cons(Y, cons(Z, nil))), W) -> cons(X, cons(Y, cons(Z, W)))
+46. opAnd(eqNat(X, Y), opAnd(eqNat(Y, X), true)) -> prop_rot_bogus(s(z), cons(X, cons(Y, nil)))
+47. prop_rot_bogus(s(z), cons(z, cons(z, nil))) -> true
+48. prop_rot_bogus(s(z), cons(z, cons(s(X), nil))) -> false
+49. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (opAnd_1): opAnd(false, X) = false.
+Axiom 2 (opAppend_1): opAppend(nil, X) = X.
+Axiom 3 (rotate_3): rotate(z, X) = X.
+Axiom 4 (eqNat_3): eqNat(z, s(X)) = false.
+Axiom 5 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
+Axiom 6 (prop_rot_bogus_1): prop_rot_bogus(X, Y) = eqList_Nat(Y, rotate(X, Y)).
+Axiom 7 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+Axiom 8 (rotate_2): rotate(s(X), cons(Y, Z)) = rotate(X, opAppend(Z, cons(Y, nil))).
+Axiom 9 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
+
+Goal 1 (prop_rot_bogus): prop_rot_bogus(X, Y) = false.
+The goal is true when:
+  X = s(z)
+  Y = cons(z, cons(s(X), nil))
+
+Proof:
+  prop_rot_bogus(s(z), cons(z, cons(s(X), nil)))
+= { by axiom 6 (prop_rot_bogus_1) }
+  eqList_Nat(cons(z, cons(s(X), nil)), rotate(s(z), cons(z, cons(s(X), nil))))
+= { by axiom 8 (rotate_2) }
+  eqList_Nat(cons(z, cons(s(X), nil)), rotate(z, opAppend(cons(s(X), nil), cons(z, nil))))
+= { by axiom 3 (rotate_3) }
+  eqList_Nat(cons(z, cons(s(X), nil)), opAppend(cons(s(X), nil), cons(z, nil)))
+= { by axiom 7 (opAppend_2) }
+  eqList_Nat(cons(z, cons(s(X), nil)), cons(s(X), opAppend(nil, cons(z, nil))))
+= { by axiom 2 (opAppend_1) }
+  eqList_Nat(cons(z, cons(s(X), nil)), cons(s(X), cons(z, nil)))
+= { by axiom 9 (eqList_Nat_4) }
+  opAnd(eqNat(z, s(X)), eqList_Nat(cons(s(X), nil), cons(z, nil)))
+= { by axiom 9 (eqList_Nat_4) }
+  opAnd(eqNat(z, s(X)), opAnd(eqNat(s(X), z), eqList_Nat(nil, nil)))
+= { by axiom 5 (eqList_Nat_1) }
+  opAnd(eqNat(z, s(X)), opAnd(eqNat(s(X), z), true))
+= { by axiom 4 (eqNat_3) }
+  opAnd(false, opAnd(eqNat(s(X), z), true))
+= { by axiom 1 (opAnd_1) }
+  false
+
+RESULT: Theorem (the conjecture is true).

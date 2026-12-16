@@ -1,0 +1,74 @@
+Here is the input problem:
+  Axiom 1 (implies_2): implies(true, X) = X.
+  Axiom 2 (implies_1): implies(false, X) = true.
+  Axiom 3 (opAnd_2): opAnd(true, X) = X.
+  Axiom 4 (opAnd_1): opAnd(false, X) = false.
+  Axiom 5 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 6 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 7 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 8 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 9 (xpos_1): xpos(point(X, Y)) = X.
+  Axiom 10 (eqPoint_1): eqPoint(point(X, Y), point(Z, W)) = opAnd(eqNat(X, Z), eqNat(Y, W)).
+  Axiom 11 (prop_record_point_1): prop_record_point(X, Y) = implies(eqNat(xpos(X), xpos(Y)), eqPoint(X, Y)).
+  Axiom 12 (reflexivity): equals(X, X) = true.
+  Axiom 13 (prop_record_point): equals(prop_record_point(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. implies(true, X) -> X
+2. implies(false, X) -> true
+3. opAnd(true, X) -> X
+4. opAnd(false, X) -> false
+5. eqNat(zero, zero) -> true
+6. eqNat(zero, suc(X)) -> false
+7. eqNat(suc(X), zero) -> false
+8. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+9. xpos(point(X, Y)) -> X
+10. opAnd(eqNat(X, Y), eqNat(Z, W)) -> eqPoint(point(X, Z), point(Y, W))
+11. implies(eqNat(xpos(X), xpos(Y)), eqPoint(X, Y)) -> prop_record_point(X, Y)
+12. equals(X, X) -> true
+13. equals(prop_record_point(X, Y), false) -> false
+14. eqPoint(point(zero, X), point(zero, Y)) -> eqNat(X, Y)
+15. eqPoint(point(zero, X), point(suc(Y), Z)) -> false
+16. eqPoint(point(suc(X), Y), point(zero, Z)) -> false
+17. eqPoint(point(X, zero), point(Y, zero)) -> opAnd(eqNat(X, Y), true)
+18. prop_record_point(point(zero, X), point(zero, Y)) -> eqNat(X, Y)
+19. equals(eqNat(X, Y), false) -> false
+20. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (implies_2): implies(true, X) = X.
+Axiom 2 (opAnd_2): opAnd(true, X) = X.
+Axiom 3 (eqNat_1): eqNat(zero, zero) = true.
+Axiom 4 (eqNat_2): eqNat(zero, suc(X)) = false.
+Axiom 5 (xpos_1): xpos(point(X, Y)) = X.
+Axiom 6 (eqPoint_1): eqPoint(point(X, Y), point(Z, W)) = opAnd(eqNat(X, Z), eqNat(Y, W)).
+Axiom 7 (prop_record_point_1): prop_record_point(X, Y) = implies(eqNat(xpos(X), xpos(Y)), eqPoint(X, Y)).
+
+Goal 1 (prop_record_point): prop_record_point(X, Y) = false.
+The goal is true when:
+  X = point(zero, zero)
+  Y = point(zero, suc(X))
+
+Proof:
+  prop_record_point(point(zero, zero), point(zero, suc(X)))
+= { by axiom 7 (prop_record_point_1) }
+  implies(eqNat(xpos(point(zero, zero)), xpos(point(zero, suc(X)))), eqPoint(point(zero, zero), point(zero, suc(X))))
+= { by axiom 6 (eqPoint_1) }
+  implies(eqNat(xpos(point(zero, zero)), xpos(point(zero, suc(X)))), opAnd(eqNat(zero, zero), eqNat(zero, suc(X))))
+= { by axiom 3 (eqNat_1) }
+  implies(eqNat(xpos(point(zero, zero)), xpos(point(zero, suc(X)))), opAnd(true, eqNat(zero, suc(X))))
+= { by axiom 2 (opAnd_2) }
+  implies(eqNat(xpos(point(zero, zero)), xpos(point(zero, suc(X)))), eqNat(zero, suc(X)))
+= { by axiom 5 (xpos_1) }
+  implies(eqNat(zero, xpos(point(zero, suc(X)))), eqNat(zero, suc(X)))
+= { by axiom 5 (xpos_1) }
+  implies(eqNat(zero, zero), eqNat(zero, suc(X)))
+= { by axiom 3 (eqNat_1) }
+  implies(true, eqNat(zero, suc(X)))
+= { by axiom 1 (implies_2) }
+  eqNat(zero, suc(X))
+= { by axiom 4 (eqNat_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

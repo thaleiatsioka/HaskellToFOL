@@ -1,0 +1,157 @@
+Here is the input problem:
+  Axiom 1 (occurs_1): occurs(X, nil) = zero.
+  Axiom 2 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 3 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 4 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 5 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 6 (replace_1): replace(X, Y, nil) = nil.
+  Axiom 7 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+  Axiom 8 (prop_occurs_replace_1): prop_occurs_replace(X, Y, Z) = eqNat(occurs(X, Z), occurs(Y, replace(X, Y, Z))).
+  Axiom 9 (occurs_3): ifeq(eqNat(X, Y), true, occurs(Y, cons(X, Z)), suc(occurs(Y, Z))) = suc(occurs(Y, Z)).
+  Axiom 10 (occurs_2): ifeq(eqNat(X, Y), false, occurs(Y, cons(X, Z)), occurs(Y, Z)) = occurs(Y, Z).
+  Axiom 11 (replace_3): ifeq(eqNat(X, Y), true, replace(Y, Z, cons(X, W)), cons(Z, replace(Y, Z, W))) = cons(Z, replace(Y, Z, W)).
+  Axiom 12 (replace_2): ifeq(eqNat(X, Y), false, replace(Y, Z, cons(X, W)), cons(X, replace(Y, Z, W))) = cons(X, replace(Y, Z, W)).
+  Axiom 13 (reflexivity): equals(X, X) = true.
+  Axiom 14 (prop_occurs_replace): equals(prop_occurs_replace(X, Y, Z), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. occurs(X, nil) -> zero
+2. eqNat(zero, zero) -> true
+3. eqNat(zero, suc(X)) -> false
+4. eqNat(suc(X), zero) -> false
+5. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+6. replace(X, Y, nil) -> nil
+7. ifeq(X, X, Y, Z) -> Y
+8. eqNat(occurs(X, Y), occurs(Z, replace(X, Z, Y))) -> prop_occurs_replace(X, Z, Y)
+9. ifeq(eqNat(X, Y), true, occurs(Y, cons(X, Z)), suc(occurs(Y, Z))) -> suc(occurs(Y, Z))
+10. ifeq(eqNat(X, Y), false, occurs(Y, cons(X, Z)), occurs(Y, Z)) -> occurs(Y, Z)
+11. ifeq(eqNat(X, Y), true, replace(Y, Z, cons(X, W)), cons(Z, replace(Y, Z, W))) -> cons(Z, replace(Y, Z, W))
+12. ifeq(eqNat(X, Y), false, replace(Y, Z, cons(X, W)), cons(X, replace(Y, Z, W))) -> cons(X, replace(Y, Z, W))
+13. equals(X, X) -> true
+14. equals(prop_occurs_replace(X, Y, Z), false) -> false
+15. prop_occurs_replace(X, Y, nil) -> true
+16. equals(true, false) -> false
+17. occurs(zero, cons(zero, X)) -> suc(occurs(zero, X))
+18. occurs(zero, cons(suc(X), Y)) -> occurs(zero, Y)
+19. occurs(suc(X), cons(zero, Y)) -> occurs(suc(X), Y)
+20. cons(X, replace(zero, X, Y)) = replace(zero, X, cons(zero, Y))
+21. replace(zero, X, cons(zero, nil)) -> cons(X, nil)
+22. replace(suc(X), Y, cons(zero, Z)) -> cons(zero, replace(suc(X), Y, Z))
+23. replace(zero, X, cons(suc(Y), Z)) -> cons(suc(Y), replace(zero, X, Z))
+24. ifeq(true, false, suc(occurs(zero, X)), occurs(zero, X)) -> occurs(zero, X)
+25. ifeq(true, false, suc(zero), zero) -> zero
+26. ifeq(false, true, occurs(zero, X), suc(occurs(zero, X))) -> suc(occurs(zero, X))
+27. ifeq(false, true, zero, suc(zero)) -> suc(zero)
+28. replace(zero, X, cons(zero, cons(zero, nil))) = cons(X, cons(X, nil))
+29. replace(zero, X, cons(zero, cons(zero, Y))) = cons(X, cons(X, replace(zero, X, Y)))
+30. eqNat(suc(zero), occurs(X, cons(X, nil))) -> prop_occurs_replace(zero, X, cons(zero, nil))
+31. prop_occurs_replace(zero, zero, cons(zero, nil)) -> true
+32. ifeq(false, true, occurs(suc(X), Y), suc(occurs(suc(X), Y))) -> suc(occurs(suc(X), Y))
+33. ifeq(true, false, cons(X, nil), cons(zero, nil)) -> cons(zero, nil)
+34. ifeq(eqNat(X, Y), false, occurs(Y, cons(X, nil)), zero) -> zero
+35. ifeq(true, false, suc(suc(occurs(zero, X))), suc(occurs(zero, X))) -> suc(occurs(zero, X))
+36. ifeq(true, false, suc(suc(zero)), suc(zero)) -> suc(zero)
+37. occurs(zero, replace(zero, suc(X), cons(zero, Y))) -> occurs(zero, replace(zero, suc(X), Y))
+38. ifeq(false, true, suc(occurs(zero, X)), suc(suc(occurs(zero, X)))) -> suc(suc(occurs(zero, X)))
+39. ifeq(false, true, suc(zero), suc(suc(zero))) -> suc(suc(zero))
+40. replace(zero, X, cons(zero, cons(suc(Y), Z))) = cons(X, cons(suc(Y), replace(zero, X, Z)))
+41. replace(zero, X, cons(zero, cons(suc(Y), nil))) -> cons(X, cons(suc(Y), nil))
+42. replace(zero, suc(X), cons(zero, cons(suc(X), Y))) -> cons(suc(X), replace(zero, suc(X), cons(zero, Y)))
+43. ifeq(eqNat(X, Y), true, occurs(Y, cons(X, nil)), suc(zero)) -> suc(zero)
+44. ifeq(eqNat(X, Y), false, replace(Y, Z, cons(X, nil)), cons(X, nil)) -> cons(X, nil)
+45. cons(suc(X), replace(zero, Y, replace(zero, suc(X), Z))) = replace(zero, Y, replace(zero, suc(X), cons(zero, Z)))
+46. replace(zero, X, cons(zero, cons(zero, cons(zero, nil)))) = cons(X, cons(X, cons(X, nil)))
+47. ifeq(true, false, suc(suc(suc(occurs(zero, X)))), suc(suc(occurs(zero, X)))) -> suc(suc(occurs(zero, X)))
+48. ifeq(true, false, suc(suc(suc(zero))), suc(suc(zero))) -> suc(suc(zero))
+49. ifeq(false, true, suc(suc(occurs(zero, X))), suc(suc(suc(occurs(zero, X))))) -> suc(suc(suc(occurs(zero, X))))
+50. ifeq(false, true, suc(suc(zero)), suc(suc(suc(zero)))) -> suc(suc(suc(zero)))
+51. replace(zero, X, cons(zero, cons(zero, cons(zero, Y)))) = cons(X, cons(X, cons(X, replace(zero, X, Y))))
+52. replace(zero, suc(X), replace(zero, suc(X), cons(zero, Y))) -> replace(zero, suc(X), cons(zero, replace(zero, suc(X), Y)))
+53. ifeq(eqNat(X, Y), false, occurs(suc(Y), cons(suc(X), nil)), zero) -> zero
+54. occurs(suc(suc(X)), cons(suc(zero), nil)) -> zero
+55. occurs(suc(zero), cons(suc(suc(X)), nil)) -> zero
+56. ifeq(true, false, occurs(suc(zero), cons(suc(zero), nil)), zero) -> zero
+57. ifeq(true, false, cons(X, cons(X, nil)), cons(zero, cons(X, nil))) -> cons(zero, cons(X, nil))
+58. ifeq(true, false, cons(X, replace(zero, X, Y)), cons(zero, replace(zero, X, Y))) -> cons(zero, replace(zero, X, Y))
+59. replace(zero, X, cons(zero, cons(suc(Y), cons(zero, nil)))) = cons(X, cons(suc(Y), cons(X, nil)))
+60. ifeq(eqNat(X, Y), true, replace(Y, Z, cons(X, nil)), cons(Z, nil)) -> cons(Z, nil)
+61. ifeq(false, true, cons(zero, nil), cons(X, nil)) -> cons(X, nil)
+62. ifeq(false, true, cons(suc(X), nil), cons(Y, nil)) -> cons(Y, nil)
+63. eqNat(suc(suc(zero)), occurs(X, cons(X, cons(X, nil)))) -> prop_occurs_replace(zero, X, cons(zero, cons(zero, nil)))
+64. prop_occurs_replace(zero, zero, cons(zero, cons(zero, nil))) -> true
+65. replace(zero, X, cons(zero, cons(zero, cons(suc(Y), nil)))) = cons(X, cons(X, cons(suc(Y), nil)))
+66. replace(zero, X, cons(zero, cons(zero, cons(suc(Y), Z)))) = cons(X, cons(X, cons(suc(Y), replace(zero, X, Z))))
+67. replace(zero, X, cons(zero, cons(suc(Y), cons(zero, Z)))) = cons(X, cons(suc(Y), cons(X, replace(zero, X, Z))))
+68. replace(zero, ?, replace(zero, suc(X), cons(zero, cons(zero, nil)))) = cons(suc(X), cons(suc(X), nil))
+69. replace(zero, X, replace(zero, suc(Y), cons(zero, cons(zero, nil)))) ~> replace(zero, ?, replace(zero, suc(Y), cons(zero, cons(zero, nil))))
+70. eqNat(suc(occurs(zero, X)), occurs(Y, cons(Y, replace(zero, Y, X)))) -> prop_occurs_replace(zero, Y, cons(zero, X))
+71. prop_occurs_replace(zero, zero, cons(zero, X)) -> prop_occurs_replace(zero, zero, X)
+72. eqNat(suc(zero), occurs(X, cons(X, cons(suc(Y), nil)))) -> prop_occurs_replace(zero, X, cons(zero, cons(suc(Y), nil)))
+73. prop_occurs_replace(zero, zero, cons(suc(X), nil)) -> true
+74. ifeq(false, true, cons(suc(X), replace(zero, Y, Z)), cons(Y, replace(zero, Y, Z))) -> cons(Y, replace(zero, Y, Z))
+75. ifeq(false, true, cons(suc(X), cons(Y, nil)), cons(Y, cons(Y, nil))) -> cons(Y, cons(Y, nil))
+76. ifeq(true, false, suc(suc(suc(suc(occurs(zero, X))))), suc(suc(suc(occurs(zero, X))))) -> suc(suc(suc(occurs(zero, X))))
+77. ifeq(true, false, suc(suc(suc(suc(zero)))), suc(suc(suc(zero)))) -> suc(suc(suc(zero)))
+78. eqNat(suc(occurs(zero, X)), occurs(Y, replace(zero, Y, cons(zero, X)))) -> prop_occurs_replace(zero, Y, cons(zero, X))
+79. eqNat(occurs(zero, X), occurs(Y, cons(suc(Z), replace(zero, Y, X)))) -> prop_occurs_replace(zero, Y, cons(suc(Z), X))
+80. prop_occurs_replace(zero, zero, cons(suc(X), Y)) -> prop_occurs_replace(zero, zero, Y)
+81. eqNat(zero, occurs(X, cons(suc(Y), nil))) -> prop_occurs_replace(zero, X, cons(suc(Y), nil))
+82. prop_occurs_replace(zero, suc(suc(X)), cons(suc(zero), nil)) -> true
+83. prop_occurs_replace(zero, suc(zero), cons(suc(suc(X)), nil)) -> true
+84. prop_occurs_replace(zero, zero, replace(zero, suc(X), cons(zero, Y))) -> prop_occurs_replace(zero, zero, replace(zero, suc(X), Y))
+85. eqNat(suc(zero), occurs(X, cons(suc(Y), cons(X, nil)))) -> prop_occurs_replace(zero, X, cons(suc(Y), cons(zero, nil)))
+86. prop_occurs_replace(zero, suc(X), cons(suc(X), cons(zero, nil))) -> prop_occurs_replace(zero, suc(X), cons(zero, cons(suc(X), nil)))
+87. eqNat(occurs(suc(X), Y), occurs(Z, cons(zero, replace(suc(X), Z, Y)))) -> prop_occurs_replace(suc(X), Z, cons(zero, Y))
+88. eqNat(zero, occurs(X, cons(zero, nil))) -> prop_occurs_replace(suc(?), X, cons(zero, nil))
+89. prop_occurs_replace(suc(X), Y, cons(zero, nil)) ~> prop_occurs_replace(suc(?), Y, cons(zero, nil))
+90. prop_occurs_replace(suc(?), zero, cons(zero, nil)) -> false
+91. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (occurs_1): occurs(X, nil) = zero.
+Axiom 2 (eqNat_1): eqNat(zero, zero) = true.
+Axiom 3 (eqNat_2): eqNat(zero, suc(X)) = false.
+Axiom 4 (replace_1): replace(X, Y, nil) = nil.
+Axiom 5 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+Axiom 6 (prop_occurs_replace_1): prop_occurs_replace(X, Y, Z) = eqNat(occurs(X, Z), occurs(Y, replace(X, Y, Z))).
+Axiom 7 (occurs_3): ifeq(eqNat(X, Y), true, occurs(Y, cons(X, Z)), suc(occurs(Y, Z))) = suc(occurs(Y, Z)).
+Axiom 8 (occurs_2): ifeq(eqNat(X, Y), false, occurs(Y, cons(X, Z)), occurs(Y, Z)) = occurs(Y, Z).
+Axiom 9 (replace_2): ifeq(eqNat(X, Y), false, replace(Y, Z, cons(X, W)), cons(X, replace(Y, Z, W))) = cons(X, replace(Y, Z, W)).
+
+Goal 1 (prop_occurs_replace): prop_occurs_replace(X, Y, Z) = false.
+The goal is true when:
+  X = suc(X)
+  Y = zero
+  Z = cons(zero, nil)
+
+Proof:
+  prop_occurs_replace(suc(X), zero, cons(zero, nil))
+= { by axiom 6 (prop_occurs_replace_1) }
+  eqNat(occurs(suc(X), cons(zero, nil)), occurs(zero, replace(suc(X), zero, cons(zero, nil))))
+= { by axiom 5 (ifeq_axiom) R->L }
+  eqNat(ifeq(false, false, occurs(suc(X), cons(zero, nil)), occurs(suc(X), nil)), occurs(zero, replace(suc(X), zero, cons(zero, nil))))
+= { by axiom 3 (eqNat_2) R->L }
+  eqNat(ifeq(eqNat(zero, suc(X)), false, occurs(suc(X), cons(zero, nil)), occurs(suc(X), nil)), occurs(zero, replace(suc(X), zero, cons(zero, nil))))
+= { by axiom 8 (occurs_2) }
+  eqNat(occurs(suc(X), nil), occurs(zero, replace(suc(X), zero, cons(zero, nil))))
+= { by axiom 5 (ifeq_axiom) R->L }
+  eqNat(occurs(suc(X), nil), occurs(zero, ifeq(false, false, replace(suc(X), zero, cons(zero, nil)), cons(zero, replace(suc(X), zero, nil)))))
+= { by axiom 3 (eqNat_2) R->L }
+  eqNat(occurs(suc(X), nil), occurs(zero, ifeq(eqNat(zero, suc(X)), false, replace(suc(X), zero, cons(zero, nil)), cons(zero, replace(suc(X), zero, nil)))))
+= { by axiom 9 (replace_2) }
+  eqNat(occurs(suc(X), nil), occurs(zero, cons(zero, replace(suc(X), zero, nil))))
+= { by axiom 1 (occurs_1) }
+  eqNat(zero, occurs(zero, cons(zero, replace(suc(X), zero, nil))))
+= { by axiom 4 (replace_1) }
+  eqNat(zero, occurs(zero, cons(zero, nil)))
+= { by axiom 5 (ifeq_axiom) R->L }
+  eqNat(zero, ifeq(true, true, occurs(zero, cons(zero, nil)), suc(occurs(zero, nil))))
+= { by axiom 2 (eqNat_1) R->L }
+  eqNat(zero, ifeq(eqNat(zero, zero), true, occurs(zero, cons(zero, nil)), suc(occurs(zero, nil))))
+= { by axiom 7 (occurs_3) }
+  eqNat(zero, suc(occurs(zero, nil)))
+= { by axiom 3 (eqNat_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

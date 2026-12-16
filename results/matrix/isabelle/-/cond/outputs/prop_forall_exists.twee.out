@@ -1,0 +1,49 @@
+Here is the input problem:
+  Axiom 1 (opAnd_2): opAnd(true, X) = X.
+  Axiom 2 (opAnd_1): opAnd(false, X) = false.
+  Axiom 3 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 4 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 5 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 6 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 7 (prop_forall_exists_1): prop_forall_exists(X, Y) = eqList_Nat(X, Y).
+  Axiom 8 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
+  Axiom 9 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
+  Axiom 10 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
+  Axiom 11 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
+  Axiom 12 (reflexivity): equals(X, X) = true.
+  Axiom 13 (prop_forall_exists): equals(prop_forall_exists(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. opAnd(true, X) -> X
+2. opAnd(false, X) -> false
+3. eqNat(zero, zero) -> true
+4. eqNat(zero, suc(X)) -> false
+5. eqNat(suc(X), zero) -> false
+6. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+7. eqList_Nat(X, Y) -> prop_forall_exists(X, Y)
+8. prop_forall_exists(nil, nil) -> true
+9. prop_forall_exists(nil, cons(X, Y)) -> false
+10. prop_forall_exists(cons(X, Y), nil) -> false
+11. opAnd(eqNat(X, Y), prop_forall_exists(Z, W)) -> prop_forall_exists(cons(X, Z), cons(Y, W))
+12. equals(X, X) -> true
+13. equals(prop_forall_exists(X, Y), false) -> false
+14. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (prop_forall_exists_1): prop_forall_exists(X, Y) = eqList_Nat(X, Y).
+Axiom 2 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
+
+Goal 1 (prop_forall_exists): prop_forall_exists(X, Y) = false.
+The goal is true when:
+  X = nil
+  Y = cons(X, Y)
+
+Proof:
+  prop_forall_exists(nil, cons(X, Y))
+= { by axiom 1 (prop_forall_exists_1) }
+  eqList_Nat(nil, cons(X, Y))
+= { by axiom 2 (eqList_Nat_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

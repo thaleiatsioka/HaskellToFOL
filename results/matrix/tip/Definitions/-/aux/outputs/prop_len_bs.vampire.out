@@ -1,0 +1,108 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=3072554582:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_len_bs for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-15997-15999"...
+% SZS answers Tuple [∀X1,X0.[nil,cons(X0,X1)]|_] for prop_len_bs
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_len_bs
+% SZS output start Proof for prop_len_bs
+fof(f2,axiom,(
+  ! [X0] : (eqNat(s(X0),z) = false)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_len_bs.p','eqNat_2')).
+fof(f5,axiom,(
+  length(nil) = z),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_len_bs.p','length_1')).
+fof(f6,axiom,(
+  ! [X0, X1] : (length(cons(X0,X1)) = s(length(X1)))),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_len_bs.p','length_2')).
+fof(f7,axiom,(
+  ! [X0] : (opAppend(nil,X0) = X0)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_len_bs.p','opAppend_1')).
+fof(f9,axiom,(
+  ! [X0, X1] : (prop_len_bs(X0,X1) = eqNat(length(opAppend(X0,X1)),length(X0)))),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_len_bs.p','prop_len_bs_1')).
+fof(f10,conjecture,(
+  ? [X0, X1] : (prop_len_bs(X0,X1) = false)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_len_bs.p','prop_len_bs')).
+fof(f11,negated_conjecture,(
+  ~ ? [X0, X1] : (prop_len_bs(X0,X1) = false)),
+  inference(conjecture_negation,[status(cth)],[f10])).
+fof(f12,plain,(
+  ~ ? [X0, X1] : ((prop_len_bs(X0,X1) = false) & ans0(X0,X1))),
+  inference(answer_literal_injection,[],[f11])).
+fof(f13,plain,(
+  ! [X0, X1] : ((false != prop_len_bs(X0,X1)) | ~ans0(X0,X1))),
+  inference(ennf_transformation,[],[f12])).
+fof(f15,plain,(
+  (! [X0] : (eqNat(s(X0),z) = false))),
+  inference(cnf_transformation,[],[f2])).
+fof(f18,plain,(
+  z = length(nil)),
+  inference(cnf_transformation,[],[f5])).
+fof(f19,plain,(
+  (! [X0,X1] : (length(cons(X0,X1)) = s(length(X1))))),
+  inference(cnf_transformation,[],[f6])).
+fof(f20,plain,(
+  (! [X0] : (opAppend(nil,X0) = X0))),
+  inference(cnf_transformation,[],[f7])).
+fof(f22,plain,(
+  (! [X0,X1] : (prop_len_bs(X0,X1) = eqNat(length(opAppend(X0,X1)),length(X0))))),
+  inference(cnf_transformation,[],[f9])).
+fof(f23,plain,(
+  (! [X0,X1] : (false != prop_len_bs(X0,X1) | ~ans0(X0,X1)))),
+  inference(cnf_transformation,[],[f13])).
+fof(f24,plain,(
+  (! [X0,X1] : (false != eqNat(length(opAppend(X0,X1)),length(X0)) | ~ans0(X0,X1)))),
+  inference(definition_unfolding,[],[f23,f22])).
+fof(f25,definition,(
+  (! [X0,X1] : (sF1(X0,X1) = length(opAppend(X0,X1))))),
+  introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
+fof(f26,plain,(
+  (! [X0,X1] : (length(opAppend(X0,X1)) = sF1(X0,X1)))),
+  inference(reorient_equations,[],[f25])).
+fof(f27,definition,(
+  (! [X0,X1] : (sF2(X0,X1) = eqNat(sF1(X0,X1),length(X0))))),
+  introduced(definition,[new_symbols(definition,[sF2])],[function_definition])).
+fof(f28,plain,(
+  (! [X0,X1] : (eqNat(sF1(X0,X1),length(X0)) = sF2(X0,X1)))),
+  inference(reorient_equations,[],[f27])).
+fof(f29,plain,(
+  (! [X0,X1] : (false != sF2(X0,X1) | ~ans0(X0,X1)))),
+  inference(definition_folding,[],[f24,f28,f26])).
+fof(f30,plain,(
+  (! [X0] : (length(X0) = sF1(nil,X0)))),
+  inference(superposition,[],[f26,f20])).
+fof(f32,plain,(
+  (! [X0] : (sF2(nil,X0) = eqNat(sF1(nil,X0),z)))),
+  inference(superposition,[],[f28,f18])).
+fof(f35,plain,(
+  (! [X0] : (sF2(nil,X0) = eqNat(length(X0),z)))),
+  inference(forward_demodulation,[],[f32,f30])).
+fof(f38,plain,(
+  (! [X0,X1] : (sF2(nil,cons(X1,X0)) = eqNat(s(length(X0)),z)))),
+  inference(superposition,[],[f35,f19])).
+fof(f40,plain,(
+  (! [X0,X1] : (false = sF2(nil,cons(X1,X0))))),
+  inference(forward_demodulation,[],[f38,f15])).
+fof(f52,plain,(
+  (! [X0,X1] : (ans0(X0,X1)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f55,plain,(
+  (! [X0,X1] : (false != false | ~ans0(nil,cons(X0,X1))))),
+  inference(superposition,[],[f29,f40])).
+fof(f56,plain,(
+  (! [X0,X1] : (~ans0(nil,cons(X0,X1))))),
+  inference(trivial_inequality_removal,[],[f55])).
+fof(f57,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f56,f52])).
+% SZS output end Proof for prop_len_bs
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.001 s
+% Peak memory usage: 9 MB
+% Success in time 0.003 s

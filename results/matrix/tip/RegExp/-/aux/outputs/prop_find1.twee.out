@@ -1,0 +1,1496 @@
+Here is the input problem:
+  Axiom 1 (eps_2): eps(eps_1) = true.
+  Axiom 2 (eps_1): eps(nil_1) = false.
+  Axiom 3 (not_2): not(true) = false.
+  Axiom 4 (not_1): not(false) = true.
+  Axiom 5 (step_3): step_case1(true) = eps_1.
+  Axiom 6 (step_4): step_case1(false) = nil_1.
+  Axiom 7 (eps_3): eps(atom(X)) = false.
+  Axiom 8 (eps_6): eps(star(X)) = true.
+  Axiom 9 (opAnd_2): opAnd(true, X) = X.
+  Axiom 10 (opAnd_1): opAnd(false, X) = false.
+  Axiom 11 (opOr_2): opOr(true, X) = true.
+  Axiom 12 (opOr_1): opOr(false, X) = X.
+  Axiom 13 (rec_1): rec(X, nil) = eps(X).
+  Axiom 14 (eqT_9): eqT(c, c) = true.
+  Axiom 15 (eqT_7): eqT(c, a) = false.
+  Axiom 16 (eqT_8): eqT(c, b) = false.
+  Axiom 17 (eqT_3): eqT(a, c) = false.
+  Axiom 18 (eqT_1): eqT(a, a) = true.
+  Axiom 19 (eqT_2): eqT(a, b) = false.
+  Axiom 20 (eqT_6): eqT(b, c) = false.
+  Axiom 21 (eqT_4): eqT(b, a) = false.
+  Axiom 22 (eqT_5): eqT(b, b) = true.
+  Axiom 23 (step_2): step(eps_1, X) = nil_1.
+  Axiom 24 (step_1): step(nil_1, X) = nil_1.
+  Axiom 25 (eps_4): eps(opColonPlusColon(X, Y)) = opOr(eps(X), eps(Y)).
+  Axiom 26 (eps_5): eps(opColonGtColon(X, Y)) = opAnd(eps(X), eps(Y)).
+  Axiom 27 (step_8): step_case3(X, Y, true) = step(X, Y).
+  Axiom 28 (step_7): step_case3(X, Y, false) = nil_1.
+  Axiom 29 (step_9): step_case2(X, Y, Z) = step_case3(Y, Z, eps(X)).
+  Axiom 30 (step_5): step(atom(X), Y) = step_case1(eqT(X, Y)).
+  Axiom 31 (rec_2): rec(X, cons(Y, Z)) = rec(step(X, Y), Z).
+  Axiom 32 (step_11): step(star(X), Y) = opColonGtColon(step(X, Y), star(X)).
+  Axiom 33 (step_6): step(opColonPlusColon(X, Y), Z) = opColonPlusColon(step(X, Z), step(Y, Z)).
+  Axiom 34 (prop_find1_1): prop_find1(X) = not(rec(X, cons(a, cons(b, cons(b, nil))))).
+  Axiom 35 (step_10): step(opColonGtColon(X, Y), Z) = opColonPlusColon(opColonGtColon(step(X, Z), Y), step_case2(X, Y, Z)).
+  Axiom 36 (reflexivity): equals(X, X) = true.
+  Axiom 37 (prop_find1): equals(prop_find1(X), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. eps(eps_1) -> true
+2. eps(nil_1) -> false
+3. not(true) -> false
+4. not(false) -> true
+5. step_case1(true) -> eps_1
+6. step_case1(false) -> nil_1
+7. eps(atom(X)) -> false
+8. eps(star(X)) -> true
+9. opAnd(true, X) -> X
+10. opAnd(false, X) -> false
+11. opOr(true, X) -> true
+12. opOr(false, X) -> X
+13. rec(X, nil) -> eps(X)
+14. eqT(c, c) -> true
+15. eqT(c, a) -> false
+16. eqT(c, b) -> false
+17. eqT(a, c) -> false
+18. eqT(a, a) -> true
+19. eqT(a, b) -> false
+20. eqT(b, c) -> false
+21. eqT(b, a) -> false
+22. eqT(b, b) -> true
+23. step(eps_1, X) -> nil_1
+24. step(nil_1, X) -> nil_1
+25. eps(opColonPlusColon(X, Y)) -> opOr(eps(X), eps(Y))
+26. eps(opColonGtColon(X, Y)) -> opAnd(eps(X), eps(Y))
+27. step_case3(X, Y, true) -> step(X, Y)
+28. step_case3(X, Y, false) -> nil_1
+29. step_case3(X, Y, eps(Z)) -> step_case2(Z, X, Y)
+30. step(atom(X), Y) -> step_case1(eqT(X, Y))
+31. rec(step(X, Y), Z) -> rec(X, cons(Y, Z))
+32. opColonGtColon(step(X, Y), star(X)) -> step(star(X), Y)
+33. opColonPlusColon(step(X, Y), step(Z, Y)) -> step(opColonPlusColon(X, Z), Y)
+34. not(rec(X, cons(a, cons(b, cons(b, nil))))) -> prop_find1(X)
+35. opColonPlusColon(opColonGtColon(step(X, Y), Z), step_case2(X, Z, Y)) -> step(opColonGtColon(X, Z), Y)
+36. equals(X, X) -> true
+37. equals(prop_find1(X), false) -> false
+38. step_case2(nil_1, X, Y) -> nil_1
+39. step_case2(eps_1, X, Y) -> step(X, Y)
+40. step_case2(atom(X), Y, Z) -> nil_1
+41. step(star(eps_1), X) -> opColonGtColon(nil_1, star(eps_1))
+42. step(star(nil_1), X) -> opColonGtColon(nil_1, star(nil_1))
+43. step_case2(star(X), Y, Z) -> step(Y, Z)
+44. rec(eps_1, cons(X, Y)) -> rec(nil_1, Y)
+45. rec(nil_1, cons(X, Y)) -> rec(nil_1, Y)
+46. prop_find1(nil_1) -> true
+47. equals(true, false) -> false
+48. rec(X, cons(Y, nil)) -> eps(step(X, Y))
+49. step(opColonPlusColon(eps_1, X), Y) -> opColonPlusColon(nil_1, step(X, Y))
+50. step(opColonPlusColon(X, eps_1), Y) -> opColonPlusColon(step(X, Y), nil_1)
+51. step(opColonPlusColon(nil_1, X), Y) -> opColonPlusColon(nil_1, step(X, Y))
+52. step(opColonPlusColon(X, nil_1), Y) -> opColonPlusColon(step(X, Y), nil_1)
+53. step(opColonGtColon(nil_1, X), Y) -> opColonPlusColon(opColonGtColon(nil_1, X), nil_1)
+54. opAnd(eps(step(X, Y)), true) -> eps(step(star(X), Y))
+55. eps(step(star(star(eps_1)), X)) -> false
+56. eps(step(star(star(nil_1)), X)) -> false
+57. rec(step_case1(eqT(X, Y)), Z) -> rec(atom(X), cons(Y, Z))
+58. rec(atom(c), cons(c, X)) -> rec(eps_1, X)
+59. rec(atom(c), cons(a, X)) -> rec(nil_1, X)
+60. prop_find1(atom(c)) -> true
+61. rec(atom(c), cons(b, X)) -> rec(nil_1, X)
+62. rec(atom(a), cons(c, X)) -> rec(nil_1, X)
+63. rec(atom(a), cons(a, X)) -> rec(eps_1, X)
+64. prop_find1(atom(a)) -> true
+65. rec(atom(a), cons(b, X)) -> rec(nil_1, X)
+66. rec(atom(b), cons(c, X)) -> rec(nil_1, X)
+67. rec(atom(b), cons(a, X)) -> rec(nil_1, X)
+68. prop_find1(atom(b)) -> true
+69. rec(atom(b), cons(b, X)) -> rec(eps_1, X)
+70. rec(opColonGtColon(nil_1, star(eps_1)), X) -> rec(star(eps_1), cons(?, X))
+71. rec(star(eps_1), cons(X, Y)) ~> rec(star(eps_1), cons(?, Y))
+72. rec(opColonGtColon(nil_1, star(nil_1)), X) -> rec(star(nil_1), cons(?, X))
+73. rec(star(nil_1), cons(X, Y)) ~> rec(star(nil_1), cons(?, Y))
+74. eps(step(star(opColonGtColon(nil_1, X)), Y)) -> false
+75. eps(step(star(star(star(eps_1))), X)) -> false
+76. eps(step(star(star(star(nil_1))), X)) -> false
+77. opColonPlusColon(opColonGtColon(nil_1, X), step(X, Y)) -> step(opColonGtColon(eps_1, X), Y)
+78. step(opColonGtColon(eps_1, eps_1), X) -> opColonPlusColon(opColonGtColon(nil_1, eps_1), nil_1)
+79. step(opColonGtColon(eps_1, nil_1), X) -> opColonPlusColon(opColonGtColon(nil_1, nil_1), nil_1)
+80. eps(step(opColonGtColon(eps_1, X), Y)) -> eps(step(X, Y))
+81. eps(step(star(opColonPlusColon(eps_1, X)), Y)) -> eps(step(star(X), Y))
+82. eps(step(star(opColonPlusColon(nil_1, X)), Y)) -> eps(step(star(X), Y))
+83. rec(X, cons(Y, cons(Z, nil))) -> eps(step(step(X, Y), Z))
+84. opColonPlusColon(opColonGtColon(nil_1, star(eps_1)), opColonGtColon(nil_1, star(eps_1))) -> step(opColonGtColon(eps_1, star(eps_1)), ?)
+85. step(opColonGtColon(eps_1, star(eps_1)), X) ~> step(opColonGtColon(eps_1, star(eps_1)), ?)
+86. opColonPlusColon(opColonGtColon(nil_1, star(nil_1)), opColonGtColon(nil_1, star(nil_1))) -> step(opColonGtColon(eps_1, star(nil_1)), ?)
+87. step(opColonGtColon(eps_1, star(nil_1)), X) ~> step(opColonGtColon(eps_1, star(nil_1)), ?)
+88. eps(step(star(opColonGtColon(eps_1, eps_1)), X)) -> false
+89. eps(step(star(opColonGtColon(eps_1, nil_1)), X)) -> false
+90. opAnd(eps(step_case1(eqT(X, Y))), true) -> eps(step(star(atom(X)), Y))
+91. eps(step(star(atom(c)), c)) -> true
+92. eps(step(star(atom(c)), a)) -> false
+93. eps(step(star(atom(c)), b)) -> false
+94. eps(step(star(atom(a)), c)) -> false
+95. eps(step(star(atom(a)), a)) -> true
+96. eps(step(star(atom(a)), b)) -> false
+97. eps(step(star(atom(b)), c)) -> false
+98. eps(step(star(atom(b)), a)) -> false
+99. eps(step(star(atom(b)), b)) -> true
+100. opColonGtColon(opColonGtColon(nil_1, star(eps_1)), star(star(eps_1))) -> step(star(star(eps_1)), ?)
+101. step(star(star(eps_1)), X) ~> step(star(star(eps_1)), ?)
+102. step(star(star(star(eps_1))), X) ~> step(star(star(star(eps_1))), ?)
+103. opColonGtColon(opColonGtColon(nil_1, star(nil_1)), star(star(nil_1))) -> step(star(star(nil_1)), ?)
+104. step(star(star(nil_1)), X) ~> step(star(star(nil_1)), ?)
+105. step(star(star(star(nil_1))), X) ~> step(star(star(star(nil_1))), ?)
+106. rec(opColonPlusColon(nil_1, step(X, Y)), Z) -> rec(opColonPlusColon(eps_1, X), cons(Y, Z))
+107. rec(opColonPlusColon(step(X, Y), nil_1), Z) -> rec(opColonPlusColon(X, eps_1), cons(Y, Z))
+108. rec(opColonPlusColon(nil_1, X), cons(Y, Z)) -> rec(opColonPlusColon(eps_1, X), cons(Y, Z))
+109. prop_find1(opColonPlusColon(nil_1, X)) -> prop_find1(opColonPlusColon(eps_1, X))
+110. rec(opColonPlusColon(X, nil_1), cons(Y, Z)) -> rec(opColonPlusColon(X, eps_1), cons(Y, Z))
+111. prop_find1(opColonPlusColon(X, nil_1)) -> prop_find1(opColonPlusColon(X, eps_1))
+112. opColonGtColon(step_case1(eqT(X, Y)), star(atom(X))) -> step(star(atom(X)), Y)
+113. step(star(atom(c)), c) -> opColonGtColon(eps_1, star(atom(c)))
+114. step(star(atom(c)), a) -> opColonGtColon(nil_1, star(atom(c)))
+115. step(star(atom(c)), b) -> opColonGtColon(nil_1, star(atom(c)))
+116. step(star(atom(a)), c) -> opColonGtColon(nil_1, star(atom(a)))
+117. step(star(atom(a)), a) -> opColonGtColon(eps_1, star(atom(a)))
+118. step(star(atom(a)), b) -> opColonGtColon(nil_1, star(atom(a)))
+119. step(star(atom(b)), c) -> opColonGtColon(nil_1, star(atom(b)))
+120. step(star(atom(b)), a) -> opColonGtColon(nil_1, star(atom(b)))
+121. step(star(atom(b)), b) -> opColonGtColon(eps_1, star(atom(b)))
+122. eps(step(star(star(atom(c))), c)) -> true
+123. eps(step(star(star(atom(c))), a)) -> false
+124. eps(step(star(star(atom(c))), b)) -> false
+125. eps(step(star(star(atom(a))), c)) -> false
+126. eps(step(star(star(atom(a))), a)) -> true
+127. eps(step(star(star(atom(a))), b)) -> false
+128. eps(step(star(star(atom(b))), c)) -> false
+129. eps(step(star(star(atom(b))), a)) -> false
+130. eps(step(star(star(atom(b))), b)) -> true
+131. step_case3(X, Y, opOr(eps(Z), eps(W))) -> step_case2(opColonPlusColon(Z, W), X, Y)
+132. step_case2(opColonPlusColon(eps_1, X), Y, Z) -> step(Y, Z)
+133. step_case2(opColonPlusColon(nil_1, X), Y, Z) -> step_case2(X, Y, Z)
+134. step_case2(opColonPlusColon(star(X), Y), Z, W) -> step(Z, W)
+135. step_case2(opColonPlusColon(atom(X), Y), Z, W) -> step_case2(Y, Z, W)
+136. step_case3(X, Y, opOr(eps(Z), true)) -> step_case2(opColonPlusColon(Z, eps_1), X, Y)
+137. step_case3(X, Y, opOr(eps(Z), false)) -> step_case2(opColonPlusColon(Z, nil_1), X, Y)
+138. step_case2(opColonPlusColon(X, atom(Y)), Z, W) -> step_case2(opColonPlusColon(X, nil_1), Z, W)
+139. step_case2(opColonPlusColon(X, star(Y)), Z, W) -> step_case2(opColonPlusColon(X, eps_1), Z, W)
+140. step_case3(X, Y, opAnd(eps(Z), eps(W))) -> step_case2(opColonGtColon(Z, W), X, Y)
+141. step_case2(opColonGtColon(nil_1, X), Y, Z) -> nil_1
+142. step_case2(opColonGtColon(eps_1, X), Y, Z) -> step_case2(X, Y, Z)
+143. step_case2(opColonGtColon(atom(X), Y), Z, W) -> nil_1
+144. step_case2(opColonGtColon(star(X), Y), Z, W) -> step_case2(Y, Z, W)
+145. step_case3(X, Y, opAnd(eps(Z), true)) -> step_case2(opColonGtColon(Z, eps_1), X, Y)
+146. step_case3(X, Y, opAnd(eps(Z), false)) -> step_case2(opColonGtColon(Z, nil_1), X, Y)
+147. step_case2(opColonGtColon(X, atom(Y)), Z, W) -> step_case2(opColonGtColon(X, nil_1), Z, W)
+148. step_case2(opColonGtColon(X, star(Y)), Z, W) -> step_case2(opColonGtColon(X, eps_1), Z, W)
+149. opColonPlusColon(step_case1(eqT(X, Y)), step(Z, Y)) -> step(opColonPlusColon(atom(X), Z), Y)
+150. step(opColonPlusColon(atom(c), X), c) -> opColonPlusColon(eps_1, step(X, c))
+151. step(opColonPlusColon(atom(c), X), a) -> opColonPlusColon(nil_1, step(X, a))
+152. step(opColonPlusColon(atom(c), X), b) -> opColonPlusColon(nil_1, step(X, b))
+153. step(opColonPlusColon(atom(a), X), c) -> opColonPlusColon(nil_1, step(X, c))
+154. step(opColonPlusColon(atom(a), X), a) -> opColonPlusColon(eps_1, step(X, a))
+155. step(opColonPlusColon(atom(a), X), b) -> opColonPlusColon(nil_1, step(X, b))
+156. step(opColonPlusColon(atom(b), X), c) -> opColonPlusColon(nil_1, step(X, c))
+157. step(opColonPlusColon(atom(b), X), a) -> opColonPlusColon(nil_1, step(X, a))
+158. step(opColonPlusColon(atom(b), X), b) -> opColonPlusColon(eps_1, step(X, b))
+159. opColonPlusColon(step(X, Y), step_case1(eqT(Z, Y))) -> step(opColonPlusColon(X, atom(Z)), Y)
+160. step(opColonPlusColon(X, atom(c)), c) -> opColonPlusColon(step(X, c), eps_1)
+161. step(opColonPlusColon(X, atom(c)), a) -> opColonPlusColon(step(X, a), nil_1)
+162. step(opColonPlusColon(X, atom(c)), b) -> opColonPlusColon(step(X, b), nil_1)
+163. step(opColonPlusColon(X, atom(a)), c) -> opColonPlusColon(step(X, c), nil_1)
+164. step(opColonPlusColon(X, atom(a)), a) -> opColonPlusColon(step(X, a), eps_1)
+165. step(opColonPlusColon(X, atom(a)), b) -> opColonPlusColon(step(X, b), nil_1)
+166. step(opColonPlusColon(X, atom(b)), c) -> opColonPlusColon(step(X, c), nil_1)
+167. step(opColonPlusColon(X, atom(b)), a) -> opColonPlusColon(step(X, a), nil_1)
+168. step(opColonPlusColon(X, atom(b)), b) -> opColonPlusColon(step(X, b), eps_1)
+169. step_case2(step(star(star(eps_1)), ?), X, Y) -> nil_1
+170. step_case2(step(star(star(nil_1)), ?), X, Y) -> nil_1
+171. rec(opColonPlusColon(eps_1, eps_1), cons(X, Y)) -> rec(opColonPlusColon(nil_1, nil_1), Y)
+172. prop_find1(opColonPlusColon(eps_1, eps_1)) -> true
+173. prop_find1(eps_1) -> true
+174. eps(step(star(opColonPlusColon(atom(c), X)), c)) -> true
+175. eps(step(star(opColonPlusColon(atom(a), X)), a)) -> true
+176. eps(step(star(opColonPlusColon(atom(b), X)), b)) -> true
+177. rec(opColonPlusColon(opColonGtColon(nil_1, X), nil_1), Y) -> rec(opColonGtColon(nil_1, X), cons(?, Y))
+178. rec(opColonGtColon(nil_1, X), cons(Y, Z)) ~> rec(opColonGtColon(nil_1, X), cons(?, Z))
+179. eps(step(star(opColonGtColon(eps_1, X)), Y)) -> eps(step(star(X), Y))
+180. opColonPlusColon(opColonGtColon(step_case1(eqT(X, Y)), Z), nil_1) -> step(opColonGtColon(atom(X), Z), Y)
+181. step(opColonGtColon(atom(c), X), c) -> opColonPlusColon(opColonGtColon(eps_1, X), nil_1)
+182. step(opColonGtColon(atom(c), X), a) -> opColonPlusColon(opColonGtColon(nil_1, X), nil_1)
+183. step(opColonGtColon(atom(c), X), b) -> opColonPlusColon(opColonGtColon(nil_1, X), nil_1)
+184. step(opColonGtColon(atom(a), X), c) -> opColonPlusColon(opColonGtColon(nil_1, X), nil_1)
+185. step(opColonGtColon(atom(a), X), a) -> opColonPlusColon(opColonGtColon(eps_1, X), nil_1)
+186. step(opColonGtColon(atom(a), X), b) -> opColonPlusColon(opColonGtColon(nil_1, X), nil_1)
+187. step(opColonGtColon(atom(b), X), c) -> opColonPlusColon(opColonGtColon(nil_1, X), nil_1)
+188. step(opColonGtColon(atom(b), X), a) -> opColonPlusColon(opColonGtColon(nil_1, X), nil_1)
+189. step(opColonGtColon(atom(b), X), b) -> opColonPlusColon(opColonGtColon(eps_1, X), nil_1)
+190. step(opColonGtColon(atom(X), star(atom(X))), Y) -> opColonPlusColon(step(star(atom(X)), Y), nil_1)
+191. eps(step(star(star(opColonGtColon(nil_1, X))), Y)) -> false
+192. rec(star(star(eps_1)), cons(X, Y)) ~> rec(star(star(eps_1)), cons(?, Y))
+193. rec(star(star(nil_1)), cons(X, Y)) ~> rec(star(star(nil_1)), cons(?, Y))
+194. rec(opColonGtColon(eps_1, star(atom(c))), X) -> rec(star(atom(c)), cons(c, X))
+195. rec(opColonGtColon(nil_1, star(atom(c))), X) -> rec(star(atom(c)), cons(a, X))
+196. rec(star(atom(c)), cons(b, X)) -> rec(star(atom(c)), cons(a, X))
+197. rec(opColonGtColon(nil_1, star(atom(a))), X) -> rec(star(atom(a)), cons(c, X))
+198. rec(opColonGtColon(eps_1, star(atom(a))), X) -> rec(star(atom(a)), cons(a, X))
+199. rec(star(atom(a)), cons(b, X)) -> rec(star(atom(a)), cons(c, X))
+200. rec(opColonGtColon(nil_1, star(atom(b))), X) -> rec(star(atom(b)), cons(c, X))
+201. rec(star(atom(b)), cons(a, X)) -> rec(star(atom(b)), cons(c, X))
+202. rec(opColonGtColon(eps_1, star(atom(b))), X) -> rec(star(atom(b)), cons(b, X))
+203. eps(step(star(star(star(star(eps_1)))), X)) -> false
+204. eps(step(star(star(star(star(nil_1)))), X)) -> false
+205. eps(step(star(opColonGtColon(atom(c), X)), a)) -> false
+206. eps(step(star(opColonGtColon(atom(c), X)), b)) -> false
+207. eps(step(star(opColonGtColon(atom(a), X)), c)) -> false
+208. eps(step(star(opColonGtColon(atom(a), X)), b)) -> false
+209. eps(step(star(opColonGtColon(atom(b), X)), c)) -> false
+210. eps(step(star(opColonGtColon(atom(b), X)), a)) -> false
+211. opColonPlusColon(opColonGtColon(nil_1, star(eps_1)), step(X, Y)) -> step(opColonPlusColon(star(eps_1), X), Y)
+212. step(opColonPlusColon(star(eps_1), star(eps_1)), X) -> step(opColonGtColon(eps_1, star(eps_1)), ?)
+213. eps(step(opColonPlusColon(star(eps_1), X), Y)) -> eps(step(X, Y))
+214. eps(step(star(opColonPlusColon(star(eps_1), star(eps_1))), X)) -> false
+215. opColonPlusColon(step(X, Y), opColonGtColon(nil_1, star(eps_1))) -> step(opColonPlusColon(X, star(eps_1)), Y)
+216. eps(step(opColonPlusColon(X, star(eps_1)), Y)) -> opOr(eps(step(X, Y)), false)
+217. opColonPlusColon(opColonGtColon(nil_1, star(nil_1)), step(X, Y)) -> step(opColonPlusColon(star(nil_1), X), Y)
+218. step(opColonPlusColon(star(nil_1), star(nil_1)), X) -> step(opColonGtColon(eps_1, star(nil_1)), ?)
+219. eps(step(opColonPlusColon(star(nil_1), X), Y)) -> eps(step(X, Y))
+220. eps(step(star(opColonPlusColon(star(nil_1), star(nil_1))), X)) -> false
+221. opColonPlusColon(step(X, Y), opColonGtColon(nil_1, star(nil_1))) -> step(opColonPlusColon(X, star(nil_1)), Y)
+222. eps(step(opColonPlusColon(X, star(nil_1)), Y)) -> opOr(eps(step(X, Y)), false)
+223. step(opColonGtColon(eps_1, star(star(eps_1))), X) ~> step(opColonGtColon(eps_1, star(star(eps_1))), ?)
+224. step(opColonGtColon(eps_1, star(star(nil_1))), X) ~> step(opColonGtColon(eps_1, star(star(nil_1))), ?)
+225. step(opColonPlusColon(star(eps_1), star(star(eps_1))), X) ~> step(opColonPlusColon(star(eps_1), star(star(eps_1))), ?)
+226. step(opColonPlusColon(star(star(eps_1)), star(eps_1)), X) ~> step(opColonPlusColon(star(star(eps_1)), star(eps_1)), ?)
+227. step(opColonPlusColon(star(nil_1), star(star(nil_1))), X) ~> step(opColonPlusColon(star(nil_1), star(star(nil_1))), ?)
+228. step(opColonPlusColon(star(star(nil_1)), star(nil_1)), X) ~> step(opColonPlusColon(star(star(nil_1)), star(nil_1)), ?)
+229. opColonPlusColon(opColonGtColon(nil_1, star(atom(c))), opColonGtColon(nil_1, star(atom(c)))) -> step(opColonGtColon(eps_1, star(atom(c))), a)
+230. step(opColonGtColon(eps_1, star(atom(c))), b) -> step(opColonGtColon(eps_1, star(atom(c))), a)
+231. opColonPlusColon(opColonGtColon(nil_1, star(atom(a))), opColonGtColon(nil_1, star(atom(a)))) -> step(opColonGtColon(eps_1, star(atom(a))), c)
+232. step(opColonGtColon(eps_1, star(atom(a))), b) -> step(opColonGtColon(eps_1, star(atom(a))), c)
+233. opColonPlusColon(opColonGtColon(nil_1, star(atom(b))), opColonGtColon(nil_1, star(atom(b)))) -> step(opColonGtColon(eps_1, star(atom(b))), c)
+234. step(opColonGtColon(eps_1, star(atom(b))), a) -> step(opColonGtColon(eps_1, star(atom(b))), c)
+235. eps(step(star(star(star(atom(c)))), c)) -> true
+236. eps(step(star(star(star(atom(c)))), a)) -> false
+237. eps(step(star(star(star(atom(c)))), b)) -> false
+238. eps(step(star(star(star(atom(a)))), c)) -> false
+239. eps(step(star(star(star(atom(a)))), a)) -> true
+240. eps(step(star(star(star(atom(a)))), b)) -> false
+241. eps(step(star(star(star(atom(b)))), c)) -> false
+242. eps(step(star(star(star(atom(b)))), a)) -> false
+243. eps(step(star(star(star(atom(b)))), b)) -> true
+244. opOr(eps(step(X, Y)), eps(step(Z, Y))) -> eps(step(opColonPlusColon(X, Z), Y))
+245. eps(step(opColonPlusColon(star(atom(c)), X), c)) -> true
+246. eps(step(opColonPlusColon(star(atom(a)), X), a)) -> true
+247. eps(step(opColonPlusColon(star(atom(b)), X), b)) -> true
+248. eps(step(opColonPlusColon(opColonPlusColon(eps_1, X), Y), Z)) -> eps(step(opColonPlusColon(X, Y), Z))
+249. eps(step(opColonPlusColon(X, opColonPlusColon(eps_1, Y)), Z)) -> eps(step(opColonPlusColon(X, Y), Z))
+250. eps(step(opColonPlusColon(opColonPlusColon(nil_1, X), Y), Z)) -> eps(step(opColonPlusColon(X, Y), Z))
+251. eps(step(opColonPlusColon(X, opColonPlusColon(nil_1, Y)), Z)) -> eps(step(opColonPlusColon(X, Y), Z))
+252. eps(step(opColonPlusColon(opColonGtColon(nil_1, X), Y), Z)) -> eps(step(Y, Z))
+253. eps(step(opColonPlusColon(star(star(eps_1)), X), Y)) -> eps(step(X, Y))
+254. eps(step(opColonPlusColon(star(star(nil_1)), X), Y)) -> eps(step(X, Y))
+255. opColonPlusColon(step(star(X), Y), step_case2(X, star(X), Y)) -> step(opColonGtColon(X, star(X)), Y)
+256. step(opColonPlusColon(star(star(X)), star(star(X))), Y) -> step(opColonGtColon(star(X), star(star(X))), Y)
+257. eps(step(opColonGtColon(star(eps_1), star(star(eps_1))), X)) -> false
+258. eps(step(opColonGtColon(star(nil_1), star(star(nil_1))), X)) -> false
+259. step(opColonGtColon(star(eps_1), star(star(eps_1))), X) ~> step(opColonGtColon(star(eps_1), star(star(eps_1))), ?)
+260. step(opColonGtColon(star(nil_1), star(star(nil_1))), X) ~> step(opColonGtColon(star(nil_1), star(star(nil_1))), ?)
+261. eps(step(opColonPlusColon(star(atom(c)), X), a)) -> eps(step(X, a))
+262. eps(step(opColonPlusColon(star(atom(c)), X), b)) -> eps(step(X, b))
+263. eps(step(opColonPlusColon(star(atom(a)), X), c)) -> eps(step(X, c))
+264. eps(step(opColonPlusColon(star(atom(a)), X), b)) -> eps(step(X, b))
+265. eps(step(opColonPlusColon(star(atom(b)), X), c)) -> eps(step(X, c))
+266. eps(step(opColonPlusColon(star(atom(b)), X), a)) -> eps(step(X, a))
+267. opAnd(opOr(eps(step(X, Y)), false), true) -> eps(step(star(opColonPlusColon(X, eps_1)), Y))
+268. eps(step(star(opColonPlusColon(star(eps_1), eps_1)), X)) -> false
+269. eps(step(star(opColonPlusColon(star(nil_1), eps_1)), X)) -> false
+270. eps(step(star(opColonPlusColon(X, nil_1)), Y)) -> eps(step(star(opColonPlusColon(X, eps_1)), Y))
+271. eps(step(opColonPlusColon(opColonPlusColon(atom(c), X), Y), c)) -> true
+272. eps(step(opColonPlusColon(opColonPlusColon(atom(a), X), Y), a)) -> true
+273. eps(step(opColonPlusColon(opColonPlusColon(atom(b), X), Y), b)) -> true
+274. eps(step(star(opColonPlusColon(opColonGtColon(nil_1, X), eps_1)), Y)) -> false
+275. eps(step(opColonPlusColon(X, opColonGtColon(nil_1, Y)), Z)) -> opOr(eps(step(X, Z)), false)
+276. rec(opColonGtColon(nil_1, eps_1), cons(?, X)) -> rec(opColonGtColon(eps_1, eps_1), cons(?, X))
+277. rec(opColonGtColon(eps_1, eps_1), cons(X, Y)) ~> rec(opColonGtColon(eps_1, eps_1), cons(?, Y))
+278. rec(opColonGtColon(nil_1, nil_1), cons(?, X)) -> rec(opColonGtColon(eps_1, nil_1), cons(?, X))
+279. rec(opColonGtColon(eps_1, nil_1), cons(X, Y)) ~> rec(opColonGtColon(eps_1, nil_1), cons(?, Y))
+280. step_case2(opColonGtColon(step(X, Y), eps_1), Z, W) -> step_case2(step(star(X), Y), Z, W)
+281. eps(step(star(opColonPlusColon(atom(c), X)), a)) -> eps(step(star(X), a))
+282. eps(step(star(opColonPlusColon(atom(c), X)), b)) -> eps(step(star(X), b))
+283. eps(step(star(opColonPlusColon(atom(a), X)), c)) -> eps(step(star(X), c))
+284. eps(step(star(opColonPlusColon(atom(a), X)), b)) -> eps(step(star(X), b))
+285. eps(step(star(opColonPlusColon(atom(b), X)), c)) -> eps(step(star(X), c))
+286. eps(step(star(opColonPlusColon(atom(b), X)), a)) -> eps(step(star(X), a))
+287. eps(step(star(opColonPlusColon(star(star(eps_1)), eps_1)), X)) -> false
+288. eps(step(star(opColonPlusColon(star(star(nil_1)), eps_1)), X)) -> false
+289. eps(step(star(star(opColonGtColon(eps_1, eps_1))), X)) -> false
+290. eps(step(star(star(opColonGtColon(eps_1, nil_1))), X)) -> false
+291. eps(step(star(star(opColonPlusColon(eps_1, X))), Y)) -> eps(step(star(star(X)), Y))
+292. eps(step(star(star(opColonPlusColon(nil_1, X))), Y)) -> eps(step(star(star(X)), Y))
+293. eps(step(opColonPlusColon(X, star(star(eps_1))), Y)) -> opOr(eps(step(X, Y)), false)
+294. eps(step(opColonPlusColon(X, star(star(nil_1))), Y)) -> opOr(eps(step(X, Y)), false)
+295. eps(step(opColonPlusColon(opColonGtColon(eps_1, eps_1), X), Y)) -> eps(step(X, Y))
+296. eps(step(opColonPlusColon(opColonGtColon(eps_1, nil_1), X), Y)) -> eps(step(X, Y))
+297. step_case2(step(star(opColonGtColon(nil_1, X)), Y), Z, W) -> nil_1
+298. step(star(opColonGtColon(eps_1, star(eps_1))), X) ~> step(star(opColonGtColon(eps_1, star(eps_1))), ?)
+299. step(star(opColonGtColon(eps_1, star(nil_1))), X) ~> step(star(opColonGtColon(eps_1, star(nil_1))), ?)
+300. step(star(star(star(star(eps_1)))), X) ~> step(star(star(star(star(eps_1)))), ?)
+301. step(star(star(star(star(nil_1)))), X) ~> step(star(star(star(star(nil_1)))), ?)
+302. eps(step(star(opColonPlusColon(star(atom(c)), eps_1)), c)) -> true
+303. eps(step(star(opColonPlusColon(star(atom(c)), eps_1)), a)) -> false
+304. eps(step(star(opColonPlusColon(star(atom(c)), eps_1)), b)) -> false
+305. eps(step(star(opColonPlusColon(star(atom(a)), eps_1)), c)) -> false
+306. eps(step(star(opColonPlusColon(star(atom(a)), eps_1)), a)) -> true
+307. eps(step(star(opColonPlusColon(star(atom(a)), eps_1)), b)) -> false
+308. eps(step(star(opColonPlusColon(star(atom(b)), eps_1)), c)) -> false
+309. eps(step(star(opColonPlusColon(star(atom(b)), eps_1)), a)) -> false
+310. eps(step(star(opColonPlusColon(star(atom(b)), eps_1)), b)) -> true
+311. opColonGtColon(opColonPlusColon(opColonGtColon(nil_1, X), nil_1), star(opColonGtColon(nil_1, X))) -> step(star(opColonGtColon(nil_1, X)), ?)
+312. step(star(opColonGtColon(nil_1, X)), Y) ~> step(star(opColonGtColon(nil_1, X)), ?)
+313. step(star(star(opColonGtColon(nil_1, X))), Y) ~> step(star(star(opColonGtColon(nil_1, X))), ?)
+314. step_case2(step(opColonGtColon(eps_1, X), Y), Z, W) -> step_case2(step(X, Y), Z, W)
+315. step_case2(opColonPlusColon(opColonGtColon(nil_1, eps_1), nil_1), X, Y) -> nil_1
+316. step_case2(opColonPlusColon(opColonGtColon(nil_1, nil_1), nil_1), X, Y) -> nil_1
+317. step_case2(step(star(star(star(eps_1))), ?), X, Y) -> nil_1
+318. step_case2(step(star(star(star(nil_1))), ?), X, Y) -> nil_1
+319. eps(step(opColonPlusColon(X, star(atom(c))), c)) -> opOr(eps(step(X, c)), true)
+320. eps(step(opColonPlusColon(X, star(atom(c))), a)) -> opOr(eps(step(X, a)), false)
+321. eps(step(opColonPlusColon(X, star(atom(c))), b)) -> opOr(eps(step(X, b)), false)
+322. eps(step(opColonPlusColon(X, star(atom(a))), c)) -> opOr(eps(step(X, c)), false)
+323. eps(step(opColonPlusColon(X, star(atom(a))), a)) -> opOr(eps(step(X, a)), true)
+324. eps(step(opColonPlusColon(X, star(atom(a))), b)) -> opOr(eps(step(X, b)), false)
+325. eps(step(opColonPlusColon(X, star(atom(b))), c)) -> opOr(eps(step(X, c)), false)
+326. eps(step(opColonPlusColon(X, star(atom(b))), a)) -> opOr(eps(step(X, a)), false)
+327. eps(step(opColonPlusColon(X, star(atom(b))), b)) -> opOr(eps(step(X, b)), true)
+328. rec(opColonPlusColon(atom(c), X), cons(c, Y)) -> rec(opColonPlusColon(eps_1, step(X, c)), Y)
+329. rec(opColonPlusColon(atom(c), X), cons(a, Y)) -> rec(opColonPlusColon(eps_1, X), cons(a, Y))
+330. prop_find1(opColonPlusColon(atom(c), X)) -> prop_find1(opColonPlusColon(eps_1, X))
+331. rec(opColonPlusColon(atom(c), X), cons(b, Y)) -> rec(opColonPlusColon(eps_1, X), cons(b, Y))
+332. rec(opColonPlusColon(atom(a), X), cons(c, Y)) -> rec(opColonPlusColon(eps_1, X), cons(c, Y))
+333. rec(opColonPlusColon(atom(a), X), cons(a, Y)) -> rec(opColonPlusColon(eps_1, step(X, a)), Y)
+334. rec(opColonPlusColon(atom(a), X), cons(b, Y)) -> rec(opColonPlusColon(eps_1, X), cons(b, Y))
+335. rec(opColonPlusColon(atom(b), X), cons(c, Y)) -> rec(opColonPlusColon(eps_1, X), cons(c, Y))
+336. rec(opColonPlusColon(atom(b), X), cons(a, Y)) -> rec(opColonPlusColon(eps_1, X), cons(a, Y))
+337. prop_find1(opColonPlusColon(atom(b), X)) -> prop_find1(opColonPlusColon(eps_1, X))
+338. rec(opColonPlusColon(atom(b), X), cons(b, Y)) -> rec(opColonPlusColon(eps_1, step(X, b)), Y)
+339. rec(opColonPlusColon(X, atom(c)), cons(c, Y)) -> rec(opColonPlusColon(step(X, c), eps_1), Y)
+340. rec(opColonPlusColon(X, atom(c)), cons(a, Y)) -> rec(opColonPlusColon(X, eps_1), cons(a, Y))
+341. prop_find1(opColonPlusColon(X, atom(c))) -> prop_find1(opColonPlusColon(X, eps_1))
+342. rec(opColonPlusColon(X, atom(c)), cons(b, Y)) -> rec(opColonPlusColon(X, eps_1), cons(b, Y))
+343. rec(opColonPlusColon(X, atom(a)), cons(c, Y)) -> rec(opColonPlusColon(X, eps_1), cons(c, Y))
+344. rec(opColonPlusColon(X, atom(a)), cons(a, Y)) -> rec(opColonPlusColon(step(X, a), eps_1), Y)
+345. rec(opColonPlusColon(X, atom(a)), cons(b, Y)) -> rec(opColonPlusColon(X, eps_1), cons(b, Y))
+346. rec(opColonPlusColon(X, atom(b)), cons(c, Y)) -> rec(opColonPlusColon(X, eps_1), cons(c, Y))
+347. rec(opColonPlusColon(X, atom(b)), cons(a, Y)) -> rec(opColonPlusColon(X, eps_1), cons(a, Y))
+348. prop_find1(opColonPlusColon(X, atom(b))) -> prop_find1(opColonPlusColon(X, eps_1))
+349. rec(opColonPlusColon(X, atom(b)), cons(b, Y)) -> rec(opColonPlusColon(step(X, b), eps_1), Y)
+350. eps(step(star(opColonPlusColon(star(eps_1), X)), Y)) -> eps(step(star(X), Y))
+351. eps(step(star(opColonPlusColon(star(nil_1), X)), Y)) -> eps(step(star(X), Y))
+352. rec(opColonPlusColon(nil_1, step_case1(eqT(X, Y))), Z) -> rec(opColonPlusColon(eps_1, atom(X)), cons(Y, Z))
+353. rec(opColonPlusColon(step_case1(eqT(X, Y)), nil_1), Z) -> rec(opColonPlusColon(atom(X), eps_1), cons(Y, Z))
+354. step_case2(step(star(star(atom(c))), a), X, Y) -> nil_1
+355. step_case2(step(star(star(atom(c))), b), X, Y) -> nil_1
+356. step_case2(step(star(star(atom(a))), c), X, Y) -> nil_1
+357. step_case2(step(star(star(atom(a))), b), X, Y) -> nil_1
+358. step_case2(step(star(star(atom(b))), c), X, Y) -> nil_1
+359. step_case2(step(star(star(atom(b))), a), X, Y) -> nil_1
+360. eps(step(opColonPlusColon(opColonGtColon(eps_1, X), Y), Z)) -> eps(step(opColonPlusColon(X, Y), Z))
+361. eps(step(opColonPlusColon(X, opColonGtColon(eps_1, Y)), Z)) -> eps(step(opColonPlusColon(X, Y), Z))
+362. eps(step(step(opColonGtColon(eps_1, X), Y), Z)) -> eps(step(step(X, Y), Z))
+363. step_case2(opColonGtColon(opColonGtColon(nil_1, star(eps_1)), eps_1), X, Y) -> nil_1
+364. step_case2(opColonGtColon(opColonGtColon(nil_1, star(nil_1)), eps_1), X, Y) -> nil_1
+365. opColonGtColon(opColonGtColon(eps_1, star(atom(c))), star(star(atom(c)))) -> step(star(star(atom(c))), c)
+366. opColonGtColon(opColonGtColon(nil_1, star(atom(c))), star(star(atom(c)))) -> step(star(star(atom(c))), a)
+367. step(star(star(atom(c))), b) -> step(star(star(atom(c))), a)
+368. step(star(star(star(atom(c)))), b) -> step(star(star(star(atom(c)))), a)
+369. opColonGtColon(opColonGtColon(nil_1, star(atom(a))), star(star(atom(a)))) -> step(star(star(atom(a))), c)
+370. opColonGtColon(opColonGtColon(eps_1, star(atom(a))), star(star(atom(a)))) -> step(star(star(atom(a))), a)
+371. step(star(star(atom(a))), b) -> step(star(star(atom(a))), c)
+372. step(star(star(star(atom(a)))), b) -> step(star(star(star(atom(a)))), c)
+373. opColonGtColon(opColonGtColon(nil_1, star(atom(b))), star(star(atom(b)))) -> step(star(star(atom(b))), c)
+374. step(star(star(atom(b))), a) -> step(star(star(atom(b))), c)
+375. step(star(star(star(atom(b)))), a) -> step(star(star(star(atom(b)))), c)
+376. opColonGtColon(opColonGtColon(eps_1, star(atom(b))), star(star(atom(b)))) -> step(star(star(atom(b))), b)
+377. opColonPlusColon(opColonPlusColon(nil_1, step(X, Y)), step(Z, Y)) -> step(opColonPlusColon(opColonPlusColon(eps_1, X), Z), Y)
+378. step(opColonPlusColon(opColonPlusColon(eps_1, eps_1), X), Y) -> opColonPlusColon(opColonPlusColon(nil_1, nil_1), step(X, Y))
+379. step(opColonPlusColon(opColonPlusColon(eps_1, nil_1), X), Y) -> opColonPlusColon(opColonPlusColon(nil_1, nil_1), step(X, Y))
+380. opColonPlusColon(step(X, Y), opColonPlusColon(nil_1, step(Z, Y))) -> step(opColonPlusColon(X, opColonPlusColon(eps_1, Z)), Y)
+381. step(opColonPlusColon(X, opColonPlusColon(eps_1, eps_1)), Y) -> opColonPlusColon(step(X, Y), opColonPlusColon(nil_1, nil_1))
+382. step(opColonPlusColon(X, opColonPlusColon(eps_1, nil_1)), Y) -> opColonPlusColon(step(X, Y), opColonPlusColon(nil_1, nil_1))
+383. opColonPlusColon(opColonPlusColon(step(X, Y), nil_1), step(Z, Y)) -> step(opColonPlusColon(opColonPlusColon(X, eps_1), Z), Y)
+384. step(opColonPlusColon(opColonPlusColon(nil_1, eps_1), X), Y) -> opColonPlusColon(opColonPlusColon(nil_1, nil_1), step(X, Y))
+385. opColonPlusColon(step(X, Y), opColonPlusColon(step(Z, Y), nil_1)) -> step(opColonPlusColon(X, opColonPlusColon(Z, eps_1)), Y)
+386. step(opColonPlusColon(X, opColonPlusColon(nil_1, eps_1)), Y) -> opColonPlusColon(step(X, Y), opColonPlusColon(nil_1, nil_1))
+387. step(opColonPlusColon(opColonPlusColon(nil_1, X), Y), Z) -> step(opColonPlusColon(opColonPlusColon(eps_1, X), Y), Z)
+388. step(opColonPlusColon(X, opColonPlusColon(nil_1, Y)), Z) -> step(opColonPlusColon(X, opColonPlusColon(eps_1, Y)), Z)
+389. step(opColonPlusColon(opColonPlusColon(X, nil_1), Y), Z) -> step(opColonPlusColon(opColonPlusColon(X, eps_1), Y), Z)
+390. step(opColonPlusColon(X, opColonPlusColon(Y, nil_1)), Z) -> step(opColonPlusColon(X, opColonPlusColon(Y, eps_1)), Z)
+391. opColonPlusColon(step_case1(eqT(X, Y)), step_case1(eqT(Z, Y))) -> step(opColonPlusColon(atom(X), atom(Z)), Y)
+392. eps(step(star(opColonPlusColon(opColonGtColon(eps_1, eps_1), eps_1)), X)) -> false
+393. eps(step(star(opColonPlusColon(opColonGtColon(eps_1, nil_1), eps_1)), X)) -> false
+394. eps(step(star(star(opColonPlusColon(star(eps_1), eps_1))), X)) -> false
+395. eps(step(star(star(opColonPlusColon(star(nil_1), eps_1))), X)) -> false
+396. eps(step(star(star(opColonPlusColon(atom(c), X))), c)) -> true
+397. eps(step(star(star(opColonPlusColon(atom(a), X))), a)) -> true
+398. eps(step(star(star(opColonPlusColon(atom(b), X))), b)) -> true
+399. eps(step(opColonPlusColon(star(star(atom(c))), X), c)) -> true
+400. eps(step(opColonPlusColon(star(star(atom(a))), X), a)) -> true
+401. eps(step(opColonPlusColon(star(star(atom(b))), X), b)) -> true
+402. eps(step(star(opColonPlusColon(star(atom(c)), X)), c)) -> true
+403. eps(step(star(opColonPlusColon(star(atom(a)), X)), a)) -> true
+404. eps(step(star(opColonPlusColon(star(atom(b)), X)), b)) -> true
+405. step(opColonPlusColon(star(opColonPlusColon(eps_1, X)), star(opColonPlusColon(eps_1, X))), Y) -> step(opColonGtColon(opColonPlusColon(eps_1, X), star(opColonPlusColon(eps_1, X))), Y)
+406. step(opColonGtColon(opColonGtColon(nil_1, X), star(opColonGtColon(nil_1, X))), Y) -> opColonPlusColon(step(star(opColonGtColon(nil_1, X)), ?), nil_1)
+407. eps(step(star(star(opColonPlusColon(X, nil_1))), Y)) -> eps(step(star(star(opColonPlusColon(X, eps_1))), Y))
+408. rec(opColonPlusColon(nil_1, opColonGtColon(nil_1, star(eps_1))), X) -> rec(opColonPlusColon(eps_1, star(eps_1)), cons(?, X))
+409. rec(opColonPlusColon(eps_1, star(eps_1)), cons(X, Y)) ~> rec(opColonPlusColon(eps_1, star(eps_1)), cons(?, Y))
+410. rec(opColonPlusColon(nil_1, opColonGtColon(nil_1, star(nil_1))), X) -> rec(opColonPlusColon(eps_1, star(nil_1)), cons(?, X))
+411. rec(opColonPlusColon(eps_1, star(nil_1)), cons(X, Y)) ~> rec(opColonPlusColon(eps_1, star(nil_1)), cons(?, Y))
+412. rec(opColonPlusColon(star(eps_1), eps_1), cons(X, Y)) -> rec(star(eps_1), cons(?, cons(?, Y)))
+413. rec(opColonPlusColon(star(nil_1), eps_1), cons(X, Y)) -> rec(star(nil_1), cons(?, cons(?, Y)))
+414. step_case2(step(star(opColonGtColon(eps_1, eps_1)), X), Y, Z) -> nil_1
+415. step_case2(step(star(opColonGtColon(eps_1, nil_1)), X), Y, Z) -> nil_1
+416. step_case2(opColonGtColon(step(star(star(eps_1)), ?), X), Y, Z) -> nil_1
+417. step_case2(opColonGtColon(step(star(star(nil_1)), ?), X), Y, Z) -> nil_1
+418. eps(step(star(opColonPlusColon(X, atom(c))), c)) -> opAnd(opOr(eps(step(X, c)), true), true)
+419. eps(step(star(opColonPlusColon(X, atom(c))), a)) -> eps(step(star(opColonPlusColon(X, eps_1)), a))
+420. eps(step(star(opColonPlusColon(X, atom(c))), b)) -> eps(step(star(opColonPlusColon(X, eps_1)), b))
+421. eps(step(star(opColonPlusColon(X, atom(a))), c)) -> eps(step(star(opColonPlusColon(X, eps_1)), c))
+422. eps(step(star(opColonPlusColon(X, atom(a))), a)) -> opAnd(opOr(eps(step(X, a)), true), true)
+423. eps(step(star(opColonPlusColon(X, atom(a))), b)) -> eps(step(star(opColonPlusColon(X, eps_1)), b))
+424. eps(step(star(opColonPlusColon(X, atom(b))), c)) -> eps(step(star(opColonPlusColon(X, eps_1)), c))
+425. eps(step(star(opColonPlusColon(X, atom(b))), a)) -> eps(step(star(opColonPlusColon(X, eps_1)), a))
+426. eps(step(star(opColonPlusColon(X, atom(b))), b)) -> opAnd(opOr(eps(step(X, b)), true), true)
+427. eps(step(star(opColonGtColon(atom(c), X)), c)) -> opAnd(opOr(eps(X), false), true)
+428. eps(step(star(opColonGtColon(atom(a), X)), a)) -> opAnd(opOr(eps(X), false), true)
+429. eps(step(star(opColonGtColon(atom(b), X)), b)) -> opAnd(opOr(eps(X), false), true)
+430. step_case2(step(star(star(atom(c))), c), X, Y) -> step(X, Y)
+431. step_case2(step(star(star(atom(a))), a), X, Y) -> step(X, Y)
+432. step_case2(step(star(star(atom(b))), b), X, Y) -> step(X, Y)
+433. opColonPlusColon(step_case1(eqT(X, Y)), opColonGtColon(nil_1, star(eps_1))) -> step(opColonPlusColon(atom(X), star(eps_1)), Y)
+434. opColonPlusColon(step_case1(eqT(X, Y)), opColonGtColon(nil_1, star(nil_1))) -> step(opColonPlusColon(atom(X), star(nil_1)), Y)
+435. opColonPlusColon(opColonGtColon(nil_1, star(eps_1)), step_case1(eqT(X, Y))) -> step(opColonPlusColon(star(eps_1), atom(X)), Y)
+436. opColonPlusColon(opColonGtColon(nil_1, star(nil_1)), step_case1(eqT(X, Y))) -> step(opColonPlusColon(star(nil_1), atom(X)), Y)
+437. rec(opColonGtColon(atom(c), X), cons(c, Y)) -> rec(opColonPlusColon(opColonGtColon(eps_1, X), nil_1), Y)
+438. rec(opColonGtColon(atom(c), X), cons(a, Y)) -> rec(opColonGtColon(nil_1, X), cons(?, Y))
+439. rec(opColonGtColon(atom(c), X), cons(b, Y)) -> rec(opColonGtColon(nil_1, X), cons(?, Y))
+440. rec(opColonGtColon(atom(a), X), cons(c, Y)) -> rec(opColonGtColon(nil_1, X), cons(?, Y))
+441. rec(opColonGtColon(atom(a), X), cons(a, Y)) -> rec(opColonPlusColon(opColonGtColon(eps_1, X), nil_1), Y)
+442. rec(opColonGtColon(atom(a), X), cons(b, Y)) -> rec(opColonGtColon(nil_1, X), cons(?, Y))
+443. rec(opColonGtColon(atom(b), X), cons(c, Y)) -> rec(opColonGtColon(nil_1, X), cons(?, Y))
+444. rec(opColonGtColon(atom(b), X), cons(a, Y)) -> rec(opColonGtColon(nil_1, X), cons(?, Y))
+445. rec(opColonGtColon(atom(b), X), cons(b, Y)) -> rec(opColonPlusColon(opColonGtColon(eps_1, X), nil_1), Y)
+446. step_case2(opColonPlusColon(step(star(star(eps_1)), ?), nil_1), X, Y) -> nil_1
+447. step_case2(opColonPlusColon(step(star(star(nil_1)), ?), nil_1), X, Y) -> nil_1
+448. rec(star(eps_1), cons(?, cons(X, cons(Y, nil)))) -> false
+449. rec(star(nil_1), cons(?, cons(X, cons(Y, nil)))) -> false
+450. eps(step(star(star(star(opColonGtColon(nil_1, X)))), Y)) -> false
+451. step(opColonPlusColon(star(eps_1), star(star(nil_1))), X) ~> step(opColonPlusColon(star(eps_1), star(star(nil_1))), ?)
+452. step(opColonPlusColon(star(star(nil_1)), star(eps_1)), X) ~> step(opColonPlusColon(star(star(nil_1)), star(eps_1)), ?)
+453. step(opColonPlusColon(star(nil_1), star(star(eps_1))), X) ~> step(opColonPlusColon(star(nil_1), star(star(eps_1))), ?)
+454. step(opColonPlusColon(star(star(eps_1)), star(nil_1)), X) ~> step(opColonPlusColon(star(star(eps_1)), star(nil_1)), ?)
+455. opColonPlusColon(opColonGtColon(nil_1, atom(X)), step_case1(eqT(X, Y))) -> step(opColonGtColon(eps_1, atom(X)), Y)
+456. step(opColonGtColon(eps_1, atom(c)), c) -> opColonPlusColon(opColonGtColon(nil_1, atom(c)), eps_1)
+457. step(opColonGtColon(eps_1, atom(c)), a) -> opColonPlusColon(opColonGtColon(nil_1, atom(c)), nil_1)
+458. step(opColonGtColon(eps_1, atom(c)), b) -> opColonPlusColon(opColonGtColon(nil_1, atom(c)), nil_1)
+459. step(opColonGtColon(eps_1, atom(a)), c) -> opColonPlusColon(opColonGtColon(nil_1, atom(a)), nil_1)
+460. step(opColonGtColon(eps_1, atom(a)), a) -> opColonPlusColon(opColonGtColon(nil_1, atom(a)), eps_1)
+461. step(opColonGtColon(eps_1, atom(a)), b) -> opColonPlusColon(opColonGtColon(nil_1, atom(a)), nil_1)
+462. step(opColonGtColon(eps_1, atom(b)), c) -> opColonPlusColon(opColonGtColon(nil_1, atom(b)), nil_1)
+463. step(opColonGtColon(eps_1, atom(b)), a) -> opColonPlusColon(opColonGtColon(nil_1, atom(b)), nil_1)
+464. step(opColonGtColon(eps_1, atom(b)), b) -> opColonPlusColon(opColonGtColon(nil_1, atom(b)), eps_1)
+465. step_case2(opColonPlusColon(opColonGtColon(nil_1, atom(c)), nil_1), X, Y) -> nil_1
+466. step_case2(opColonPlusColon(opColonGtColon(nil_1, atom(a)), nil_1), X, Y) -> nil_1
+467. step_case2(opColonPlusColon(opColonGtColon(nil_1, atom(b)), nil_1), X, Y) -> nil_1
+468. eps(step(opColonPlusColon(star(opColonGtColon(nil_1, X)), Y), Z)) -> eps(step(Y, Z))
+469. step_case2(step(star(opColonPlusColon(eps_1, X)), Y), Z, W) -> step_case2(step(star(X), Y), Z, W)
+470. step_case2(step(star(opColonPlusColon(nil_1, X)), Y), Z, W) -> step_case2(step(star(X), Y), Z, W)
+471. eps(step(star(star(star(star(star(eps_1))))), X)) -> false
+472. eps(step(star(star(star(star(star(nil_1))))), X)) -> false
+473. eps(step(star(star(opColonPlusColon(star(eps_1), star(eps_1)))), X)) -> false
+474. eps(step(star(star(opColonPlusColon(star(nil_1), star(nil_1)))), X)) -> false
+475. eps(step(star(opColonGtColon(star(eps_1), star(star(eps_1)))), X)) -> false
+476. eps(step(star(opColonGtColon(star(nil_1), star(star(nil_1)))), X)) -> false
+477. eps(step(star(star(opColonGtColon(atom(c), X))), a)) -> false
+478. eps(step(star(star(opColonGtColon(atom(c), X))), b)) -> false
+479. eps(step(star(star(opColonGtColon(atom(a), X))), c)) -> false
+480. eps(step(star(star(opColonGtColon(atom(a), X))), b)) -> false
+481. eps(step(star(star(opColonGtColon(atom(b), X))), c)) -> false
+482. eps(step(star(star(opColonGtColon(atom(b), X))), a)) -> false
+483. eps(step(star(opColonPlusColon(opColonPlusColon(atom(c), X), eps_1)), c)) -> true
+484. eps(step(star(opColonPlusColon(opColonPlusColon(atom(a), X), eps_1)), a)) -> true
+485. eps(step(star(opColonPlusColon(opColonPlusColon(atom(b), X), eps_1)), b)) -> true
+486. rec(star(opColonGtColon(nil_1, X)), cons(Y, Z)) ~> rec(star(opColonGtColon(nil_1, X)), cons(?, Z))
+487. eps(step(star(star(opColonGtColon(eps_1, X))), Y)) -> eps(step(star(star(X)), Y))
+488. eps(step(star(opColonPlusColon(X, star(eps_1))), Y)) -> eps(step(star(opColonPlusColon(X, eps_1)), Y))
+489. eps(step(star(opColonPlusColon(X, star(nil_1))), Y)) -> eps(step(star(opColonPlusColon(X, eps_1)), Y))
+490. eps(step(opColonPlusColon(star(star(star(eps_1))), X), Y)) -> eps(step(X, Y))
+491. eps(step(opColonGtColon(star(star(eps_1)), star(star(star(eps_1)))), X)) -> false
+492. eps(step(opColonPlusColon(star(star(star(nil_1))), X), Y)) -> eps(step(X, Y))
+493. eps(step(opColonGtColon(star(star(nil_1)), star(star(star(nil_1)))), X)) -> false
+494. eps(step(opColonPlusColon(opColonPlusColon(atom(c), X), Y), a)) -> eps(step(opColonPlusColon(X, Y), a))
+495. eps(step(opColonPlusColon(X, opColonPlusColon(atom(c), Y)), a)) -> eps(step(opColonPlusColon(X, Y), a))
+496. eps(step(opColonPlusColon(opColonPlusColon(atom(c), X), Y), b)) -> eps(step(opColonPlusColon(X, Y), b))
+497. eps(step(opColonPlusColon(X, opColonPlusColon(atom(c), Y)), b)) -> eps(step(opColonPlusColon(X, Y), b))
+498. eps(step(opColonPlusColon(opColonPlusColon(atom(a), X), Y), c)) -> eps(step(opColonPlusColon(X, Y), c))
+499. eps(step(opColonPlusColon(X, opColonPlusColon(atom(a), Y)), c)) -> eps(step(opColonPlusColon(X, Y), c))
+500. eps(step(opColonPlusColon(opColonPlusColon(atom(a), X), Y), b)) -> eps(step(opColonPlusColon(X, Y), b))
+501. eps(step(opColonPlusColon(X, opColonPlusColon(atom(a), Y)), b)) -> eps(step(opColonPlusColon(X, Y), b))
+502. eps(step(opColonPlusColon(opColonPlusColon(atom(b), X), Y), c)) -> eps(step(opColonPlusColon(X, Y), c))
+503. eps(step(opColonPlusColon(X, opColonPlusColon(atom(b), Y)), c)) -> eps(step(opColonPlusColon(X, Y), c))
+504. eps(step(opColonPlusColon(opColonPlusColon(atom(b), X), Y), a)) -> eps(step(opColonPlusColon(X, Y), a))
+505. eps(step(opColonPlusColon(X, opColonPlusColon(atom(b), Y)), a)) -> eps(step(opColonPlusColon(X, Y), a))
+506. eps(step(opColonPlusColon(opColonPlusColon(star(eps_1), star(eps_1)), X), Y)) -> eps(step(X, Y))
+507. eps(step(opColonPlusColon(opColonPlusColon(star(nil_1), star(nil_1)), X), Y)) -> eps(step(X, Y))
+508. opColonPlusColon(opColonGtColon(step(star(X), Y), Z), step(Z, Y)) -> step(opColonGtColon(star(X), Z), Y)
+509. opColonPlusColon(opColonGtColon(step(star(X), Y), eps_1), nil_1) -> step(opColonGtColon(star(X), eps_1), Y)
+510. opColonPlusColon(opColonGtColon(step(star(X), Y), nil_1), nil_1) -> step(opColonGtColon(star(X), nil_1), Y)
+511. step(opColonGtColon(star(star(eps_1)), eps_1), X) ~> step(opColonGtColon(star(star(eps_1)), eps_1), ?)
+512. step(opColonGtColon(star(star(nil_1)), eps_1), X) ~> step(opColonGtColon(star(star(nil_1)), eps_1), ?)
+513. step(opColonGtColon(star(star(eps_1)), nil_1), X) ~> step(opColonGtColon(star(star(eps_1)), nil_1), ?)
+514. step(opColonGtColon(star(star(nil_1)), nil_1), X) ~> step(opColonGtColon(star(star(nil_1)), nil_1), ?)
+515. opOr(eps(step(star(star(X)), Y)), false) -> eps(step(opColonGtColon(star(X), eps_1), Y))
+516. eps(step(opColonGtColon(star(eps_1), eps_1), X)) -> false
+517. eps(step(opColonGtColon(star(nil_1), eps_1), X)) -> false
+518. eps(step(opColonGtColon(star(star(eps_1)), eps_1), ?)) -> false
+519. eps(step(opColonGtColon(star(star(nil_1)), eps_1), ?)) -> false
+520. eps(step(opColonGtColon(star(atom(c)), eps_1), c)) -> true
+521. eps(step(opColonGtColon(star(atom(c)), eps_1), a)) -> false
+522. eps(step(opColonGtColon(star(atom(c)), eps_1), b)) -> false
+523. eps(step(opColonGtColon(star(atom(a)), eps_1), c)) -> false
+524. eps(step(opColonGtColon(star(atom(a)), eps_1), a)) -> true
+525. eps(step(opColonGtColon(star(atom(a)), eps_1), b)) -> false
+526. eps(step(opColonGtColon(star(atom(b)), eps_1), c)) -> false
+527. eps(step(opColonGtColon(star(atom(b)), eps_1), a)) -> false
+528. eps(step(opColonGtColon(star(atom(b)), eps_1), b)) -> true
+529. eps(step(star(opColonGtColon(star(eps_1), eps_1)), X)) -> false
+530. eps(step(star(opColonGtColon(star(nil_1), eps_1)), X)) -> false
+531. opColonPlusColon(opColonGtColon(opColonGtColon(nil_1, star(eps_1)), eps_1), nil_1) -> step(opColonGtColon(star(eps_1), eps_1), ?)
+532. step(opColonGtColon(star(eps_1), eps_1), X) ~> step(opColonGtColon(star(eps_1), eps_1), ?)
+533. step(star(opColonGtColon(star(eps_1), eps_1)), X) ~> step(star(opColonGtColon(star(eps_1), eps_1)), ?)
+534. opColonPlusColon(opColonGtColon(opColonGtColon(nil_1, star(nil_1)), eps_1), nil_1) -> step(opColonGtColon(star(nil_1), eps_1), ?)
+535. step(opColonGtColon(star(nil_1), eps_1), X) ~> step(opColonGtColon(star(nil_1), eps_1), ?)
+536. step(star(opColonGtColon(star(nil_1), eps_1)), X) ~> step(star(opColonGtColon(star(nil_1), eps_1)), ?)
+537. opColonPlusColon(opColonGtColon(opColonGtColon(nil_1, star(eps_1)), nil_1), nil_1) -> step(opColonGtColon(star(eps_1), nil_1), ?)
+538. step(opColonGtColon(star(eps_1), nil_1), X) ~> step(opColonGtColon(star(eps_1), nil_1), ?)
+539. eps(step(opColonGtColon(star(eps_1), nil_1), ?)) -> false
+540. step(star(opColonGtColon(star(eps_1), nil_1)), X) ~> step(star(opColonGtColon(star(eps_1), nil_1)), ?)
+541. eps(step(star(opColonGtColon(star(eps_1), nil_1)), ?)) -> false
+542. opColonPlusColon(opColonGtColon(opColonGtColon(nil_1, star(nil_1)), nil_1), nil_1) -> step(opColonGtColon(star(nil_1), nil_1), ?)
+543. step(opColonGtColon(star(nil_1), nil_1), X) ~> step(opColonGtColon(star(nil_1), nil_1), ?)
+544. eps(step(opColonGtColon(star(nil_1), nil_1), ?)) -> false
+545. step(star(opColonGtColon(star(nil_1), nil_1)), X) ~> step(star(opColonGtColon(star(nil_1), nil_1)), ?)
+546. eps(step(star(opColonGtColon(star(nil_1), nil_1)), ?)) -> false
+547. eps(step(opColonGtColon(star(opColonGtColon(nil_1, X)), eps_1), Y)) -> false
+548. eps(step(opColonGtColon(star(star(star(eps_1))), eps_1), X)) -> false
+549. eps(step(opColonGtColon(star(star(star(nil_1))), eps_1), X)) -> false
+550. eps(step(opColonPlusColon(X, opColonPlusColon(atom(c), Y)), c)) -> opOr(eps(step(X, c)), true)
+551. eps(step(opColonPlusColon(X, opColonPlusColon(atom(a), Y)), a)) -> opOr(eps(step(X, a)), true)
+552. eps(step(opColonPlusColon(X, opColonPlusColon(atom(b), Y)), b)) -> opOr(eps(step(X, b)), true)
+553. eps(step(opColonPlusColon(opColonGtColon(atom(c), X), Y), a)) -> eps(step(Y, a))
+554. eps(step(opColonPlusColon(opColonGtColon(atom(c), X), Y), b)) -> eps(step(Y, b))
+555. eps(step(opColonPlusColon(opColonGtColon(atom(a), X), Y), c)) -> eps(step(Y, c))
+556. eps(step(opColonPlusColon(opColonGtColon(atom(a), X), Y), b)) -> eps(step(Y, b))
+557. eps(step(opColonPlusColon(opColonGtColon(atom(b), X), Y), c)) -> eps(step(Y, c))
+558. eps(step(opColonPlusColon(opColonGtColon(atom(b), X), Y), a)) -> eps(step(Y, a))
+559. opColonPlusColon(opColonPlusColon(opColonGtColon(nil_1, X), nil_1), step(Y, Z)) -> step(opColonPlusColon(opColonGtColon(nil_1, X), Y), Z)
+560. opColonPlusColon(step(X, Y), opColonPlusColon(opColonGtColon(nil_1, Z), nil_1)) -> step(opColonPlusColon(X, opColonGtColon(nil_1, Z)), Y)
+561. eps(step(opColonPlusColon(star(opColonPlusColon(eps_1, X)), Y), Z)) -> eps(step(opColonPlusColon(star(X), Y), Z))
+562. eps(step(opColonPlusColon(X, star(opColonPlusColon(eps_1, Y))), Z)) -> eps(step(opColonPlusColon(X, star(Y)), Z))
+563. eps(step(opColonPlusColon(star(opColonPlusColon(nil_1, X)), Y), Z)) -> eps(step(opColonPlusColon(star(X), Y), Z))
+564. eps(step(opColonPlusColon(X, star(opColonPlusColon(nil_1, Y))), Z)) -> eps(step(opColonPlusColon(X, star(Y)), Z))
+565. eps(step(star(opColonPlusColon(opColonPlusColon(eps_1, X), Y)), Z)) -> eps(step(star(opColonPlusColon(X, Y)), Z))
+566. eps(step(star(opColonPlusColon(X, opColonPlusColon(eps_1, Y))), Z)) -> eps(step(star(opColonPlusColon(X, Y)), Z))
+567. eps(step(star(opColonPlusColon(opColonPlusColon(nil_1, X), Y)), Z)) -> eps(step(star(opColonPlusColon(X, Y)), Z))
+568. eps(step(star(opColonPlusColon(X, opColonPlusColon(nil_1, Y))), Z)) -> eps(step(star(opColonPlusColon(X, Y)), Z))
+569. eps(step(star(star(star(star(atom(c))))), c)) -> true
+570. eps(step(star(star(star(star(atom(c))))), a)) -> false
+571. eps(step(star(star(star(star(atom(c))))), b)) -> false
+572. eps(step(star(star(star(star(atom(a))))), c)) -> false
+573. eps(step(star(star(star(star(atom(a))))), a)) -> true
+574. eps(step(star(star(star(star(atom(a))))), b)) -> false
+575. eps(step(star(star(star(star(atom(b))))), c)) -> false
+576. eps(step(star(star(star(star(atom(b))))), a)) -> false
+577. eps(step(star(star(star(star(atom(b))))), b)) -> true
+578. eps(step(star(opColonPlusColon(opColonGtColon(nil_1, X), Y)), Z)) -> eps(step(star(Y), Z))
+579. eps(step(opColonGtColon(star(atom(c)), star(star(atom(c)))), c)) -> true
+580. eps(step(opColonGtColon(star(atom(a)), star(star(atom(a)))), a)) -> true
+581. eps(step(opColonGtColon(star(atom(b)), star(star(atom(b)))), b)) -> true
+582. eps(step(opColonGtColon(star(star(atom(c))), eps_1), c)) -> true
+583. eps(step(opColonGtColon(star(star(atom(c))), eps_1), a)) -> false
+584. eps(step(opColonGtColon(star(star(atom(c))), eps_1), b)) -> false
+585. eps(step(opColonGtColon(star(star(atom(a))), eps_1), c)) -> false
+586. eps(step(opColonGtColon(star(star(atom(a))), eps_1), a)) -> true
+587. eps(step(opColonGtColon(star(star(atom(a))), eps_1), b)) -> false
+588. eps(step(opColonGtColon(star(star(atom(b))), eps_1), c)) -> false
+589. eps(step(opColonGtColon(star(star(atom(b))), eps_1), a)) -> false
+590. eps(step(opColonGtColon(star(star(atom(b))), eps_1), b)) -> true
+591. rec(opColonGtColon(eps_1, star(eps_1)), cons(X, Y)) ~> rec(opColonGtColon(eps_1, star(eps_1)), cons(?, Y))
+592. rec(opColonGtColon(eps_1, star(nil_1)), cons(X, Y)) ~> rec(opColonGtColon(eps_1, star(nil_1)), cons(?, Y))
+593. rec(star(star(star(eps_1))), cons(X, Y)) ~> rec(star(star(star(eps_1))), cons(?, Y))
+594. rec(star(star(star(nil_1))), cons(X, Y)) ~> rec(star(star(star(nil_1))), cons(?, Y))
+595. rec(star(eps_1), cons(?, cons(X, Y))) ~> rec(star(eps_1), cons(?, cons(?, Y)))
+596. rec(star(nil_1), cons(?, cons(X, Y))) ~> rec(star(nil_1), cons(?, cons(?, Y)))
+597. rec(opColonPlusColon(star(eps_1), star(eps_1)), cons(X, Y)) -> rec(opColonGtColon(eps_1, star(eps_1)), cons(?, Y))
+598. rec(opColonPlusColon(star(nil_1), star(nil_1)), cons(X, Y)) -> rec(opColonGtColon(eps_1, star(nil_1)), cons(?, Y))
+599. step(opColonGtColon(eps_1, star(opColonGtColon(nil_1, X))), Y) ~> step(opColonGtColon(eps_1, star(opColonGtColon(nil_1, X))), ?)
+600. step(opColonGtColon(star(opColonGtColon(nil_1, X)), eps_1), Y) ~> step(opColonGtColon(star(opColonGtColon(nil_1, X)), eps_1), ?)
+601. step(opColonGtColon(star(opColonGtColon(nil_1, X)), nil_1), Y) ~> step(opColonGtColon(star(opColonGtColon(nil_1, X)), nil_1), ?)
+602. rec(X, cons(Y, cons(Z, cons(W, nil)))) -> eps(step(step(step(X, Y), Z), W))
+603. not(eps(step(step(step(X, a), b), b))) -> prop_find1(X)
+604. prop_find1(star(eps_1)) -> true
+605. prop_find1(star(nil_1)) -> true
+606. prop_find1(opColonGtColon(nil_1, X)) -> true
+607. prop_find1(opColonGtColon(eps_1, eps_1)) -> true
+608. prop_find1(opColonGtColon(eps_1, nil_1)) -> true
+609. prop_find1(star(atom(c))) -> true
+610. prop_find1(star(atom(a))) -> true
+611. prop_find1(star(atom(b))) -> true
+612. prop_find1(opColonPlusColon(eps_1, X)) -> prop_find1(X)
+613. prop_find1(opColonGtColon(atom(c), X)) -> true
+614. prop_find1(opColonGtColon(atom(b), X)) -> true
+615. prop_find1(opColonGtColon(eps_1, atom(c))) -> true
+616. prop_find1(opColonGtColon(eps_1, atom(a))) -> true
+617. prop_find1(opColonGtColon(eps_1, atom(b))) -> true
+618. prop_find1(opColonPlusColon(atom(a), X)) -> prop_find1(X)
+619. prop_find1(opColonPlusColon(opColonPlusColon(eps_1, eps_1), X)) -> prop_find1(X)
+620. prop_find1(opColonPlusColon(opColonPlusColon(eps_1, nil_1), X)) -> prop_find1(X)
+621. prop_find1(opColonPlusColon(opColonPlusColon(nil_1, eps_1), X)) -> prop_find1(X)
+622. prop_find1(opColonPlusColon(opColonPlusColon(nil_1, X), Y)) -> prop_find1(opColonPlusColon(opColonPlusColon(eps_1, X), Y))
+623. prop_find1(opColonPlusColon(X, opColonPlusColon(nil_1, Y))) -> prop_find1(opColonPlusColon(X, opColonPlusColon(eps_1, Y)))
+624. prop_find1(opColonPlusColon(opColonPlusColon(X, nil_1), Y)) -> prop_find1(opColonPlusColon(opColonPlusColon(X, eps_1), Y))
+625. prop_find1(opColonPlusColon(X, opColonPlusColon(Y, nil_1))) -> prop_find1(opColonPlusColon(X, opColonPlusColon(Y, eps_1)))
+626. prop_find1(opColonPlusColon(star(star(X)), star(star(X)))) -> prop_find1(opColonGtColon(star(X), star(star(X))))
+627. prop_find1(opColonPlusColon(star(opColonPlusColon(eps_1, X)), star(opColonPlusColon(eps_1, X)))) -> prop_find1(opColonGtColon(opColonPlusColon(eps_1, X), star(opColonPlusColon(eps_1, X))))
+628. step_case2(opColonGtColon(step_case1(eqT(X, Y)), eps_1), Z, W) -> step_case2(step(star(atom(X)), Y), Z, W)
+629. step_case2(step(opColonPlusColon(star(eps_1), X), Y), Z, W) -> step_case2(step(X, Y), Z, W)
+630. step_case2(opColonPlusColon(opColonGtColon(nil_1, star(eps_1)), nil_1), X, Y) -> nil_1
+631. step_case2(step(opColonPlusColon(star(nil_1), X), Y), Z, W) -> step_case2(step(X, Y), Z, W)
+632. step_case2(opColonPlusColon(opColonGtColon(nil_1, star(nil_1)), nil_1), X, Y) -> nil_1
+633. step_case2(opColonGtColon(opColonGtColon(nil_1, star(atom(c))), X), Y, Z) -> nil_1
+634. step_case2(opColonGtColon(opColonGtColon(nil_1, star(atom(a))), X), Y, Z) -> nil_1
+635. step_case2(opColonGtColon(opColonGtColon(nil_1, star(atom(b))), X), Y, Z) -> nil_1
+636. step_case2(step(star(opColonPlusColon(star(eps_1), eps_1)), X), Y, Z) -> nil_1
+637. step_case2(step(star(opColonPlusColon(star(nil_1), eps_1)), X), Y, Z) -> nil_1
+638. step_case2(opColonGtColon(opColonPlusColon(opColonGtColon(nil_1, X), nil_1), eps_1), Y, Z) -> nil_1
+639. rec(star(star(atom(c))), cons(b, X)) -> rec(star(star(atom(c))), cons(a, X))
+640. rec(star(star(atom(a))), cons(b, X)) -> rec(star(star(atom(a))), cons(c, X))
+641. rec(star(star(atom(b))), cons(a, X)) -> rec(star(star(atom(b))), cons(c, X))
+642. step_case2(step(opColonGtColon(star(eps_1), eps_1), ?), X, Y) -> nil_1
+643. step_case2(step(opColonGtColon(star(nil_1), eps_1), ?), X, Y) -> nil_1
+644. eps(step(opColonPlusColon(star(star(atom(c))), X), a)) -> eps(step(X, a))
+645. eps(step(opColonGtColon(star(atom(c)), star(star(atom(c)))), a)) -> false
+646. eps(step(opColonPlusColon(star(star(atom(c))), X), b)) -> eps(step(X, b))
+647. eps(step(opColonGtColon(star(atom(c)), star(star(atom(c)))), b)) -> false
+648. eps(step(opColonPlusColon(star(star(atom(a))), X), c)) -> eps(step(X, c))
+649. eps(step(opColonGtColon(star(atom(a)), star(star(atom(a)))), c)) -> false
+650. eps(step(opColonPlusColon(star(star(atom(a))), X), b)) -> eps(step(X, b))
+651. eps(step(opColonGtColon(star(atom(a)), star(star(atom(a)))), b)) -> false
+652. eps(step(opColonPlusColon(star(star(atom(b))), X), c)) -> eps(step(X, c))
+653. eps(step(opColonGtColon(star(atom(b)), star(star(atom(b)))), c)) -> false
+654. eps(step(opColonPlusColon(star(star(atom(b))), X), a)) -> eps(step(X, a))
+655. eps(step(opColonGtColon(star(atom(b)), star(star(atom(b)))), a)) -> false
+656. opColonPlusColon(opColonGtColon(opColonPlusColon(opColonGtColon(nil_1, X), nil_1), Y), nil_1) -> step(opColonGtColon(opColonGtColon(nil_1, X), Y), ?)
+657. step(opColonGtColon(opColonGtColon(nil_1, X), Y), Z) ~> step(opColonGtColon(opColonGtColon(nil_1, X), Y), ?)
+658. eps(step(opColonGtColon(opColonGtColon(nil_1, X), Y), ?)) -> false
+659. step(step(star(star(eps_1)), ?), X) ~> step(step(star(star(eps_1)), ?), ?)
+660. step(step(star(star(nil_1)), ?), X) ~> step(step(star(star(nil_1)), ?), ?)
+661. eps(step(step(star(star(eps_1)), ?), ?)) -> false
+662. eps(step(step(star(star(nil_1)), ?), ?)) -> false
+663. eps(step(star(opColonGtColon(opColonGtColon(nil_1, X), Y)), ?)) -> false
+664. step(star(opColonGtColon(opColonGtColon(nil_1, X), Y)), Z) ~> step(star(opColonGtColon(opColonGtColon(nil_1, X), Y)), ?)
+665. eps(step(step(star(star(atom(c))), a), ?)) -> false
+666. eps(step(step(star(star(atom(a))), c), ?)) -> false
+667. eps(step(step(star(star(atom(b))), c), ?)) -> false
+668. opColonPlusColon(step(star(star(eps_1)), ?), step(X, Y)) -> step(opColonPlusColon(star(star(eps_1)), X), Y)
+669. opColonPlusColon(step(X, Y), step(star(star(eps_1)), ?)) -> step(opColonPlusColon(X, star(star(eps_1))), Y)
+670. opColonPlusColon(step(star(star(nil_1)), ?), step(X, Y)) -> step(opColonPlusColon(star(star(nil_1)), X), Y)
+671. opColonPlusColon(step(X, Y), step(star(star(nil_1)), ?)) -> step(opColonPlusColon(X, star(star(nil_1))), Y)
+672. step_case2(opColonPlusColon(step(star(star(eps_1)), ?), eps_1), X, Y) -> step(X, Y)
+673. step_case2(opColonPlusColon(step(star(star(nil_1)), ?), eps_1), X, Y) -> step(X, Y)
+674. eps(step(star(opColonPlusColon(star(star(eps_1)), X)), Y)) -> eps(step(star(X), Y))
+675. eps(step(star(opColonPlusColon(star(star(nil_1)), X)), Y)) -> eps(step(star(X), Y))
+676. step_case2(opColonPlusColon(opColonGtColon(nil_1, atom(c)), eps_1), X, Y) -> step(X, Y)
+677. step_case2(opColonPlusColon(opColonGtColon(nil_1, atom(a)), eps_1), X, Y) -> step(X, Y)
+678. step_case2(opColonPlusColon(opColonGtColon(nil_1, atom(b)), eps_1), X, Y) -> step(X, Y)
+679. step_case2(opColonPlusColon(opColonGtColon(nil_1, star(eps_1)), eps_1), X, Y) -> step(X, Y)
+680. step_case2(opColonPlusColon(opColonGtColon(nil_1, star(nil_1)), eps_1), X, Y) -> step(X, Y)
+681. step_case2(opColonPlusColon(step(star(star(eps_1)), ?), X), Y, Z) -> step_case2(X, Y, Z)
+682. step_case2(opColonPlusColon(step(star(star(nil_1)), ?), X), Y, Z) -> step_case2(X, Y, Z)
+683. step_case2(opColonPlusColon(opColonGtColon(nil_1, star(atom(c))), nil_1), X, Y) -> nil_1
+684. step_case2(opColonPlusColon(opColonGtColon(nil_1, star(atom(a))), nil_1), X, Y) -> nil_1
+685. step_case2(opColonPlusColon(opColonGtColon(nil_1, star(atom(b))), nil_1), X, Y) -> nil_1
+686. step_case2(opColonGtColon(opColonGtColon(eps_1, star(atom(c))), nil_1), X, Y) -> nil_1
+687. step_case2(opColonGtColon(opColonGtColon(eps_1, star(atom(a))), nil_1), X, Y) -> nil_1
+688. step_case2(opColonGtColon(opColonGtColon(eps_1, star(atom(b))), nil_1), X, Y) -> nil_1
+689. eps(step(opColonPlusColon(opColonPlusColon(star(eps_1), X), Y), Z)) -> eps(step(opColonPlusColon(X, Y), Z))
+690. eps(step(opColonPlusColon(X, opColonPlusColon(star(eps_1), Y)), Z)) -> eps(step(opColonPlusColon(X, Y), Z))
+691. eps(step(opColonPlusColon(opColonPlusColon(star(nil_1), X), Y), Z)) -> eps(step(opColonPlusColon(X, Y), Z))
+692. eps(step(opColonPlusColon(X, opColonPlusColon(star(nil_1), Y)), Z)) -> eps(step(opColonPlusColon(X, Y), Z))
+693. eps(step(step(opColonPlusColon(star(eps_1), X), Y), Z)) -> eps(step(step(X, Y), Z))
+694. eps(step(step(opColonPlusColon(star(nil_1), X), Y), Z)) -> eps(step(step(X, Y), Z))
+695. step_case2(step(opColonPlusColon(star(star(eps_1)), star(eps_1)), ?), X, Y) -> nil_1
+696. step_case2(step(opColonGtColon(star(eps_1), star(star(eps_1))), ?), X, Y) -> nil_1
+697. step_case2(step(opColonPlusColon(star(star(nil_1)), star(nil_1)), ?), X, Y) -> nil_1
+698. step_case2(step(opColonGtColon(star(nil_1), star(star(nil_1))), ?), X, Y) -> nil_1
+699. step(opColonGtColon(eps_1, opColonGtColon(eps_1, star(eps_1))), X) ~> step(opColonGtColon(eps_1, opColonGtColon(eps_1, star(eps_1))), ?)
+700. step(opColonGtColon(eps_1, opColonGtColon(eps_1, star(nil_1))), X) ~> step(opColonGtColon(eps_1, opColonGtColon(eps_1, star(nil_1))), ?)
+701. step(opColonGtColon(eps_1, star(star(star(eps_1)))), X) ~> step(opColonGtColon(eps_1, star(star(star(eps_1)))), ?)
+702. step(opColonGtColon(eps_1, star(star(star(nil_1)))), X) ~> step(opColonGtColon(eps_1, star(star(star(nil_1)))), ?)
+703. step(opColonPlusColon(star(eps_1), opColonGtColon(eps_1, star(eps_1))), X) ~> step(opColonPlusColon(star(eps_1), opColonGtColon(eps_1, star(eps_1))), ?)
+704. step(opColonPlusColon(star(eps_1), star(star(star(eps_1)))), X) ~> step(opColonPlusColon(star(eps_1), star(star(star(eps_1)))), ?)
+705. step(opColonPlusColon(star(eps_1), opColonPlusColon(star(eps_1), star(eps_1))), X) -> step(opColonPlusColon(star(eps_1), opColonGtColon(eps_1, star(eps_1))), ?)
+706. step(opColonPlusColon(opColonGtColon(eps_1, star(eps_1)), star(eps_1)), X) ~> step(opColonPlusColon(opColonGtColon(eps_1, star(eps_1)), star(eps_1)), ?)
+707. step(opColonPlusColon(star(star(star(eps_1))), star(eps_1)), X) ~> step(opColonPlusColon(star(star(star(eps_1))), star(eps_1)), ?)
+708. step(opColonPlusColon(opColonPlusColon(star(eps_1), star(eps_1)), star(eps_1)), X) -> step(opColonPlusColon(opColonGtColon(eps_1, star(eps_1)), star(eps_1)), ?)
+709. step(opColonPlusColon(star(nil_1), opColonGtColon(eps_1, star(nil_1))), X) ~> step(opColonPlusColon(star(nil_1), opColonGtColon(eps_1, star(nil_1))), ?)
+710. step(opColonPlusColon(star(nil_1), star(star(star(nil_1)))), X) ~> step(opColonPlusColon(star(nil_1), star(star(star(nil_1)))), ?)
+711. step(opColonPlusColon(star(nil_1), opColonPlusColon(star(nil_1), star(nil_1))), X) -> step(opColonPlusColon(star(nil_1), opColonGtColon(eps_1, star(nil_1))), ?)
+712. step(opColonPlusColon(opColonGtColon(eps_1, star(nil_1)), star(nil_1)), X) ~> step(opColonPlusColon(opColonGtColon(eps_1, star(nil_1)), star(nil_1)), ?)
+713. step(opColonPlusColon(star(star(star(nil_1))), star(nil_1)), X) ~> step(opColonPlusColon(star(star(star(nil_1))), star(nil_1)), ?)
+714. step(opColonPlusColon(opColonPlusColon(star(nil_1), star(nil_1)), star(nil_1)), X) -> step(opColonPlusColon(opColonGtColon(eps_1, star(nil_1)), star(nil_1)), ?)
+715. step(star(opColonGtColon(eps_1, star(star(eps_1)))), X) ~> step(star(opColonGtColon(eps_1, star(star(eps_1)))), ?)
+716. step(star(opColonGtColon(eps_1, star(star(nil_1)))), X) ~> step(star(opColonGtColon(eps_1, star(star(nil_1)))), ?)
+717. step(star(opColonPlusColon(star(eps_1), star(star(eps_1)))), X) ~> step(star(opColonPlusColon(star(eps_1), star(star(eps_1)))), ?)
+718. step(star(opColonPlusColon(star(star(eps_1)), star(eps_1))), X) ~> step(star(opColonPlusColon(star(star(eps_1)), star(eps_1))), ?)
+719. step(star(opColonPlusColon(star(nil_1), star(star(nil_1)))), X) ~> step(star(opColonPlusColon(star(nil_1), star(star(nil_1)))), ?)
+720. step(star(opColonPlusColon(star(star(nil_1)), star(nil_1))), X) ~> step(star(opColonPlusColon(star(star(nil_1)), star(nil_1))), ?)
+721. eps(step(opColonPlusColon(star(opColonPlusColon(atom(c), X)), Y), c)) -> true
+722. eps(step(opColonPlusColon(star(opColonPlusColon(atom(a), X)), Y), a)) -> true
+723. eps(step(opColonPlusColon(star(opColonPlusColon(atom(b), X)), Y), b)) -> true
+724. eps(step(opColonPlusColon(opColonPlusColon(star(atom(c)), X), Y), c)) -> true
+725. eps(step(opColonPlusColon(opColonPlusColon(star(atom(a)), X), Y), a)) -> true
+726. eps(step(opColonPlusColon(opColonPlusColon(star(atom(b)), X), Y), b)) -> true
+727. step(opColonGtColon(star(star(eps_1)), star(star(star(eps_1)))), X) ~> step(opColonGtColon(star(star(eps_1)), star(star(star(eps_1)))), ?)
+728. step(opColonGtColon(star(star(nil_1)), star(star(star(nil_1)))), X) ~> step(opColonGtColon(star(star(nil_1)), star(star(star(nil_1)))), ?)
+729. step(star(opColonGtColon(star(eps_1), star(star(eps_1)))), X) ~> step(star(opColonGtColon(star(eps_1), star(star(eps_1)))), ?)
+730. step(star(opColonGtColon(star(nil_1), star(star(nil_1)))), X) ~> step(star(opColonGtColon(star(nil_1), star(star(nil_1)))), ?)
+731. eps(step(star(opColonPlusColon(star(opColonGtColon(nil_1, X)), eps_1)), Y)) -> false
+732. eps(step(star(opColonPlusColon(opColonPlusColon(atom(c), X), Y)), c)) -> true
+733. eps(step(star(opColonPlusColon(opColonPlusColon(atom(a), X), Y)), a)) -> true
+734. eps(step(star(opColonPlusColon(opColonPlusColon(atom(b), X), Y)), b)) -> true
+735. eps(step(star(star(opColonPlusColon(opColonGtColon(nil_1, X), eps_1))), Y)) -> false
+736. step(opColonGtColon(star(star(star(eps_1))), eps_1), X) ~> step(opColonGtColon(star(star(star(eps_1))), eps_1), ?)
+737. step(opColonGtColon(star(star(star(nil_1))), eps_1), X) ~> step(opColonGtColon(star(star(star(nil_1))), eps_1), ?)
+738. step(opColonGtColon(star(star(star(eps_1))), nil_1), X) ~> step(opColonGtColon(star(star(star(eps_1))), nil_1), ?)
+739. step(opColonGtColon(star(star(star(nil_1))), nil_1), X) ~> step(opColonGtColon(star(star(star(nil_1))), nil_1), ?)
+740. step_case2(step(opColonGtColon(star(eps_1), nil_1), ?), X, Y) -> nil_1
+741. step_case2(step(opColonGtColon(star(nil_1), nil_1), ?), X, Y) -> nil_1
+742. step(step(star(star(atom(c))), a), X) ~> step(step(star(star(atom(c))), a), ?)
+743. step(step(star(star(atom(a))), c), X) ~> step(step(star(star(atom(a))), c), ?)
+744. step(step(star(star(atom(b))), c), X) ~> step(step(star(star(atom(b))), c), ?)
+745. step(opColonPlusColon(star(star(eps_1)), star(star(star(eps_1)))), X) ~> step(opColonPlusColon(star(star(eps_1)), star(star(star(eps_1)))), ?)
+746. step(opColonPlusColon(star(star(star(eps_1))), star(star(eps_1))), X) ~> step(opColonPlusColon(star(star(star(eps_1))), star(star(eps_1))), ?)
+747. step(opColonPlusColon(star(star(nil_1)), star(star(star(nil_1)))), X) ~> step(opColonPlusColon(star(star(nil_1)), star(star(star(nil_1)))), ?)
+748. step(opColonPlusColon(star(star(star(nil_1))), star(star(nil_1))), X) ~> step(opColonPlusColon(star(star(star(nil_1))), star(star(nil_1))), ?)
+749. opColonGtColon(opColonPlusColon(nil_1, step(X, Y)), star(opColonPlusColon(eps_1, X))) -> step(star(opColonPlusColon(eps_1, X)), Y)
+750. opColonGtColon(opColonPlusColon(nil_1, nil_1), star(opColonPlusColon(eps_1, eps_1))) -> step(star(opColonPlusColon(eps_1, eps_1)), ?)
+751. step(star(opColonPlusColon(eps_1, eps_1)), X) ~> step(star(opColonPlusColon(eps_1, eps_1)), ?)
+752. step_case2(opColonGtColon(opColonPlusColon(nil_1, nil_1), eps_1), X, Y) -> nil_1
+753. step(star(star(opColonPlusColon(eps_1, eps_1))), X) ~> step(star(star(opColonPlusColon(eps_1, eps_1))), ?)
+754. opColonGtColon(opColonPlusColon(nil_1, nil_1), star(opColonPlusColon(eps_1, nil_1))) -> step(star(opColonPlusColon(eps_1, nil_1)), ?)
+755. step(star(opColonPlusColon(eps_1, nil_1)), X) ~> step(star(opColonPlusColon(eps_1, nil_1)), ?)
+756. step(star(star(opColonPlusColon(eps_1, nil_1))), X) ~> step(star(star(opColonPlusColon(eps_1, nil_1))), ?)
+757. step(star(opColonPlusColon(eps_1, star(star(eps_1)))), X) ~> step(star(opColonPlusColon(eps_1, star(star(eps_1)))), ?)
+758. step(star(opColonPlusColon(eps_1, star(star(nil_1)))), X) ~> step(star(opColonPlusColon(eps_1, star(star(nil_1)))), ?)
+759. rec(star(opColonPlusColon(eps_1, eps_1)), cons(X, Y)) ~> rec(star(opColonPlusColon(eps_1, eps_1)), cons(?, Y))
+760. rec(star(opColonPlusColon(eps_1, nil_1)), cons(X, Y)) ~> rec(star(opColonPlusColon(eps_1, nil_1)), cons(?, Y))
+761. step(opColonGtColon(eps_1, star(opColonPlusColon(eps_1, eps_1))), X) ~> step(opColonGtColon(eps_1, star(opColonPlusColon(eps_1, eps_1))), ?)
+762. step(opColonGtColon(opColonPlusColon(eps_1, eps_1), star(opColonPlusColon(eps_1, eps_1))), X) ~> step(opColonGtColon(opColonPlusColon(eps_1, eps_1), star(opColonPlusColon(eps_1, eps_1))), ?)
+763. step(opColonGtColon(star(opColonPlusColon(eps_1, eps_1)), eps_1), X) ~> step(opColonGtColon(star(opColonPlusColon(eps_1, eps_1)), eps_1), ?)
+764. step(opColonGtColon(star(opColonPlusColon(eps_1, eps_1)), nil_1), X) ~> step(opColonGtColon(star(opColonPlusColon(eps_1, eps_1)), nil_1), ?)
+765. step(opColonGtColon(eps_1, star(opColonPlusColon(eps_1, nil_1))), X) ~> step(opColonGtColon(eps_1, star(opColonPlusColon(eps_1, nil_1))), ?)
+766. step(opColonGtColon(opColonPlusColon(eps_1, nil_1), star(opColonPlusColon(eps_1, nil_1))), X) ~> step(opColonGtColon(opColonPlusColon(eps_1, nil_1), star(opColonPlusColon(eps_1, nil_1))), ?)
+767. step(opColonGtColon(star(opColonPlusColon(eps_1, nil_1)), eps_1), X) ~> step(opColonGtColon(star(opColonPlusColon(eps_1, nil_1)), eps_1), ?)
+768. step(opColonGtColon(star(opColonPlusColon(eps_1, nil_1)), nil_1), X) ~> step(opColonGtColon(star(opColonPlusColon(eps_1, nil_1)), nil_1), ?)
+769. opColonGtColon(opColonPlusColon(step(X, Y), nil_1), star(opColonPlusColon(X, eps_1))) -> step(star(opColonPlusColon(X, eps_1)), Y)
+770. opColonGtColon(opColonPlusColon(nil_1, nil_1), star(opColonPlusColon(nil_1, eps_1))) -> step(star(opColonPlusColon(nil_1, eps_1)), ?)
+771. step(star(opColonPlusColon(nil_1, eps_1)), X) ~> step(star(opColonPlusColon(nil_1, eps_1)), ?)
+772. step(star(star(opColonPlusColon(nil_1, eps_1))), X) ~> step(star(star(opColonPlusColon(nil_1, eps_1))), ?)
+773. step(star(opColonPlusColon(star(star(eps_1)), eps_1)), X) ~> step(star(opColonPlusColon(star(star(eps_1)), eps_1)), ?)
+774. step(star(opColonPlusColon(star(star(nil_1)), eps_1)), X) ~> step(star(opColonPlusColon(star(star(nil_1)), eps_1)), ?)
+775. rec(star(opColonPlusColon(nil_1, eps_1)), cons(X, Y)) ~> rec(star(opColonPlusColon(nil_1, eps_1)), cons(?, Y))
+776. step(opColonGtColon(eps_1, star(opColonPlusColon(nil_1, eps_1))), X) ~> step(opColonGtColon(eps_1, star(opColonPlusColon(nil_1, eps_1))), ?)
+777. step(opColonPlusColon(star(opColonPlusColon(nil_1, eps_1)), star(opColonPlusColon(nil_1, eps_1))), ?) -> step(opColonGtColon(opColonPlusColon(nil_1, eps_1), star(opColonPlusColon(nil_1, eps_1))), ?)
+778. step(opColonGtColon(opColonPlusColon(nil_1, eps_1), star(opColonPlusColon(nil_1, eps_1))), X) ~> step(opColonGtColon(opColonPlusColon(nil_1, eps_1), star(opColonPlusColon(nil_1, eps_1))), ?)
+779. eps(step(opColonGtColon(opColonPlusColon(nil_1, eps_1), star(opColonPlusColon(nil_1, eps_1))), ?)) -> false
+780. step(opColonGtColon(star(opColonPlusColon(nil_1, eps_1)), eps_1), X) ~> step(opColonGtColon(star(opColonPlusColon(nil_1, eps_1)), eps_1), ?)
+781. step(opColonGtColon(star(opColonPlusColon(nil_1, eps_1)), nil_1), X) ~> step(opColonGtColon(star(opColonPlusColon(nil_1, eps_1)), nil_1), ?)
+782. opColonGtColon(opColonPlusColon(nil_1, step(X, Y)), star(opColonPlusColon(nil_1, X))) -> step(star(opColonPlusColon(nil_1, X)), Y)
+783. opColonGtColon(opColonPlusColon(nil_1, nil_1), star(opColonPlusColon(nil_1, nil_1))) -> step(star(opColonPlusColon(nil_1, nil_1)), ?)
+784. step(star(opColonPlusColon(nil_1, nil_1)), X) ~> step(star(opColonPlusColon(nil_1, nil_1)), ?)
+785. step(star(star(opColonPlusColon(nil_1, nil_1))), X) ~> step(star(star(opColonPlusColon(nil_1, nil_1))), ?)
+786. step(star(opColonPlusColon(nil_1, star(star(eps_1)))), X) ~> step(star(opColonPlusColon(nil_1, star(star(eps_1)))), ?)
+787. step(star(opColonPlusColon(nil_1, star(star(nil_1)))), X) ~> step(star(opColonPlusColon(nil_1, star(star(nil_1)))), ?)
+788. rec(star(opColonPlusColon(nil_1, nil_1)), cons(X, Y)) ~> rec(star(opColonPlusColon(nil_1, nil_1)), cons(?, Y))
+789. step(opColonGtColon(eps_1, star(opColonPlusColon(nil_1, nil_1))), X) ~> step(opColonGtColon(eps_1, star(opColonPlusColon(nil_1, nil_1))), ?)
+790. step(step(star(opColonPlusColon(nil_1, nil_1)), ?), X) -> opColonPlusColon(step(star(opColonPlusColon(nil_1, nil_1)), ?), nil_1)
+791. prop_find1(step(star(opColonPlusColon(nil_1, nil_1)), ?)) -> true
+792. step(opColonGtColon(star(opColonPlusColon(nil_1, nil_1)), eps_1), X) ~> step(opColonGtColon(star(opColonPlusColon(nil_1, nil_1)), eps_1), ?)
+793. step(opColonGtColon(star(opColonPlusColon(nil_1, nil_1)), nil_1), X) ~> step(opColonGtColon(star(opColonPlusColon(nil_1, nil_1)), nil_1), ?)
+794. opColonGtColon(opColonPlusColon(step(X, Y), nil_1), star(opColonPlusColon(X, nil_1))) -> step(star(opColonPlusColon(X, nil_1)), Y)
+795. step(star(opColonPlusColon(star(star(eps_1)), nil_1)), X) ~> step(star(opColonPlusColon(star(star(eps_1)), nil_1)), ?)
+796. step(star(opColonPlusColon(star(star(nil_1)), nil_1)), X) ~> step(star(opColonPlusColon(star(star(nil_1)), nil_1)), ?)
+797. step(star(opColonGtColon(eps_1, star(atom(c)))), b) -> step(star(opColonGtColon(eps_1, star(atom(c)))), a)
+798. step(star(opColonGtColon(eps_1, star(atom(a)))), b) -> step(star(opColonGtColon(eps_1, star(atom(a)))), c)
+799. step(star(opColonGtColon(eps_1, star(atom(b)))), a) -> step(star(opColonGtColon(eps_1, star(atom(b)))), c)
+800. eps(step(opColonPlusColon(X, star(opColonGtColon(nil_1, Y))), Z)) -> opOr(eps(step(X, Z)), false)
+801. step(opColonGtColon(eps_1, star(star(atom(c)))), b) -> step(opColonGtColon(eps_1, star(star(atom(c)))), a)
+802. step(opColonGtColon(star(atom(c)), star(star(atom(c)))), b) -> step(opColonGtColon(star(atom(c)), star(star(atom(c)))), a)
+803. step(opColonGtColon(eps_1, star(star(atom(a)))), b) -> step(opColonGtColon(eps_1, star(star(atom(a)))), c)
+804. step(opColonGtColon(star(atom(a)), star(star(atom(a)))), b) -> step(opColonGtColon(star(atom(a)), star(star(atom(a)))), c)
+805. step(opColonGtColon(eps_1, star(star(atom(b)))), a) -> step(opColonGtColon(eps_1, star(star(atom(b)))), c)
+806. step(opColonGtColon(star(atom(b)), star(star(atom(b)))), a) -> step(opColonGtColon(star(atom(b)), star(star(atom(b)))), c)
+807. step(opColonGtColon(star(star(atom(c))), eps_1), b) -> step(opColonGtColon(star(star(atom(c))), eps_1), a)
+808. step(opColonGtColon(star(star(atom(a))), eps_1), b) -> step(opColonGtColon(star(star(atom(a))), eps_1), c)
+809. step(opColonGtColon(star(star(atom(b))), eps_1), a) -> step(opColonGtColon(star(star(atom(b))), eps_1), c)
+810. step(opColonGtColon(star(star(atom(c))), nil_1), b) -> step(opColonGtColon(star(star(atom(c))), nil_1), a)
+811. step(opColonGtColon(star(star(atom(a))), nil_1), b) -> step(opColonGtColon(star(star(atom(a))), nil_1), c)
+812. step(opColonGtColon(star(star(atom(b))), nil_1), a) -> step(opColonGtColon(star(star(atom(b))), nil_1), c)
+813. opColonPlusColon(opColonGtColon(nil_1, opColonGtColon(nil_1, X)), opColonPlusColon(opColonGtColon(nil_1, X), nil_1)) -> step(opColonGtColon(eps_1, opColonGtColon(nil_1, X)), ?)
+814. step(opColonGtColon(eps_1, opColonGtColon(nil_1, X)), Y) ~> step(opColonGtColon(eps_1, opColonGtColon(nil_1, X)), ?)
+815. step(star(opColonGtColon(eps_1, opColonGtColon(nil_1, X))), Y) ~> step(star(opColonGtColon(eps_1, opColonGtColon(nil_1, X))), ?)
+816. rec(opColonPlusColon(eps_1, step(X, Y)), cons(Z, W)) -> rec(opColonPlusColon(eps_1, X), cons(Y, cons(Z, W)))
+817. rec(opColonPlusColon(step(X, Y), eps_1), cons(Z, W)) -> rec(opColonPlusColon(X, eps_1), cons(Y, cons(Z, W)))
+818. step_case2(step(star(opColonPlusColon(X, nil_1)), Y), Z, W) -> step_case2(step(star(opColonPlusColon(X, eps_1)), Y), Z, W)
+819. rec(opColonPlusColon(opColonPlusColon(nil_1, X), Y), cons(Z, W)) -> rec(opColonPlusColon(opColonPlusColon(eps_1, X), Y), cons(Z, W))
+820. step(opColonPlusColon(opColonPlusColon(opColonPlusColon(nil_1, X), Y), Z), W) -> step(opColonPlusColon(opColonPlusColon(opColonPlusColon(eps_1, X), Y), Z), W)
+821. prop_find1(opColonPlusColon(opColonPlusColon(opColonPlusColon(nil_1, X), Y), Z)) -> prop_find1(opColonPlusColon(opColonPlusColon(opColonPlusColon(eps_1, X), Y), Z))
+822. step(opColonPlusColon(X, opColonPlusColon(opColonPlusColon(nil_1, Y), Z)), W) -> step(opColonPlusColon(X, opColonPlusColon(opColonPlusColon(eps_1, Y), Z)), W)
+823. prop_find1(opColonPlusColon(X, opColonPlusColon(opColonPlusColon(nil_1, Y), Z))) -> prop_find1(opColonPlusColon(X, opColonPlusColon(opColonPlusColon(eps_1, Y), Z)))
+824. rec(opColonPlusColon(X, opColonPlusColon(nil_1, Y)), cons(Z, W)) -> rec(opColonPlusColon(X, opColonPlusColon(eps_1, Y)), cons(Z, W))
+825. step(opColonPlusColon(opColonPlusColon(X, opColonPlusColon(nil_1, Y)), Z), W) -> step(opColonPlusColon(opColonPlusColon(X, opColonPlusColon(eps_1, Y)), Z), W)
+826. prop_find1(opColonPlusColon(opColonPlusColon(X, opColonPlusColon(nil_1, Y)), Z)) -> prop_find1(opColonPlusColon(opColonPlusColon(X, opColonPlusColon(eps_1, Y)), Z))
+827. step(opColonPlusColon(X, opColonPlusColon(Y, opColonPlusColon(nil_1, Z))), W) -> step(opColonPlusColon(X, opColonPlusColon(Y, opColonPlusColon(eps_1, Z))), W)
+828. prop_find1(opColonPlusColon(X, opColonPlusColon(Y, opColonPlusColon(nil_1, Z)))) -> prop_find1(opColonPlusColon(X, opColonPlusColon(Y, opColonPlusColon(eps_1, Z))))
+829. rec(opColonPlusColon(opColonPlusColon(X, nil_1), Y), cons(Z, W)) -> rec(opColonPlusColon(opColonPlusColon(X, eps_1), Y), cons(Z, W))
+830. step(opColonPlusColon(opColonPlusColon(opColonPlusColon(X, nil_1), Y), Z), W) -> step(opColonPlusColon(opColonPlusColon(opColonPlusColon(X, eps_1), Y), Z), W)
+831. prop_find1(opColonPlusColon(opColonPlusColon(opColonPlusColon(X, nil_1), Y), Z)) -> prop_find1(opColonPlusColon(opColonPlusColon(opColonPlusColon(X, eps_1), Y), Z))
+832. step(opColonPlusColon(X, opColonPlusColon(opColonPlusColon(Y, nil_1), Z)), W) -> step(opColonPlusColon(X, opColonPlusColon(opColonPlusColon(Y, eps_1), Z)), W)
+833. prop_find1(opColonPlusColon(X, opColonPlusColon(opColonPlusColon(Y, nil_1), Z))) -> prop_find1(opColonPlusColon(X, opColonPlusColon(opColonPlusColon(Y, eps_1), Z)))
+834. rec(opColonPlusColon(X, opColonPlusColon(Y, nil_1)), cons(Z, W)) -> rec(opColonPlusColon(X, opColonPlusColon(Y, eps_1)), cons(Z, W))
+835. step(opColonPlusColon(opColonPlusColon(X, opColonPlusColon(Y, nil_1)), Z), W) -> step(opColonPlusColon(opColonPlusColon(X, opColonPlusColon(Y, eps_1)), Z), W)
+836. prop_find1(opColonPlusColon(opColonPlusColon(X, opColonPlusColon(Y, nil_1)), Z)) -> prop_find1(opColonPlusColon(opColonPlusColon(X, opColonPlusColon(Y, eps_1)), Z))
+837. step(opColonPlusColon(X, opColonPlusColon(Y, opColonPlusColon(Z, nil_1))), W) -> step(opColonPlusColon(X, opColonPlusColon(Y, opColonPlusColon(Z, eps_1))), W)
+838. prop_find1(opColonPlusColon(X, opColonPlusColon(Y, opColonPlusColon(Z, nil_1)))) -> prop_find1(opColonPlusColon(X, opColonPlusColon(Y, opColonPlusColon(Z, eps_1))))
+839. opOr(eps(step_case1(eqT(X, Y))), eps(step(Z, Y))) -> eps(step(opColonPlusColon(atom(X), Z), Y))
+840. opOr(eps(step(X, Y)), eps(step_case1(eqT(Z, Y)))) -> eps(step(opColonPlusColon(X, atom(Z)), Y))
+841. opColonPlusColon(opColonGtColon(eps_1, star(atom(c))), step(X, c)) -> step(opColonPlusColon(star(atom(c)), X), c)
+842. opColonPlusColon(opColonGtColon(eps_1, star(atom(c))), opColonGtColon(eps_1, star(atom(c)))) -> step(opColonPlusColon(star(atom(c)), star(atom(c))), c)
+843. opColonPlusColon(step(X, c), opColonGtColon(eps_1, star(atom(c)))) -> step(opColonPlusColon(X, star(atom(c))), c)
+844. opColonPlusColon(opColonGtColon(nil_1, star(atom(c))), step(X, a)) -> step(opColonPlusColon(star(atom(c)), X), a)
+845. step(opColonPlusColon(star(atom(c)), star(atom(c))), a) -> step(opColonGtColon(eps_1, star(atom(c))), a)
+846. prop_find1(opColonPlusColon(star(atom(c)), star(atom(c)))) -> prop_find1(opColonGtColon(eps_1, star(atom(c))))
+847. eps(step(star(opColonPlusColon(star(atom(c)), star(atom(c)))), a)) -> false
+848. opColonPlusColon(step(X, a), opColonGtColon(nil_1, star(atom(c)))) -> step(opColonPlusColon(X, star(atom(c))), a)
+849. opColonPlusColon(opColonGtColon(nil_1, star(atom(c))), step(X, b)) -> step(opColonPlusColon(star(atom(c)), X), b)
+850. step(opColonPlusColon(star(atom(c)), star(atom(c))), b) -> step(opColonGtColon(eps_1, star(atom(c))), a)
+851. eps(step(star(opColonPlusColon(star(atom(c)), star(atom(c)))), b)) -> false
+852. step(opColonPlusColon(star(atom(c)), star(star(atom(c)))), b) -> step(opColonPlusColon(star(atom(c)), star(star(atom(c)))), a)
+853. opColonPlusColon(step(X, b), opColonGtColon(nil_1, star(atom(c)))) -> step(opColonPlusColon(X, star(atom(c))), b)
+854. step(opColonPlusColon(star(star(atom(c))), star(atom(c))), b) -> step(opColonPlusColon(star(star(atom(c))), star(atom(c))), a)
+855. opColonPlusColon(opColonGtColon(nil_1, star(atom(a))), step(X, c)) -> step(opColonPlusColon(star(atom(a)), X), c)
+856. step(opColonPlusColon(star(atom(a)), star(atom(a))), c) -> step(opColonGtColon(eps_1, star(atom(a))), c)
+857. eps(step(star(opColonPlusColon(star(atom(a)), star(atom(a)))), c)) -> false
+858. opColonPlusColon(step(X, c), opColonGtColon(nil_1, star(atom(a)))) -> step(opColonPlusColon(X, star(atom(a))), c)
+859. opColonPlusColon(opColonGtColon(eps_1, star(atom(a))), step(X, a)) -> step(opColonPlusColon(star(atom(a)), X), a)
+860. opColonPlusColon(opColonGtColon(eps_1, star(atom(a))), opColonGtColon(eps_1, star(atom(a)))) -> step(opColonPlusColon(star(atom(a)), star(atom(a))), a)
+861. opColonPlusColon(step(X, a), opColonGtColon(eps_1, star(atom(a)))) -> step(opColonPlusColon(X, star(atom(a))), a)
+862. opColonPlusColon(opColonGtColon(nil_1, star(atom(a))), step(X, b)) -> step(opColonPlusColon(star(atom(a)), X), b)
+863. step(opColonPlusColon(star(atom(a)), star(atom(a))), b) -> step(opColonGtColon(eps_1, star(atom(a))), c)
+864. eps(step(star(opColonPlusColon(star(atom(a)), star(atom(a)))), b)) -> false
+865. step(opColonPlusColon(star(atom(a)), star(star(atom(a)))), b) -> step(opColonPlusColon(star(atom(a)), star(star(atom(a)))), c)
+866. opColonPlusColon(step(X, b), opColonGtColon(nil_1, star(atom(a)))) -> step(opColonPlusColon(X, star(atom(a))), b)
+867. step(opColonPlusColon(star(star(atom(a))), star(atom(a))), b) -> step(opColonPlusColon(star(star(atom(a))), star(atom(a))), c)
+868. opColonPlusColon(opColonGtColon(nil_1, star(atom(b))), step(X, c)) -> step(opColonPlusColon(star(atom(b)), X), c)
+869. step(opColonPlusColon(star(atom(b)), star(atom(b))), c) -> step(opColonGtColon(eps_1, star(atom(b))), c)
+870. eps(step(star(opColonPlusColon(star(atom(b)), star(atom(b)))), c)) -> false
+871. opColonPlusColon(step(X, c), opColonGtColon(nil_1, star(atom(b)))) -> step(opColonPlusColon(X, star(atom(b))), c)
+872. opColonPlusColon(opColonGtColon(nil_1, star(atom(b))), step(X, a)) -> step(opColonPlusColon(star(atom(b)), X), a)
+873. step(opColonPlusColon(star(atom(b)), star(atom(b))), a) -> step(opColonGtColon(eps_1, star(atom(b))), c)
+874. eps(step(star(opColonPlusColon(star(atom(b)), star(atom(b)))), a)) -> false
+875. step(opColonPlusColon(star(atom(b)), star(star(atom(b)))), a) -> step(opColonPlusColon(star(atom(b)), star(star(atom(b)))), c)
+876. opColonPlusColon(step(X, a), opColonGtColon(nil_1, star(atom(b)))) -> step(opColonPlusColon(X, star(atom(b))), a)
+877. step(opColonPlusColon(star(star(atom(b))), star(atom(b))), a) -> step(opColonPlusColon(star(star(atom(b))), star(atom(b))), c)
+878. opColonPlusColon(opColonGtColon(eps_1, star(atom(b))), step(X, b)) -> step(opColonPlusColon(star(atom(b)), X), b)
+879. opColonPlusColon(opColonGtColon(eps_1, star(atom(b))), opColonGtColon(eps_1, star(atom(b)))) -> step(opColonPlusColon(star(atom(b)), star(atom(b))), b)
+880. opColonPlusColon(step(X, b), opColonGtColon(eps_1, star(atom(b)))) -> step(opColonPlusColon(X, star(atom(b))), b)
+881. eps(step(star(opColonPlusColon(star(atom(c)), X)), a)) -> eps(step(star(X), a))
+882. eps(step(star(opColonPlusColon(star(atom(c)), X)), b)) -> eps(step(star(X), b))
+883. eps(step(star(opColonPlusColon(star(atom(a)), X)), c)) -> eps(step(star(X), c))
+884. eps(step(star(opColonPlusColon(star(atom(a)), X)), b)) -> eps(step(star(X), b))
+885. eps(step(star(opColonPlusColon(star(atom(b)), X)), c)) -> eps(step(star(X), c))
+886. eps(step(star(opColonPlusColon(star(atom(b)), X)), a)) -> eps(step(star(X), a))
+887. eps(step(star(opColonPlusColon(star(star(star(eps_1))), eps_1)), X)) -> false
+888. eps(step(star(opColonPlusColon(star(star(star(nil_1))), eps_1)), X)) -> false
+889. eps(step(star(star(opColonPlusColon(star(star(eps_1)), eps_1))), X)) -> false
+890. eps(step(star(star(opColonPlusColon(star(star(nil_1)), eps_1))), X)) -> false
+891. eps(step(star(star(star(opColonGtColon(eps_1, eps_1)))), X)) -> false
+892. eps(step(star(star(star(opColonGtColon(eps_1, nil_1)))), X)) -> false
+893. eps(step(opColonGtColon(star(opColonGtColon(eps_1, eps_1)), eps_1), X)) -> false
+894. eps(step(opColonGtColon(star(opColonGtColon(eps_1, nil_1)), eps_1), X)) -> false
+895. eps(step(star(opColonPlusColon(opColonGtColon(atom(c), X), eps_1)), a)) -> false
+896. eps(step(star(opColonPlusColon(opColonGtColon(atom(c), X), eps_1)), b)) -> false
+897. eps(step(star(opColonPlusColon(opColonGtColon(atom(a), X), eps_1)), c)) -> false
+898. eps(step(star(opColonPlusColon(opColonGtColon(atom(a), X), eps_1)), b)) -> false
+899. eps(step(star(opColonPlusColon(opColonGtColon(atom(b), X), eps_1)), c)) -> false
+900. eps(step(star(opColonPlusColon(opColonGtColon(atom(b), X), eps_1)), a)) -> false
+901. opColonPlusColon(opColonPlusColon(eps_1, step(X, c)), step(Y, c)) -> step(opColonPlusColon(opColonPlusColon(atom(c), X), Y), c)
+902. step(opColonPlusColon(opColonPlusColon(atom(c), eps_1), X), c) -> opColonPlusColon(opColonPlusColon(eps_1, nil_1), step(X, c))
+903. opColonPlusColon(step(X, c), opColonPlusColon(eps_1, step(Y, c))) -> step(opColonPlusColon(X, opColonPlusColon(atom(c), Y)), c)
+904. step(opColonPlusColon(X, opColonPlusColon(atom(c), eps_1)), c) -> opColonPlusColon(step(X, c), opColonPlusColon(eps_1, nil_1))
+905. step(opColonPlusColon(opColonPlusColon(atom(c), X), Y), a) -> step(opColonPlusColon(opColonPlusColon(eps_1, X), Y), a)
+906. prop_find1(opColonPlusColon(opColonPlusColon(atom(c), X), Y)) -> prop_find1(opColonPlusColon(opColonPlusColon(eps_1, X), Y))
+907. step(opColonPlusColon(X, opColonPlusColon(atom(c), Y)), a) -> step(opColonPlusColon(X, opColonPlusColon(eps_1, Y)), a)
+908. prop_find1(opColonPlusColon(X, opColonPlusColon(atom(c), Y))) -> prop_find1(opColonPlusColon(X, opColonPlusColon(eps_1, Y)))
+909. step(opColonPlusColon(opColonPlusColon(atom(c), X), Y), b) -> step(opColonPlusColon(opColonPlusColon(eps_1, X), Y), b)
+910. step(opColonPlusColon(X, opColonPlusColon(atom(c), Y)), b) -> step(opColonPlusColon(X, opColonPlusColon(eps_1, Y)), b)
+911. step(opColonPlusColon(opColonPlusColon(atom(a), X), Y), c) -> step(opColonPlusColon(opColonPlusColon(eps_1, X), Y), c)
+912. step(opColonPlusColon(X, opColonPlusColon(atom(a), Y)), c) -> step(opColonPlusColon(X, opColonPlusColon(eps_1, Y)), c)
+913. opColonPlusColon(opColonPlusColon(eps_1, step(X, a)), step(Y, a)) -> step(opColonPlusColon(opColonPlusColon(atom(a), X), Y), a)
+914. step(opColonPlusColon(opColonPlusColon(atom(a), eps_1), X), a) -> opColonPlusColon(opColonPlusColon(eps_1, nil_1), step(X, a))
+915. prop_find1(opColonPlusColon(opColonPlusColon(atom(a), eps_1), X)) -> prop_find1(X)
+916. opColonPlusColon(step(X, a), opColonPlusColon(eps_1, step(Y, a))) -> step(opColonPlusColon(X, opColonPlusColon(atom(a), Y)), a)
+917. step(opColonPlusColon(X, opColonPlusColon(atom(a), eps_1)), a) -> opColonPlusColon(step(X, a), opColonPlusColon(eps_1, nil_1))
+918. step(opColonPlusColon(opColonPlusColon(atom(a), X), Y), b) -> step(opColonPlusColon(opColonPlusColon(eps_1, X), Y), b)
+919. step(opColonPlusColon(X, opColonPlusColon(atom(a), Y)), b) -> step(opColonPlusColon(X, opColonPlusColon(eps_1, Y)), b)
+920. step(opColonPlusColon(opColonPlusColon(atom(b), X), Y), c) -> step(opColonPlusColon(opColonPlusColon(eps_1, X), Y), c)
+921. step(opColonPlusColon(X, opColonPlusColon(atom(b), Y)), c) -> step(opColonPlusColon(X, opColonPlusColon(eps_1, Y)), c)
+922. step(opColonPlusColon(opColonPlusColon(atom(b), X), Y), a) -> step(opColonPlusColon(opColonPlusColon(eps_1, X), Y), a)
+923. prop_find1(opColonPlusColon(opColonPlusColon(atom(b), X), Y)) -> prop_find1(opColonPlusColon(opColonPlusColon(eps_1, X), Y))
+924. step(opColonPlusColon(X, opColonPlusColon(atom(b), Y)), a) -> step(opColonPlusColon(X, opColonPlusColon(eps_1, Y)), a)
+925. prop_find1(opColonPlusColon(X, opColonPlusColon(atom(b), Y))) -> prop_find1(opColonPlusColon(X, opColonPlusColon(eps_1, Y)))
+926. opColonPlusColon(opColonPlusColon(eps_1, step(X, b)), step(Y, b)) -> step(opColonPlusColon(opColonPlusColon(atom(b), X), Y), b)
+927. step(opColonPlusColon(opColonPlusColon(atom(b), eps_1), X), b) -> opColonPlusColon(opColonPlusColon(eps_1, nil_1), step(X, b))
+928. opColonPlusColon(step(X, b), opColonPlusColon(eps_1, step(Y, b))) -> step(opColonPlusColon(X, opColonPlusColon(atom(b), Y)), b)
+929. step(opColonPlusColon(X, opColonPlusColon(atom(b), eps_1)), b) -> opColonPlusColon(step(X, b), opColonPlusColon(eps_1, nil_1))
+930. opColonPlusColon(opColonPlusColon(step(X, c), eps_1), step(Y, c)) -> step(opColonPlusColon(opColonPlusColon(X, atom(c)), Y), c)
+931. step(opColonPlusColon(opColonPlusColon(eps_1, atom(c)), X), c) -> opColonPlusColon(opColonPlusColon(nil_1, eps_1), step(X, c))
+932. opColonPlusColon(step(X, c), opColonPlusColon(step(Y, c), eps_1)) -> step(opColonPlusColon(X, opColonPlusColon(Y, atom(c))), c)
+933. step(opColonPlusColon(X, opColonPlusColon(eps_1, atom(c))), c) -> opColonPlusColon(step(X, c), opColonPlusColon(nil_1, eps_1))
+934. step(opColonPlusColon(opColonPlusColon(X, atom(c)), Y), a) -> step(opColonPlusColon(opColonPlusColon(X, eps_1), Y), a)
+935. prop_find1(opColonPlusColon(opColonPlusColon(X, atom(c)), Y)) -> prop_find1(opColonPlusColon(opColonPlusColon(X, eps_1), Y))
+936. step(opColonPlusColon(X, opColonPlusColon(Y, atom(c))), a) -> step(opColonPlusColon(X, opColonPlusColon(Y, eps_1)), a)
+937. prop_find1(opColonPlusColon(X, opColonPlusColon(Y, atom(c)))) -> prop_find1(opColonPlusColon(X, opColonPlusColon(Y, eps_1)))
+938. step(opColonPlusColon(opColonPlusColon(X, atom(c)), Y), b) -> step(opColonPlusColon(opColonPlusColon(X, eps_1), Y), b)
+939. step(opColonPlusColon(X, opColonPlusColon(Y, atom(c))), b) -> step(opColonPlusColon(X, opColonPlusColon(Y, eps_1)), b)
+940. step(opColonPlusColon(opColonPlusColon(X, atom(a)), Y), c) -> step(opColonPlusColon(opColonPlusColon(X, eps_1), Y), c)
+941. step(opColonPlusColon(X, opColonPlusColon(Y, atom(a))), c) -> step(opColonPlusColon(X, opColonPlusColon(Y, eps_1)), c)
+942. opColonPlusColon(opColonPlusColon(step(X, a), eps_1), step(Y, a)) -> step(opColonPlusColon(opColonPlusColon(X, atom(a)), Y), a)
+943. step(opColonPlusColon(opColonPlusColon(eps_1, atom(a)), X), a) -> opColonPlusColon(opColonPlusColon(nil_1, eps_1), step(X, a))
+944. prop_find1(opColonPlusColon(opColonPlusColon(eps_1, atom(a)), X)) -> prop_find1(X)
+945. opColonPlusColon(step(X, a), opColonPlusColon(step(Y, a), eps_1)) -> step(opColonPlusColon(X, opColonPlusColon(Y, atom(a))), a)
+946. step(opColonPlusColon(X, opColonPlusColon(eps_1, atom(a))), a) -> opColonPlusColon(step(X, a), opColonPlusColon(nil_1, eps_1))
+947. step(opColonPlusColon(opColonPlusColon(X, atom(a)), Y), b) -> step(opColonPlusColon(opColonPlusColon(X, eps_1), Y), b)
+948. step(opColonPlusColon(X, opColonPlusColon(Y, atom(a))), b) -> step(opColonPlusColon(X, opColonPlusColon(Y, eps_1)), b)
+949. step(opColonPlusColon(opColonPlusColon(X, atom(b)), Y), c) -> step(opColonPlusColon(opColonPlusColon(X, eps_1), Y), c)
+950. step(opColonPlusColon(X, opColonPlusColon(Y, atom(b))), c) -> step(opColonPlusColon(X, opColonPlusColon(Y, eps_1)), c)
+951. step(opColonPlusColon(opColonPlusColon(X, atom(b)), Y), a) -> step(opColonPlusColon(opColonPlusColon(X, eps_1), Y), a)
+952. prop_find1(opColonPlusColon(opColonPlusColon(X, atom(b)), Y)) -> prop_find1(opColonPlusColon(opColonPlusColon(X, eps_1), Y))
+953. step(opColonPlusColon(X, opColonPlusColon(Y, atom(b))), a) -> step(opColonPlusColon(X, opColonPlusColon(Y, eps_1)), a)
+954. prop_find1(opColonPlusColon(X, opColonPlusColon(Y, atom(b)))) -> prop_find1(opColonPlusColon(X, opColonPlusColon(Y, eps_1)))
+955. opColonPlusColon(opColonPlusColon(step(X, b), eps_1), step(Y, b)) -> step(opColonPlusColon(opColonPlusColon(X, atom(b)), Y), b)
+956. step(opColonPlusColon(opColonPlusColon(eps_1, atom(b)), X), b) -> opColonPlusColon(opColonPlusColon(nil_1, eps_1), step(X, b))
+957. opColonPlusColon(step(X, b), opColonPlusColon(step(Y, b), eps_1)) -> step(opColonPlusColon(X, opColonPlusColon(Y, atom(b))), b)
+958. step(opColonPlusColon(X, opColonPlusColon(eps_1, atom(b))), b) -> opColonPlusColon(step(X, b), opColonPlusColon(nil_1, eps_1))
+959. eps(step(opColonPlusColon(X, star(star(star(eps_1)))), Y)) -> opOr(eps(step(X, Y)), false)
+960. eps(step(opColonPlusColon(X, star(star(star(nil_1)))), Y)) -> opOr(eps(step(X, Y)), false)
+961. eps(step(opColonPlusColon(star(opColonGtColon(eps_1, eps_1)), X), Y)) -> eps(step(X, Y))
+962. eps(step(opColonPlusColon(star(opColonGtColon(eps_1, nil_1)), X), Y)) -> eps(step(X, Y))
+963. opAnd(opOr(eps(step_case1(eqT(X, Y))), false), true) -> eps(step(star(opColonPlusColon(atom(X), eps_1)), Y))
+964. eps(step(opColonPlusColon(opColonGtColon(star(eps_1), eps_1), X), Y)) -> eps(step(X, Y))
+965. eps(step(opColonPlusColon(opColonGtColon(star(nil_1), eps_1), X), Y)) -> eps(step(X, Y))
+966. step_case2(step(star(star(opColonGtColon(nil_1, X))), ?), Y, Z) -> nil_1
+967. step_case2(step(opColonGtColon(opColonGtColon(nil_1, X), Y), ?), Z, W) -> nil_1
+968. eps(step(opColonPlusColon(X, opColonGtColon(atom(c), Y)), a)) -> opOr(eps(step(X, a)), false)
+969. eps(step(opColonPlusColon(X, opColonGtColon(atom(c), Y)), b)) -> opOr(eps(step(X, b)), false)
+970. eps(step(opColonPlusColon(X, opColonGtColon(atom(a), Y)), c)) -> opOr(eps(step(X, c)), false)
+971. eps(step(opColonPlusColon(X, opColonGtColon(atom(a), Y)), b)) -> opOr(eps(step(X, b)), false)
+972. eps(step(opColonPlusColon(X, opColonGtColon(atom(b), Y)), c)) -> opOr(eps(step(X, c)), false)
+973. eps(step(opColonPlusColon(X, opColonGtColon(atom(b), Y)), a)) -> opOr(eps(step(X, a)), false)
+974. rec(opColonPlusColon(nil_1, opColonPlusColon(nil_1, step(X, Y))), Z) -> rec(opColonPlusColon(eps_1, opColonPlusColon(eps_1, X)), cons(Y, Z))
+975. rec(opColonPlusColon(nil_1, opColonPlusColon(step(X, Y), nil_1)), Z) -> rec(opColonPlusColon(eps_1, opColonPlusColon(X, eps_1)), cons(Y, Z))
+976. rec(opColonPlusColon(opColonPlusColon(nil_1, step(X, Y)), nil_1), Z) -> rec(opColonPlusColon(opColonPlusColon(eps_1, X), eps_1), cons(Y, Z))
+977. rec(opColonPlusColon(opColonPlusColon(step(X, Y), nil_1), nil_1), Z) -> rec(opColonPlusColon(opColonPlusColon(X, eps_1), eps_1), cons(Y, Z))
+978. prop_find1(opColonPlusColon(opColonGtColon(step_case1(eqT(X, Y)), Z), eps_1)) -> prop_find1(step(opColonGtColon(atom(X), Z), Y))
+979. step(opColonPlusColon(star(opColonPlusColon(star(X), Y)), star(opColonPlusColon(star(X), Y))), Z) -> step(opColonGtColon(opColonPlusColon(star(X), Y), star(opColonPlusColon(star(X), Y))), Z)
+980. prop_find1(opColonPlusColon(star(opColonPlusColon(star(X), Y)), star(opColonPlusColon(star(X), Y)))) -> prop_find1(opColonGtColon(opColonPlusColon(star(X), Y), star(opColonPlusColon(star(X), Y))))
+981. step(opColonGtColon(opColonGtColon(atom(X), Y), star(opColonGtColon(atom(X), Y))), Z) -> opColonPlusColon(step(star(opColonGtColon(atom(X), Y)), Z), nil_1)
+982. rec(opColonPlusColon(star(star(X)), star(star(X))), cons(Y, Z)) -> rec(opColonGtColon(star(X), star(star(X))), cons(Y, Z))
+983. step(opColonPlusColon(opColonPlusColon(star(star(X)), star(star(X))), Y), Z) -> step(opColonPlusColon(opColonGtColon(star(X), star(star(X))), Y), Z)
+984. prop_find1(opColonPlusColon(opColonPlusColon(star(star(X)), star(star(X))), Y)) -> prop_find1(opColonPlusColon(opColonGtColon(star(X), star(star(X))), Y))
+985. step(opColonPlusColon(X, opColonPlusColon(star(star(Y)), star(star(Y)))), Z) -> step(opColonPlusColon(X, opColonGtColon(star(Y), star(star(Y)))), Z)
+986. prop_find1(opColonPlusColon(X, opColonPlusColon(star(star(Y)), star(star(Y))))) -> prop_find1(opColonPlusColon(X, opColonGtColon(star(Y), star(star(Y)))))
+987. eps(step(opColonPlusColon(star(opColonPlusColon(X, nil_1)), Y), Z)) -> eps(step(opColonPlusColon(star(opColonPlusColon(X, eps_1)), Y), Z))
+988. eps(step(opColonGtColon(opColonPlusColon(eps_1, nil_1), star(opColonPlusColon(eps_1, nil_1))), ?)) -> false
+989. eps(step(opColonPlusColon(X, star(opColonPlusColon(Y, nil_1))), Z)) -> eps(step(opColonPlusColon(X, star(opColonPlusColon(Y, eps_1))), Z))
+990. eps(step(star(opColonPlusColon(opColonPlusColon(X, nil_1), Y)), Z)) -> eps(step(star(opColonPlusColon(opColonPlusColon(X, eps_1), Y)), Z))
+991. eps(step(star(opColonPlusColon(X, opColonPlusColon(Y, nil_1))), Z)) -> eps(step(star(opColonPlusColon(X, opColonPlusColon(Y, eps_1))), Z))
+992. opColonPlusColon(opColonGtColon(nil_1, star(eps_1)), opColonGtColon(nil_1, star(nil_1))) -> step(opColonPlusColon(star(eps_1), star(nil_1)), ?)
+993. step(opColonPlusColon(star(eps_1), star(nil_1)), X) ~> step(opColonPlusColon(star(eps_1), star(nil_1)), ?)
+994. step(star(opColonPlusColon(star(eps_1), star(nil_1))), X) ~> step(star(opColonPlusColon(star(eps_1), star(nil_1))), ?)
+995. opColonPlusColon(opColonGtColon(nil_1, star(nil_1)), opColonGtColon(nil_1, star(eps_1))) -> step(opColonPlusColon(star(nil_1), star(eps_1)), ?)
+996. step(opColonPlusColon(star(nil_1), star(eps_1)), X) ~> step(opColonPlusColon(star(nil_1), star(eps_1)), ?)
+997. step(star(opColonPlusColon(star(nil_1), star(eps_1))), X) ~> step(star(opColonPlusColon(star(nil_1), star(eps_1))), ?)
+998. opColonPlusColon(opColonGtColon(nil_1, star(atom(c))), opColonGtColon(eps_1, star(atom(c)))) -> step(opColonGtColon(eps_1, star(atom(c))), c)
+999. opColonPlusColon(opColonGtColon(nil_1, star(atom(a))), opColonGtColon(eps_1, star(atom(a)))) -> step(opColonGtColon(eps_1, star(atom(a))), a)
+1000. opColonPlusColon(opColonGtColon(nil_1, star(atom(b))), opColonGtColon(eps_1, star(atom(b)))) -> step(opColonGtColon(eps_1, star(atom(b))), b)
+1001. step_case2(opColonPlusColon(opColonGtColon(eps_1, star(atom(c))), X), Y, Z) -> step(Y, Z)
+1002. step_case2(opColonPlusColon(opColonGtColon(eps_1, star(atom(a))), X), Y, Z) -> step(Y, Z)
+1003. step_case2(opColonPlusColon(opColonGtColon(eps_1, star(atom(b))), X), Y, Z) -> step(Y, Z)
+1004. step_case2(step(star(opColonPlusColon(atom(c), X)), c), Y, Z) -> step(Y, Z)
+1005. step_case2(step(star(opColonPlusColon(atom(a), X)), a), Y, Z) -> step(Y, Z)
+1006. step_case2(step(star(opColonPlusColon(atom(b), X)), b), Y, Z) -> step(Y, Z)
+1007. step_case2(step(opColonPlusColon(star(atom(c)), X), c), Y, Z) -> step(Y, Z)
+1008. step_case2(step(opColonPlusColon(star(atom(a)), X), a), Y, Z) -> step(Y, Z)
+1009. step_case2(step(opColonPlusColon(star(atom(b)), X), b), Y, Z) -> step(Y, Z)
+1010. eps(step(star(opColonPlusColon(star(star(atom(c))), eps_1)), c)) -> true
+1011. eps(step(star(opColonPlusColon(star(star(atom(c))), eps_1)), a)) -> false
+1012. eps(step(star(opColonPlusColon(star(star(atom(c))), eps_1)), b)) -> false
+1013. eps(step(star(opColonPlusColon(star(star(atom(a))), eps_1)), c)) -> false
+1014. eps(step(star(opColonPlusColon(star(star(atom(a))), eps_1)), a)) -> true
+1015. eps(step(star(opColonPlusColon(star(star(atom(a))), eps_1)), b)) -> false
+1016. eps(step(star(opColonPlusColon(star(star(atom(b))), eps_1)), c)) -> false
+1017. eps(step(star(opColonPlusColon(star(star(atom(b))), eps_1)), a)) -> false
+1018. eps(step(star(opColonPlusColon(star(star(atom(b))), eps_1)), b)) -> true
+1019. eps(step(star(opColonPlusColon(X, opColonGtColon(nil_1, Y))), Z)) -> eps(step(star(opColonPlusColon(X, eps_1)), Z))
+1020. eps(step(star(star(opColonPlusColon(star(atom(c)), eps_1))), c)) -> true
+1021. eps(step(star(star(opColonPlusColon(star(atom(c)), eps_1))), a)) -> false
+1022. eps(step(star(star(opColonPlusColon(star(atom(c)), eps_1))), b)) -> false
+1023. eps(step(star(star(opColonPlusColon(star(atom(a)), eps_1))), c)) -> false
+1024. eps(step(star(star(opColonPlusColon(star(atom(a)), eps_1))), a)) -> true
+1025. eps(step(star(star(opColonPlusColon(star(atom(a)), eps_1))), b)) -> false
+1026. eps(step(star(star(opColonPlusColon(star(atom(b)), eps_1))), c)) -> false
+1027. eps(step(star(star(opColonPlusColon(star(atom(b)), eps_1))), a)) -> false
+1028. eps(step(star(star(opColonPlusColon(star(atom(b)), eps_1))), b)) -> true
+1029. eps(step(star(opColonGtColon(star(star(eps_1)), eps_1)), ?)) -> false
+1030. eps(step(star(opColonGtColon(star(star(nil_1)), eps_1)), ?)) -> false
+1031. eps(step(star(opColonGtColon(star(atom(c)), eps_1)), c)) -> true
+1032. eps(step(star(opColonGtColon(star(atom(c)), eps_1)), a)) -> false
+1033. eps(step(star(opColonGtColon(star(atom(c)), eps_1)), b)) -> false
+1034. eps(step(star(opColonGtColon(star(atom(a)), eps_1)), c)) -> false
+1035. eps(step(star(opColonGtColon(star(atom(a)), eps_1)), a)) -> true
+1036. eps(step(star(opColonGtColon(star(atom(a)), eps_1)), b)) -> false
+1037. eps(step(star(opColonGtColon(star(atom(b)), eps_1)), c)) -> false
+1038. eps(step(star(opColonGtColon(star(atom(b)), eps_1)), a)) -> false
+1039. eps(step(star(opColonGtColon(star(atom(b)), eps_1)), b)) -> true
+1040. eps(step(star(step(star(star(eps_1)), ?)), ?)) -> false
+1041. eps(step(star(step(star(star(nil_1)), ?)), ?)) -> false
+1042. step(star(star(star(opColonGtColon(nil_1, X)))), Y) ~> step(star(star(star(opColonGtColon(nil_1, X)))), ?)
+1043. rec(opColonGtColon(star(eps_1), eps_1), cons(X, Y)) ~> rec(opColonGtColon(star(eps_1), eps_1), cons(?, Y))
+1044. rec(opColonGtColon(star(nil_1), eps_1), cons(X, Y)) ~> rec(opColonGtColon(star(nil_1), eps_1), cons(?, Y))
+1045. rec(opColonGtColon(star(eps_1), nil_1), cons(X, Y)) ~> rec(opColonGtColon(star(eps_1), nil_1), cons(?, Y))
+1046. rec(opColonGtColon(star(nil_1), nil_1), cons(X, Y)) ~> rec(opColonGtColon(star(nil_1), nil_1), cons(?, Y))
+1047. step_case2(step(opColonPlusColon(X, star(eps_1)), Y), Z, W) -> step_case2(opColonPlusColon(step(X, Y), nil_1), Z, W)
+1048. step_case2(step(opColonPlusColon(X, star(nil_1)), Y), Z, W) -> step_case2(opColonPlusColon(step(X, Y), nil_1), Z, W)
+1049. opColonPlusColon(step_case1(eqT(X, Y)), opColonPlusColon(nil_1, step(Z, Y))) -> step(opColonPlusColon(atom(X), opColonPlusColon(eps_1, Z)), Y)
+1050. opColonPlusColon(step_case1(eqT(X, Y)), opColonPlusColon(step(Z, Y), nil_1)) -> step(opColonPlusColon(atom(X), opColonPlusColon(Z, eps_1)), Y)
+1051. opColonPlusColon(opColonPlusColon(nil_1, step(X, Y)), step_case1(eqT(Z, Y))) -> step(opColonPlusColon(opColonPlusColon(eps_1, X), atom(Z)), Y)
+1052. opColonPlusColon(opColonPlusColon(step(X, Y), nil_1), step_case1(eqT(Z, Y))) -> step(opColonPlusColon(opColonPlusColon(X, eps_1), atom(Z)), Y)
+1053. step_case2(step(star(star(star(star(eps_1)))), ?), X, Y) -> nil_1
+1054. step_case2(step(star(star(star(star(nil_1)))), ?), X, Y) -> nil_1
+1055. step_case2(step(star(opColonGtColon(atom(c), X)), a), Y, Z) -> nil_1
+1056. step_case2(step(star(opColonGtColon(atom(c), X)), b), Y, Z) -> nil_1
+1057. step_case2(step(star(opColonGtColon(atom(a), X)), c), Y, Z) -> nil_1
+1058. step_case2(step(star(opColonGtColon(atom(a), X)), b), Y, Z) -> nil_1
+1059. step_case2(step(star(opColonGtColon(atom(b), X)), c), Y, Z) -> nil_1
+1060. step_case2(step(star(opColonGtColon(atom(b), X)), a), Y, Z) -> nil_1
+1061. step_case2(step(star(opColonPlusColon(star(eps_1), star(eps_1))), X), Y, Z) -> nil_1
+1062. step_case2(step(star(opColonPlusColon(star(nil_1), star(nil_1))), X), Y, Z) -> nil_1
+1063. rec(opColonPlusColon(opColonGtColon(nil_1, atom(c)), eps_1), X) -> rec(opColonGtColon(eps_1, atom(c)), cons(c, X))
+1064. rec(opColonGtColon(nil_1, atom(c)), cons(?, X)) -> rec(opColonGtColon(eps_1, atom(c)), cons(a, X))
+1065. rec(opColonGtColon(eps_1, atom(c)), cons(b, X)) -> rec(opColonGtColon(eps_1, atom(c)), cons(a, X))
+1066. rec(opColonGtColon(nil_1, atom(a)), cons(?, X)) -> rec(opColonGtColon(eps_1, atom(a)), cons(c, X))
+1067. rec(opColonPlusColon(opColonGtColon(nil_1, atom(a)), eps_1), X) -> rec(opColonGtColon(eps_1, atom(a)), cons(a, X))
+1068. rec(opColonGtColon(eps_1, atom(a)), cons(b, X)) -> rec(opColonGtColon(eps_1, atom(a)), cons(c, X))
+1069. rec(opColonGtColon(nil_1, atom(b)), cons(?, X)) -> rec(opColonGtColon(eps_1, atom(b)), cons(c, X))
+1070. rec(opColonGtColon(eps_1, atom(b)), cons(a, X)) -> rec(opColonGtColon(eps_1, atom(b)), cons(c, X))
+1071. rec(opColonPlusColon(opColonGtColon(nil_1, atom(b)), eps_1), X) -> rec(opColonGtColon(eps_1, atom(b)), cons(b, X))
+1072. eps(step(opColonPlusColon(X, star(star(atom(c)))), c)) -> opOr(eps(step(X, c)), true)
+1073. eps(step(opColonPlusColon(X, star(star(atom(c)))), a)) -> opOr(eps(step(X, a)), false)
+1074. eps(step(opColonPlusColon(X, star(star(atom(c)))), b)) -> opOr(eps(step(X, b)), false)
+1075. eps(step(opColonPlusColon(X, star(star(atom(a)))), c)) -> opOr(eps(step(X, c)), false)
+1076. eps(step(opColonPlusColon(X, star(star(atom(a)))), a)) -> opOr(eps(step(X, a)), true)
+1077. eps(step(opColonPlusColon(X, star(star(atom(a)))), b)) -> opOr(eps(step(X, b)), false)
+1078. eps(step(opColonPlusColon(X, star(star(atom(b)))), c)) -> opOr(eps(step(X, c)), false)
+1079. eps(step(opColonPlusColon(X, star(star(atom(b)))), a)) -> opOr(eps(step(X, a)), false)
+1080. eps(step(opColonPlusColon(X, star(star(atom(b)))), b)) -> opOr(eps(step(X, b)), true)
+1081. eps(step(star(star(opColonPlusColon(atom(c), X))), a)) -> eps(step(star(star(X)), a))
+1082. eps(step(star(star(opColonPlusColon(atom(c), X))), b)) -> eps(step(star(star(X)), b))
+1083. eps(step(star(star(opColonPlusColon(atom(a), X))), c)) -> eps(step(star(star(X)), c))
+1084. eps(step(star(star(opColonPlusColon(atom(a), X))), b)) -> eps(step(star(star(X)), b))
+1085. eps(step(star(star(opColonPlusColon(atom(b), X))), c)) -> eps(step(star(star(X)), c))
+1086. eps(step(star(star(opColonPlusColon(atom(b), X))), a)) -> eps(step(star(star(X)), a))
+1087. rec(opColonPlusColon(nil_1, opColonPlusColon(opColonGtColon(nil_1, X), nil_1)), Y) -> rec(opColonPlusColon(eps_1, opColonGtColon(nil_1, X)), cons(?, Y))
+1088. rec(opColonPlusColon(eps_1, opColonGtColon(nil_1, X)), cons(Y, Z)) ~> rec(opColonPlusColon(eps_1, opColonGtColon(nil_1, X)), cons(?, Z))
+1089. rec(opColonPlusColon(opColonPlusColon(opColonGtColon(nil_1, X), nil_1), nil_1), Y) -> rec(opColonPlusColon(opColonGtColon(nil_1, X), eps_1), cons(?, Y))
+1090. rec(opColonPlusColon(opColonGtColon(nil_1, X), eps_1), cons(Y, Z)) ~> rec(opColonPlusColon(opColonGtColon(nil_1, X), eps_1), cons(?, Z))
+1091. prop_find1(opColonPlusColon(opColonGtColon(nil_1, X), eps_1)) -> true
+1092. step(opColonPlusColon(opColonGtColon(nil_1, eps_1), X), Y) -> step(opColonPlusColon(opColonGtColon(eps_1, eps_1), X), Y)
+1093. prop_find1(opColonPlusColon(opColonGtColon(nil_1, eps_1), X)) -> prop_find1(opColonPlusColon(opColonGtColon(eps_1, eps_1), X))
+1094. prop_find1(opColonPlusColon(opColonGtColon(eps_1, eps_1), eps_1)) -> true
+1095. step(opColonPlusColon(X, opColonGtColon(nil_1, eps_1)), Y) -> step(opColonPlusColon(X, opColonGtColon(eps_1, eps_1)), Y)
+1096. prop_find1(opColonPlusColon(X, opColonGtColon(nil_1, eps_1))) -> prop_find1(opColonPlusColon(X, opColonGtColon(eps_1, eps_1)))
+1097. step(opColonPlusColon(opColonGtColon(nil_1, nil_1), X), Y) -> step(opColonPlusColon(opColonGtColon(eps_1, nil_1), X), Y)
+1098. prop_find1(opColonPlusColon(opColonGtColon(nil_1, nil_1), X)) -> prop_find1(opColonPlusColon(opColonGtColon(eps_1, nil_1), X))
+1099. prop_find1(opColonPlusColon(opColonGtColon(eps_1, nil_1), eps_1)) -> true
+1100. step(opColonPlusColon(X, opColonGtColon(nil_1, nil_1)), Y) -> step(opColonPlusColon(X, opColonGtColon(eps_1, nil_1)), Y)
+1101. prop_find1(opColonPlusColon(X, opColonGtColon(nil_1, nil_1))) -> prop_find1(opColonPlusColon(X, opColonGtColon(eps_1, nil_1)))
+1102. step_case2(opColonPlusColon(opColonGtColon(nil_1, star(atom(c))), eps_1), X, Y) -> step(X, Y)
+1103. step_case2(opColonPlusColon(opColonGtColon(nil_1, star(atom(a))), eps_1), X, Y) -> step(X, Y)
+1104. step_case2(opColonPlusColon(opColonGtColon(nil_1, star(atom(b))), eps_1), X, Y) -> step(X, Y)
+1105. eps(step(star(opColonPlusColon(star(star(X)), star(star(X)))), Y)) -> eps(step(star(opColonGtColon(star(X), star(star(X)))), Y))
+1106. eps(step(star(opColonPlusColon(opColonGtColon(eps_1, X), eps_1)), Y)) -> eps(step(star(opColonPlusColon(X, eps_1)), Y))
+1107. eps(step(star(star(star(opColonPlusColon(eps_1, X)))), Y)) -> eps(step(star(star(star(X))), Y))
+1108. eps(step(star(star(star(opColonPlusColon(nil_1, X)))), Y)) -> eps(step(star(star(star(X))), Y))
+1109. eps(step(star(opColonPlusColon(X, star(star(eps_1)))), Y)) -> eps(step(star(opColonPlusColon(X, eps_1)), Y))
+1110. eps(step(star(opColonPlusColon(X, star(star(nil_1)))), Y)) -> eps(step(star(opColonPlusColon(X, eps_1)), Y))
+1111. eps(step(star(opColonPlusColon(opColonGtColon(eps_1, eps_1), X)), Y)) -> eps(step(star(X), Y))
+1112. eps(step(star(opColonPlusColon(opColonGtColon(eps_1, nil_1), X)), Y)) -> eps(step(star(X), Y))
+1113. prop_find1(opColonPlusColon(opColonGtColon(step(star(X), Y), eps_1), eps_1)) -> prop_find1(step(opColonGtColon(star(X), eps_1), Y))
+1114. opOr(opAnd(eps(step(star(X), Y)), false), false) -> eps(step(opColonGtColon(star(X), nil_1), Y))
+1115. eps(step(opColonGtColon(star(star(eps_1)), nil_1), ?)) -> false
+1116. eps(step(opColonGtColon(star(star(nil_1)), nil_1), ?)) -> false
+1117. eps(step(opColonGtColon(star(atom(c)), nil_1), c)) -> false
+1118. eps(step(opColonGtColon(star(atom(c)), nil_1), a)) -> false
+1119. eps(step(opColonGtColon(star(atom(c)), nil_1), b)) -> false
+1120. eps(step(opColonGtColon(star(atom(a)), nil_1), c)) -> false
+1121. eps(step(opColonGtColon(star(atom(a)), nil_1), a)) -> false
+1122. eps(step(opColonGtColon(star(atom(a)), nil_1), b)) -> false
+1123. eps(step(opColonGtColon(star(atom(b)), nil_1), c)) -> false
+1124. eps(step(opColonGtColon(star(atom(b)), nil_1), a)) -> false
+1125. eps(step(opColonGtColon(star(atom(b)), nil_1), b)) -> false
+1126. eps(step(opColonGtColon(star(opColonGtColon(eps_1, eps_1)), nil_1), X)) -> false
+1127. eps(step(opColonGtColon(star(opColonGtColon(eps_1, nil_1)), nil_1), X)) -> false
+1128. eps(step(opColonGtColon(star(opColonGtColon(nil_1, X)), nil_1), ?)) -> false
+1129. eps(step(opColonGtColon(star(star(star(eps_1))), nil_1), ?)) -> false
+1130. eps(step(opColonGtColon(star(star(star(nil_1))), nil_1), ?)) -> false
+1131. eps(step(opColonGtColon(star(star(atom(c))), nil_1), c)) -> false
+1132. eps(step(opColonGtColon(star(star(atom(c))), nil_1), a)) -> false
+1133. eps(step(opColonGtColon(star(star(atom(a))), nil_1), c)) -> false
+1134. eps(step(opColonGtColon(star(star(atom(a))), nil_1), a)) -> false
+1135. eps(step(opColonGtColon(star(star(atom(b))), nil_1), c)) -> false
+1136. eps(step(opColonGtColon(star(star(atom(b))), nil_1), b)) -> false
+1137. eps(step(star(opColonGtColon(star(star(eps_1)), nil_1)), ?)) -> false
+1138. eps(step(star(opColonGtColon(star(star(nil_1)), nil_1)), ?)) -> false
+1139. eps(step(star(opColonGtColon(star(atom(c)), nil_1)), c)) -> false
+1140. eps(step(star(opColonGtColon(star(atom(c)), nil_1)), a)) -> false
+1141. eps(step(star(opColonGtColon(star(atom(c)), nil_1)), b)) -> false
+1142. eps(step(star(opColonGtColon(star(atom(a)), nil_1)), c)) -> false
+1143. eps(step(star(opColonGtColon(star(atom(a)), nil_1)), a)) -> false
+1144. eps(step(star(opColonGtColon(star(atom(a)), nil_1)), b)) -> false
+1145. eps(step(star(opColonGtColon(star(atom(b)), nil_1)), c)) -> false
+1146. eps(step(star(opColonGtColon(star(atom(b)), nil_1)), a)) -> false
+1147. eps(step(star(opColonGtColon(star(atom(b)), nil_1)), b)) -> false
+1148. prop_find1(opColonPlusColon(opColonGtColon(step(star(X), Y), nil_1), eps_1)) -> prop_find1(step(opColonGtColon(star(X), nil_1), Y))
+1149. eps(step(opColonGtColon(opColonPlusColon(eps_1, X), star(opColonPlusColon(eps_1, X))), Y)) -> eps(step(opColonPlusColon(star(X), star(X)), Y))
+1150. rec(opColonPlusColon(eps_1, opColonPlusColon(eps_1, eps_1)), cons(X, Y)) -> rec(opColonPlusColon(nil_1, opColonPlusColon(nil_1, nil_1)), Y)
+1151. rec(opColonPlusColon(opColonPlusColon(eps_1, eps_1), eps_1), cons(X, Y)) -> rec(opColonPlusColon(opColonPlusColon(nil_1, nil_1), nil_1), Y)
+1152. step_case2(opColonPlusColon(opColonGtColon(nil_1, star(atom(c))), X), Y, Z) -> step_case2(X, Y, Z)
+1153. step_case2(opColonPlusColon(opColonGtColon(nil_1, star(atom(a))), X), Y, Z) -> step_case2(X, Y, Z)
+1154. step_case2(opColonPlusColon(opColonGtColon(nil_1, star(atom(b))), X), Y, Z) -> step_case2(X, Y, Z)
+1155. step_case2(opColonGtColon(opColonGtColon(eps_1, star(atom(c))), X), Y, Z) -> step_case2(X, Y, Z)
+1156. step_case2(opColonGtColon(opColonGtColon(eps_1, star(atom(a))), X), Y, Z) -> step_case2(X, Y, Z)
+1157. step_case2(opColonGtColon(opColonGtColon(eps_1, star(atom(b))), X), Y, Z) -> step_case2(X, Y, Z)
+1158. step_case2(step(star(star(star(atom(c)))), a), X, Y) -> nil_1
+1159. step_case2(step(star(star(star(atom(a)))), c), X, Y) -> nil_1
+1160. step_case2(step(star(star(star(atom(b)))), c), X, Y) -> nil_1
+1161. eps(step(step(opColonPlusColon(X, star(eps_1)), Y), Z)) -> opOr(eps(step(step(X, Y), Z)), false)
+1162. eps(step(step(opColonPlusColon(X, star(nil_1)), Y), Z)) -> opOr(eps(step(step(X, Y), Z)), false)
+1163. step(star(star(opColonGtColon(eps_1, star(eps_1)))), X) ~> step(star(star(opColonGtColon(eps_1, star(eps_1)))), ?)
+1164. step(star(star(opColonGtColon(eps_1, star(nil_1)))), X) ~> step(star(star(opColonGtColon(eps_1, star(nil_1)))), ?)
+1165. step(star(star(star(star(star(eps_1))))), X) ~> step(star(star(star(star(star(eps_1))))), ?)
+1166. step(star(star(star(star(star(nil_1))))), X) ~> step(star(star(star(star(star(nil_1))))), ?)
+1167. step(star(opColonGtColon(star(star(eps_1)), eps_1)), X) ~> step(star(opColonGtColon(star(star(eps_1)), eps_1)), ?)
+1168. step(star(opColonGtColon(star(star(nil_1)), eps_1)), X) ~> step(star(opColonGtColon(star(star(nil_1)), eps_1)), ?)
+1169. step(star(opColonGtColon(star(star(eps_1)), nil_1)), X) ~> step(star(opColonGtColon(star(star(eps_1)), nil_1)), ?)
+1170. step(star(opColonGtColon(star(star(nil_1)), nil_1)), X) ~> step(star(opColonGtColon(star(star(nil_1)), nil_1)), ?)
+1171. step(opColonGtColon(eps_1, opColonGtColon(star(eps_1), eps_1)), X) ~> step(opColonGtColon(eps_1, opColonGtColon(star(eps_1), eps_1)), ?)
+1172. step(opColonPlusColon(star(eps_1), opColonGtColon(star(eps_1), eps_1)), X) ~> step(opColonPlusColon(star(eps_1), opColonGtColon(star(eps_1), eps_1)), ?)
+1173. step(opColonPlusColon(opColonGtColon(star(eps_1), eps_1), star(eps_1)), X) ~> step(opColonPlusColon(opColonGtColon(star(eps_1), eps_1), star(eps_1)), ?)
+1174. step(opColonGtColon(eps_1, opColonGtColon(star(nil_1), eps_1)), X) ~> step(opColonGtColon(eps_1, opColonGtColon(star(nil_1), eps_1)), ?)
+1175. step(opColonPlusColon(star(nil_1), opColonGtColon(star(nil_1), eps_1)), X) ~> step(opColonPlusColon(star(nil_1), opColonGtColon(star(nil_1), eps_1)), ?)
+1176. step(opColonPlusColon(opColonGtColon(star(nil_1), eps_1), star(nil_1)), X) ~> step(opColonPlusColon(opColonGtColon(star(nil_1), eps_1), star(nil_1)), ?)
+1177. step(opColonGtColon(eps_1, opColonGtColon(star(eps_1), nil_1)), X) ~> step(opColonGtColon(eps_1, opColonGtColon(star(eps_1), nil_1)), ?)
+1178. step(opColonPlusColon(star(eps_1), opColonGtColon(star(eps_1), nil_1)), X) ~> step(opColonPlusColon(star(eps_1), opColonGtColon(star(eps_1), nil_1)), ?)
+1179. step(opColonPlusColon(opColonGtColon(star(eps_1), nil_1), star(eps_1)), X) ~> step(opColonPlusColon(opColonGtColon(star(eps_1), nil_1), star(eps_1)), ?)
+1180. step(opColonGtColon(eps_1, opColonGtColon(star(nil_1), nil_1)), X) ~> step(opColonGtColon(eps_1, opColonGtColon(star(nil_1), nil_1)), ?)
+1181. step(opColonPlusColon(star(nil_1), opColonGtColon(star(nil_1), nil_1)), X) ~> step(opColonPlusColon(star(nil_1), opColonGtColon(star(nil_1), nil_1)), ?)
+1182. step(opColonPlusColon(opColonGtColon(star(nil_1), nil_1), star(nil_1)), X) ~> step(opColonPlusColon(opColonGtColon(star(nil_1), nil_1), star(nil_1)), ?)
+1183. step(star(step(star(star(eps_1)), ?)), X) ~> step(star(step(star(star(eps_1)), ?)), ?)
+1184. step(star(step(star(star(nil_1)), ?)), X) ~> step(star(step(star(star(nil_1)), ?)), ?)
+1185. step(star(star(star(opColonPlusColon(eps_1, eps_1)))), X) ~> step(star(star(star(opColonPlusColon(eps_1, eps_1)))), ?)
+1186. step(star(star(star(opColonPlusColon(eps_1, nil_1)))), X) ~> step(star(star(star(opColonPlusColon(eps_1, nil_1)))), ?)
+1187. step(star(star(star(opColonPlusColon(nil_1, eps_1)))), X) ~> step(star(star(star(opColonPlusColon(nil_1, eps_1)))), ?)
+1188. step(star(star(star(opColonPlusColon(nil_1, nil_1)))), X) ~> step(star(star(star(opColonPlusColon(nil_1, nil_1)))), ?)
+1189. eps(step(opColonGtColon(star(star(opColonGtColon(nil_1, X))), nil_1), Y)) -> false
+1190. step(star(star(star(star(atom(c))))), b) -> step(star(star(star(star(atom(c))))), a)
+1191. step(star(star(star(star(atom(a))))), b) -> step(star(star(star(star(atom(a))))), c)
+1192. step(star(star(star(star(atom(b))))), a) -> step(star(star(star(star(atom(b))))), c)
+1193. opColonPlusColon(opColonGtColon(opColonGtColon(nil_1, star(eps_1)), X), step(X, Y)) -> step(opColonGtColon(star(eps_1), X), Y)
+1194. eps(step(opColonGtColon(star(eps_1), X), Y)) -> eps(step(X, Y))
+1195. eps(step(star(opColonGtColon(star(eps_1), X)), Y)) -> eps(step(star(X), Y))
+1196. opColonPlusColon(opColonGtColon(opColonGtColon(nil_1, star(eps_1)), star(eps_1)), opColonGtColon(nil_1, star(eps_1))) -> step(opColonGtColon(star(eps_1), star(eps_1)), ?)
+1197. step(opColonGtColon(star(eps_1), star(eps_1)), X) ~> step(opColonGtColon(star(eps_1), star(eps_1)), ?)
+1198. step(star(opColonGtColon(star(eps_1), star(eps_1))), X) ~> step(star(opColonGtColon(star(eps_1), star(eps_1))), ?)
+1199. eps(step(step(opColonGtColon(star(eps_1), star(eps_1)), ?), X)) -> false
+1200. step(opColonGtColon(star(eps_1), opColonGtColon(eps_1, star(eps_1))), X) ~> step(opColonGtColon(star(eps_1), opColonGtColon(eps_1, star(eps_1))), ?)
+1201. step(opColonGtColon(star(eps_1), star(star(star(eps_1)))), X) ~> step(opColonGtColon(star(eps_1), star(star(star(eps_1)))), ?)
+1202. step(opColonGtColon(star(eps_1), star(star(nil_1))), X) ~> step(opColonGtColon(star(eps_1), star(star(nil_1))), ?)
+1203. eps(step(opColonPlusColon(opColonGtColon(star(eps_1), star(eps_1)), X), Y)) -> eps(step(X, Y))
+1204. rec(opColonGtColon(star(eps_1), star(eps_1)), cons(X, Y)) ~> rec(opColonGtColon(star(eps_1), star(eps_1)), cons(?, Y))
+1205. step_case2(step(opColonGtColon(star(eps_1), X), Y), Z, W) -> step_case2(step(X, Y), Z, W)
+1206. eps(step(opColonPlusColon(opColonGtColon(star(eps_1), X), Y), Z)) -> eps(step(opColonPlusColon(X, Y), Z))
+1207. eps(step(opColonPlusColon(X, opColonGtColon(star(eps_1), Y)), Z)) -> eps(step(opColonPlusColon(X, Y), Z))
+1208. step(opColonGtColon(star(eps_1), opColonGtColon(star(eps_1), eps_1)), X) ~> step(opColonGtColon(star(eps_1), opColonGtColon(star(eps_1), eps_1)), ?)
+1209. step(opColonGtColon(star(eps_1), opColonGtColon(star(eps_1), nil_1)), X) ~> step(opColonGtColon(star(eps_1), opColonGtColon(star(eps_1), nil_1)), ?)
+1210. step(opColonGtColon(eps_1, opColonGtColon(star(eps_1), star(eps_1))), X) ~> step(opColonGtColon(eps_1, opColonGtColon(star(eps_1), star(eps_1))), ?)
+1211. step(opColonPlusColon(star(eps_1), opColonGtColon(star(eps_1), star(eps_1))), X) ~> step(opColonPlusColon(star(eps_1), opColonGtColon(star(eps_1), star(eps_1))), ?)
+1212. step(opColonPlusColon(opColonGtColon(star(eps_1), star(eps_1)), star(eps_1)), X) ~> step(opColonPlusColon(opColonGtColon(star(eps_1), star(eps_1)), star(eps_1)), ?)
+1213. step(opColonGtColon(star(eps_1), opColonGtColon(star(eps_1), star(eps_1))), X) ~> step(opColonGtColon(star(eps_1), opColonGtColon(star(eps_1), star(eps_1))), ?)
+1214. opColonPlusColon(opColonGtColon(opColonGtColon(nil_1, star(nil_1)), X), step(X, Y)) -> step(opColonGtColon(star(nil_1), X), Y)
+1215. eps(step(opColonGtColon(star(nil_1), X), Y)) -> eps(step(X, Y))
+1216. eps(step(star(opColonGtColon(star(nil_1), X)), Y)) -> eps(step(star(X), Y))
+1217. opColonPlusColon(opColonGtColon(opColonGtColon(nil_1, star(nil_1)), star(nil_1)), opColonGtColon(nil_1, star(nil_1))) -> step(opColonGtColon(star(nil_1), star(nil_1)), ?)
+1218. step(opColonGtColon(star(nil_1), star(nil_1)), X) ~> step(opColonGtColon(star(nil_1), star(nil_1)), ?)
+1219. step(star(opColonGtColon(star(nil_1), star(nil_1))), X) ~> step(star(opColonGtColon(star(nil_1), star(nil_1))), ?)
+1220. eps(step(step(opColonGtColon(star(nil_1), star(nil_1)), ?), X)) -> false
+1221. step(opColonGtColon(star(nil_1), opColonGtColon(eps_1, star(nil_1))), X) ~> step(opColonGtColon(star(nil_1), opColonGtColon(eps_1, star(nil_1))), ?)
+1222. step(opColonGtColon(star(nil_1), star(star(eps_1))), X) ~> step(opColonGtColon(star(nil_1), star(star(eps_1))), ?)
+1223. step(opColonGtColon(star(nil_1), star(star(star(nil_1)))), X) ~> step(opColonGtColon(star(nil_1), star(star(star(nil_1)))), ?)
+1224. eps(step(opColonPlusColon(opColonGtColon(star(nil_1), star(nil_1)), X), Y)) -> eps(step(X, Y))
+1225. rec(opColonGtColon(star(nil_1), star(nil_1)), cons(X, Y)) ~> rec(opColonGtColon(star(nil_1), star(nil_1)), cons(?, Y))
+1226. step_case2(step(opColonGtColon(star(nil_1), X), Y), Z, W) -> step_case2(step(X, Y), Z, W)
+1227. eps(step(opColonPlusColon(opColonGtColon(star(nil_1), X), Y), Z)) -> eps(step(opColonPlusColon(X, Y), Z))
+1228. eps(step(opColonPlusColon(X, opColonGtColon(star(nil_1), Y)), Z)) -> eps(step(opColonPlusColon(X, Y), Z))
+1229. step(opColonGtColon(star(nil_1), opColonGtColon(star(nil_1), eps_1)), X) ~> step(opColonGtColon(star(nil_1), opColonGtColon(star(nil_1), eps_1)), ?)
+1230. step(opColonGtColon(star(nil_1), opColonGtColon(star(nil_1), nil_1)), X) ~> step(opColonGtColon(star(nil_1), opColonGtColon(star(nil_1), nil_1)), ?)
+1231. step(opColonGtColon(eps_1, opColonGtColon(star(nil_1), star(nil_1))), X) ~> step(opColonGtColon(eps_1, opColonGtColon(star(nil_1), star(nil_1))), ?)
+1232. step(opColonPlusColon(star(nil_1), opColonGtColon(star(nil_1), star(nil_1))), X) ~> step(opColonPlusColon(star(nil_1), opColonGtColon(star(nil_1), star(nil_1))), ?)
+1233. step(opColonPlusColon(opColonGtColon(star(nil_1), star(nil_1)), star(nil_1)), X) ~> step(opColonPlusColon(opColonGtColon(star(nil_1), star(nil_1)), star(nil_1)), ?)
+1234. step(opColonGtColon(star(nil_1), opColonGtColon(star(nil_1), star(nil_1))), X) ~> step(opColonGtColon(star(nil_1), opColonGtColon(star(nil_1), star(nil_1))), ?)
+1235. rec(opColonPlusColon(eps_1, star(star(eps_1))), cons(X, Y)) ~> rec(opColonPlusColon(eps_1, star(star(eps_1))), cons(?, Y))
+1236. rec(opColonPlusColon(eps_1, star(star(nil_1))), cons(X, Y)) ~> rec(opColonPlusColon(eps_1, star(star(nil_1))), cons(?, Y))
+1237. rec(opColonPlusColon(star(star(eps_1)), eps_1), cons(X, Y)) ~> rec(opColonPlusColon(star(star(eps_1)), eps_1), cons(?, Y))
+1238. rec(opColonPlusColon(star(star(nil_1)), eps_1), cons(X, Y)) ~> rec(opColonPlusColon(star(star(nil_1)), eps_1), cons(?, Y))
+1239. step_case2(opColonGtColon(step(star(opColonGtColon(nil_1, X)), ?), Y), Z, W) -> nil_1
+1240. step_case2(opColonGtColon(opColonPlusColon(nil_1, step(X, Y)), eps_1), Z, W) -> step_case2(step(star(X), Y), Z, W)
+1241. step_case2(step(star(opColonGtColon(eps_1, star(eps_1))), ?), X, Y) -> nil_1
+1242. step_case2(step(star(opColonGtColon(eps_1, star(nil_1))), ?), X, Y) -> nil_1
+1243. step_case2(step(star(opColonGtColon(eps_1, X)), Y), Z, W) -> step_case2(step(star(X), Y), Z, W)
+1244. rec(opColonPlusColon(nil_1, opColonGtColon(eps_1, star(atom(c)))), X) -> rec(opColonPlusColon(eps_1, star(atom(c))), cons(c, X))
+1245. rec(opColonPlusColon(opColonGtColon(eps_1, star(atom(c))), nil_1), X) -> rec(opColonPlusColon(star(atom(c)), eps_1), cons(c, X))
+1246. rec(opColonPlusColon(nil_1, opColonGtColon(nil_1, star(atom(c)))), X) -> rec(opColonPlusColon(eps_1, star(atom(c))), cons(a, X))
+1247. rec(opColonPlusColon(star(atom(c)), eps_1), cons(a, X)) -> rec(star(atom(c)), cons(a, cons(?, X)))
+1248. rec(opColonPlusColon(eps_1, star(atom(c))), cons(b, X)) -> rec(opColonPlusColon(eps_1, star(atom(c))), cons(a, X))
+1249. rec(opColonPlusColon(star(atom(c)), eps_1), cons(b, X)) -> rec(star(atom(c)), cons(a, cons(?, X)))
+1250. rec(opColonPlusColon(nil_1, opColonGtColon(nil_1, star(atom(a)))), X) -> rec(opColonPlusColon(eps_1, star(atom(a))), cons(c, X))
+1251. rec(opColonPlusColon(star(atom(a)), eps_1), cons(c, X)) -> rec(star(atom(a)), cons(c, cons(?, X)))
+1252. rec(opColonPlusColon(nil_1, opColonGtColon(eps_1, star(atom(a)))), X) -> rec(opColonPlusColon(eps_1, star(atom(a))), cons(a, X))
+1253. rec(opColonPlusColon(opColonGtColon(eps_1, star(atom(a))), nil_1), X) -> rec(opColonPlusColon(star(atom(a)), eps_1), cons(a, X))
+1254. rec(opColonPlusColon(eps_1, star(atom(a))), cons(b, X)) -> rec(opColonPlusColon(eps_1, star(atom(a))), cons(c, X))
+1255. rec(opColonPlusColon(star(atom(a)), eps_1), cons(b, X)) -> rec(star(atom(a)), cons(c, cons(?, X)))
+1256. rec(opColonPlusColon(nil_1, opColonGtColon(nil_1, star(atom(b)))), X) -> rec(opColonPlusColon(eps_1, star(atom(b))), cons(c, X))
+1257. rec(opColonPlusColon(star(atom(b)), eps_1), cons(c, X)) -> rec(star(atom(b)), cons(c, cons(?, X)))
+1258. rec(opColonPlusColon(eps_1, star(atom(b))), cons(a, X)) -> rec(opColonPlusColon(eps_1, star(atom(b))), cons(c, X))
+1259. rec(opColonPlusColon(star(atom(b)), eps_1), cons(a, X)) -> rec(star(atom(b)), cons(c, cons(?, X)))
+1260. rec(opColonPlusColon(nil_1, opColonGtColon(eps_1, star(atom(b)))), X) -> rec(opColonPlusColon(eps_1, star(atom(b))), cons(b, X))
+1261. rec(opColonPlusColon(opColonGtColon(eps_1, star(atom(b))), nil_1), X) -> rec(opColonPlusColon(star(atom(b)), eps_1), cons(b, X))
+1262. eps(step(star(opColonPlusColon(X, star(atom(c)))), a)) -> eps(step(star(opColonPlusColon(X, eps_1)), a))
+1263. eps(step(star(opColonPlusColon(X, star(atom(c)))), b)) -> eps(step(star(opColonPlusColon(X, eps_1)), b))
+1264. eps(step(star(opColonPlusColon(X, star(atom(a)))), c)) -> eps(step(star(opColonPlusColon(X, eps_1)), c))
+1265. eps(step(star(opColonPlusColon(X, star(atom(a)))), b)) -> eps(step(star(opColonPlusColon(X, eps_1)), b))
+1266. eps(step(star(opColonPlusColon(X, star(atom(b)))), c)) -> eps(step(star(opColonPlusColon(X, eps_1)), c))
+1267. eps(step(star(opColonPlusColon(X, star(atom(b)))), a)) -> eps(step(star(opColonPlusColon(X, eps_1)), a))
+1268. not(opOr(eps(step(step(X, b), b)), false)) -> prop_find1(opColonGtColon(atom(a), X))
+1269. prop_find1(opColonGtColon(atom(a), eps_1)) -> true
+1270. prop_find1(opColonGtColon(atom(a), nil_1)) -> true
+1271. prop_find1(opColonGtColon(atom(a), star(eps_1))) -> true
+1272. prop_find1(opColonGtColon(atom(a), star(nil_1))) -> true
+1273. prop_find1(opColonGtColon(atom(a), star(atom(a)))) -> true
+1274. prop_find1(opColonGtColon(atom(a), opColonGtColon(nil_1, X))) -> true
+1275. prop_find1(opColonGtColon(atom(a), opColonGtColon(atom(a), X))) -> true
+1276. prop_find1(opColonGtColon(atom(a), opColonGtColon(eps_1, eps_1))) -> true
+1277. prop_find1(opColonGtColon(atom(a), opColonGtColon(eps_1, nil_1))) -> true
+1278. prop_find1(opColonGtColon(atom(a), star(star(eps_1)))) -> true
+1279. prop_find1(opColonGtColon(atom(a), star(star(nil_1)))) -> true
+1280. prop_find1(opColonGtColon(atom(a), star(atom(c)))) -> true
+1281. prop_find1(opColonGtColon(atom(a), star(atom(b)))) -> false
+1282. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (eps_2): eps(eps_1) = true.
+Axiom 2 (eps_1): eps(nil_1) = false.
+Axiom 3 (not_2): not(true) = false.
+Axiom 4 (step_3): step_case1(true) = eps_1.
+Axiom 5 (eps_3): eps(atom(X)) = false.
+Axiom 6 (eps_6): eps(star(X)) = true.
+Axiom 7 (opAnd_2): opAnd(true, X) = X.
+Axiom 8 (opAnd_1): opAnd(false, X) = false.
+Axiom 9 (opOr_2): opOr(true, X) = true.
+Axiom 10 (opOr_1): opOr(false, X) = X.
+Axiom 11 (rec_1): rec(X, nil) = eps(X).
+Axiom 12 (eqT_1): eqT(a, a) = true.
+Axiom 13 (eqT_5): eqT(b, b) = true.
+Axiom 14 (step_2): step(eps_1, X) = nil_1.
+Axiom 15 (step_1): step(nil_1, X) = nil_1.
+Axiom 16 (eps_4): eps(opColonPlusColon(X, Y)) = opOr(eps(X), eps(Y)).
+Axiom 17 (eps_5): eps(opColonGtColon(X, Y)) = opAnd(eps(X), eps(Y)).
+Axiom 18 (step_8): step_case3(X, Y, true) = step(X, Y).
+Axiom 19 (step_7): step_case3(X, Y, false) = nil_1.
+Axiom 20 (step_9): step_case2(X, Y, Z) = step_case3(Y, Z, eps(X)).
+Axiom 21 (step_5): step(atom(X), Y) = step_case1(eqT(X, Y)).
+Axiom 22 (rec_2): rec(X, cons(Y, Z)) = rec(step(X, Y), Z).
+Axiom 23 (step_11): step(star(X), Y) = opColonGtColon(step(X, Y), star(X)).
+Axiom 24 (step_6): step(opColonPlusColon(X, Y), Z) = opColonPlusColon(step(X, Z), step(Y, Z)).
+Axiom 25 (prop_find1_1): prop_find1(X) = not(rec(X, cons(a, cons(b, cons(b, nil))))).
+Axiom 26 (step_10): step(opColonGtColon(X, Y), Z) = opColonPlusColon(opColonGtColon(step(X, Z), Y), step_case2(X, Y, Z)).
+
+Lemma 27: step(opColonPlusColon(X, nil_1), Y) = opColonPlusColon(step(X, Y), nil_1).
+Proof:
+  step(opColonPlusColon(X, nil_1), Y)
+= { by axiom 24 (step_6) }
+  opColonPlusColon(step(X, Y), step(nil_1, Y))
+= { by axiom 15 (step_1) }
+  opColonPlusColon(step(X, Y), nil_1)
+
+Lemma 28: step(opColonPlusColon(X, eps_1), Y) = opColonPlusColon(step(X, Y), nil_1).
+Proof:
+  step(opColonPlusColon(X, eps_1), Y)
+= { by axiom 24 (step_6) }
+  opColonPlusColon(step(X, Y), step(eps_1, Y))
+= { by axiom 14 (step_2) }
+  opColonPlusColon(step(X, Y), nil_1)
+
+Lemma 29: opColonPlusColon(opColonGtColon(nil_1, X), step(X, Y)) = step(opColonGtColon(eps_1, X), Y).
+Proof:
+  opColonPlusColon(opColonGtColon(nil_1, X), step(X, Y))
+= { by axiom 14 (step_2) R->L }
+  opColonPlusColon(opColonGtColon(step(eps_1, Y), X), step(X, Y))
+= { by axiom 18 (step_8) R->L }
+  opColonPlusColon(opColonGtColon(step(eps_1, Y), X), step_case3(X, Y, true))
+= { by axiom 1 (eps_2) R->L }
+  opColonPlusColon(opColonGtColon(step(eps_1, Y), X), step_case3(X, Y, eps(eps_1)))
+= { by axiom 20 (step_9) R->L }
+  opColonPlusColon(opColonGtColon(step(eps_1, Y), X), step_case2(eps_1, X, Y))
+= { by axiom 26 (step_10) R->L }
+  step(opColonGtColon(eps_1, X), Y)
+
+Goal 1 (prop_find1): prop_find1(X) = false.
+The goal is true when:
+  X = opColonGtColon(atom(a), star(atom(b)))
+
+Proof:
+  prop_find1(opColonGtColon(atom(a), star(atom(b))))
+= { by axiom 25 (prop_find1_1) }
+  not(rec(opColonGtColon(atom(a), star(atom(b))), cons(a, cons(b, cons(b, nil)))))
+= { by axiom 22 (rec_2) }
+  not(rec(step(opColonGtColon(atom(a), star(atom(b))), a), cons(b, cons(b, nil))))
+= { by axiom 26 (step_10) }
+  not(rec(opColonPlusColon(opColonGtColon(step(atom(a), a), star(atom(b))), step_case2(atom(a), star(atom(b)), a)), cons(b, cons(b, nil))))
+= { by axiom 20 (step_9) }
+  not(rec(opColonPlusColon(opColonGtColon(step(atom(a), a), star(atom(b))), step_case3(star(atom(b)), a, eps(atom(a)))), cons(b, cons(b, nil))))
+= { by axiom 5 (eps_3) }
+  not(rec(opColonPlusColon(opColonGtColon(step(atom(a), a), star(atom(b))), step_case3(star(atom(b)), a, false)), cons(b, cons(b, nil))))
+= { by axiom 19 (step_7) }
+  not(rec(opColonPlusColon(opColonGtColon(step(atom(a), a), star(atom(b))), nil_1), cons(b, cons(b, nil))))
+= { by axiom 21 (step_5) }
+  not(rec(opColonPlusColon(opColonGtColon(step_case1(eqT(a, a)), star(atom(b))), nil_1), cons(b, cons(b, nil))))
+= { by axiom 12 (eqT_1) }
+  not(rec(opColonPlusColon(opColonGtColon(step_case1(true), star(atom(b))), nil_1), cons(b, cons(b, nil))))
+= { by axiom 4 (step_3) }
+  not(rec(opColonPlusColon(opColonGtColon(eps_1, star(atom(b))), nil_1), cons(b, cons(b, nil))))
+= { by axiom 22 (rec_2) }
+  not(rec(step(opColonPlusColon(opColonGtColon(eps_1, star(atom(b))), nil_1), b), cons(b, nil)))
+= { by lemma 27 }
+  not(rec(opColonPlusColon(step(opColonGtColon(eps_1, star(atom(b))), b), nil_1), cons(b, nil)))
+= { by lemma 28 R->L }
+  not(rec(step(opColonPlusColon(opColonGtColon(eps_1, star(atom(b))), eps_1), b), cons(b, nil)))
+= { by axiom 22 (rec_2) }
+  not(rec(step(step(opColonPlusColon(opColonGtColon(eps_1, star(atom(b))), eps_1), b), b), nil))
+= { by axiom 11 (rec_1) }
+  not(eps(step(step(opColonPlusColon(opColonGtColon(eps_1, star(atom(b))), eps_1), b), b)))
+= { by lemma 28 }
+  not(eps(step(opColonPlusColon(step(opColonGtColon(eps_1, star(atom(b))), b), nil_1), b)))
+= { by lemma 27 }
+  not(eps(opColonPlusColon(step(step(opColonGtColon(eps_1, star(atom(b))), b), b), nil_1)))
+= { by axiom 16 (eps_4) }
+  not(opOr(eps(step(step(opColonGtColon(eps_1, star(atom(b))), b), b)), eps(nil_1)))
+= { by lemma 29 R->L }
+  not(opOr(eps(step(opColonPlusColon(opColonGtColon(nil_1, star(atom(b))), step(star(atom(b)), b)), b)), eps(nil_1)))
+= { by axiom 24 (step_6) }
+  not(opOr(eps(opColonPlusColon(step(opColonGtColon(nil_1, star(atom(b))), b), step(step(star(atom(b)), b), b))), eps(nil_1)))
+= { by axiom 16 (eps_4) }
+  not(opOr(opOr(eps(step(opColonGtColon(nil_1, star(atom(b))), b)), eps(step(step(star(atom(b)), b), b))), eps(nil_1)))
+= { by axiom 26 (step_10) }
+  not(opOr(opOr(eps(opColonPlusColon(opColonGtColon(step(nil_1, b), star(atom(b))), step_case2(nil_1, star(atom(b)), b))), eps(step(step(star(atom(b)), b), b))), eps(nil_1)))
+= { by axiom 20 (step_9) }
+  not(opOr(opOr(eps(opColonPlusColon(opColonGtColon(step(nil_1, b), star(atom(b))), step_case3(star(atom(b)), b, eps(nil_1)))), eps(step(step(star(atom(b)), b), b))), eps(nil_1)))
+= { by axiom 2 (eps_1) }
+  not(opOr(opOr(eps(opColonPlusColon(opColonGtColon(step(nil_1, b), star(atom(b))), step_case3(star(atom(b)), b, false))), eps(step(step(star(atom(b)), b), b))), eps(nil_1)))
+= { by axiom 19 (step_7) }
+  not(opOr(opOr(eps(opColonPlusColon(opColonGtColon(step(nil_1, b), star(atom(b))), nil_1)), eps(step(step(star(atom(b)), b), b))), eps(nil_1)))
+= { by axiom 15 (step_1) }
+  not(opOr(opOr(eps(opColonPlusColon(opColonGtColon(nil_1, star(atom(b))), nil_1)), eps(step(step(star(atom(b)), b), b))), eps(nil_1)))
+= { by axiom 16 (eps_4) }
+  not(opOr(opOr(opOr(eps(opColonGtColon(nil_1, star(atom(b)))), eps(nil_1)), eps(step(step(star(atom(b)), b), b))), eps(nil_1)))
+= { by axiom 17 (eps_5) }
+  not(opOr(opOr(opOr(opAnd(eps(nil_1), eps(star(atom(b)))), eps(nil_1)), eps(step(step(star(atom(b)), b), b))), eps(nil_1)))
+= { by axiom 2 (eps_1) }
+  not(opOr(opOr(opOr(opAnd(false, eps(star(atom(b)))), eps(nil_1)), eps(step(step(star(atom(b)), b), b))), eps(nil_1)))
+= { by axiom 2 (eps_1) }
+  not(opOr(opOr(opOr(opAnd(false, eps(star(atom(b)))), false), eps(step(step(star(atom(b)), b), b))), eps(nil_1)))
+= { by axiom 8 (opAnd_1) }
+  not(opOr(opOr(opOr(false, false), eps(step(step(star(atom(b)), b), b))), eps(nil_1)))
+= { by axiom 10 (opOr_1) }
+  not(opOr(opOr(false, eps(step(step(star(atom(b)), b), b))), eps(nil_1)))
+= { by axiom 10 (opOr_1) }
+  not(opOr(eps(step(step(star(atom(b)), b), b)), eps(nil_1)))
+= { by axiom 2 (eps_1) }
+  not(opOr(eps(step(step(star(atom(b)), b), b)), false))
+= { by axiom 23 (step_11) }
+  not(opOr(eps(step(opColonGtColon(step(atom(b), b), star(atom(b))), b)), false))
+= { by axiom 21 (step_5) }
+  not(opOr(eps(step(opColonGtColon(step_case1(eqT(b, b)), star(atom(b))), b)), false))
+= { by axiom 13 (eqT_5) }
+  not(opOr(eps(step(opColonGtColon(step_case1(true), star(atom(b))), b)), false))
+= { by axiom 4 (step_3) }
+  not(opOr(eps(step(opColonGtColon(eps_1, star(atom(b))), b)), false))
+= { by lemma 29 R->L }
+  not(opOr(eps(opColonPlusColon(opColonGtColon(nil_1, star(atom(b))), step(star(atom(b)), b))), false))
+= { by axiom 16 (eps_4) }
+  not(opOr(opOr(eps(opColonGtColon(nil_1, star(atom(b)))), eps(step(star(atom(b)), b))), false))
+= { by axiom 17 (eps_5) }
+  not(opOr(opOr(opAnd(eps(nil_1), eps(star(atom(b)))), eps(step(star(atom(b)), b))), false))
+= { by axiom 2 (eps_1) }
+  not(opOr(opOr(opAnd(false, eps(star(atom(b)))), eps(step(star(atom(b)), b))), false))
+= { by axiom 8 (opAnd_1) }
+  not(opOr(opOr(false, eps(step(star(atom(b)), b))), false))
+= { by axiom 10 (opOr_1) }
+  not(opOr(eps(step(star(atom(b)), b)), false))
+= { by axiom 23 (step_11) }
+  not(opOr(eps(opColonGtColon(step(atom(b), b), star(atom(b)))), false))
+= { by axiom 17 (eps_5) }
+  not(opOr(opAnd(eps(step(atom(b), b)), eps(star(atom(b)))), false))
+= { by axiom 6 (eps_6) }
+  not(opOr(opAnd(eps(step(atom(b), b)), true), false))
+= { by axiom 21 (step_5) }
+  not(opOr(opAnd(eps(step_case1(eqT(b, b))), true), false))
+= { by axiom 13 (eqT_5) }
+  not(opOr(opAnd(eps(step_case1(true)), true), false))
+= { by axiom 4 (step_3) }
+  not(opOr(opAnd(eps(eps_1), true), false))
+= { by axiom 1 (eps_2) }
+  not(opOr(opAnd(true, true), false))
+= { by axiom 7 (opAnd_2) }
+  not(opOr(true, false))
+= { by axiom 9 (opOr_2) }
+  not(true)
+= { by axiom 3 (not_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

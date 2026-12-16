@@ -1,0 +1,114 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=2998891827:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_rot_bogus for (1ds/107Mi)
+% Time limit reached! 
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Time limit
+% Termination phase: Saturation
+% Time elapsed: 0.100 s
+% Peak memory usage: 12 MB
+% ------------------------------
+% ------------------------------
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+10_2:3_to=lpo:sil=16000:sp=arity:random_seed=504386976:i=114:bd=all:qa=plain:ss=on:sgt=4_1 on prop_rot_bogus for (1ds/114Mi)
+%  found proof, printing to "/tmp/vampire-proof-16303-16313"...
+% SZS answers Tuple [∀X1,X0.[s(z),cons(s(X0),cons(z,X1))]|_] for prop_rot_bogus
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_rot_bogus
+% SZS output start Proof for prop_rot_bogus
+fof(f2,axiom,(
+  ! [X0] : (eqNat(s(X0),z) = false)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_rot_bogus.p','eqNat_2')).
+fof(f5,axiom,(
+  ! [X0] : (opAnd(false,X0) = false)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_rot_bogus.p','opAnd_1')).
+fof(f10,axiom,(
+  ! [X0, X1, X2, X3] : (eqList_Nat(cons(X0,X1),cons(X2,X3)) = opAnd(eqNat(X0,X2),eqList_Nat(X1,X3)))),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_rot_bogus.p','eqList_Nat_4')).
+fof(f12,axiom,(
+  ! [X0, X1, X2] : (opAppend(cons(X0,X1),X2) = cons(X0,opAppend(X1,X2)))),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_rot_bogus.p','opAppend_2')).
+fof(f14,axiom,(
+  ! [X0, X1, X2] : (rotate(s(X0),cons(X1,X2)) = rotate(X0,opAppend(X2,cons(X1,nil))))),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_rot_bogus.p','rotate_2')).
+fof(f15,axiom,(
+  ! [X0] : (rotate(z,X0) = X0)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_rot_bogus.p','rotate_3')).
+fof(f16,axiom,(
+  ! [X0, X1] : (prop_rot_bogus(X0,X1) = eqList_Nat(X1,rotate(X0,X1)))),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_rot_bogus.p','prop_rot_bogus_1')).
+fof(f17,conjecture,(
+  ? [X0, X1] : (prop_rot_bogus(X0,X1) = false)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_rot_bogus.p','prop_rot_bogus')).
+fof(f18,negated_conjecture,(
+  ~ ? [X0, X1] : (prop_rot_bogus(X0,X1) = false)),
+  inference(conjecture_negation,[status(cth)],[f17])).
+fof(f19,plain,(
+  ~ ? [X0, X1] : ((prop_rot_bogus(X0,X1) = false) & ans0(X0,X1))),
+  inference(answer_literal_injection,[],[f18])).
+fof(f20,plain,(
+  ! [X0, X1] : ((false != prop_rot_bogus(X0,X1)) | ~ans0(X0,X1))),
+  inference(ennf_transformation,[],[f19])).
+fof(f21,plain,(
+  (! [X0,X1] : (false != prop_rot_bogus(X0,X1) | ~ans0(X0,X1)))),
+  inference(cnf_transformation,[],[f20])).
+fof(f22,plain,(
+  (! [X0,X1] : (prop_rot_bogus(X0,X1) = eqList_Nat(X1,rotate(X0,X1))))),
+  inference(cnf_transformation,[],[f16])).
+fof(f25,plain,(
+  (! [X0] : (rotate(z,X0) = X0))),
+  inference(cnf_transformation,[],[f15])).
+fof(f26,plain,(
+  (! [X0,X1,X2] : (rotate(s(X0),cons(X1,X2)) = rotate(X0,opAppend(X2,cons(X1,nil)))))),
+  inference(cnf_transformation,[],[f14])).
+fof(f30,plain,(
+  (! [X0] : (eqNat(s(X0),z) = false))),
+  inference(cnf_transformation,[],[f2])).
+fof(f32,plain,(
+  (! [X0,X1,X2] : (opAppend(cons(X0,X1),X2) = cons(X0,opAppend(X1,X2))))),
+  inference(cnf_transformation,[],[f12])).
+fof(f36,plain,(
+  (! [X0,X1,X2,X3] : (eqList_Nat(cons(X0,X1),cons(X2,X3)) = opAnd(eqNat(X0,X2),eqList_Nat(X1,X3))))),
+  inference(cnf_transformation,[],[f10])).
+fof(f37,plain,(
+  (! [X0] : (false = opAnd(false,X0)))),
+  inference(cnf_transformation,[],[f5])).
+fof(f38,plain,(
+  (! [X0,X1] : (false != eqList_Nat(X1,rotate(X0,X1)) | ~ans0(X0,X1)))),
+  inference(definition_unfolding,[],[f21,f22])).
+fof(f50,plain,(
+  (! [X0,X1] : (ans0(X0,X1)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f55,plain,(
+  (! [X0,X1,X2] : (false != eqList_Nat(cons(X2,X1),rotate(X0,opAppend(X1,cons(X2,nil)))) | ~ans0(s(X0),cons(X2,X1))))),
+  inference(superposition,[],[f38,f26])).
+fof(f66,plain,(
+  (! [X0,X1] : (false != eqList_Nat(cons(X1,X0),opAppend(X0,cons(X1,nil))) | ~ans0(s(z),cons(X1,X0))))),
+  inference(superposition,[],[f55,f25])).
+fof(f82,plain,(
+  (! [X0,X1,X2] : (false != eqList_Nat(cons(X2,cons(X0,X1)),cons(X0,opAppend(X1,cons(X2,nil)))) | ~ans0(s(z),cons(X2,cons(X0,X1)))))),
+  inference(superposition,[],[f66,f32])).
+fof(f83,plain,(
+  (! [X0,X1,X2] : (false != opAnd(eqNat(X2,X0),eqList_Nat(cons(X0,X1),opAppend(X1,cons(X2,nil)))) | ~ans0(s(z),cons(X2,cons(X0,X1)))))),
+  inference(forward_demodulation,[],[f82,f36])).
+fof(f125,plain,(
+  (! [X0,X1] : (false != opAnd(false,eqList_Nat(cons(z,X1),opAppend(X1,cons(s(X0),nil)))) | ~ans0(s(z),cons(s(X0),cons(z,X1)))))),
+  inference(superposition,[],[f83,f30])).
+fof(f131,plain,(
+  (! [X0,X1] : (~ans0(s(z),cons(s(X0),cons(z,X1)))))),
+  inference(forward_subsumption_resolution,[],[f125,f37])).
+fof(f132,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f131,f50])).
+% SZS output end Proof for prop_rot_bogus
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.002 s
+% Peak memory usage: 9 MB
+% Success in time 0.106 s

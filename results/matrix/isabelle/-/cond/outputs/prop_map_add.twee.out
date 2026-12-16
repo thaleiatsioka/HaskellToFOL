@@ -1,0 +1,110 @@
+Here is the input problem:
+  Axiom 1 (implies_2): implies(true, X) = X.
+  Axiom 2 (implies_1): implies(false, X) = true.
+  Axiom 3 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 4 (eqMaybe_Nat_1): eqMaybe_Nat(nothing, nothing) = true.
+  Axiom 5 (eqMaybe_Nat_2): eqMaybe_Nat(nothing, just(X)) = false.
+  Axiom 6 (eqMaybe_Nat_3): eqMaybe_Nat(just(X), nothing) = false.
+  Axiom 7 (eqMaybe_Nat_4): eqMaybe_Nat(just(X), just(Y)) = eqNat(X, Y).
+  Axiom 8 (just_pa0_1): app(just_pa0, X) = just(X).
+  Axiom 9 (mapAdd_1): mapAdd_case1(X, Y, nothing) = app(X, Y).
+  Axiom 10 (mapAdd_2): mapAdd_case1(X, Y, just(Z)) = just(Z).
+  Axiom 11 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 12 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 13 (fn_const_1): app(fn_const(X), Y) = X.
+  Axiom 14 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 15 (fn_case_Nat_1): app(fn_case_Nat(X, Y), zero) = X.
+  Axiom 16 (mapAdd_3): mapAdd(X, Y, Z) = mapAdd_case1(X, Z, app(Y, Z)).
+  Axiom 17 (fn_case_Nat_2): app(fn_case_Nat(X, Y), suc(Z)) = app(Y, Z).
+  Axiom 18 (prop_map_add_1): prop_map_add(X, Y, Z, W) = implies(eqMaybe_Nat(app(X, Z), just(W)), eqMaybe_Nat(mapAdd(X, Y, Z), just(W))).
+  Axiom 19 (reflexivity): equals(X, X) = true.
+  Axiom 20 (prop_map_add): equals(prop_map_add(X, Y, Z, W), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. implies(true, X) -> X
+2. implies(false, X) -> true
+3. eqNat(zero, zero) -> true
+4. eqMaybe_Nat(nothing, nothing) -> true
+5. eqMaybe_Nat(nothing, just(X)) -> false
+6. eqMaybe_Nat(just(X), nothing) -> false
+7. eqMaybe_Nat(just(X), just(Y)) -> eqNat(X, Y)
+8. app(just_pa0, X) -> just(X)
+9. mapAdd_case1(X, Y, nothing) -> app(X, Y)
+10. mapAdd_case1(X, Y, just(Z)) -> just(Z)
+11. eqNat(zero, suc(X)) -> false
+12. eqNat(suc(X), zero) -> false
+13. app(fn_const(X), Y) -> X
+14. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+15. app(fn_case_Nat(X, Y), zero) -> X
+16. mapAdd_case1(X, Y, app(Z, Y)) -> mapAdd(X, Z, Y)
+17. app(fn_case_Nat(X, Y), suc(Z)) -> app(Y, Z)
+18. implies(eqMaybe_Nat(app(X, Y), just(Z)), eqMaybe_Nat(mapAdd(X, W, Y), just(Z))) -> prop_map_add(X, W, Y, Z)
+19. equals(X, X) -> true
+20. equals(prop_map_add(X, Y, Z, W), false) -> false
+21. mapAdd_case1(X, Y, just(Y)) -> mapAdd(X, just_pa0, Y)
+22. mapAdd(X, just_pa0, Y) -> just(Y)
+23. mapAdd(X, fn_const(Y), Z) -> mapAdd_case1(X, Z, Y)
+24. mapAdd(X, fn_case_Nat(Y, Z), zero) -> mapAdd_case1(X, zero, Y)
+25. mapAdd_case1(X, suc(Y), app(Z, Y)) -> mapAdd(X, fn_case_Nat(?, Z), suc(Y))
+26. mapAdd(X, fn_case_Nat(Y, Z), suc(W)) ~> mapAdd(X, fn_case_Nat(?, Z), suc(W))
+27. mapAdd(X, fn_case_Nat(?, just_pa0), suc(Y)) -> just(Y)
+28. mapAdd(X, fn_case_Nat(?, fn_const(Y)), suc(Z)) -> mapAdd_case1(X, suc(Z), Y)
+29. prop_map_add(X, fn_case_Nat(Y, Z), suc(W), V) ~> prop_map_add(X, fn_case_Nat(?, Z), suc(W), V)
+30. mapAdd(X, fn_case_Nat(?, fn_case_Nat(Y, Z)), suc(zero)) -> mapAdd_case1(X, suc(zero), Y)
+31. implies(eqNat(X, Y), eqMaybe_Nat(mapAdd(just_pa0, Z, X), just(Y))) -> prop_map_add(just_pa0, Z, X, Y)
+32. prop_map_add(just_pa0, X, zero, suc(Y)) -> true
+33. equals(true, false) -> false
+34. prop_map_add(just_pa0, X, suc(Y), zero) -> true
+35. implies(eqNat(X, Y), eqNat(X, Y)) -> prop_map_add(just_pa0, just_pa0, X, Y)
+36. prop_map_add(just_pa0, just_pa0, zero, zero) -> true
+37. eqMaybe_Nat(mapAdd(just_pa0, X, zero), just(zero)) -> prop_map_add(just_pa0, X, zero, zero)
+38. eqMaybe_Nat(mapAdd_case1(just_pa0, zero, X), just(zero)) -> prop_map_add(just_pa0, fn_const(X), zero, zero)
+39. prop_map_add(just_pa0, fn_const(nothing), zero, zero) -> true
+40. prop_map_add(just_pa0, fn_const(just(zero)), zero, zero) -> true
+41. prop_map_add(just_pa0, fn_const(just(X)), zero, zero) -> eqNat(X, zero)
+42. equals(eqNat(X, zero), false) -> false
+43. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (implies_2): implies(true, X) = X.
+Axiom 2 (eqNat_1): eqNat(zero, zero) = true.
+Axiom 3 (eqMaybe_Nat_4): eqMaybe_Nat(just(X), just(Y)) = eqNat(X, Y).
+Axiom 4 (just_pa0_1): app(just_pa0, X) = just(X).
+Axiom 5 (mapAdd_2): mapAdd_case1(X, Y, just(Z)) = just(Z).
+Axiom 6 (eqNat_3): eqNat(suc(X), zero) = false.
+Axiom 7 (fn_const_1): app(fn_const(X), Y) = X.
+Axiom 8 (mapAdd_3): mapAdd(X, Y, Z) = mapAdd_case1(X, Z, app(Y, Z)).
+Axiom 9 (prop_map_add_1): prop_map_add(X, Y, Z, W) = implies(eqMaybe_Nat(app(X, Z), just(W)), eqMaybe_Nat(mapAdd(X, Y, Z), just(W))).
+
+Goal 1 (prop_map_add): prop_map_add(X, Y, Z, W) = false.
+The goal is true when:
+  X = just_pa0
+  Y = fn_const(just(suc(X)))
+  Z = zero
+  W = zero
+
+Proof:
+  prop_map_add(just_pa0, fn_const(just(suc(X))), zero, zero)
+= { by axiom 9 (prop_map_add_1) }
+  implies(eqMaybe_Nat(app(just_pa0, zero), just(zero)), eqMaybe_Nat(mapAdd(just_pa0, fn_const(just(suc(X))), zero), just(zero)))
+= { by axiom 4 (just_pa0_1) }
+  implies(eqMaybe_Nat(just(zero), just(zero)), eqMaybe_Nat(mapAdd(just_pa0, fn_const(just(suc(X))), zero), just(zero)))
+= { by axiom 3 (eqMaybe_Nat_4) }
+  implies(eqNat(zero, zero), eqMaybe_Nat(mapAdd(just_pa0, fn_const(just(suc(X))), zero), just(zero)))
+= { by axiom 2 (eqNat_1) }
+  implies(true, eqMaybe_Nat(mapAdd(just_pa0, fn_const(just(suc(X))), zero), just(zero)))
+= { by axiom 1 (implies_2) }
+  eqMaybe_Nat(mapAdd(just_pa0, fn_const(just(suc(X))), zero), just(zero))
+= { by axiom 8 (mapAdd_3) }
+  eqMaybe_Nat(mapAdd_case1(just_pa0, zero, app(fn_const(just(suc(X))), zero)), just(zero))
+= { by axiom 7 (fn_const_1) }
+  eqMaybe_Nat(mapAdd_case1(just_pa0, zero, just(suc(X))), just(zero))
+= { by axiom 5 (mapAdd_2) }
+  eqMaybe_Nat(just(suc(X)), just(zero))
+= { by axiom 3 (eqMaybe_Nat_4) }
+  eqNat(suc(X), zero)
+= { by axiom 6 (eqNat_3) }
+  false
+
+RESULT: Theorem (the conjecture is true).

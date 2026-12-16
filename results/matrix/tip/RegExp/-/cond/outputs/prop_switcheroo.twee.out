@@ -1,0 +1,291 @@
+Here is the input problem:
+  Axiom 1 (eps_2): eps(eps_1) = true.
+  Axiom 2 (eps_1): eps(nil_1) = false.
+  Axiom 3 (eps_3): eps(atom(X)) = false.
+  Axiom 4 (eps_6): eps(star(X)) = true.
+  Axiom 5 (opAnd_2): opAnd(true, X) = X.
+  Axiom 6 (opAnd_1): opAnd(false, X) = false.
+  Axiom 7 (opOr_2): opOr(true, X) = true.
+  Axiom 8 (opOr_1): opOr(false, X) = X.
+  Axiom 9 (eqBool_4): eqBool(true, true) = true.
+  Axiom 10 (eqBool_3): eqBool(true, false) = false.
+  Axiom 11 (eqBool_2): eqBool(false, true) = false.
+  Axiom 12 (eqBool_1): eqBool(false, false) = true.
+  Axiom 13 (rec_1): rec(X, nil) = eps(X).
+  Axiom 14 (eqT_1): eqT(a, a) = true.
+  Axiom 15 (eqT_2): eqT(a, b) = false.
+  Axiom 16 (eqT_3): eqT(a, c) = false.
+  Axiom 17 (eqT_4): eqT(b, a) = false.
+  Axiom 18 (eqT_5): eqT(b, b) = true.
+  Axiom 19 (eqT_6): eqT(b, c) = false.
+  Axiom 20 (eqT_7): eqT(c, a) = false.
+  Axiom 21 (eqT_8): eqT(c, b) = false.
+  Axiom 22 (eqT_9): eqT(c, c) = true.
+  Axiom 23 (step_2): step(eps_1, X) = nil_1.
+  Axiom 24 (step_1): step(nil_1, X) = nil_1.
+  Axiom 25 (eps_4): eps(opColonPlusColon(X, Y)) = opOr(eps(X), eps(Y)).
+  Axiom 26 (eps_5): eps(opColonGtColon(X, Y)) = opAnd(eps(X), eps(Y)).
+  Axiom 27 (rec_2): rec(X, cons(Y, Z)) = rec(step(X, Y), Z).
+  Axiom 28 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+  Axiom 29 (step_9): step(star(X), Y) = opColonGtColon(step(X, Y), star(X)).
+  Axiom 30 (step_5): step(opColonPlusColon(X, Y), Z) = opColonPlusColon(step(X, Z), step(Y, Z)).
+  Axiom 31 (step_6): ifeq(eps(X), false, step_case1(X, Y, Z), nil_1) = nil_1.
+  Axiom 32 (step_8): step(opColonGtColon(X, Y), Z) = opColonPlusColon(opColonGtColon(step(X, Z), Y), step_case1(X, Y, Z)).
+  Axiom 33 (step_7): ifeq(eps(X), true, step_case1(X, Y, Z), step(Y, Z)) = step(Y, Z).
+  Axiom 34 (step_3): ifeq(eqT(X, Y), true, step(atom(X), Y), eps_1) = eps_1.
+  Axiom 35 (step_4): ifeq(eqT(X, Y), false, step(atom(X), Y), nil_1) = nil_1.
+  Axiom 36 (prop_switcheroo_1): prop_switcheroo(X, Y, Z) = eqBool(rec(opColonPlusColon(X, Y), Z), rec(opColonGtColon(X, Y), Z)).
+  Axiom 37 (reflexivity): equals(X, X) = true.
+  Axiom 38 (prop_switcheroo): equals(prop_switcheroo(X, Y, Z), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. eps(eps_1) -> true
+2. eps(nil_1) -> false
+3. eps(atom(X)) -> false
+4. eps(star(X)) -> true
+5. opAnd(true, X) -> X
+6. opAnd(false, X) -> false
+7. opOr(true, X) -> true
+8. opOr(false, X) -> X
+9. eqBool(true, true) -> true
+10. eqBool(true, false) -> false
+11. eqBool(false, true) -> false
+12. eqBool(false, false) -> true
+13. rec(X, nil) -> eps(X)
+14. eqT(a, a) -> true
+15. eqT(a, b) -> false
+16. eqT(a, c) -> false
+17. eqT(b, a) -> false
+18. eqT(b, b) -> true
+19. eqT(b, c) -> false
+20. eqT(c, a) -> false
+21. eqT(c, b) -> false
+22. eqT(c, c) -> true
+23. step(eps_1, X) -> nil_1
+24. step(nil_1, X) -> nil_1
+25. eps(opColonPlusColon(X, Y)) -> opOr(eps(X), eps(Y))
+26. eps(opColonGtColon(X, Y)) -> opAnd(eps(X), eps(Y))
+27. rec(step(X, Y), Z) -> rec(X, cons(Y, Z))
+28. ifeq(X, X, Y, Z) -> Y
+29. opColonGtColon(step(X, Y), star(X)) -> step(star(X), Y)
+30. opColonPlusColon(step(X, Y), step(Z, Y)) -> step(opColonPlusColon(X, Z), Y)
+31. ifeq(eps(X), false, step_case1(X, Y, Z), nil_1) -> nil_1
+32. opColonPlusColon(opColonGtColon(step(X, Y), Z), step_case1(X, Z, Y)) -> step(opColonGtColon(X, Z), Y)
+33. ifeq(eps(X), true, step_case1(X, Y, Z), step(Y, Z)) -> step(Y, Z)
+34. ifeq(eqT(X, Y), true, step(atom(X), Y), eps_1) -> eps_1
+35. ifeq(eqT(X, Y), false, step(atom(X), Y), nil_1) -> nil_1
+36. eqBool(rec(opColonPlusColon(X, Y), Z), rec(opColonGtColon(X, Y), Z)) -> prop_switcheroo(X, Y, Z)
+37. equals(X, X) -> true
+38. equals(prop_switcheroo(X, Y, Z), false) -> false
+39. step_case1(nil_1, X, Y) -> nil_1
+40. step(atom(a), a) -> eps_1
+41. step(atom(b), b) -> eps_1
+42. step(atom(c), c) -> eps_1
+43. step(atom(a), b) -> nil_1
+44. step(atom(a), c) -> nil_1
+45. step(atom(b), a) -> nil_1
+46. step(atom(b), c) -> nil_1
+47. step(atom(c), a) -> nil_1
+48. step(atom(c), b) -> nil_1
+49. step_case1(eps_1, X, Y) -> step(X, Y)
+50. step_case1(atom(X), Y, Z) -> nil_1
+51. step(star(eps_1), X) -> opColonGtColon(nil_1, star(eps_1))
+52. step(star(nil_1), X) -> opColonGtColon(nil_1, star(nil_1))
+53. step_case1(star(X), Y, Z) -> step(Y, Z)
+54. rec(eps_1, cons(X, Y)) -> rec(nil_1, Y)
+55. rec(nil_1, cons(X, Y)) -> rec(nil_1, Y)
+56. rec(X, cons(Y, nil)) -> eps(step(X, Y))
+57. ifeq(true, false, eps_1, nil_1) -> nil_1
+58. ifeq(false, true, nil_1, eps_1) -> eps_1
+59. step(opColonPlusColon(eps_1, X), Y) -> opColonPlusColon(nil_1, step(X, Y))
+60. step(opColonPlusColon(X, eps_1), Y) -> opColonPlusColon(step(X, Y), nil_1)
+61. step(opColonPlusColon(nil_1, X), Y) -> opColonPlusColon(nil_1, step(X, Y))
+62. step(opColonPlusColon(X, nil_1), Y) -> opColonPlusColon(step(X, Y), nil_1)
+63. step(opColonGtColon(nil_1, X), Y) -> opColonPlusColon(opColonGtColon(nil_1, X), nil_1)
+64. step(star(atom(a)), a) -> opColonGtColon(eps_1, star(atom(a)))
+65. step(star(atom(b)), b) -> opColonGtColon(eps_1, star(atom(b)))
+66. step(star(atom(c)), c) -> opColonGtColon(eps_1, star(atom(c)))
+67. step(star(atom(a)), b) -> opColonGtColon(nil_1, star(atom(a)))
+68. step(star(atom(a)), c) -> opColonGtColon(nil_1, star(atom(a)))
+69. step(star(atom(b)), a) -> opColonGtColon(nil_1, star(atom(b)))
+70. step(star(atom(b)), c) -> opColonGtColon(nil_1, star(atom(b)))
+71. step(star(atom(c)), a) -> opColonGtColon(nil_1, star(atom(c)))
+72. step(star(atom(c)), b) -> opColonGtColon(nil_1, star(atom(c)))
+73. opAnd(eps(step(X, Y)), true) -> eps(step(star(X), Y))
+74. eps(step(star(star(eps_1)), X)) -> false
+75. eps(step(star(star(nil_1)), X)) -> false
+76. rec(atom(a), cons(a, X)) -> rec(eps_1, X)
+77. rec(atom(b), cons(b, X)) -> rec(eps_1, X)
+78. rec(atom(c), cons(c, X)) -> rec(eps_1, X)
+79. rec(atom(a), cons(b, X)) -> rec(nil_1, X)
+80. rec(atom(a), cons(c, X)) -> rec(nil_1, X)
+81. rec(atom(b), cons(a, X)) -> rec(nil_1, X)
+82. rec(atom(b), cons(c, X)) -> rec(nil_1, X)
+83. rec(atom(c), cons(a, X)) -> rec(nil_1, X)
+84. rec(atom(c), cons(b, X)) -> rec(nil_1, X)
+85. ifeq(true, false, step(X, Y), nil_1) -> nil_1
+86. ifeq(true, false, nil_1, nil_1) -> nil_1
+87. step(opColonPlusColon(atom(a), X), a) -> opColonPlusColon(eps_1, step(X, a))
+88. step(opColonPlusColon(X, atom(a)), a) -> opColonPlusColon(step(X, a), eps_1)
+89. step(opColonPlusColon(atom(b), X), b) -> opColonPlusColon(eps_1, step(X, b))
+90. step(opColonPlusColon(X, atom(b)), b) -> opColonPlusColon(step(X, b), eps_1)
+91. step(opColonPlusColon(atom(c), X), c) -> opColonPlusColon(eps_1, step(X, c))
+92. step(opColonPlusColon(X, atom(c)), c) -> opColonPlusColon(step(X, c), eps_1)
+93. step(opColonPlusColon(atom(a), X), b) -> opColonPlusColon(nil_1, step(X, b))
+94. step(opColonPlusColon(X, atom(a)), b) -> opColonPlusColon(step(X, b), nil_1)
+95. step(opColonPlusColon(atom(a), X), c) -> opColonPlusColon(nil_1, step(X, c))
+96. step(opColonPlusColon(X, atom(a)), c) -> opColonPlusColon(step(X, c), nil_1)
+97. step(opColonPlusColon(atom(b), X), a) -> opColonPlusColon(nil_1, step(X, a))
+98. step(opColonPlusColon(X, atom(b)), a) -> opColonPlusColon(step(X, a), nil_1)
+99. step(opColonPlusColon(atom(b), X), c) -> opColonPlusColon(nil_1, step(X, c))
+100. step(opColonPlusColon(X, atom(b)), c) -> opColonPlusColon(step(X, c), nil_1)
+101. step(opColonPlusColon(atom(c), X), a) -> opColonPlusColon(nil_1, step(X, a))
+102. step(opColonPlusColon(X, atom(c)), a) -> opColonPlusColon(step(X, a), nil_1)
+103. step(opColonPlusColon(atom(c), X), b) -> opColonPlusColon(nil_1, step(X, b))
+104. step(opColonPlusColon(X, atom(c)), b) -> opColonPlusColon(step(X, b), nil_1)
+105. rec(opColonGtColon(nil_1, star(eps_1)), X) -> rec(star(eps_1), cons(?, X))
+106. rec(star(eps_1), cons(X, Y)) ~> rec(star(eps_1), cons(?, Y))
+107. rec(opColonGtColon(nil_1, star(nil_1)), X) -> rec(star(nil_1), cons(?, X))
+108. rec(star(nil_1), cons(X, Y)) ~> rec(star(nil_1), cons(?, Y))
+109. ifeq(false, true, nil_1, step(X, Y)) -> step(X, Y)
+110. ifeq(false, true, nil_1, nil_1) -> nil_1
+111. eps(step(star(opColonGtColon(nil_1, X)), Y)) -> false
+112. eps(step(star(star(star(eps_1))), X)) -> false
+113. eps(step(star(star(star(nil_1))), X)) -> false
+114. opColonPlusColon(opColonGtColon(nil_1, X), step(X, Y)) -> step(opColonGtColon(eps_1, X), Y)
+115. step(opColonGtColon(eps_1, eps_1), X) -> opColonPlusColon(opColonGtColon(nil_1, eps_1), nil_1)
+116. step(opColonGtColon(eps_1, nil_1), X) -> opColonPlusColon(opColonGtColon(nil_1, nil_1), nil_1)
+117. eps(step(opColonGtColon(eps_1, X), Y)) -> eps(step(X, Y))
+118. eps(step(star(star(atom(a))), a)) -> true
+119. eps(step(star(star(atom(b))), b)) -> true
+120. eps(step(star(star(atom(c))), c)) -> true
+121. eps(step(star(star(atom(a))), b)) -> false
+122. eps(step(star(star(atom(a))), c)) -> false
+123. eps(step(star(star(atom(b))), a)) -> false
+124. eps(step(star(star(atom(b))), c)) -> false
+125. eps(step(star(star(atom(c))), a)) -> false
+126. eps(step(star(star(atom(c))), b)) -> false
+127. eps(step(star(opColonPlusColon(eps_1, X)), Y)) -> eps(step(star(X), Y))
+128. eps(step(star(opColonPlusColon(nil_1, X)), Y)) -> eps(step(star(X), Y))
+129. rec(X, cons(Y, cons(Z, nil))) -> eps(step(step(X, Y), Z))
+130. opColonPlusColon(opColonGtColon(nil_1, star(eps_1)), opColonGtColon(nil_1, star(eps_1))) -> step(opColonGtColon(eps_1, star(eps_1)), ?)
+131. step(opColonGtColon(eps_1, star(eps_1)), X) ~> step(opColonGtColon(eps_1, star(eps_1)), ?)
+132. opColonPlusColon(opColonGtColon(nil_1, star(nil_1)), opColonGtColon(nil_1, star(nil_1))) -> step(opColonGtColon(eps_1, star(nil_1)), ?)
+133. step(opColonGtColon(eps_1, star(nil_1)), X) ~> step(opColonGtColon(eps_1, star(nil_1)), ?)
+134. step(opColonGtColon(eps_1, atom(a)), a) -> opColonPlusColon(opColonGtColon(nil_1, atom(a)), eps_1)
+135. step(opColonGtColon(eps_1, atom(b)), b) -> opColonPlusColon(opColonGtColon(nil_1, atom(b)), eps_1)
+136. step(opColonGtColon(eps_1, atom(c)), c) -> opColonPlusColon(opColonGtColon(nil_1, atom(c)), eps_1)
+137. step(opColonGtColon(eps_1, atom(a)), b) -> opColonPlusColon(opColonGtColon(nil_1, atom(a)), nil_1)
+138. step(opColonGtColon(eps_1, atom(a)), c) -> opColonPlusColon(opColonGtColon(nil_1, atom(a)), nil_1)
+139. step(opColonGtColon(eps_1, atom(b)), a) -> opColonPlusColon(opColonGtColon(nil_1, atom(b)), nil_1)
+140. step(opColonGtColon(eps_1, atom(b)), c) -> opColonPlusColon(opColonGtColon(nil_1, atom(b)), nil_1)
+141. step(opColonGtColon(eps_1, atom(c)), a) -> opColonPlusColon(opColonGtColon(nil_1, atom(c)), nil_1)
+142. step(opColonGtColon(eps_1, atom(c)), b) -> opColonPlusColon(opColonGtColon(nil_1, atom(c)), nil_1)
+143. eps(step(star(opColonGtColon(eps_1, eps_1)), X)) -> false
+144. eps(step(star(opColonGtColon(eps_1, nil_1)), X)) -> false
+145. opColonGtColon(opColonGtColon(nil_1, star(eps_1)), star(star(eps_1))) -> step(star(star(eps_1)), ?)
+146. step(star(star(eps_1)), X) ~> step(star(star(eps_1)), ?)
+147. step(star(star(star(eps_1))), X) ~> step(star(star(star(eps_1))), ?)
+148. opColonGtColon(opColonGtColon(nil_1, star(nil_1)), star(star(nil_1))) -> step(star(star(nil_1)), ?)
+149. step(star(star(nil_1)), X) ~> step(star(star(nil_1)), ?)
+150. step(star(star(star(nil_1))), X) ~> step(star(star(star(nil_1))), ?)
+151. rec(opColonPlusColon(nil_1, step(X, Y)), Z) -> rec(opColonPlusColon(eps_1, X), cons(Y, Z))
+152. rec(opColonPlusColon(step(X, Y), nil_1), Z) -> rec(opColonPlusColon(X, eps_1), cons(Y, Z))
+153. rec(opColonPlusColon(nil_1, X), cons(Y, Z)) -> rec(opColonPlusColon(eps_1, X), cons(Y, Z))
+154. rec(opColonPlusColon(X, nil_1), cons(Y, Z)) -> rec(opColonPlusColon(X, eps_1), cons(Y, Z))
+155. ifeq(eps(X), true, step_case1(X, eps_1, Y), nil_1) -> nil_1
+156. ifeq(eps(X), true, step_case1(X, nil_1, Y), nil_1) -> nil_1
+157. step_case1(step(star(star(eps_1)), ?), X, Y) -> nil_1
+158. step_case1(step(star(star(nil_1)), ?), X, Y) -> nil_1
+159. rec(opColonPlusColon(eps_1, eps_1), cons(X, Y)) -> rec(opColonPlusColon(nil_1, nil_1), Y)
+160. eps(step(star(opColonPlusColon(atom(a), X)), a)) -> true
+161. eps(step(star(opColonPlusColon(atom(b), X)), b)) -> true
+162. eps(step(star(opColonPlusColon(atom(c), X)), c)) -> true
+163. ifeq(true, false, opColonGtColon(nil_1, star(eps_1)), nil_1) -> nil_1
+164. ifeq(true, false, opColonGtColon(nil_1, star(nil_1)), nil_1) -> nil_1
+165. rec(opColonPlusColon(opColonGtColon(nil_1, X), nil_1), Y) -> rec(opColonGtColon(nil_1, X), cons(?, Y))
+166. rec(opColonGtColon(nil_1, X), cons(Y, Z)) ~> rec(opColonGtColon(nil_1, X), cons(?, Z))
+167. eps(step(star(opColonGtColon(eps_1, X)), Y)) -> eps(step(star(X), Y))
+168. opColonPlusColon(opColonGtColon(step(atom(X), Y), Z), nil_1) -> step(opColonGtColon(atom(X), Z), Y)
+169. step(opColonGtColon(atom(a), X), a) -> opColonPlusColon(opColonGtColon(eps_1, X), nil_1)
+170. step(opColonGtColon(atom(b), X), b) -> opColonPlusColon(opColonGtColon(eps_1, X), nil_1)
+171. step(opColonGtColon(atom(c), X), c) -> opColonPlusColon(opColonGtColon(eps_1, X), nil_1)
+172. step(opColonGtColon(atom(a), X), b) -> opColonPlusColon(opColonGtColon(nil_1, X), nil_1)
+173. step(opColonGtColon(atom(a), X), c) -> opColonPlusColon(opColonGtColon(nil_1, X), nil_1)
+174. step(opColonGtColon(atom(b), X), a) -> opColonPlusColon(opColonGtColon(nil_1, X), nil_1)
+175. step(opColonGtColon(atom(b), X), c) -> opColonPlusColon(opColonGtColon(nil_1, X), nil_1)
+176. step(opColonGtColon(atom(c), X), a) -> opColonPlusColon(opColonGtColon(nil_1, X), nil_1)
+177. step(opColonGtColon(atom(c), X), b) -> opColonPlusColon(opColonGtColon(nil_1, X), nil_1)
+178. step(opColonGtColon(atom(X), star(atom(X))), Y) -> opColonPlusColon(step(star(atom(X)), Y), nil_1)
+179. eps(step(star(star(opColonGtColon(nil_1, X))), Y)) -> false
+180. rec(star(star(eps_1)), cons(X, Y)) ~> rec(star(star(eps_1)), cons(?, Y))
+181. rec(star(star(nil_1)), cons(X, Y)) ~> rec(star(star(nil_1)), cons(?, Y))
+182. rec(opColonGtColon(eps_1, star(atom(a))), X) -> rec(star(atom(a)), cons(a, X))
+183. rec(opColonGtColon(eps_1, star(atom(b))), X) -> rec(star(atom(b)), cons(b, X))
+184. rec(opColonGtColon(eps_1, star(atom(c))), X) -> rec(star(atom(c)), cons(c, X))
+185. rec(opColonGtColon(nil_1, star(atom(a))), X) -> rec(star(atom(a)), cons(b, X))
+186. rec(star(atom(a)), cons(c, X)) -> rec(star(atom(a)), cons(b, X))
+187. rec(opColonGtColon(nil_1, star(atom(b))), X) -> rec(star(atom(b)), cons(a, X))
+188. rec(star(atom(b)), cons(c, X)) -> rec(star(atom(b)), cons(a, X))
+189. rec(opColonGtColon(nil_1, star(atom(c))), X) -> rec(star(atom(c)), cons(a, X))
+190. rec(star(atom(c)), cons(b, X)) -> rec(star(atom(c)), cons(a, X))
+191. eps(step(star(star(star(star(eps_1)))), X)) -> false
+192. eps(step(star(star(star(star(nil_1)))), X)) -> false
+193. eps(step(star(opColonGtColon(atom(a), X)), b)) -> false
+194. eps(step(star(opColonGtColon(atom(a), X)), c)) -> false
+195. eps(step(star(opColonGtColon(atom(b), X)), a)) -> false
+196. eps(step(star(opColonGtColon(atom(b), X)), c)) -> false
+197. eps(step(star(opColonGtColon(atom(c), X)), a)) -> false
+198. eps(step(star(opColonGtColon(atom(c), X)), b)) -> false
+199. eqBool(opOr(eps(X), eps(Y)), opAnd(eps(X), eps(Y))) -> prop_switcheroo(X, Y, nil)
+200. prop_switcheroo(eps_1, X, nil) -> eqBool(true, eps(X))
+201. prop_switcheroo(nil_1, X, nil) -> eqBool(eps(X), false)
+202. prop_switcheroo(atom(X), Y, nil) -> eqBool(eps(Y), false)
+203. prop_switcheroo(star(X), Y, nil) -> eqBool(true, eps(Y))
+204. equals(eqBool(true, eps(X)), false) -> false
+205. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (eps_2): eps(eps_1) = true.
+Axiom 2 (eps_1): eps(nil_1) = false.
+Axiom 3 (opAnd_2): opAnd(true, X) = X.
+Axiom 4 (opOr_2): opOr(true, X) = true.
+Axiom 5 (eqBool_3): eqBool(true, false) = false.
+Axiom 6 (rec_1): rec(X, nil) = eps(X).
+Axiom 7 (eps_4): eps(opColonPlusColon(X, Y)) = opOr(eps(X), eps(Y)).
+Axiom 8 (eps_5): eps(opColonGtColon(X, Y)) = opAnd(eps(X), eps(Y)).
+Axiom 9 (prop_switcheroo_1): prop_switcheroo(X, Y, Z) = eqBool(rec(opColonPlusColon(X, Y), Z), rec(opColonGtColon(X, Y), Z)).
+
+Goal 1 (prop_switcheroo): prop_switcheroo(X, Y, Z) = false.
+The goal is true when:
+  X = eps_1
+  Y = nil_1
+  Z = nil
+
+Proof:
+  prop_switcheroo(eps_1, nil_1, nil)
+= { by axiom 9 (prop_switcheroo_1) }
+  eqBool(rec(opColonPlusColon(eps_1, nil_1), nil), rec(opColonGtColon(eps_1, nil_1), nil))
+= { by axiom 6 (rec_1) }
+  eqBool(eps(opColonPlusColon(eps_1, nil_1)), rec(opColonGtColon(eps_1, nil_1), nil))
+= { by axiom 7 (eps_4) }
+  eqBool(opOr(eps(eps_1), eps(nil_1)), rec(opColonGtColon(eps_1, nil_1), nil))
+= { by axiom 6 (rec_1) }
+  eqBool(opOr(eps(eps_1), eps(nil_1)), eps(opColonGtColon(eps_1, nil_1)))
+= { by axiom 8 (eps_5) }
+  eqBool(opOr(eps(eps_1), eps(nil_1)), opAnd(eps(eps_1), eps(nil_1)))
+= { by axiom 1 (eps_2) }
+  eqBool(opOr(true, eps(nil_1)), opAnd(eps(eps_1), eps(nil_1)))
+= { by axiom 4 (opOr_2) }
+  eqBool(true, opAnd(eps(eps_1), eps(nil_1)))
+= { by axiom 1 (eps_2) }
+  eqBool(true, opAnd(true, eps(nil_1)))
+= { by axiom 3 (opAnd_2) }
+  eqBool(true, eps(nil_1))
+= { by axiom 2 (eps_1) }
+  eqBool(true, false)
+= { by axiom 5 (eqBool_3) }
+  false
+
+RESULT: Theorem (the conjecture is true).

@@ -1,0 +1,114 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_to=lpo:tgt=full:sil=2000:alpa=true:random_seed=1728414478:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_drop_inj1 for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-15250-15252"...
+% SZS answers Tuple [∀X0.[z,s(X0),nil]|_] for prop_drop_inj1
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_drop_inj1
+% SZS output start Proof for prop_drop_inj1
+fof(f1,axiom,(
+  ! [X0] : (drop(s(X0),nil) = nil)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/cond/problems/prop_drop_inj1.p','drop_1')).
+fof(f3,axiom,(
+  ! [X0] : (drop(z,X0) = X0)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/cond/problems/prop_drop_inj1.p','drop_3')).
+fof(f6,axiom,(
+  ! [X0] : (eqNat(z,s(X0)) = false)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/cond/problems/prop_drop_inj1.p','eqNat_3')).
+fof(f9,axiom,(
+  ! [X0] : (implies(true,X0) = X0)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/cond/problems/prop_drop_inj1.p','implies_2')).
+fof(f12,axiom,(
+  eqList_Nat(nil,nil) = true),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/cond/problems/prop_drop_inj1.p','eqList_Nat_1')).
+fof(f16,axiom,(
+  ! [X0, X1, X2] : (prop_drop_inj1(X0,X1,X2) = implies(eqList_Nat(drop(X0,X2),drop(X1,X2)),eqNat(X0,X1)))),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/cond/problems/prop_drop_inj1.p','prop_drop_inj1_1')).
+fof(f17,conjecture,(
+  ? [X0, X1, X2] : (prop_drop_inj1(X0,X1,X2) = false)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/cond/problems/prop_drop_inj1.p','prop_drop_inj1')).
+fof(f18,negated_conjecture,(
+  ~ ? [X0, X1, X2] : (prop_drop_inj1(X0,X1,X2) = false)),
+  inference(conjecture_negation,[status(cth)],[f17])).
+fof(f19,plain,(
+  ~ ? [X0, X1, X2] : ((prop_drop_inj1(X0,X1,X2) = false) & ans0(X0,X1,X2))),
+  inference(answer_literal_injection,[],[f18])).
+fof(f20,plain,(
+  ! [X0, X1, X2] : ((false != prop_drop_inj1(X0,X1,X2)) | ~ans0(X0,X1,X2))),
+  inference(ennf_transformation,[],[f19])).
+fof(f21,plain,(
+  (! [X0] : (nil = drop(s(X0),nil)))),
+  inference(cnf_transformation,[],[f1])).
+fof(f23,plain,(
+  (! [X0] : (drop(z,X0) = X0))),
+  inference(cnf_transformation,[],[f3])).
+fof(f26,plain,(
+  (! [X0] : (false = eqNat(z,s(X0))))),
+  inference(cnf_transformation,[],[f6])).
+fof(f29,plain,(
+  (! [X0] : (implies(true,X0) = X0))),
+  inference(cnf_transformation,[],[f9])).
+fof(f32,plain,(
+  true = eqList_Nat(nil,nil)),
+  inference(cnf_transformation,[],[f12])).
+fof(f36,plain,(
+  (! [X0,X1,X2] : (prop_drop_inj1(X0,X1,X2) = implies(eqList_Nat(drop(X0,X2),drop(X1,X2)),eqNat(X0,X1))))),
+  inference(cnf_transformation,[],[f16])).
+fof(f37,plain,(
+  (! [X0,X1,X2] : (false != prop_drop_inj1(X0,X1,X2) | ~ans0(X0,X1,X2)))),
+  inference(cnf_transformation,[],[f20])).
+fof(f38,plain,(
+  (! [X0,X1,X2] : (false != implies(eqList_Nat(drop(X0,X2),drop(X1,X2)),eqNat(X0,X1)) | ~ans0(X0,X1,X2)))),
+  inference(definition_unfolding,[],[f37,f36])).
+fof(f39,definition,(
+  (! [X0,X1,X2] : (sF1(X0,X2,X1) = eqList_Nat(drop(X0,X2),drop(X1,X2))))),
+  introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
+fof(f40,plain,(
+  (! [X0,X1,X2] : (eqList_Nat(drop(X0,X2),drop(X1,X2)) = sF1(X0,X2,X1)))),
+  inference(reorient_equations,[],[f39])).
+fof(f41,definition,(
+  (! [X0,X1,X2] : (sF2(X0,X2,X1) = implies(sF1(X0,X2,X1),eqNat(X0,X1))))),
+  introduced(definition,[new_symbols(definition,[sF2])],[function_definition])).
+fof(f42,plain,(
+  (! [X0,X1,X2] : (implies(sF1(X0,X2,X1),eqNat(X0,X1)) = sF2(X0,X2,X1)))),
+  inference(reorient_equations,[],[f41])).
+fof(f43,plain,(
+  (! [X0,X1,X2] : (false != sF2(X0,X2,X1) | ~ans0(X0,X1,X2)))),
+  inference(definition_folding,[],[f38,f42,f40])).
+fof(f45,plain,(
+  (! [X0] : (implies(eqList_Nat(nil,nil),X0) = X0))),
+  inference(forward_demodulation,[],[f29,f32])).
+fof(f48,plain,(
+  (! [X0,X1,X2] : (implies(eqList_Nat(drop(X0,X2),drop(X1,X2)),eqNat(X0,X1)) = sF2(X0,X2,X1)))),
+  inference(forward_demodulation,[],[f42,f40])).
+fof(f115,plain,(
+  (! [X0,X1,X2] : (false != implies(eqList_Nat(drop(X0,X1),drop(X2,X1)),eqNat(X0,X2)) | ~ans0(X0,X2,X1)))),
+  inference(superposition,[],[f43,f48])).
+fof(f116,plain,(
+  (! [X0,X1] : (false != implies(eqList_Nat(X0,drop(X1,X0)),eqNat(z,X1)) | ~ans0(z,X1,X0)))),
+  inference(superposition,[],[f115,f23])).
+fof(f140,plain,(
+  (! [X0,X1,X2] : (ans0(X0,X1,X2)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f144,plain,(
+  (! [X0] : (false != implies(eqList_Nat(nil,nil),eqNat(z,s(X0))) | ~ans0(z,s(X0),nil)))),
+  inference(superposition,[],[f116,f21])).
+fof(f150,plain,(
+  (! [X0] : (false != eqNat(z,s(X0)) | ~ans0(z,s(X0),nil)))),
+  inference(forward_demodulation,[],[f144,f45])).
+fof(f152,plain,(
+  (! [X0] : (~ans0(z,s(X0),nil)))),
+  inference(forward_subsumption_resolution,[],[f150,f26])).
+fof(f153,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f152,f140])).
+% SZS output end Proof for prop_drop_inj1
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.002 s
+% Peak memory usage: 9 MB
+% Success in time 0.005 s

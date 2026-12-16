@@ -1,0 +1,59 @@
+Here is the input problem:
+  Axiom 1 (length_1): length(nil) = z.
+  Axiom 2 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 3 (eqNat_4): eqNat(z, z) = true.
+  Axiom 4 (length_2): length(cons(X, Y)) = s(length(Y)).
+  Axiom 5 (eqNat_3): eqNat(z, s(X)) = false.
+  Axiom 6 (eqNat_2): eqNat(s(X), z) = false.
+  Axiom 7 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 8 (eqNat_1): eqNat(s(X), s(Y)) = eqNat(X, Y).
+  Axiom 9 (prop_len_bs_1): prop_len_bs(X, Y) = eqNat(length(opAppend(X, Y)), length(X)).
+  Axiom 10 (reflexivity): equals(X, X) = true.
+  Axiom 11 (prop_len_bs): equals(prop_len_bs(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. length(nil) -> z
+2. opAppend(nil, X) -> X
+3. eqNat(z, z) -> true
+4. length(cons(X, Y)) -> s(length(Y))
+5. eqNat(z, s(X)) -> false
+6. eqNat(s(X), z) -> false
+7. opAppend(cons(X, Y), Z) -> cons(X, opAppend(Y, Z))
+8. eqNat(s(X), s(Y)) -> eqNat(X, Y)
+9. eqNat(length(opAppend(X, Y)), length(X)) -> prop_len_bs(X, Y)
+10. equals(X, X) -> true
+11. equals(prop_len_bs(X, Y), false) -> false
+12. eqNat(length(X), z) -> prop_len_bs(nil, X)
+13. prop_len_bs(nil, nil) -> true
+14. equals(true, false) -> false
+15. prop_len_bs(cons(X, Y), Z) -> prop_len_bs(Y, Z)
+16. prop_len_bs(nil, cons(X, Y)) -> false
+17. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (length_1): length(nil) = z.
+Axiom 2 (opAppend_1): opAppend(nil, X) = X.
+Axiom 3 (length_2): length(cons(X, Y)) = s(length(Y)).
+Axiom 4 (eqNat_2): eqNat(s(X), z) = false.
+Axiom 5 (prop_len_bs_1): prop_len_bs(X, Y) = eqNat(length(opAppend(X, Y)), length(X)).
+
+Goal 1 (prop_len_bs): prop_len_bs(X, Y) = false.
+The goal is true when:
+  X = nil
+  Y = cons(Y, X)
+
+Proof:
+  prop_len_bs(nil, cons(Y, X))
+= { by axiom 5 (prop_len_bs_1) }
+  eqNat(length(opAppend(nil, cons(Y, X))), length(nil))
+= { by axiom 1 (length_1) }
+  eqNat(length(opAppend(nil, cons(Y, X))), z)
+= { by axiom 2 (opAppend_1) }
+  eqNat(length(cons(Y, X)), z)
+= { by axiom 3 (length_2) }
+  eqNat(s(length(X)), z)
+= { by axiom 4 (eqNat_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

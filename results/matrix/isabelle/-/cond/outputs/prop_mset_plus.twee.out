@@ -1,0 +1,85 @@
+Here is the input problem:
+  Axiom 1 (null_1): null(nil) = true.
+  Axiom 2 (opAnd_2): opAnd(true, X) = X.
+  Axiom 3 (opAnd_1): opAnd(false, X) = false.
+  Axiom 4 (opOr_2): opOr(true, X) = true.
+  Axiom 5 (opOr_1): opOr(false, X) = X.
+  Axiom 6 (elem_Nat_1): elem_Nat(X, nil) = false.
+  Axiom 7 (isPerm_1): isPerm(nil, X) = null(X).
+  Axiom 8 (opAppend_1): opAppend(nil, X) = X.
+  Axiom 9 (del1_1): del1(X, nil) = nil.
+  Axiom 10 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 11 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 12 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 13 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 14 (null_2): null(cons(X, Y)) = false.
+  Axiom 15 (ifeq_axiom): ifeq(X, X, Y, Z) = Y.
+  Axiom 16 (opAppend_2): opAppend(cons(X, Y), Z) = cons(X, opAppend(Y, Z)).
+  Axiom 17 (elem_Nat_2): elem_Nat(X, cons(Y, Z)) = opOr(eqNat(X, Y), elem_Nat(X, Z)).
+  Axiom 18 (prop_mset_plus_1): prop_mset_plus(X, Y, Z) = isPerm(opAppend(X, Y), opAppend(Y, Z)).
+  Axiom 19 (isPerm_2): isPerm(cons(X, Y), Z) = opAnd(elem_Nat(X, Z), isPerm(Y, del1(X, Z))).
+  Axiom 20 (del1_3): ifeq(eqNat(X, Y), true, del1(Y, cons(X, Z)), Z) = Z.
+  Axiom 21 (del1_2): ifeq(eqNat(X, Y), false, del1(Y, cons(X, Z)), cons(X, del1(Y, Z))) = cons(X, del1(Y, Z)).
+  Axiom 22 (reflexivity): equals(X, X) = true.
+  Axiom 23 (prop_mset_plus): equals(prop_mset_plus(X, Y, Z), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. null(nil) -> true
+2. opAnd(true, X) -> X
+3. opAnd(false, X) -> false
+4. opOr(true, X) -> true
+5. opOr(false, X) -> X
+6. elem_Nat(X, nil) -> false
+7. isPerm(nil, X) -> null(X)
+8. opAppend(nil, X) -> X
+9. del1(X, nil) -> nil
+10. eqNat(zero, zero) -> true
+11. eqNat(zero, suc(X)) -> false
+12. eqNat(suc(X), zero) -> false
+13. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+14. null(cons(X, Y)) -> false
+15. ifeq(X, X, Y, Z) -> Y
+16. cons(X, opAppend(Y, Z)) -> opAppend(cons(X, Y), Z)
+17. opOr(eqNat(X, Y), elem_Nat(X, Z)) -> elem_Nat(X, cons(Y, Z))
+18. isPerm(opAppend(X, Y), opAppend(Y, Z)) -> prop_mset_plus(X, Y, Z)
+19. opAnd(elem_Nat(X, Y), isPerm(Z, del1(X, Y))) -> isPerm(cons(X, Z), Y)
+20. ifeq(eqNat(X, Y), true, del1(Y, cons(X, Z)), Z) -> Z
+21. ifeq(eqNat(X, Y), false, del1(Y, cons(X, Z)), cons(X, del1(Y, Z))) -> cons(X, del1(Y, Z))
+22. equals(X, X) -> true
+23. equals(prop_mset_plus(X, Y, Z), false) -> false
+24. isPerm(cons(X, Y), nil) -> false
+25. del1(zero, cons(zero, X)) -> X
+26. elem_Nat(zero, cons(zero, X)) -> true
+27. opAppend(cons(X, nil), Y) -> cons(X, Y)
+28. isPerm(X, opAppend(X, Y)) -> prop_mset_plus(nil, X, Y)
+29. prop_mset_plus(nil, nil, X) -> null(X)
+30. equals(null(X), false) -> false
+31. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (isPerm_1): isPerm(nil, X) = null(X).
+Axiom 2 (opAppend_1): opAppend(nil, X) = X.
+Axiom 3 (null_2): null(cons(X, Y)) = false.
+Axiom 4 (prop_mset_plus_1): prop_mset_plus(X, Y, Z) = isPerm(opAppend(X, Y), opAppend(Y, Z)).
+
+Goal 1 (prop_mset_plus): prop_mset_plus(X, Y, Z) = false.
+The goal is true when:
+  X = nil
+  Y = nil
+  Z = cons(X, Y)
+
+Proof:
+  prop_mset_plus(nil, nil, cons(X, Y))
+= { by axiom 4 (prop_mset_plus_1) }
+  isPerm(opAppend(nil, nil), opAppend(nil, cons(X, Y)))
+= { by axiom 2 (opAppend_1) }
+  isPerm(nil, opAppend(nil, cons(X, Y)))
+= { by axiom 1 (isPerm_1) }
+  null(opAppend(nil, cons(X, Y)))
+= { by axiom 2 (opAppend_1) }
+  null(cons(X, Y))
+= { by axiom 3 (null_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

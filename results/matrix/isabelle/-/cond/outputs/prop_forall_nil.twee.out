@@ -1,0 +1,64 @@
+Here is the input problem:
+  Axiom 1 (implies_2): implies(true, X) = X.
+  Axiom 2 (implies_1): implies(false, X) = true.
+  Axiom 3 (opAnd_2): opAnd(true, X) = X.
+  Axiom 4 (opAnd_1): opAnd(false, X) = false.
+  Axiom 5 (eqNat_1): eqNat(zero, zero) = true.
+  Axiom 6 (eqNat_2): eqNat(zero, suc(X)) = false.
+  Axiom 7 (eqNat_3): eqNat(suc(X), zero) = false.
+  Axiom 8 (eqNat_4): eqNat(suc(X), suc(Y)) = eqNat(X, Y).
+  Axiom 9 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
+  Axiom 10 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
+  Axiom 11 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
+  Axiom 12 (prop_forall_nil_1): prop_forall_nil(X, Y) = implies(eqList_Nat(X, nil), eqList_Nat(X, Y)).
+  Axiom 13 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
+  Axiom 14 (reflexivity): equals(X, X) = true.
+  Axiom 15 (prop_forall_nil): equals(prop_forall_nil(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. implies(true, X) -> X
+2. implies(false, X) -> true
+3. opAnd(true, X) -> X
+4. opAnd(false, X) -> false
+5. eqNat(zero, zero) -> true
+6. eqNat(zero, suc(X)) -> false
+7. eqNat(suc(X), zero) -> false
+8. eqNat(suc(X), suc(Y)) -> eqNat(X, Y)
+9. eqList_Nat(nil, nil) -> true
+10. eqList_Nat(nil, cons(X, Y)) -> false
+11. eqList_Nat(cons(X, Y), nil) -> false
+12. implies(eqList_Nat(X, nil), eqList_Nat(X, Y)) -> prop_forall_nil(X, Y)
+13. eqList_Nat(cons(X, Y), cons(Z, W)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, W))
+14. equals(X, X) -> true
+15. equals(prop_forall_nil(X, Y), false) -> false
+16. prop_forall_nil(nil, nil) -> true
+17. eqList_Nat(nil, X) -> prop_forall_nil(nil, X)
+18. equals(true, false) -> false
+19. prop_forall_nil(cons(X, Y), Z) -> true
+20. prop_forall_nil(nil, cons(X, Y)) -> false
+21. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (implies_2): implies(true, X) = X.
+Axiom 2 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
+Axiom 3 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
+Axiom 4 (prop_forall_nil_1): prop_forall_nil(X, Y) = implies(eqList_Nat(X, nil), eqList_Nat(X, Y)).
+
+Goal 1 (prop_forall_nil): prop_forall_nil(X, Y) = false.
+The goal is true when:
+  X = nil
+  Y = cons(X, Y)
+
+Proof:
+  prop_forall_nil(nil, cons(X, Y))
+= { by axiom 4 (prop_forall_nil_1) }
+  implies(eqList_Nat(nil, nil), eqList_Nat(nil, cons(X, Y)))
+= { by axiom 3 (eqList_Nat_2) }
+  implies(eqList_Nat(nil, nil), false)
+= { by axiom 2 (eqList_Nat_1) }
+  implies(true, false)
+= { by axiom 1 (implies_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

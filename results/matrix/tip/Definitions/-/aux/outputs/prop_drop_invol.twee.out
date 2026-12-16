@@ -1,0 +1,74 @@
+Here is the input problem:
+  Axiom 1 (opAnd_2): opAnd(true, X) = X.
+  Axiom 2 (opAnd_1): opAnd(false, X) = false.
+  Axiom 3 (drop_3): drop(z, X) = X.
+  Axiom 4 (drop_1): drop(s(X), nil) = nil.
+  Axiom 5 (eqNat_4): eqNat(z, z) = true.
+  Axiom 6 (eqNat_3): eqNat(z, s(X)) = false.
+  Axiom 7 (eqNat_2): eqNat(s(X), z) = false.
+  Axiom 8 (eqNat_1): eqNat(s(X), s(Y)) = eqNat(X, Y).
+  Axiom 9 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
+  Axiom 10 (drop_2): drop(s(X), cons(Y, Z)) = drop(X, Z).
+  Axiom 11 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
+  Axiom 12 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
+  Axiom 13 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
+  Axiom 14 (prop_drop_invol_1): prop_drop_invol(X, Y) = eqList_Nat(drop(X, drop(X, Y)), Y).
+  Axiom 15 (reflexivity): equals(X, X) = true.
+  Axiom 16 (prop_drop_invol): equals(prop_drop_invol(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. opAnd(true, X) -> X
+2. opAnd(false, X) -> false
+3. drop(z, X) -> X
+4. drop(s(X), nil) -> nil
+5. eqNat(z, z) -> true
+6. eqNat(z, s(X)) -> false
+7. eqNat(s(X), z) -> false
+8. eqNat(s(X), s(Y)) -> eqNat(X, Y)
+9. eqList_Nat(nil, nil) -> true
+10. drop(s(X), cons(Y, Z)) -> drop(X, Z)
+11. eqList_Nat(nil, cons(X, Y)) -> false
+12. eqList_Nat(cons(X, Y), nil) -> false
+13. eqList_Nat(cons(X, Y), cons(Z, W)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, W))
+14. eqList_Nat(drop(X, drop(X, Y)), Y) -> prop_drop_invol(X, Y)
+15. equals(X, X) -> true
+16. equals(prop_drop_invol(X, Y), false) -> false
+17. eqList_Nat(X, X) -> prop_drop_invol(z, X)
+18. prop_drop_invol(z, nil) -> true
+19. prop_drop_invol(s(X), nil) -> true
+20. equals(true, false) -> false
+21. opAnd(eqNat(X, X), prop_drop_invol(z, Y)) -> prop_drop_invol(z, cons(X, Y))
+22. prop_drop_invol(z, cons(z, X)) -> prop_drop_invol(z, X)
+23. opAnd(eqNat(X, X), true) -> prop_drop_invol(z, cons(X, nil))
+24. prop_drop_invol(z, cons(s(X), Y)) -> prop_drop_invol(z, cons(X, Y))
+25. prop_drop_invol(z, cons(X, cons(z, Y))) -> prop_drop_invol(z, cons(X, Y))
+26. eqList_Nat(drop(s(X), drop(X, Y)), cons(Z, Y)) -> prop_drop_invol(s(X), cons(Z, Y))
+27. prop_drop_invol(s(s(X)), cons(Y, nil)) -> false
+28. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (drop_1): drop(s(X), nil) = nil.
+Axiom 2 (drop_2): drop(s(X), cons(Y, Z)) = drop(X, Z).
+Axiom 3 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
+Axiom 4 (prop_drop_invol_1): prop_drop_invol(X, Y) = eqList_Nat(drop(X, drop(X, Y)), Y).
+
+Goal 1 (prop_drop_invol): prop_drop_invol(X, Y) = false.
+The goal is true when:
+  X = s(s(Y))
+  Y = cons(X, nil)
+
+Proof:
+  prop_drop_invol(s(s(Y)), cons(X, nil))
+= { by axiom 4 (prop_drop_invol_1) }
+  eqList_Nat(drop(s(s(Y)), drop(s(s(Y)), cons(X, nil))), cons(X, nil))
+= { by axiom 2 (drop_2) }
+  eqList_Nat(drop(s(s(Y)), drop(s(Y), nil)), cons(X, nil))
+= { by axiom 1 (drop_1) }
+  eqList_Nat(drop(s(s(Y)), nil), cons(X, nil))
+= { by axiom 1 (drop_1) }
+  eqList_Nat(nil, cons(X, nil))
+= { by axiom 3 (eqList_Nat_2) }
+  false
+
+RESULT: Theorem (the conjecture is true).

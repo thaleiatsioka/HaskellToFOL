@@ -1,0 +1,99 @@
+Here is the input problem:
+  Axiom 1 (length_1): length(nil) = z.
+  Axiom 2 (implies_2): implies(true, X) = X.
+  Axiom 3 (implies_1): implies(false, X) = true.
+  Axiom 4 (opAnd_2): opAnd(true, X) = X.
+  Axiom 5 (opAnd_1): opAnd(false, X) = false.
+  Axiom 6 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
+  Axiom 7 (eqNat_4): eqNat(z, z) = true.
+  Axiom 8 (length_2): length(cons(X, Y)) = s(length(Y)).
+  Axiom 9 (eqNat_3): eqNat(z, s(X)) = false.
+  Axiom 10 (eqNat_2): eqNat(s(X), z) = false.
+  Axiom 11 (eqList_Nat_2): eqList_Nat(nil, cons(X, Y)) = false.
+  Axiom 12 (eqList_Nat_3): eqList_Nat(cons(X, Y), nil) = false.
+  Axiom 13 (eqNat_1): eqNat(s(X), s(Y)) = eqNat(X, Y).
+  Axiom 14 (prop_rot_uhhhw2_1): prop_rot_uhhhw2(X, Y) = implies(eqNat(length(X), length(Y)), eqList_Nat(X, Y)).
+  Axiom 15 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
+  Axiom 16 (reflexivity): equals(X, X) = true.
+  Axiom 17 (prop_rot_uhhhw2): equals(prop_rot_uhhhw2(X, Y), false) = false.
+  Goal 1 (true_equals_false): true = false.
+
+1. length(nil) -> z
+2. implies(true, X) -> X
+3. implies(false, X) -> true
+4. opAnd(true, X) -> X
+5. opAnd(false, X) -> false
+6. eqList_Nat(nil, nil) -> true
+7. eqNat(z, z) -> true
+8. length(cons(X, Y)) -> s(length(Y))
+9. eqNat(z, s(X)) -> false
+10. eqNat(s(X), z) -> false
+11. eqList_Nat(nil, cons(X, Y)) -> false
+12. eqList_Nat(cons(X, Y), nil) -> false
+13. eqNat(s(X), s(Y)) -> eqNat(X, Y)
+14. implies(eqNat(length(X), length(Y)), eqList_Nat(X, Y)) -> prop_rot_uhhhw2(X, Y)
+15. eqList_Nat(cons(X, Y), cons(Z, W)) -> opAnd(eqNat(X, Z), eqList_Nat(Y, W))
+16. equals(X, X) -> true
+17. equals(prop_rot_uhhhw2(X, Y), false) -> false
+18. prop_rot_uhhhw2(nil, nil) -> true
+19. equals(true, false) -> false
+20. prop_rot_uhhhw2(nil, cons(X, Y)) -> true
+21. prop_rot_uhhhw2(cons(X, Y), nil) -> true
+22. implies(eqNat(z, length(X)), eqList_Nat(nil, X)) -> prop_rot_uhhhw2(nil, X)
+23. implies(eqNat(length(X), z), eqList_Nat(X, nil)) -> prop_rot_uhhhw2(X, nil)
+24. implies(eqNat(s(length(X)), length(Y)), eqList_Nat(cons(Z, X), Y)) -> prop_rot_uhhhw2(cons(Z, X), Y)
+25. implies(eqNat(s(z), length(X)), eqList_Nat(cons(Y, nil), X)) -> prop_rot_uhhhw2(cons(Y, nil), X)
+26. implies(eqNat(length(X), s(length(Y))), eqList_Nat(X, cons(Z, Y))) -> prop_rot_uhhhw2(X, cons(Z, Y))
+27. implies(eqNat(length(X), s(z)), eqList_Nat(X, cons(Y, nil))) -> prop_rot_uhhhw2(X, cons(Y, nil))
+28. implies(eqNat(length(X), length(Y)), opAnd(eqNat(Z, W), eqList_Nat(X, Y))) -> prop_rot_uhhhw2(cons(Z, X), cons(W, Y))
+29. prop_rot_uhhhw2(cons(z, X), cons(z, Y)) -> prop_rot_uhhhw2(X, Y)
+30. prop_rot_uhhhw2(cons(X, nil), cons(Y, nil)) -> opAnd(eqNat(X, Y), true)
+31. equals(opAnd(eqNat(X, Y), true), false) -> false
+32. false -> true
+
+The conjecture is true! Here is a proof.
+
+Axiom 1 (length_1): length(nil) = z.
+Axiom 2 (implies_2): implies(true, X) = X.
+Axiom 3 (opAnd_1): opAnd(false, X) = false.
+Axiom 4 (eqList_Nat_1): eqList_Nat(nil, nil) = true.
+Axiom 5 (eqNat_4): eqNat(z, z) = true.
+Axiom 6 (length_2): length(cons(X, Y)) = s(length(Y)).
+Axiom 7 (eqNat_3): eqNat(z, s(X)) = false.
+Axiom 8 (eqNat_1): eqNat(s(X), s(Y)) = eqNat(X, Y).
+Axiom 9 (prop_rot_uhhhw2_1): prop_rot_uhhhw2(X, Y) = implies(eqNat(length(X), length(Y)), eqList_Nat(X, Y)).
+Axiom 10 (eqList_Nat_4): eqList_Nat(cons(X, Y), cons(Z, W)) = opAnd(eqNat(X, Z), eqList_Nat(Y, W)).
+
+Goal 1 (prop_rot_uhhhw2): prop_rot_uhhhw2(X, Y) = false.
+The goal is true when:
+  X = cons(z, nil)
+  Y = cons(s(X), nil)
+
+Proof:
+  prop_rot_uhhhw2(cons(z, nil), cons(s(X), nil))
+= { by axiom 9 (prop_rot_uhhhw2_1) }
+  implies(eqNat(length(cons(z, nil)), length(cons(s(X), nil))), eqList_Nat(cons(z, nil), cons(s(X), nil)))
+= { by axiom 10 (eqList_Nat_4) }
+  implies(eqNat(length(cons(z, nil)), length(cons(s(X), nil))), opAnd(eqNat(z, s(X)), eqList_Nat(nil, nil)))
+= { by axiom 6 (length_2) }
+  implies(eqNat(s(length(nil)), length(cons(s(X), nil))), opAnd(eqNat(z, s(X)), eqList_Nat(nil, nil)))
+= { by axiom 6 (length_2) }
+  implies(eqNat(s(length(nil)), s(length(nil))), opAnd(eqNat(z, s(X)), eqList_Nat(nil, nil)))
+= { by axiom 8 (eqNat_1) }
+  implies(eqNat(length(nil), length(nil)), opAnd(eqNat(z, s(X)), eqList_Nat(nil, nil)))
+= { by axiom 4 (eqList_Nat_1) }
+  implies(eqNat(length(nil), length(nil)), opAnd(eqNat(z, s(X)), true))
+= { by axiom 1 (length_1) }
+  implies(eqNat(z, length(nil)), opAnd(eqNat(z, s(X)), true))
+= { by axiom 1 (length_1) }
+  implies(eqNat(z, z), opAnd(eqNat(z, s(X)), true))
+= { by axiom 5 (eqNat_4) }
+  implies(true, opAnd(eqNat(z, s(X)), true))
+= { by axiom 2 (implies_2) }
+  opAnd(eqNat(z, s(X)), true)
+= { by axiom 7 (eqNat_3) }
+  opAnd(false, true)
+= { by axiom 3 (opAnd_1) }
+  false
+
+RESULT: Theorem (the conjecture is true).

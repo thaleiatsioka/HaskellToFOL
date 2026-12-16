@@ -70,8 +70,9 @@ were rerun at **60 s** for the six configurations marked † below: the three
 defaults and the Vampire variants.  The 60 s pass made a large difference
 for Vampire (default 40 → 59 BST pairs, LPO 53 → 61, conditional 39 → 60,
 proof only 51 → 70) but almost none for E (49 → 49) and Twee (46 → 47).
-So the E and Twee variants that only ran at 10 s are probably close to
-their 60 s numbers, but I haven't checked this.
+Update (16 December): the full 60 s matrix (results/MATRIX.md) shows this
+was wrong for some variants: with 60 s, E LPO finds 59 (not 49) and Twee
+with conditional equations 34 (not 20).
 
 ## 1. BST ("How to Specify It!") with Int keys and values: 92 pairs with a counterexample
 

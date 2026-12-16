@@ -1,0 +1,114 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Detected formulas, will run a generic FOF schedule.
+% WARNING: time unlimited strategy and instruction limiting not in place - attempting to translate instructions to time
+% lrs+1011_32_tgt=full:sil=2000:alpa=true:random_seed=3024315785:st=5:i=107:sd=1:qa=plain:ss=on:er=filter:ssat=axiom_1 on prop_rot_inj0 for (1ds/107Mi)
+%  found proof, printing to "/tmp/vampire-proof-16610-16612"...
+% SZS answers Tuple [∀X0.[z,s(X0),nil,nil]|_] for prop_rot_inj0
+% ...printing done.
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for prop_rot_inj0
+% SZS output start Proof for prop_rot_inj0
+fof(f3,axiom,(
+  ! [X0] : (eqNat(z,s(X0)) = false)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_rot_inj0.p','eqNat_3')).
+fof(f6,axiom,(
+  ! [X0] : (implies(true,X0) = X0)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_rot_inj0.p','implies_2')).
+fof(f9,axiom,(
+  eqList_Nat(nil,nil) = true),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_rot_inj0.p','eqList_Nat_1')).
+fof(f15,axiom,(
+  ! [X0] : (rotate(s(X0),nil) = nil)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_rot_inj0.p','rotate_1')).
+fof(f17,axiom,(
+  ! [X0] : (rotate(z,X0) = X0)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_rot_inj0.p','rotate_3')).
+fof(f18,axiom,(
+  ! [X0, X1, X2, X3] : (prop_rot_inj0(X0,X1,X2,X3) = implies(eqList_Nat(rotate(X0,X3),rotate(X1,X2)),eqNat(X0,X1)))),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_rot_inj0.p','prop_rot_inj0_1')).
+fof(f19,conjecture,(
+  ? [X0, X1, X2, X3] : (prop_rot_inj0(X0,X1,X2,X3) = false)),
+  file('/home/claude/haskelltofol/results/matrix/tip/Definitions/-/aux/problems/prop_rot_inj0.p','prop_rot_inj0')).
+fof(f20,negated_conjecture,(
+  ~ ? [X0, X1, X2, X3] : (prop_rot_inj0(X0,X1,X2,X3) = false)),
+  inference(conjecture_negation,[status(cth)],[f19])).
+fof(f21,plain,(
+  ~ ? [X0, X1, X2, X3] : ((prop_rot_inj0(X0,X1,X2,X3) = false) & ans0(X0,X1,X2,X3))),
+  inference(answer_literal_injection,[],[f20])).
+fof(f22,plain,(
+  ! [X0, X1, X2, X3] : ((false != prop_rot_inj0(X0,X1,X2,X3)) | ~ans0(X0,X1,X2,X3))),
+  inference(ennf_transformation,[],[f21])).
+fof(f25,plain,(
+  (! [X0] : (false = eqNat(z,s(X0))))),
+  inference(cnf_transformation,[],[f3])).
+fof(f28,plain,(
+  (! [X0] : (implies(true,X0) = X0))),
+  inference(cnf_transformation,[],[f6])).
+fof(f31,plain,(
+  true = eqList_Nat(nil,nil)),
+  inference(cnf_transformation,[],[f9])).
+fof(f37,plain,(
+  (! [X0] : (nil = rotate(s(X0),nil)))),
+  inference(cnf_transformation,[],[f15])).
+fof(f39,plain,(
+  (! [X0] : (rotate(z,X0) = X0))),
+  inference(cnf_transformation,[],[f17])).
+fof(f40,plain,(
+  (! [X0,X1,X2,X3] : (prop_rot_inj0(X0,X1,X2,X3) = implies(eqList_Nat(rotate(X0,X3),rotate(X1,X2)),eqNat(X0,X1))))),
+  inference(cnf_transformation,[],[f18])).
+fof(f41,plain,(
+  (! [X0,X1,X2,X3] : (false != prop_rot_inj0(X0,X1,X2,X3) | ~ans0(X0,X1,X2,X3)))),
+  inference(cnf_transformation,[],[f22])).
+fof(f42,plain,(
+  (! [X0,X1,X2,X3] : (false != implies(eqList_Nat(rotate(X0,X3),rotate(X1,X2)),eqNat(X0,X1)) | ~ans0(X0,X1,X2,X3)))),
+  inference(definition_unfolding,[],[f41,f40])).
+fof(f43,definition,(
+  (! [X0,X1,X2,X3] : (sF1(X0,X3,X1,X2) = eqList_Nat(rotate(X0,X3),rotate(X1,X2))))),
+  introduced(definition,[new_symbols(definition,[sF1])],[function_definition])).
+fof(f44,plain,(
+  (! [X0,X1,X2,X3] : (eqList_Nat(rotate(X0,X3),rotate(X1,X2)) = sF1(X0,X3,X1,X2)))),
+  inference(reorient_equations,[],[f43])).
+fof(f45,definition,(
+  (! [X0,X1,X2,X3] : (sF2(X0,X3,X1,X2) = implies(sF1(X0,X3,X1,X2),eqNat(X0,X1))))),
+  introduced(definition,[new_symbols(definition,[sF2])],[function_definition])).
+fof(f46,plain,(
+  (! [X0,X1,X2,X3] : (implies(sF1(X0,X3,X1,X2),eqNat(X0,X1)) = sF2(X0,X3,X1,X2)))),
+  inference(reorient_equations,[],[f45])).
+fof(f47,plain,(
+  (! [X0,X1,X2,X3] : (false != sF2(X0,X3,X1,X2) | ~ans0(X0,X1,X2,X3)))),
+  inference(definition_folding,[],[f42,f46,f44])).
+fof(f48,plain,(
+  (! [X0,X1,X2] : (sF1(z,X0,X1,X2) = eqList_Nat(X0,rotate(X1,X2))))),
+  inference(superposition,[],[f44,f39])).
+fof(f123,plain,(
+  (! [X0,X1,X2] : (sF2(z,X0,s(X1),X2) = implies(sF1(z,X0,s(X1),X2),false)))),
+  inference(superposition,[],[f46,f25])).
+fof(f125,plain,(
+  (! [X0,X1,X2] : (sF2(z,X0,s(X1),X2) = implies(eqList_Nat(X0,rotate(s(X1),X2)),false)))),
+  inference(forward_demodulation,[],[f123,f48])).
+fof(f762,plain,(
+  (! [X0,X1] : (sF2(z,X0,s(X1),nil) = implies(eqList_Nat(X0,nil),false)))),
+  inference(superposition,[],[f125,f37])).
+fof(f3277,plain,(
+  (! [X0,X1] : (false != implies(eqList_Nat(X0,nil),false) | ~ans0(z,s(X1),nil,X0)))),
+  inference(superposition,[],[f47,f762])).
+fof(f3278,plain,(
+  (! [X0] : (false != implies(true,false) | ~ans0(z,s(X0),nil,nil)))),
+  inference(superposition,[],[f3277,f31])).
+fof(f3282,plain,(
+  (! [X0] : (~ans0(z,s(X0),nil,nil)))),
+  inference(forward_subsumption_resolution,[],[f3278,f28])).
+fof(f3283,plain,(
+  (! [X0,X1,X2,X3] : (ans0(X0,X1,X2,X3)))),
+  introduced(theory,[answer_literal_resolver],[])).
+fof(f3284,plain,(
+  $false),
+  inference(unit_resulting_resolution,[],[f3282,f3283])).
+% SZS output end Proof for prop_rot_inj0
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.023 s
+% Peak memory usage: 10 MB
+% Success in time 0.025 s
